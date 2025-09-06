@@ -1,0 +1,3157 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00%20Introduccio%CC%81n%20y%20herramientas/1.Introduccion-servicios-red/">
+      
+      
+        <link rel="prev" href="../0.Diapositivas-md/">
+      
+      
+        <link rel="next" href="../2.Historia-internet/">
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Introducción a los servicios de red e Internet - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduccion-a-los-servicios-de-red-e-internet" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Introducción a los servicios de red e Internet
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    UD00 Introducción y herramientas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00 Introducción y herramientas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Diapositivas-md/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Internet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Internet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-importancia-de-las-redes-en-la-sociedad-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Importancia de las redes en la sociedad actual
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-servicios-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Servicios de Internet
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-componentes-de-una-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Componentes de una red
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 Componentes de una red">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-dispositivos-finales-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Dispositivos finales (Hosts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-dispositivos-de-interconexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Dispositivos de interconexión
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-medios-de-transmision" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Medios de transmisión
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-modelos-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Modelos de referencia
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 Modelos de referencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-modelo-osi-open-systems-interconnection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Modelo OSI (Open Systems Interconnection)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-modelo-tcpip" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Modelo TCP/IP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-modelo-utilizado-en-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Modelo utilizado en Internet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-encapsulacion-de-protocolos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Encapsulación de protocolos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-relacion-entre-capas-y-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Relación entre capas y servicios
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-protocolo-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 Protocolo IP
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4 Protocolo IP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-caracteristicas-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Características principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-sistema-de-direccionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Sistema de direccionamiento
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 Sistema de direccionamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#421-direcciones-mac-nivel-de-enlace" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2.1 Direcciones MAC (Nivel de enlace)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#422-direcciones-ip-nivel-de-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2.2 Direcciones IP (Nivel de red)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#423-dns-como-sistema-de-traduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2.3 DNS como sistema de traducción
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-configuracion-ip-de-un-dispositivo-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Configuración IP de un dispositivo final
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-direcciones-ip-privadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Direcciones IP privadas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-direcciones-ip-reservadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Direcciones IP reservadas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-protocolos-de-transporte-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 Protocolos de transporte de Internet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 Protocolos de transporte de Internet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-udp-user-datagram-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 UDP (User Datagram Protocol)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tcp-transmission-control-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 TCP (Transmission Control Protocol)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-comparacion-tcp-vs-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Comparación TCP vs UDP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Puertos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Puertos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-caracteristicas-de-los-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4.1 Características de los puertos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-categorias-de-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4.2 Categorías de puertos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-funcionamiento-de-los-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4.3 Funcionamiento de los puertos
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 Sockets
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 Sockets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-tipos-de-comunicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5.1 Tipos de comunicación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-ejemplo-practico" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5.2 Ejemplo práctico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553-estados-de-los-sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5.3 Estados de los sockets
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-gobernanza-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Gobernanza de Internet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 Gobernanza de Internet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-ietf-internet-engineering-task-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 IETF (Internet Engineering Task Force)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 IETF (Internet Engineering Task Force)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#611-mision-y-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1.1 Misión y objetivos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#612-areas-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1.2 Áreas de trabajo
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#613-rfc-request-for-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1.3 RFC (Request for Comments)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-irtf-internet-research-task-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 IRTF (Internet Research Task Force)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 IRTF (Internet Research Task Force)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-diferencias-con-ietf" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2.1 Diferencias con IETF
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-funciones-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2.2 Funciones principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-grupos-de-investigacion-activos" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2.3 Grupos de investigación activos
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-icann-internet-corporation-for-assigned-names-and-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 ICANN (Internet Corporation for Assigned Names and Numbers)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 ICANN (Internet Corporation for Assigned Names and Numbers)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-funciones-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3.1 Funciones principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-estructura-organizacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3.2 Estructura organizacional
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#633-registros-regionales-de-internet-rirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3.3 Registros Regionales de Internet (RIRs)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-isoc-internet-society" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 ISOC (Internet Society)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 ISOC (Internet Society)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#641-mision-y-vision" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4.1 Misión y visión
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-funciones-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4.2 Funciones principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-relacion-con-otros-organismos" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4.3 Relación con otros organismos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#644-iniciativas-globales" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4.4 Iniciativas globales
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-otros-organismos-relevantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Otros organismos relevantes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5 Otros organismos relevantes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#651-w3c-world-wide-web-consortium" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5.1 W3C (World Wide Web Consortium)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#652-ieee-institute-of-electrical-and-electronics-engineers" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5.2 IEEE (Institute of Electrical and Electronics Engineers)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#653-itu-international-telecommunication-union" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5.3 ITU (International Telecommunication Union)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-seguridad-en-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      7 Seguridad en redes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 Seguridad en redes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-conceptos-fundamentales-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Conceptos fundamentales de seguridad
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1 Conceptos fundamentales de seguridad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#711-principios-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1.1 Principios básicos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#712-tipos-de-amenazas" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1.2 Tipos de amenazas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-tecnologias-de-proteccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Tecnologías de protección
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2 Tecnologías de protección">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#721-cortafuegos-firewalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2.1 Cortafuegos (Firewalls)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#722-vpn-virtual-private-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2.2 VPN (Virtual Private Networks)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-cifrado-y-autenticacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Cifrado y autenticación
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3 Cifrado y autenticación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#731-cifrado-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3.1 Cifrado de datos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#732-protocolos-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3.2 Protocolos de seguridad
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-mejores-practicas-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Mejores prácticas de seguridad
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.4 Mejores prácticas de seguridad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#741-actualizaciones-y-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4.1 Actualizaciones y mantenimiento
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#742-educacion-y-concienciacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4.2 Educación y concienciación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Historia-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia y evolución de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Virtualizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Virtualizacion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Distribuciones-Linux-servidores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sistemas Operativos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.Herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5.Herramientas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tareas/T0.0-Preparaci%C3%B3n%20de%20una%20red/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tareas/T0.1-Config-interfaces/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Práctica: Configuración de interfaces de red en servidores Linux (Ubuntu y Red Hat)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tareas/T0.2-WireShark/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tareas/T0.3-Monitorizacion-local/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tareas/T0.4-Monitorizacion-centralizada-draft/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización centralizada
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01%20DNS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01 DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01 DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/1.Introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/2.Funcionamiento%20DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Funcionamiento DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/3.Seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3.Seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tasks
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/Tasks/BIND-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BIND 9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/Tasks/Comandos-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comandos DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/Tasks/Wireshark-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Análisis del protocolo DNS con Wireshark (DNS, DoH y DoT)**
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01%20DNS/Tasks/hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fichero Hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reveal
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reveal
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reveal/demo-slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Demo slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="introduccion-a-los-servicios-de-red-e-internet">Introducción a los servicios de red e Internet<a class="headerlink" href="#introduccion-a-los-servicios-de-red-e-internet" title="Permanent link">&para;</a></h1>
+<h2 id="1-internet">1 Internet<a class="headerlink" href="#1-internet" title="Permanent link">&para;</a></h2>
+<p>El término internet, originalmente, hacía referencia a un conjunto de redes interconectadas (<strong>interc</strong>onnected-<strong>net</strong>works). Actualmente utilizamos el término <strong>Internet</strong> (en mayúsculas) para referirnos al sistema global de redes de computadoras interconectadas. Por ello, se define comúnmente como una <strong>red de redes</strong> de alcance global.</p>
+<p>Sus orígenes se remontan al ámbito <strong>militar</strong> de finales de los años 60, cuando la agencia estadounidense <strong>ARPA</strong> (<em>Advanced Research Projects Agency</em>) desarrolló <strong>ARPANET</strong>. El objetivo era crear una red de comunicaciones capaz de seguir funcionando incluso si alguno de sus enlaces o nodos quedaba fuera de servicio, garantizando así la continuidad de las comunicaciones en caso de ataques o fallos. Posteriormente, ARPA se transformó en <strong>DARPA</strong> (<em>Defense Advanced Research Projects Agency</em>), y aquella red pionera evolucionó hasta convertirse en la Internet que conocemos hoy.</p>
+<p>Su funcionamiento se basa en el <strong>intercambio de paquetes</strong> y hace posible el intercambio de información y servicios mediante <strong>protocolos comunes</strong>, siendo los más importantes TCP/IP.</p>
+<h3 id="11-importancia-de-las-redes-en-la-sociedad-actual">1.1 Importancia de las redes en la sociedad actual<a class="headerlink" href="#11-importancia-de-las-redes-en-la-sociedad-actual" title="Permanent link">&para;</a></h3>
+<p>Las redes de computadoras constituyen la <strong>infraestructura fundamental</strong> de la sociedad contemporánea. Permiten:</p>
+<ul>
+<li><strong>Comunicar a personas</strong> en tiempo real mediante mensajería, videollamadas o redes sociales</li>
+<li><strong>Acceder a información y contenidos</strong> de manera instantánea desde cualquier lugar</li>
+<li><strong>Facilitar el trabajo remoto</strong> y la colaboración en línea</li>
+<li><strong>Impulsar la economía digital</strong>, el comercio electrónico y los servicios en la nube</li>
+<li><strong>Soportar sistemas críticos</strong> como la banca, la sanidad, la educación o el transporte</li>
+</ul>
+<p>En definitiva, sin redes no sería posible el mundo globalizado y conectado en el que vivimos. Esta conectividad ha transformado radicalmente la forma en que trabajamos, nos comunicamos y accedemos al conocimiento.</p>
+<h3 id="12-servicios-de-internet">1.2 Servicios de Internet<a class="headerlink" href="#12-servicios-de-internet" title="Permanent link">&para;</a></h3>
+<p>Internet por sí misma es únicamente la <strong>infraestructura de red</strong> que proporciona la capacidad de transporte de la información, mientras que los <strong>servicios</strong> constituyen la capa funcional que aporta valor y utilidad práctica a esta conectividad.</p>
+<p>Sobre esta infraestructura funcionan los <strong>servicios</strong> que utilizamos diariamente:</p>
+<ul>
+<li><strong>World Wide Web (WWW)</strong>: acceso a contenidos y aplicaciones mediante los protocolos HTTP/HTTPS</li>
+<li><strong>Correo electrónico</strong>: servicio estandarizado de mensajería electrónica basado en protocolos como SMTP, IMAP o POP3</li>
+<li><strong>DNS</strong> (<em>Domain Name System</em>): sistema jerárquico y distribuido que resuelve nombres de dominio en direcciones IP</li>
+<li><strong>Transferencia de ficheros</strong>: mecanismos para la transferencia de archivos entre sistemas remotos mediante protocolos como FTP, SFTP, BitTorrent, etc.</li>
+<li><strong>Servicios de comunicación en tiempo real</strong>: como mensajería instantánea, voz sobre IP (VoIP) y transmisión de contenidos multimedia en streaming</li>
+</ul>
+<p>Estos servicios representan la evolución natural de Internet desde una simple red de interconexión hasta una plataforma global de servicios integrados.</p>
+<hr />
+<h2 id="2-componentes-de-una-red">2 Componentes de una red<a class="headerlink" href="#2-componentes-de-una-red" title="Permanent link">&para;</a></h2>
+<p>Una red de computadoras comprende diversos elementos que colaboran para permitir la <strong>comunicación y el intercambio de información</strong>. Estos elementos se pueden clasificar en tres categorías principales: <strong>dispositivos finales</strong>, <strong>dispositivos de interconexión</strong> y <strong>medios de transmisión</strong>.</p>
+<h3 id="21-dispositivos-finales-hosts">2.1 Dispositivos finales (Hosts)<a class="headerlink" href="#21-dispositivos-finales-hosts" title="Permanent link">&para;</a></h3>
+<p>Son los <strong>dispositivos que utilizan directamente los usuarios</strong> para generar, recibir o consumir información a través de la red.</p>
+<ul>
+<li><strong>Ordenadores personales y portátiles</strong>: permiten acceder a servicios de red como la web, el correo o aplicaciones en la nube</li>
+<li><strong>Dispositivos móviles</strong> (<em>smartphones</em>, tabletas): en la actualidad son los más utilizados para conectarse a Internet desde cualquier ubicación</li>
+<li><strong>Servidores</strong>: equipos dedicados a ofrecer servicios como páginas web, correo electrónico, bases de datos, DNS, etc.</li>
+<li><strong>Dispositivos IoT</strong> (<em>Internet of Things</em>): objetos cotidianos conectados, como cámaras IP, altavoces inteligentes, sensores o electrodomésticos</li>
+</ul>
+<p>Los dispositivos finales constituyen el <strong>punto de inicio y destino</strong> de todas las comunicaciones en la red.</p>
+<h3 id="22-dispositivos-de-interconexion">2.2 Dispositivos de interconexión<a class="headerlink" href="#22-dispositivos-de-interconexion" title="Permanent link">&para;</a></h3>
+<p>Permiten <strong>conectar entre sí los dispositivos finales</strong> y dirigir el tráfico de datos para que llegue correctamente a su destino.</p>
+<ul>
+<li><strong>Switch</strong> (conmutador): conecta varios dispositivos dentro de una misma red local (LAN) y envía los datos únicamente al puerto correspondiente, optimizando el tráfico</li>
+<li><strong>Router</strong> (enrutador): conecta diferentes redes entre sí (por ejemplo, la red local con Internet) y determina la mejor ruta para el transporte de los paquetes</li>
+<li><strong>Punto de acceso</strong> (<em>Access Point</em>): permite conectar dispositivos inalámbricos (Wi-Fi) a una red cableada</li>
+<li><strong>Firewall</strong> (cortafuegos): controla el tráfico que entra y sale de una red, aplicando reglas de seguridad para prevenir accesos no autorizados</li>
+</ul>
+<p>Estos dispositivos constituyen la <strong>infraestructura intermedia</strong> que hace posible que los equipos finales se comuniquen de manera ordenada y segura.</p>
+<h3 id="23-medios-de-transmision">2.3 Medios de transmisión<a class="headerlink" href="#23-medios-de-transmision" title="Permanent link">&para;</a></h3>
+<p>Son los <strong>canales físicos o inalámbricos</strong> a través de los cuales viajan los datos en forma de señales.</p>
+<p><strong>Medios cableados:</strong>
+- <strong>UTP</strong> (<em>Unshielded Twisted Pair</em>): el cable más común en redes LAN, disponible en diferentes categorías (Cat5e, Cat6, Cat6a, etc.)
+- <strong>Fibra óptica</strong>: transmite datos mediante pulsos de luz, ofreciendo mayor velocidad y alcance que el cobre, además de menor sensibilidad a interferencias</p>
+<p><strong>Medios inalámbricos:</strong>
+- <strong>Wi-Fi</strong>: tecnología de transmisión por ondas de radio, ampliamente utilizada en redes locales domésticas y empresariales
+- <strong>Bluetooth, 4G/5G</strong>: tecnologías que permiten conexiones de corto y largo alcance respectivamente</p>
+<p>El medio de transmisión determina en gran medida la <strong>velocidad, distancia y calidad</strong> de la comunicación en la red.</p>
+<figure>
+<p><img alt="Algunos componentes de Internet" src="../img/componentes-internet.png" width="80%" /></p>
+<figcaption>
+<p>Esquema con algunos de los componentes de Internet</p>
+</figcaption>
+</figure>
+<hr />
+<h2 id="3-modelos-de-referencia">3 Modelos de referencia<a class="headerlink" href="#3-modelos-de-referencia" title="Permanent link">&para;</a></h2>
+<p>Para comprender el funcionamiento de la comunicación en las redes, se utilizan <strong>modelos de referencia</strong>. Estos modelos dividen la complejidad de la comunicación en capas, de manera que cada una tiene funciones específicas y se apoya en la capa inferior, ocultando los detalles de implementación a las capas superiores.</p>
+<p>Los dos modelos más importantes son el <strong>modelo OSI</strong> y el <strong>modelo TCP/IP</strong>. Aunque el modelo implementado de facto en Internet es una combinación de ambos.</p>
+<p>Es importante destacar que, aunque ya casi no se utilizan los <em>protocolos</em> asociados con el modelo OSI, el <em>modelo</em> en sí es bastante general y sigue siendo válido para la comprensión conceptual. Asimismo, las características definidas en cada nivel siguen siendo fundamentales. El modelo TCP/IP tiene las propiedades opuestas: el modelo teórico no se utiliza estrictamente, pero los protocolos son empleados universalmente.</p>
+<p>La principal contribución del modelo OSI es la definición clara de tres conceptos fundamentales:</p>
+<ol>
+<li><strong>Servicios</strong></li>
+<li><strong>Interfaces</strong></li>
+<li><strong>Protocolos</strong></li>
+</ol>
+<p>Un <strong><em>servicio</em></strong> es un conjunto de primitivas (operaciones) que una capa proporciona a la capa superior. El servicio define qué operaciones puede realizar la capa en beneficio de sus usuarios, pero no especifica cómo se implementan estas operaciones.</p>
+<p>Una <strong><em>interfaz</em></strong> define la comunicación entre dos capas, donde la capa inferior actúa como proveedor del servicio y la capa superior como usuario. La interfaz especifica cómo pueden los procesos superiores acceder a ella, incluyendo los parámetros necesarios y los resultados esperados, sin revelar detalles del funcionamiento interno.</p>
+<p>Un <strong><em>protocolo</em></strong> es un conjunto de reglas que rigen el formato y significado de los paquetes o mensajes intercambiados entre entidades del mismo nivel en diferentes sistemas. Las entidades utilizan protocolos para implementar sus definiciones de servicios, pudiendo modificar sus protocolos siempre que mantengan la interfaz de servicio inalterada.</p>
+<figure>
+<p><img alt="Relación entre servicio y protocolo" src="../img/relacion-servicio-protocolo.png" width="60%" /></p>
+<figcaption>
+<p>Relación entre servicio y protocolo</p>
+</figcaption>
+</figure>
+<h3 id="31-modelo-osi-open-systems-interconnection">3.1 Modelo OSI (<em>Open Systems Interconnection</em>)<a class="headerlink" href="#31-modelo-osi-open-systems-interconnection" title="Permanent link">&para;</a></h3>
+<p>El modelo OSI fue desarrollado por la ISO (<em>International Organization for Standardization</em>) durante los años 80 como marco de referencia para la interconexión de sistemas abiertos.</p>
+<p>Consta de <strong>7 capas</strong>, cada una con funciones claramente definidas:</p>
+<ol>
+<li>
+<p><strong>Capa física</strong></p>
+<ul>
+<li>Se encarga de la <strong>transmisión de bits</strong> a través del medio físico</li>
+<li>Garantiza que un bit enviado como <strong>1</strong> llegue al destino también como <strong>1</strong></li>
+<li>Define aspectos fundamentales como:<ul>
+<li>Representación de bits en señales eléctricas, ópticas o de radio</li>
+<li>Duración temporal de cada bit</li>
+<li>Modalidad de comunicación (simplex, half-duplex, full-duplex)</li>
+<li>Procedimientos de establecimiento y liberación de conexiones físicas</li>
+<li>Especificaciones de conectores, pines y sus funciones</li>
+</ul>
+</li>
+<li>Incluye las <strong>interfaces mecánicas, eléctricas y de temporización</strong>, junto con el medio de transmisión</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de enlace de datos</strong></p>
+<ul>
+<li>Transforma el medio físico en una conexión <strong>libre de errores de transmisión</strong></li>
+<li>Organiza los datos en <strong>tramas</strong> que se transmiten secuencialmente</li>
+<li>Implementa <strong>mecanismos de confirmación</strong> para asegurar la recepción</li>
+<li>Incluye <strong>control de flujo</strong> para evitar la saturación de receptores lentos</li>
+<li>En redes de difusión, gestiona el <strong>acceso al canal compartido</strong> mediante la subcapa MAC</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de red</strong></p>
+<ul>
+<li>Controla la <strong>operación global de la subred</strong></li>
+<li>Su función principal es el <strong>enrutamiento de paquetes</strong> desde origen hasta destino</li>
+<li>Gestiona <strong>congestión</strong>, <strong>calidad de servicio</strong> e <strong>interconexión de redes heterogéneas</strong></li>
+<li>Maneja problemas de compatibilidad entre diferentes arquitecturas de red</li>
+<li>En redes de difusión, esta capa puede ser mínima o incluso innecesaria</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de transporte</strong></p>
+<ul>
+<li>Acepta datos de capas superiores, los segmenta y los entrega a la capa de red</li>
+<li>Garantiza que los datos lleguen íntegros, ordenados y con baja tasa de error</li>
+<li>Define diferentes <strong>tipos de servicio</strong>:<ul>
+<li>Conexión fiable punto a punto (como TCP)</li>
+<li>Transmisión de mensajes sin garantías de conexión u orden (como UDP)</li>
+</ul>
+</li>
+<li>Es una <strong>capa de extremo a extremo</strong>, a diferencia de las inferiores que operan entre nodos adyacentes</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de sesión</strong></p>
+<ul>
+<li>Permite establecer, mantener y finalizar <strong>sesiones entre aplicaciones</strong></li>
+<li>Servicios principales:<ul>
+<li><strong>Control de diálogo</strong> (determina quién transmite y cuándo)</li>
+<li><strong>Manejo de tokens</strong> (previene conflictos en operaciones críticas)</li>
+<li><strong>Sincronización</strong> (establece puntos de recuperación en transmisiones extensas)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de presentación</strong></p>
+<ul>
+<li>Se centra en la <strong>sintaxis y semántica de la información transmitida</strong></li>
+<li>Define <strong>estructuras de datos abstractas</strong> y <strong>codificaciones estándar</strong></li>
+<li>Garantiza la interoperabilidad entre sistemas con diferentes representaciones internas</li>
+<li>Incluye funciones de cifrado, compresión y conversión de formatos</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de aplicación</strong></p>
+<ul>
+<li>Contiene los <strong>protocolos utilizados directamente por los usuarios</strong></li>
+<li>Ejemplos representativos:<ul>
+<li><strong>HTTP/HTTPS</strong> para navegación web</li>
+<li><strong>FTP/SFTP</strong> para transferencia de archivos</li>
+<li><strong>SMTP/POP3/IMAP</strong> para correo electrónico</li>
+<li>Protocolos para mensajería instantánea y distribución de contenidos</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Aunque el modelo OSI no se implementa directamente en las redes actuales, continúa siendo el <strong>marco conceptual de referencia</strong> utilizado para comprender y clasificar protocolos y servicios de red.</p>
+</div>
+<h3 id="32-modelo-tcpip">3.2 Modelo TCP/IP<a class="headerlink" href="#32-modelo-tcpip" title="Permanent link">&para;</a></h3>
+<p>El modelo TCP/IP surgió a finales de los años 70 durante el desarrollo de ARPANET, siendo el resultado de la experiencia práctica en redes.</p>
+<p>Consta de <strong>4 capas</strong>:</p>
+<ol>
+<li>
+<p><strong>Capa de enlace</strong></p>
+<ul>
+<li>Define la conexión de <strong>hosts con los enlaces físicos</strong> (líneas serie, Ethernet, etc.)</li>
+<li>No constituye una capa formal, sino una <strong>interfaz entre hardware y software de red</strong></li>
+<li>El modelo TCP/IP original apenas la describía, dejando libertad para diferentes implementaciones</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de Internet (IP)</strong></p>
+<ul>
+<li>Equivale aproximadamente a la capa de red del modelo OSI</li>
+<li>Permite que los <strong>paquetes transiten entre redes diferentes</strong>, incluso llegando desordenados</li>
+<li>Define el protocolo <strong>IP</strong> (<em>Internet Protocol</em>) y el protocolo auxiliar <strong>ICMP</strong></li>
+<li>Funciones principales:<ul>
+<li><strong>Enrutamiento de paquetes</strong> a través de múltiples redes</li>
+<li>Gestión básica de la <strong>congestión</strong></li>
+</ul>
+</li>
+<li>Analogía: funciona como un sistema postal global donde los paquetes atraviesan múltiples redes sin que el usuario lo perciba</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de transporte</strong></p>
+<ul>
+<li>Proporciona <strong>comunicación extremo a extremo</strong> entre procesos en origen y destino</li>
+<li>Protocolos fundamentales:<ul>
+<li><strong>TCP</strong> (<em>Transmission Control Protocol</em>):</li>
+<li>Orientado a conexión, garantiza fiabilidad</li>
+<li>Segmenta datos, asegura entrega correcta y ordenada</li>
+<li>Implementa control de flujo para prevenir saturación</li>
+<li><strong>UDP</strong> (<em>User Datagram Protocol</em>):</li>
+<li>Sin conexión, no garantiza fiabilidad</li>
+<li>Ligero y rápido, ideal para aplicaciones en tiempo real</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de aplicación</strong></p>
+<ul>
+<li>Integra directamente las <strong>funciones de aplicación</strong> sin capas intermedias de sesión ni presentación</li>
+<li>Cada aplicación incorpora estas funcionalidades según sus necesidades específicas</li>
+<li>Incluye protocolos como HTTP, FTP, SMTP, DNS, etc.</li>
+<li>Esta decisión de eliminar capas intermedias se ha confirmado acertada en la práctica</li>
+</ul>
+</li>
+</ol>
+<figure>
+<p><img alt="Comparación de modelo OSI con modelo TCP/IP" src="../img/TCP-IP-model.png" width="60%" /></p>
+<figcaption>
+<p>Comparación entre los modelos OSI y TCP/IP</p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>La integración de funciones de sesión y presentación dentro de cada aplicación ha facilitado la <strong>innovación rápida</strong>, evitando los retrasos inherentes a los procesos de estandarización centralizada.</p>
+</div>
+<h3 id="33-modelo-utilizado-en-internet">3.3 Modelo utilizado en Internet<a class="headerlink" href="#33-modelo-utilizado-en-internet" title="Permanent link">&para;</a></h3>
+<p>En la práctica, Internet emplea un modelo híbrido que combina elementos de ambos enfoques anteriores.</p>
+<figure>
+<p><img alt="Pilas de protocolos de Internet y Modelo OSI" src="../img/capas-OSI-Internet.png" width="60%" /></p>
+<figcaption>
+<p>Pilas de protocolos de Internet y Modelo OSI</p>
+</figcaption>
+</figure>
+<p>La ausencia de las capas de sesión y presentación como entidades independientes en Internet plantea cuestiones importantes: ¿son realmente innecesarios estos servicios? ¿Qué sucede cuando una aplicación requiere estas funcionalidades?</p>
+<p>La respuesta de Internet es consistente: <strong>es responsabilidad del desarrollador de la aplicación</strong>. Cada desarrollador debe evaluar si estos servicios son necesarios para su aplicación específica y, en caso afirmativo, incorporar la funcionalidad correspondiente directamente en la aplicación.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Por tanto, <strong>cuando durante este curso nos referimos a un protocolo como "de nivel de aplicación", implícitamente indicamos que incorpora los elementos relacionados con las capas de sesión y presentación del modelo OSI</strong> según sea necesario.</p>
+</div>
+<h3 id="34-encapsulacion-de-protocolos">3.4 Encapsulación de protocolos<a class="headerlink" href="#34-encapsulacion-de-protocolos" title="Permanent link">&para;</a></h3>
+<p>En cada capa, un paquete se compone de:</p>
+<ul>
+<li><strong>Cabecera (<em>Header</em>)</strong>: información de control específica de la capa</li>
+<li><strong>Carga útil (<em>Payload</em>)</strong>: el paquete procedente de la capa superior</li>
+</ul>
+<p>La terminología del paquete varía según la capa:</p>
+<ul>
+<li><strong>Aplicación</strong>: Mensaje</li>
+<li><strong>Transporte</strong>: Segmento</li>
+<li><strong>Red</strong>: Datagrama</li>
+<li><strong>Enlace</strong>: Trama (<em>Frame</em>)</li>
+</ul>
+<p>El proceso de <strong>encapsulación</strong> funciona de la siguiente manera:</p>
+<ol>
+<li>
+<p><strong>Capa de aplicación → Capa de transporte</strong>:</p>
+<ul>
+<li>El mensaje de la aplicación (<strong>M</strong>) recibe una <strong>cabecera de transporte (Ht)</strong></li>
+<li>Se forma un <strong>segmento</strong> que contiene la carga útil y la información de control</li>
+<li>La cabecera incluye datos para dirigir el mensaje a la aplicación correcta y detectar errores</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de transporte → Capa de red</strong>:</p>
+<ul>
+<li>El segmento se transfiere a la capa de red, que añade su <strong>cabecera de red (Hn)</strong></li>
+<li>Se crea un <strong>datagrama</strong> que incluye direcciones de origen y destino</li>
+</ul>
+</li>
+<li>
+<p><strong>Capa de red → Capa de enlace</strong>:</p>
+<ul>
+<li>La capa de enlace incorpora su propia cabecera, formando una <strong>trama</strong></li>
+<li>Se añade información específica para la transmisión en el medio físico</li>
+</ul>
+</li>
+</ol>
+<p>En resumen, <strong>cada capa encapsula el paquete de la capa superior con su propia cabecera</strong>, creando un sistema de capas anidadas que permite la transmisión organizada y segura de datos a través de la red.</p>
+<figure>
+<p><img alt="Representación de la encapsulación de protocolos" src="../img/encapsulacion.png" /></p>
+<figcaption>
+<p>Representación de la encapsulación de protocolos en distintos dispositivos de red</p>
+</figcaption>
+</figure>
+<h3 id="35-relacion-entre-capas-y-servicios">3.5 Relación entre capas y servicios<a class="headerlink" href="#35-relacion-entre-capas-y-servicios" title="Permanent link">&para;</a></h3>
+<p>Los servicios que estudiaremos durante este curso pertenecen a la <strong>capa de aplicación</strong> (recordando que incluimos aquí las funcionalidades de las capas de sesión y presentación cuando son necesarias).</p>
+<p>Para comprender el funcionamiento detallado de estos servicios, es fundamental conocer los servicios proporcionados por las capas inferiores sobre las que se sustentan.</p>
+<p>De esta forma, observaremos cómo los <strong>protocolos colaboran entre sí</strong>: por ejemplo, al acceder a una página web, el navegador utiliza <strong>HTTP</strong> (aplicación), que se apoya en <strong>TCP</strong> (transporte), que a su vez emplea <strong>IP</strong> (red), y finalmente se transmite mediante <strong>Ethernet o Wi-Fi</strong> (enlace/física).</p>
+<p>Cada servicio o protocolo se puede <strong>ubicar en una capa específica</strong> de estos modelos:</p>
+<ul>
+<li><strong>DNS</strong> → capa de <strong>Aplicación</strong> (traduce nombres de dominio a direcciones IP)</li>
+<li><strong>HTTP/HTTPS</strong> → capa de <strong>Aplicación</strong> (navegación web)</li>
+<li><strong>SMTP/IMAP</strong> → capa de <strong>Aplicación</strong> (correo electrónico)</li>
+<li><strong>TCP/UDP</strong> → capa de <strong>Transporte</strong></li>
+<li><strong>IP</strong> → capa de <strong>Red/Internet</strong></li>
+<li><strong>Ethernet, Wi-Fi</strong> → capa de <strong>Enlace/Acceso a la red</strong></li>
+</ul>
+<p>Esta arquitectura en capas proporciona modularidad, facilitando el desarrollo, mantenimiento y evolución de los protocolos de red.</p>
+<hr />
+<h2 id="4-protocolo-ip">4 Protocolo IP<a class="headerlink" href="#4-protocolo-ip" title="Permanent link">&para;</a></h2>
+<p>El <strong>protocolo IP</strong> (<em>Internet Protocol</em>) constituye el núcleo del modelo TCP/IP y se encarga del transporte de paquetes desde el host de origen hasta el host de destino a través de una o múltiples redes interconectadas.</p>
+<p>IP ofrece un <strong>servicio de entrega de datagramas sin conexión y no confiable</strong>, pero flexible y universal, lo que lo convierte en el fundamento de Internet.</p>
+<h3 id="41-caracteristicas-principales">4.1 Características principales<a class="headerlink" href="#41-caracteristicas-principales" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>No orientado a conexión</strong>:
+  No establece un canal dedicado antes de transmitir datos. Cada paquete se envía de manera independiente sin establecimiento previo de sesión.</p>
+</li>
+<li>
+<p><strong>Entrega no confiable</strong>:
+  IP no garantiza que los paquetes lleguen a su destino, ni asegura que lo hagan en orden o sin duplicados. La confiabilidad debe implementarse en capas superiores (por ejemplo, TCP).</p>
+</li>
+<li>
+<p><strong>Encapsulación en datagramas</strong>:
+  La unidad de transmisión de IP es el <strong>datagrama IP</strong>, que contiene dirección de origen, dirección de destino y campos adicionales de control.</p>
+</li>
+<li>
+<p><strong>Direccionamiento jerárquico</strong>:
+  Cada host en la red posee una <strong>dirección IP única</strong> que identifica tanto la red específica como el dispositivo dentro de ella.</p>
+</li>
+<li>
+<p><strong>Enrutamiento dinámico</strong>:
+  IP determina la ruta óptima que deben seguir los paquetes para alcanzar su destino, lo que puede implicar atravesar múltiples routers intermedios.</p>
+</li>
+<li>
+<p><strong>Independencia del medio físico</strong>:
+  IP puede funcionar sobre diferentes tecnologías de enlace (Ethernet, Wi-Fi, fibra óptica, etc.), proporcionando una capa de abstracción común para la interconexión de redes heterogéneas.</p>
+</li>
+<li>
+<p><strong>Protocolos auxiliares</strong>:</p>
+<ul>
+<li><strong>ICMP</strong> (<em>Internet Control Message Protocol</em>): utilizado para mensajes de error y control de red</li>
+<li><strong>ARP/RARP</strong> (<em>Address Resolution Protocol / Reverse ARP</em>): empleados para la resolución entre direcciones IP y direcciones físicas (MAC)</li>
+</ul>
+</li>
+</ul>
+<h3 id="42-sistema-de-direccionamiento">4.2 Sistema de direccionamiento<a class="headerlink" href="#42-sistema-de-direccionamiento" title="Permanent link">&para;</a></h3>
+<p>El direccionamiento en redes se estructura en múltiples niveles para garantizar la unicidad y eficiencia del enrutamiento:</p>
+<h4 id="421-direcciones-mac-nivel-de-enlace">4.2.1 Direcciones MAC (Nivel de enlace)<a class="headerlink" href="#421-direcciones-mac-nivel-de-enlace" title="Permanent link">&para;</a></h4>
+<p>Las <strong>direcciones MAC</strong> (<em>Media Access Control</em>) son identificadores únicos de 48 bits asignados a cada interfaz de red. Operan en la capa de enlace y proporcionan identificación local dentro de una red específica.</p>
+<h4 id="422-direcciones-ip-nivel-de-red">4.2.2 Direcciones IP (Nivel de red)<a class="headerlink" href="#422-direcciones-ip-nivel-de-red" title="Permanent link">&para;</a></h4>
+<p><strong>IPv4</strong>:</p>
+<ul>
+<li>Estructura de 32 bits organizada en 4 octetos</li>
+<li>Sistema de clases tradicional (A, B, C) y notación CIDR moderna</li>
+<li>Uso de máscaras de subred para definir límites de red</li>
+</ul>
+<p><strong>IPv6</strong>:</p>
+<ul>
+<li>Estructura de 128 bits con notación hexadecimal</li>
+<li>Espacio de direcciones prácticamente ilimitado</li>
+<li>Mejoras en seguridad, autoconfiguración y eficiencia de enrutamiento</li>
+</ul>
+<h4 id="423-dns-como-sistema-de-traduccion">4.2.3 DNS como sistema de traducción<a class="headerlink" href="#423-dns-como-sistema-de-traduccion" title="Permanent link">&para;</a></h4>
+<p>El <strong>DNS</strong> (<em>Domain Name System</em>) actúa como traductor entre nombres de dominio legibles para humanos y direcciones IP numéricas, proporcionando una capa de abstracción que facilita la navegación y administración de recursos de red. DNS es uno de los servicios que estudiaremos durante este curso.</p>
+<h3 id="43-configuracion-ip-de-un-dispositivo-final">4.3 Configuración IP de un dispositivo final<a class="headerlink" href="#43-configuracion-ip-de-un-dispositivo-final" title="Permanent link">&para;</a></h3>
+<p>Para que un dispositivo pueda comunicarse en una red IP, requiere la configuración de cuatro parámetros fundamentales:</p>
+<p><strong>Dirección IP</strong>:</p>
+<ul>
+<li>Constituye la <strong>identidad única del host</strong> en la red</li>
+<li>Formato IPv4 (ejemplo: 192.168.1.10) o IPv6 (ejemplo: 2001:db8::1)</li>
+<li>Debe ser única dentro del mismo dominio de broadcast</li>
+</ul>
+<p><strong>Máscara de subred</strong>:</p>
+<ul>
+<li>Define <strong>qué porción de la dirección IP corresponde a la red</strong> y cuál al host</li>
+<li>Ejemplo: 255.255.255.0 (/24) indica que los primeros 24 bits identifican la red</li>
+<li>Permite al host determinar si otro dispositivo está en la misma red local</li>
+</ul>
+<p><strong>Puerta de enlace predeterminada</strong>:</p>
+<ul>
+<li>Dirección IP del <strong>router que proporciona conectividad</strong> a otras redes</li>
+<li>Destino de todos los paquetes dirigidos fuera de la red local</li>
+<li>Punto de salida hacia Internet o redes remotas</li>
+</ul>
+<p><strong>Servidor(es) DNS</strong>:</p>
+<ul>
+<li>Traducen nombres de dominio a direcciones IP</li>
+<li>Pueden configurarse múltiples servidores para redundancia</li>
+<li>Esenciales para el funcionamiento de aplicaciones que utilizan nombres de dominio</li>
+</ul>
+<h3 id="44-direcciones-ip-privadas">4.4 Direcciones IP privadas<a class="headerlink" href="#44-direcciones-ip-privadas" title="Permanent link">&para;</a></h3>
+<p>Las <strong>direcciones IP privadas</strong> están destinadas al uso interno en redes locales y <strong>no son enrutables directamente por Internet</strong>. Están definidas por el estándar <strong>RFC 1918</strong>:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Clase</strong></th>
+<th><strong>Rango de direcciones</strong></th>
+<th><strong>Máscara</strong></th>
+<th><strong>Uso típico</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>10.0.0.0 – 10.255.255.255</td>
+<td>255.0.0.0 (/8)</td>
+<td>Grandes redes corporativas</td>
+</tr>
+<tr>
+<td>B</td>
+<td>172.16.0.0 – 172.31.255.255</td>
+<td>255.240.0.0 (/12)</td>
+<td>Redes de tamaño mediano</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192.168.0.0 – 192.168.255.255</td>
+<td>255.255.0.0 (/16)</td>
+<td>Redes domésticas y pequeñas oficinas</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>Las direcciones IP privadas pueden utilizarse libremente en cualquier red local, pero requieren <strong>NAT</strong> (<em>Network Address Translation</em>) para acceder a Internet.</p>
+</div>
+<h3 id="45-direcciones-ip-reservadas">4.5 Direcciones IP reservadas<a class="headerlink" href="#45-direcciones-ip-reservadas" title="Permanent link">&para;</a></h3>
+<p>Ciertas direcciones IP están <strong>reservadas para funciones especiales</strong> y no se asignan a hosts convencionales:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Dirección</strong></th>
+<th><strong>Propósito</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>127.0.0.0/8</td>
+<td><strong>Loopback</strong>: pruebas locales (ejemplo: 127.0.0.1)</td>
+</tr>
+<tr>
+<td>0.0.0.0</td>
+<td>Dirección no especificada, utilizada durante el inicio del host</td>
+</tr>
+<tr>
+<td>169.254.0.0/16</td>
+<td><strong>APIPA</strong>: asignación automática cuando no hay DHCP</td>
+</tr>
+<tr>
+<td>224.0.0.0 – 239.255.255.255</td>
+<td><strong>Multicast</strong>: comunicación uno-a-muchos</td>
+</tr>
+<tr>
+<td>240.0.0.0 – 255.255.255.254</td>
+<td><strong>Experimentales</strong>: reservadas para uso futuro</td>
+</tr>
+<tr>
+<td>255.255.255.255</td>
+<td><strong>Broadcast limitado</strong>: difusión en la red local</td>
+</tr>
+</tbody>
+</table>
+<p>Estas direcciones especiales garantizan el correcto funcionamiento de diversos mecanismos de red sin conflictos con el direccionamiento normal de hosts.</p>
+<hr />
+<h2 id="5-protocolos-de-transporte-de-internet">5 Protocolos de transporte de Internet<a class="headerlink" href="#5-protocolos-de-transporte-de-internet" title="Permanent link">&para;</a></h2>
+<p>En Internet coexisten dos protocolos principales en la capa de transporte: <strong>TCP</strong> y <strong>UDP</strong>, cada uno diseñado para satisfacer diferentes requisitos de las aplicaciones.</p>
+<p>El <strong>Protocolo de Control de Transmisión (TCP)</strong> es un protocolo orientado a conexión que ofrece un servicio confiable. Garantiza que los datos lleguen íntegros, ordenados y sin errores al destino mediante mecanismos como confirmación de recepción, control de flujo y control de congestión. Estas características hacen de TCP la elección ideal para aplicaciones que requieren precisión en la transmisión, como navegación web, correo electrónico o transferencia de archivos.</p>
+<p>Por el contrario, el <strong>Protocolo de Datagrama de Usuario (UDP)</strong> es un protocolo sin conexión y no confiable, ya que no garantiza la entrega ni el orden de los datos. Sin embargo, su simplicidad y mínima latencia lo convierten en la opción preferida para aplicaciones en tiempo real, como transmisión de audio/video, telefonía por Internet y videojuegos en línea, donde la rapidez prevalece sobre la fiabilidad absoluta.</p>
+<h3 id="51-udp-user-datagram-protocol">5.1 UDP (<em>User Datagram Protocol</em>)<a class="headerlink" href="#51-udp-user-datagram-protocol" title="Permanent link">&para;</a></h3>
+<p>UDP proporciona un <strong>servicio sin conexión y no confiable</strong> a las aplicaciones que lo requieren, priorizando la <strong>velocidad y simplicidad</strong> sobre la fiabilidad.</p>
+<p><strong>Características principales de UDP:</strong></p>
+<ol>
+<li>
+<p><strong>No orientado a conexión</strong></p>
+<ul>
+<li>No establece conexión previa antes del envío de datos</li>
+<li>Cada datagrama se transmite <strong>independientemente</strong>, sin proceso de establecimiento de sesión</li>
+</ul>
+</li>
+<li>
+<p><strong>No confiable</strong></p>
+<ul>
+<li>UDP <strong>no garantiza</strong> la entrega de datos ni su llegada en orden</li>
+<li>No implementa mecanismos de retransmisión automática ante pérdidas</li>
+</ul>
+</li>
+<li>
+<p><strong>Mínimo overhead</strong></p>
+<ul>
+<li>Cabecera significativamente <strong>más pequeña</strong> que TCP (8 bytes vs. 20+ bytes)</li>
+<li>Procesamiento más rápido y menor consumo de recursos</li>
+</ul>
+</li>
+<li>
+<p><strong>Multiplexación mediante puertos</strong></p>
+<ul>
+<li>Utiliza puertos para entregar datos a la <strong>aplicación correcta</strong> en el host destino</li>
+<li>Ejemplos: DNS → puerto 53, DHCP → puertos 67/68</li>
+</ul>
+</li>
+<li>
+<p><strong>Sin control de flujo ni congestión</strong></p>
+<ul>
+<li>UDP no regula la velocidad de transmisión de datos</li>
+<li>Es responsabilidad de la aplicación implementar control si es necesario</li>
+</ul>
+</li>
+<li>
+<p><strong>Detección básica de errores</strong></p>
+<ul>
+<li>Incluye un <strong>checksum</strong> opcional para detectar errores en la transmisión</li>
+<li>No corrige errores detectados ni solicita retransmisión</li>
+</ul>
+</li>
+</ol>
+<p><strong>Aplicaciones típicas de UDP:</strong>
+    - Servicios DNS (consultas rápidas)
+    - Streaming de audio y video
+    - Videojuegos en línea
+    - Protocolos de tiempo (NTP)
+    - Servicios de configuración (DHCP)</p>
+<h3 id="52-tcp-transmission-control-protocol">5.2 TCP (<em>Transmission Control Protocol</em>)<a class="headerlink" href="#52-tcp-transmission-control-protocol" title="Permanent link">&para;</a></h3>
+<p>TCP proporciona un <strong>servicio orientado a conexión y confiable</strong> para aplicaciones que requieren garantías de entrega e integridad de datos.</p>
+<p><strong>Características principales de TCP:</strong></p>
+<ol>
+<li>
+<p><strong>Orientado a conexión</strong></p>
+<ul>
+<li>TCP establece una <strong>conexión confiable</strong> entre emisor y receptor antes de transmitir datos</li>
+<li>Utiliza un <strong>handshake de tres vías</strong> (SYN → SYN-ACK → ACK) para establecer la conexión</li>
+</ul>
+</li>
+<li>
+<p><strong>Servicio confiable</strong></p>
+<ul>
+<li>Garantiza que los datos lleguen <strong>correctamente y en orden</strong></li>
+<li>Implementa retransmisión automática de segmentos perdidos o corruptos</li>
+</ul>
+</li>
+<li>
+<p><strong>Control de flujo</strong></p>
+<ul>
+<li>TCP regula la cantidad de datos enviados para prevenir la saturación del receptor</li>
+<li>Utiliza ventanas deslizantes para optimizar el rendimiento sin sobrecargar el destino</li>
+</ul>
+</li>
+<li>
+<p><strong>Control de congestión</strong></p>
+<ul>
+<li>Detecta y responde a la congestión de la red ajustando la velocidad de transmisión</li>
+<li>Implementa algoritmos como <em>Slow Start</em>, <em>Congestion Avoidance</em> y <em>Fast Recovery</em></li>
+</ul>
+</li>
+<li>
+<p><strong>Segmentación y reensamblado</strong></p>
+<ul>
+<li>Divide los datos en <strong>segmentos</strong> que se reensamblan correctamente en el destino</li>
+<li>Cada segmento incluye una <strong>cabecera TCP</strong> con información de control</li>
+</ul>
+</li>
+<li>
+<p><strong>Multiplexación mediante puertos</strong></p>
+<ul>
+<li>TCP utiliza <strong>puertos</strong> para dirigir datos a la <strong>aplicación correcta</strong> en el host receptor</li>
+<li>Ejemplos: HTTP → puerto 80, HTTPS → puerto 443, SMTP → puerto 25</li>
+</ul>
+</li>
+<li>
+<p><strong>Detección y corrección de errores</strong></p>
+<ul>
+<li>Cada segmento incluye un <strong>checksum</strong> para verificar la integridad de los datos</li>
+<li>Solicita retransmisión automática de segmentos corruptos</li>
+</ul>
+</li>
+<li>
+<p><strong>Orientado a flujo de bytes</strong></p>
+<ul>
+<li>TCP trata los datos como un <strong>flujo continuo de bytes</strong>, no como mensajes discretos</li>
+<li>Proporciona una abstracción de canal confiable entre aplicaciones</li>
+</ul>
+</li>
+</ol>
+<p><strong>Aplicaciones típicas de TCP:</strong>
+    - Navegación web (HTTP/HTTPS)
+    - Correo electrónico (SMTP, POP3, IMAP)
+    - Transferencia de archivos (FTP, SFTP)
+    - Acceso remoto (SSH, Telnet)
+    - Aplicaciones de base de datos</p>
+<h3 id="53-comparacion-tcp-vs-udp">5.3 Comparación TCP vs UDP<a class="headerlink" href="#53-comparacion-tcp-vs-udp" title="Permanent link">&para;</a></h3>
+<figure>
+<table>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>TCP</strong></th>
+<th><strong>UDP</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confiabilidad</strong></td>
+<td>Alta: garantiza entrega correcta y ordenada</td>
+<td>Baja: no garantiza entrega ni orden</td>
+</tr>
+<tr>
+<td><strong>Orientación a conexión</strong></td>
+<td>Sí, requiere establecimiento de conexión</td>
+<td>No, envía datagramas independientes</td>
+</tr>
+<tr>
+<td><strong>Velocidad</strong></td>
+<td>Más lento debido al overhead de control</td>
+<td>Muy rápido, mínimo overhead</td>
+</tr>
+<tr>
+<td><strong>Control de flujo/congestión</strong></td>
+<td>Sí, regula automáticamente el envío</td>
+<td>No, debe ser gestionado por la aplicación</td>
+</tr>
+<tr>
+<td><strong>Uso de recursos</strong></td>
+<td>Mayor consumo de CPU y memoria</td>
+<td>Menor consumo, más eficiente</td>
+</tr>
+<tr>
+<td><strong>Tamaño de cabecera</strong></td>
+<td>Variable (mínimo 20 bytes)</td>
+<td>Fijo (8 bytes)</td>
+</tr>
+<tr>
+<td><strong>Aplicaciones típicas</strong></td>
+<td>Web, correo, transferencia de archivos</td>
+<td>Streaming, VoIP, DNS, juegos en línea</td>
+</tr>
+<tr>
+<td><strong>Manejo de errores</strong></td>
+<td>Completo: detección, corrección y retransmisión</td>
+<td>Básico: solo detección opcional</td>
+</tr>
+<tr>
+<td><strong>Orden de datos</strong></td>
+<td>Siempre garantizado</td>
+<td>Puede llegar desordenado</td>
+</tr>
+<tr>
+<td><strong>Establecimiento de sesión</strong></td>
+<td>Handshake de tres vías</td>
+<td>Sin establecimiento de sesión</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p>Comparación entre TCP y UDP</p>
+</figcaption>
+</figure>
+<h3 id="54-puertos">5.4 Puertos<a class="headerlink" href="#54-puertos" title="Permanent link">&para;</a></h3>
+<p>Un <strong>puerto</strong> es un identificador numérico de 16 bits utilizado para distinguir diferentes aplicaciones o servicios en un dispositivo de red. Funciona como un punto de acceso que permite que múltiples aplicaciones se comuniquen simultáneamente sin interferencias.</p>
+<h4 id="541-caracteristicas-de-los-puertos">5.4.1 Características de los puertos<a class="headerlink" href="#541-caracteristicas-de-los-puertos" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Rango</strong>: 0 a 65,535 (2^16 - 1)</li>
+<li><strong>Función</strong>: Identificación única de aplicaciones en un host</li>
+<li><strong>Uso</strong>: Tanto TCP como UDP utilizan puertos para multiplexación</li>
+<li><strong>Administración</strong>: Gestionados por la IANA (<em>Internet Assigned Numbers Authority</em>)</li>
+</ul>
+<h4 id="542-categorias-de-puertos">5.4.2 Categorías de puertos<a class="headerlink" href="#542-categorias-de-puertos" title="Permanent link">&para;</a></h4>
+<p>Los puertos se clasifican en tres rangos según su propósito:</p>
+<p><strong>1. Puertos conocidos (0-1023)</strong>
+- Reservados para <strong>servicios estándar</strong> del sistema
+- Requieren <strong>privilegios administrativos</strong> para su uso
+- Ejemplos fundamentales:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Puerto</strong></th>
+<th><strong>Protocolo</strong></th>
+<th><strong>Servicio</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20/21</td>
+<td>TCP</td>
+<td>FTP (datos/control)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>TCP</td>
+<td>SSH (acceso remoto seguro)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>TCP</td>
+<td>Telnet (acceso remoto)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>TCP</td>
+<td>SMTP (envío de correo)</td>
+</tr>
+<tr>
+<td>53</td>
+<td>UDP/TCP</td>
+<td>DNS (resolución de nombres)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>TCP</td>
+<td>HTTP (web)</td>
+</tr>
+<tr>
+<td>110</td>
+<td>TCP</td>
+<td>POP3 (recepción de correo)</td>
+</tr>
+<tr>
+<td>143</td>
+<td>TCP</td>
+<td>IMAP (acceso a correo)</td>
+</tr>
+<tr>
+<td>443</td>
+<td>TCP</td>
+<td>HTTPS (web segura)</td>
+</tr>
+<tr>
+<td>993</td>
+<td>TCP</td>
+<td>IMAPS (IMAP sobre SSL)</td>
+</tr>
+<tr>
+<td>995</td>
+<td>TCP</td>
+<td>POP3S (POP3 sobre SSL)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Puertos registrados (1024-49151)</strong>
+- Asignados a <strong>aplicaciones específicas</strong> para evitar conflictos
+- No requieren privilegios especiales
+- Ejemplos:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Puerto</strong></th>
+<th><strong>Protocolo</strong></th>
+<th><strong>Aplicación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3306</td>
+<td>TCP</td>
+<td>MySQL</td>
+</tr>
+<tr>
+<td>5432</td>
+<td>TCP</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>1433</td>
+<td>TCP</td>
+<td>Microsoft SQL Server</td>
+</tr>
+<tr>
+<td>3389</td>
+<td>TCP</td>
+<td>RDP (Escritorio remoto)</td>
+</tr>
+<tr>
+<td>5060</td>
+<td>UDP/TCP</td>
+<td>SIP (VoIP)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Puertos dinámicos o privados (49152-65535)</strong>
+- Utilizados por <strong>aplicaciones cliente</strong> para conexiones temporales
+- Asignados dinámicamente por el sistema operativo
+- También conocidos como puertos efímeros</p>
+<h4 id="543-funcionamiento-de-los-puertos">5.4.3 Funcionamiento de los puertos<a class="headerlink" href="#543-funcionamiento-de-los-puertos" title="Permanent link">&para;</a></h4>
+<p>Cuando una aplicación necesita comunicarse:</p>
+<ol>
+<li><strong>Servidor</strong>: Se vincula (<em>bind</em>) a un puerto específico y escucha conexiones entrantes</li>
+<li><strong>Cliente</strong>: El sistema operativo le asigna un puerto dinámico disponible</li>
+<li><strong>Comunicación</strong>: Se establece mediante la combinación IP:Puerto en ambos extremos</li>
+</ol>
+<h3 id="55-sockets">5.5 Sockets<a class="headerlink" href="#55-sockets" title="Permanent link">&para;</a></h3>
+<p>Un <strong>socket</strong> representa un punto final de comunicación que permite el intercambio de datos entre procesos, ya sea localmente o a través de la red. Para la identificación única de cada comunicación, un socket se define mediante la combinación de:</p>
+<ul>
+<li><strong>Dirección IP</strong>: identifica el dispositivo en la red</li>
+<li><strong>Número de puerto</strong>: especifica la aplicación o servicio dentro del dispositivo</li>
+</ul>
+<h4 id="551-tipos-de-comunicacion">5.5.1 Tipos de comunicación<a class="headerlink" href="#551-tipos-de-comunicacion" title="Permanent link">&para;</a></h4>
+<p>En cualquier comunicación de red se distinguen dos sockets:</p>
+<ul>
+<li><strong>Socket origen</strong>: IP y puerto del emisor</li>
+<li><strong>Socket destino</strong>: IP y puerto del receptor</li>
+</ul>
+<p>La combinación de ambos forma el <strong>par de sockets</strong>, que identifica de manera única una conexión extremo a extremo.</p>
+<h4 id="552-ejemplo-practico">5.5.2 Ejemplo práctico<a class="headerlink" href="#552-ejemplo-practico" title="Permanent link">&para;</a></h4>
+<p>Una sesión web típica podría representarse como:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Cliente: 192.168.1.20:54321 ←→ Servidor: 93.184.216.34:443
+</span></code></pre></div>
+<p>Donde:
+- <code>192.168.1.20:54321</code> es el socket del cliente (IP privada + puerto dinámico)
+- <code>93.184.216.34:443</code> es el socket del servidor web (IP pública + puerto HTTPS)</p>
+<h4 id="553-estados-de-los-sockets">5.5.3 Estados de los sockets<a class="headerlink" href="#553-estados-de-los-sockets" title="Permanent link">&para;</a></h4>
+<p>Los sockets TCP pueden encontrarse en diferentes estados durante su ciclo de vida:</p>
+<ul>
+<li><strong>CLOSED</strong>: Socket cerrado, sin conexión</li>
+<li><strong>LISTEN</strong>: Servidor esperando conexiones entrantes</li>
+<li><strong>SYN-SENT</strong>: Cliente ha enviado solicitud de conexión</li>
+<li><strong>ESTABLISHED</strong>: Conexión activa y funcional</li>
+<li><strong>FIN-WAIT</strong>: Iniciando cierre de conexión</li>
+<li><strong>TIME-WAIT</strong>: Esperando para asegurar el cierre completo</li>
+</ul>
+<p>Esta arquitectura de sockets proporciona la base para toda la comunicación en Internet, permitiendo que múltiples aplicaciones compartan la infraestructura de red de manera ordenada y eficiente.</p>
+<hr />
+<h2 id="6-gobernanza-de-internet">6 Gobernanza de Internet<a class="headerlink" href="#6-gobernanza-de-internet" title="Permanent link">&para;</a></h2>
+<p>Internet funciona como una red global descentralizada que comprende múltiples redes autónomas interconectadas voluntariamente, operando sin un órgano central de gobierno. Sin embargo, existen diversos organismos especializados que garantizan su correcto funcionamiento, estabilidad y evolución continua.</p>
+<p>La gobernanza de Internet se basa en un modelo multistakeholder que incluye organizaciones técnicas, gubernamentales, académicas y del sector privado, trabajando colaborativamente para mantener la interoperabilidad y el desarrollo sostenible de la red global.</p>
+<h3 id="61-ietf-internet-engineering-task-force">6.1 IETF (<em>Internet Engineering Task Force</em>)<a class="headerlink" href="#61-ietf-internet-engineering-task-force" title="Permanent link">&para;</a></h3>
+<p><img alt="Logo IETF" src="../img/ietf-logo.svg" width="20%" /></p>
+<p>La <strong>Internet Engineering Task Force</strong> (Grupo de Trabajo de Ingeniería de Internet) es una organización internacional abierta compuesta por expertos, ingenieros y voluntarios que <strong>desarrollan y promueven estándares técnicos para Internet</strong>.</p>
+<h4 id="611-mision-y-objetivos">6.1.1 Misión y objetivos<a class="headerlink" href="#611-mision-y-objetivos" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Asegurar el <strong>funcionamiento estable</strong> y la <strong>evolución técnica</strong> de Internet</li>
+<li>Desarrollar protocolos y estándares que garanticen la interoperabilidad global</li>
+<li>Mantener la arquitectura técnica de Internet mediante consenso abierto</li>
+<li>Facilitar la innovación tecnológica respetando los principios fundamentales de la red</li>
+</ul>
+<h4 id="612-areas-de-trabajo">6.1.2 Áreas de trabajo<a class="headerlink" href="#612-areas-de-trabajo" title="Permanent link">&para;</a></h4>
+<p>La IETF opera en múltiples áreas técnicas:</p>
+<ul>
+<li><strong>Transporte</strong>: protocolos TCP, UDP, SCTP y sus evoluciones</li>
+<li><strong>Enrutamiento</strong>: BGP, OSPF, IS-IS y protocolos de routing</li>
+<li><strong>Seguridad</strong>: TLS, IPSec, protocolos de autenticación y cifrado</li>
+<li><strong>Aplicaciones</strong>: HTTP, SMTP, DNS y protocolos de aplicación</li>
+<li><strong>Internet</strong>: IPv4, IPv6, ICMP y arquitectura de red</li>
+<li><strong>Operaciones y gestión</strong>: SNMP, protocolos de monitorización</li>
+</ul>
+<h4 id="613-rfc-request-for-comments">6.1.3 RFC (<em>Request for Comments</em>)<a class="headerlink" href="#613-rfc-request-for-comments" title="Permanent link">&para;</a></h4>
+<p>Los <strong>RFC</strong> constituyen la serie de documentos técnicos publicados por la IETF donde se describen protocolos, procedimientos, métodos y mejores prácticas para Internet.</p>
+<p><strong>Características de los RFC:</strong>
+- <strong>Numeración secuencial</strong>: cada RFC recibe un número único e inmutable
+- <strong>Acceso público</strong>: disponibles gratuitamente en <a href="https://www.rfc-editor.org/">rfc-editor.org</a>
+- <strong>Proceso de revisión</strong>: sometidos a revisión por expertos antes de su publicación
+- <strong>Diferentes categorías</strong>: estándares, informativos, experimentales, mejores prácticas</p>
+<p><strong>Ejemplos de RFC fundamentales:</strong>
+- <strong>RFC 791</strong>: Internet Protocol (IPv4)
+- <strong>RFC 793</strong>: Transmission Control Protocol (TCP)
+- <strong>RFC 2460</strong>: Internet Protocol, Version 6 (IPv6)
+- <strong>RFC 7540</strong>: HTTP/2
+- <strong>RFC 8446</strong>: Transport Layer Security (TLS) 1.3</p>
+<h3 id="62-irtf-internet-research-task-force">6.2 IRTF (<em>Internet Research Task Force</em>)<a class="headerlink" href="#62-irtf-internet-research-task-force" title="Permanent link">&para;</a></h3>
+<p><img alt="Logo IRTF" src="../img/irtf-logo.svg" width="20%" /></p>
+<p>La <strong>Internet Research Task Force</strong> es el organismo dedicado a la <strong>investigación y desarrollo de nuevas tecnologías</strong> para Internet a largo plazo.</p>
+<h4 id="621-diferencias-con-ietf">6.2.1 Diferencias con IETF<a class="headerlink" href="#621-diferencias-con-ietf" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>IETF</strong>: se centra en la <strong>estandarización</strong> y operación práctica actual</li>
+<li><strong>IRTF</strong>: se enfoca en la <strong>investigación</strong> y exploración de tecnologías futuras</li>
+</ul>
+<h4 id="622-funciones-principales">6.2.2 Funciones principales<a class="headerlink" href="#622-funciones-principales" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p><strong>Investigación aplicada</strong>: estudia áreas como seguridad avanzada, protocolos de nueva generación, redes definidas por software y gestión inteligente de tráfico</p>
+</li>
+<li>
+<p><strong>Grupos de investigación</strong>: organiza Research Groups (RGs) especializados que analizan problemas específicos y publican resultados</p>
+</li>
+<li>
+<p><strong>Puente académico-industrial</strong>: conecta la comunidad investigadora con la IETF, facilitando la transferencia de conocimiento desde la investigación hacia los estándares</p>
+</li>
+<li>
+<p><strong>Exploración de paradigmas emergentes</strong>: investiga tecnologías como computación en el borde, redes cuánticas, inteligencia artificial aplicada a redes</p>
+</li>
+</ol>
+<h4 id="623-grupos-de-investigacion-activos">6.2.3 Grupos de investigación activos<a class="headerlink" href="#623-grupos-de-investigacion-activos" title="Permanent link">&para;</a></h4>
+<p>Algunos RGs representativos incluyen:
+- <strong>CFRG</strong> (<em>Crypto Forum Research Group</em>): criptografía avanzada
+- <strong>NWCRG</strong> (<em>Network Coding Research Group</em>): codificación de red
+- <strong>PANRG</strong> (<em>Path Aware Networking Research Group</em>): redes conscientes de rutas</p>
+<h3 id="63-icann-internet-corporation-for-assigned-names-and-numbers">6.3 ICANN (<em>Internet Corporation for Assigned Names and Numbers</em>)<a class="headerlink" href="#63-icann-internet-corporation-for-assigned-names-and-numbers" title="Permanent link">&para;</a></h3>
+<p><img alt="Logo ICANN" src="../img/Icann-logo.svg" width="15%" /></p>
+<p>ICANN es una organización sin ánimo de lucro responsable de <strong>coordinar y supervisar la infraestructura global de identificadores únicos de Internet</strong>, garantizando su unicidad, estabilidad y seguridad.</p>
+<h4 id="631-funciones-principales">6.3.1 Funciones principales<a class="headerlink" href="#631-funciones-principales" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p><strong>Administración del DNS</strong>: gestiona el sistema de nombres de dominio raíz y coordina la asignación de dominios de nivel superior (TLDs)</p>
+</li>
+<li>
+<p><strong>Gestión de direcciones IP</strong>: coordina la distribución global de bloques de direcciones IPv4 e IPv6 a través de los Registros Regionales de Internet (RIRs)</p>
+</li>
+<li>
+<p><strong>Supervisión del sistema raíz</strong>: mantiene la estabilidad y seguridad de los servidores raíz DNS</p>
+</li>
+<li>
+<p><strong>Asignación de números de protocolo</strong>: coordina la asignación de parámetros técnicos utilizados en protocolos de Internet</p>
+</li>
+</ol>
+<h4 id="632-estructura-organizacional">6.3.2 Estructura organizacional<a class="headerlink" href="#632-estructura-organizacional" title="Permanent link">&para;</a></h4>
+<p>ICANN opera mediante un modelo multistakeholder que incluye:
+- <strong>Junta Directiva</strong>: órgano de gobierno principal
+- <strong>Organizaciones de apoyo</strong> (SO): GNSO, ccNSO, ASO para diferentes aspectos técnicos
+- <strong>Comités asesores</strong> (AC): ALAC, GAC, RSSAC, SSAC que proporcionan asesoramiento especializado</p>
+<h4 id="633-registros-regionales-de-internet-rirs">6.3.3 Registros Regionales de Internet (RIRs)<a class="headerlink" href="#633-registros-regionales-de-internet-rirs" title="Permanent link">&para;</a></h4>
+<p>ICANN coordina con cinco RIRs que gestionan la asignación de direcciones IP por regiones:</p>
+<table>
+<thead>
+<tr>
+<th><strong>RIR</strong></th>
+<th><strong>Región</strong></th>
+<th><strong>Área de cobertura</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARIN</strong></td>
+<td>América del Norte</td>
+<td>Estados Unidos, Canadá, Caribe</td>
+</tr>
+<tr>
+<td><strong>RIPE NCC</strong></td>
+<td>Europa/Asia Central</td>
+<td>Europa, Medio Oriente, Asia Central</td>
+</tr>
+<tr>
+<td><strong>APNIC</strong></td>
+<td>Asia-Pacífico</td>
+<td>Asia, Oceanía</td>
+</tr>
+<tr>
+<td><strong>LACNIC</strong></td>
+<td>América Latina</td>
+<td>América del Sur, México, Caribe</td>
+</tr>
+<tr>
+<td><strong>AFRINIC</strong></td>
+<td>África</td>
+<td>Continente africano</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-isoc-internet-society">6.4 ISOC (<em>Internet Society</em>)<a class="headerlink" href="#64-isoc-internet-society" title="Permanent link">&para;</a></h3>
+<p><img alt="Logo ISOC" src="../img/isoc-logo.svg.png" width="30%" /></p>
+<p>La <strong>Internet Society</strong> es una organización global sin ánimo de lucro que promueve el <strong>desarrollo abierto, uso libre y evolución segura de Internet</strong> en todo el mundo.</p>
+<h4 id="641-mision-y-vision">6.4.1 Misión y visión<a class="headerlink" href="#641-mision-y-vision" title="Permanent link">&para;</a></h4>
+<p><strong>Misión</strong>: Internet es para todos - promover el desarrollo abierto, evolución y uso de Internet para el beneficio de todas las personas en todo el mundo.</p>
+<p><strong>Visión</strong>: Un mundo donde Internet permite nuevas oportunidades y enriquece la vida de las personas en todas partes.</p>
+<h4 id="642-funciones-principales">6.4.2 Funciones principales<a class="headerlink" href="#642-funciones-principales" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p><strong>Promoción de políticas</strong>: fomenta políticas públicas que mantengan Internet abierta, globalmente conectada, segura y confiable</p>
+</li>
+<li>
+<p><strong>Apoyo a estándares abiertos</strong>: respalda financiera y organizativamente el trabajo de IETF e IRTF</p>
+</li>
+<li>
+<p><strong>Desarrollo de capacidades</strong>: proporciona educación y recursos sobre conectividad, seguridad y gobernanza de Internet</p>
+</li>
+<li>
+<p><strong>Defensa de principios fundamentales</strong>: promueve la neutralidad de red, privacidad, libertad de expresión y acceso universal</p>
+</li>
+<li>
+<p><strong>Investigación y análisis</strong>: publica informes sobre el estado global de Internet y tendencias emergentes</p>
+</li>
+</ol>
+<h4 id="643-relacion-con-otros-organismos">6.4.3 Relación con otros organismos<a class="headerlink" href="#643-relacion-con-otros-organismos" title="Permanent link">&para;</a></h4>
+<p><strong>Con IETF</strong>:
+- ISOC actúa como <strong>hogar administrativo</strong> de la IETF
+- Proporciona <strong>apoyo financiero y logístico</strong> para el desarrollo de estándares
+- Facilita la <strong>participación global</strong> en procesos de estandarización</p>
+<p><strong>Con IRTF</strong>:
+- Respalda la <strong>investigación de largo plazo</strong> para la evolución de Internet
+- Facilita la <strong>transferencia de conocimiento</strong> desde la academia hacia la práctica</p>
+<p><strong>Con ICANN</strong>:
+- Colabora en la <strong>gobernanza global</strong> de nombres de dominio y direcciones IP
+- Participa en procesos de <strong>política multistakeholder</strong>
+- Promueve <strong>estabilidad y equidad</strong> en la gestión de recursos críticos</p>
+<h4 id="644-iniciativas-globales">6.4.4 Iniciativas globales<a class="headerlink" href="#644-iniciativas-globales" title="Permanent link">&para;</a></h4>
+<p>ISOC lidera varias iniciativas importantes:</p>
+<ul>
+<li><strong>Internet Way of Networking (IWN)</strong>: promoción de los principios fundamentales de Internet</li>
+<li><strong>Mutually Agreed Norms for Routing Security (MANRS)</strong>: mejora de la seguridad del enrutamiento global</li>
+<li><strong>Encrypt the Web</strong>: promoción del cifrado universal en aplicaciones web</li>
+<li><strong>Community Networks</strong>: apoyo a redes comunitarias en áreas desatendidas</li>
+</ul>
+<h3 id="65-otros-organismos-relevantes">6.5 Otros organismos relevantes<a class="headerlink" href="#65-otros-organismos-relevantes" title="Permanent link">&para;</a></h3>
+<h4 id="651-w3c-world-wide-web-consortium">6.5.1 W3C (<em>World Wide Web Consortium</em>)<a class="headerlink" href="#651-w3c-world-wide-web-consortium" title="Permanent link">&para;</a></h4>
+<p>Desarrolla estándares para la World Wide Web, incluyendo HTML, CSS, XML y tecnologías web semánticas.</p>
+<h4 id="652-ieee-institute-of-electrical-and-electronics-engineers">6.5.2 IEEE (<em>Institute of Electrical and Electronics Engineers</em>)<a class="headerlink" href="#652-ieee-institute-of-electrical-and-electronics-engineers" title="Permanent link">&para;</a></h4>
+<p>Desarrolla estándares para tecnologías de red de nivel físico y de enlace, como Ethernet (802.3) y Wi-Fi (802.11).</p>
+<h4 id="653-itu-international-telecommunication-union">6.5.3 ITU (<em>International Telecommunication Union</em>)<a class="headerlink" href="#653-itu-international-telecommunication-union" title="Permanent link">&para;</a></h4>
+<p>Agencia especializada de las Naciones Unidas para tecnologías de información y comunicación, que coordina servicios de telecomunicaciones globales.</p>
+<p>Esta estructura de gobernanza distribuida y colaborativa ha permitido que Internet evolucione de manera estable mientras mantiene su carácter abierto, descentralizado e innovador.</p>
+<hr />
+<h2 id="7-seguridad-en-redes">7 Seguridad en redes<a class="headerlink" href="#7-seguridad-en-redes" title="Permanent link">&para;</a></h2>
+<p>La seguridad en redes constituye un aspecto fundamental para proteger la información, garantizar la disponibilidad de servicios y mantener la integridad de las comunicaciones en entornos conectados. A medida que aumenta la dependencia de las redes, también crecen las amenazas y la necesidad de implementar medidas de protección efectivas.</p>
+<h3 id="71-conceptos-fundamentales-de-seguridad">7.1 Conceptos fundamentales de seguridad<a class="headerlink" href="#71-conceptos-fundamentales-de-seguridad" title="Permanent link">&para;</a></h3>
+<h4 id="711-principios-basicos">7.1.1 Principios básicos<a class="headerlink" href="#711-principios-basicos" title="Permanent link">&para;</a></h4>
+<p>La seguridad en redes se basa en tres pilares fundamentales conocidos como la <strong>tríada CIA</strong>:</p>
+<ul>
+<li>
+<p><strong>Confidencialidad</strong>: garantizar que la información solo sea accesible a personas autorizadas</p>
+</li>
+<li>
+<p><strong>Integridad</strong>: asegurar que los datos no sean modificados sin autorización</p>
+</li>
+<li>
+<p><strong>Disponibilidad</strong>: mantener los servicios y recursos accesibles cuando se necesiten</p>
+</li>
+</ul>
+<h4 id="712-tipos-de-amenazas">7.1.2 Tipos de amenazas<a class="headerlink" href="#712-tipos-de-amenazas" title="Permanent link">&para;</a></h4>
+<p><strong>Amenazas pasivas</strong>:</p>
+<ul>
+<li>
+<p><strong>Interceptación</strong>: captura de datos sin alterar la comunicación</p>
+</li>
+<li>
+<p><strong>Análisis de tráfico</strong>: estudio de patrones de comunicación para extraer información</p>
+</li>
+</ul>
+<p><strong>Amenazas activas</strong>:</p>
+<ul>
+<li>
+<p><strong>Modificación</strong>: alteración de datos en tránsito</p>
+</li>
+<li>
+<p><strong>Suplantación</strong>: hacerse pasar por otro usuario o sistema</p>
+</li>
+<li>
+<p><strong>Denegación de servicio</strong>: impedir el acceso legítimo a recursos</p>
+</li>
+</ul>
+<h3 id="72-tecnologias-de-proteccion">7.2 Tecnologías de protección<a class="headerlink" href="#72-tecnologias-de-proteccion" title="Permanent link">&para;</a></h3>
+<h4 id="721-cortafuegos-firewalls">7.2.1 Cortafuegos (<em>Firewalls</em>)<a class="headerlink" href="#721-cortafuegos-firewalls" title="Permanent link">&para;</a></h4>
+<p>Los <strong>cortafuegos</strong> son sistemas que controlan el tráfico de red entre diferentes zonas de seguridad, aplicando reglas predefinidas para permitir o bloquear comunicaciones.</p>
+<p><strong>Tipos de cortafuegos</strong>:</p>
+<ol>
+<li>
+<p><strong>Filtrado de paquetes</strong>: examina cabeceras de paquetes (IP, puertos)</p>
+</li>
+<li>
+<p><strong>Cortafuegos de estado</strong>: mantiene información sobre conexiones activas</p>
+</li>
+<li>
+<p><strong>Cortafuegos de aplicación</strong>: inspecciona el contenido de las aplicaciones</p>
+</li>
+<li>
+<p><strong>Cortafuegos de próxima generación</strong>: combina múltiples tecnologías de inspección</p>
+</li>
+</ol>
+<p><strong>Configuración básica</strong>:</p>
+<ul>
+<li>
+<p>Política por defecto de <strong>denegación</strong> (deny all)</p>
+</li>
+<li>
+<p>Apertura específica de puertos necesarios</p>
+</li>
+<li>
+<p>Reglas basadas en origen, destino y tipo de tráfico</p>
+</li>
+</ul>
+<h4 id="722-vpn-virtual-private-networks">7.2.2 VPN (<em>Virtual Private Networks</em>)<a class="headerlink" href="#722-vpn-virtual-private-networks" title="Permanent link">&para;</a></h4>
+<p>Las <strong>VPN</strong> crean túneles cifrados sobre redes públicas, permitiendo comunicaciones seguras entre ubicaciones remotas o usuarios móviles.</p>
+<p><strong>Tipos de VPN</strong>:</p>
+<ol>
+<li>
+<p><strong>VPN de sitio a sitio</strong>: conecta redes completas de diferentes ubicaciones</p>
+</li>
+<li>
+<p><strong>VPN de acceso remoto</strong>: permite a usuarios individuales conectarse securely a la red corporativa</p>
+</li>
+<li>
+<p><strong>VPN de cliente a cliente</strong>: comunicación directa cifrada entre dispositivos</p>
+</li>
+</ol>
+<p><strong>Protocolos VPN comunes</strong>:</p>
+<ul>
+<li>
+<p><strong>IPSec</strong>: cifrado a nivel de red (capa 3)</p>
+</li>
+<li>
+<p><strong>L2TP/IPSec</strong>: combinación de tunelado y cifrado</p>
+</li>
+<li>
+<p><strong>OpenVPN</strong>: solución open source flexible</p>
+</li>
+<li>
+<p><strong>WireGuard</strong>: protocolo moderno de alto rendimiento</p>
+</li>
+</ul>
+<h3 id="73-cifrado-y-autenticacion">7.3 Cifrado y autenticación<a class="headerlink" href="#73-cifrado-y-autenticacion" title="Permanent link">&para;</a></h3>
+<h4 id="731-cifrado-de-datos">7.3.1 Cifrado de datos<a class="headerlink" href="#731-cifrado-de-datos" title="Permanent link">&para;</a></h4>
+<p><strong>Cifrado simétrico</strong>:</p>
+<ul>
+<li>
+<p>Una sola clave para cifrar y descifrar</p>
+</li>
+<li>
+<p>Rápido y eficiente para grandes volúmenes de datos</p>
+</li>
+<li>
+<p>Ejemplos: AES, ChaCha20</p>
+</li>
+</ul>
+<p><strong>Cifrado asimétrico</strong>:</p>
+<ul>
+<li>
+<p>Par de claves (pública/privada)</p>
+</li>
+<li>
+<p>Permite intercambio seguro de claves e identidad</p>
+</li>
+<li>
+<p>Ejemplos: RSA, ECC (Elliptic Curve Cryptography)</p>
+</li>
+</ul>
+<h4 id="732-protocolos-de-seguridad">7.3.2 Protocolos de seguridad<a class="headerlink" href="#732-protocolos-de-seguridad" title="Permanent link">&para;</a></h4>
+<p><strong>TLS</strong> (<em>Transport Layer Security</em>):</p>
+<ul>
+<li>
+<p>Sucesor de SSL, proporciona cifrado de capa de transporte</p>
+</li>
+<li>
+<p>Utilizado en HTTPS, SMTP seguro, etc.</p>
+</li>
+<li>
+<p>Versión actual: TLS 1.3</p>
+</li>
+</ul>
+<p><strong>IPSec</strong> (<em>Internet Protocol Security</em>):</p>
+<ul>
+<li>
+<p>Cifrado a nivel de red (capa 3)</p>
+</li>
+<li>
+<p>Dos modos: transporte (solo datos) y túnel (paquete completo)</p>
+</li>
+<li>
+<p>Protocolos: ESP (cifrado) y AH (autenticación)</p>
+</li>
+</ul>
+<h3 id="74-mejores-practicas-de-seguridad">7.4 Mejores prácticas de seguridad<a class="headerlink" href="#74-mejores-practicas-de-seguridad" title="Permanent link">&para;</a></h3>
+<h4 id="741-actualizaciones-y-mantenimiento">7.4.1 Actualizaciones y mantenimiento<a class="headerlink" href="#741-actualizaciones-y-mantenimiento" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p>Aplicar <strong>actualizaciones de seguridad</strong> tan pronto como estén disponibles</p>
+</li>
+<li>
+<p>Mantener <strong>inventario actualizado</strong> de dispositivos y software de red</p>
+</li>
+<li>
+<p>Realizar <strong>copias de seguridad</strong> regulares de configuraciones críticas</p>
+</li>
+<li>
+<p>Implementar <strong>monitoreo continuo</strong> de la actividad de red</p>
+</li>
+</ul>
+<h4 id="742-educacion-y-concienciacion">7.4.2 Educación y concienciación<a class="headerlink" href="#742-educacion-y-concienciacion" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><strong>Capacitar a los usuarios</strong> sobre amenazas comunes como phishing</p>
+</li>
+<li>
+<p>Establecer <strong>políticas claras</strong> de uso aceptable de recursos de red</p>
+</li>
+<li>
+<p>Realizar <strong>simulaciones de ataques</strong> para evaluar la preparación</p>
+</li>
+<li>
+<p>Mantener <strong>documentación actualizada</strong> de procedimientos de seguridad</p>
+</li>
+</ul>
+<p>La seguridad en redes es un proceso continuo que requiere vigilancia constante, actualización regular de medidas de protección y adaptación a nuevas amenazas emergentes. La implementación de una estrategia de seguridad en capas (defensa en profundidad) proporciona la mejor protección contra el panorama cambiante de amenazas cibernéticas.</p>
+<hr />
+<h2 id="9-bibliografia-y-referencias">9 Bibliografía y referencias<a class="headerlink" href="#9-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><strong>Libros fundamentales</strong>:</p>
+<ul>
+<li>
+<p>Tanenbaum, A. S., &amp; Wetherall, D. J. (2011). <em>Computer Networks</em> (5th ed.). Pearson Education.</p>
+</li>
+<li>
+<p>Kurose, J. F., &amp; Ross, K. W. (2021). <em>Computer Networking: A Top-Down Approach</em> (8th ed.). Pearson.</p>
+</li>
+</ul>
+<p><strong>Organizaciones técnicas</strong>:</p>
+<ul>
+<li>
+<p><a href="https://www.ietf.org">Internet Engineering Task Force (IETF)</a> - Estándares técnicos de Internet</p>
+</li>
+<li>
+<p><a href="https://www.irtf.org">Internet Research Task Force (IRTF)</a> - Investigación avanzada en tecnologías de Internet</p>
+</li>
+<li>
+<p><a href="https://www.icann.org">Internet Corporation for Assigned Names and Numbers (ICANN)</a> - Gestión de nombres de dominio y direcciones IP</p>
+</li>
+<li>
+<p><a href="https://www.internetsociety.org">Internet Society (ISOC)</a> - Promoción del desarrollo abierto de Internet</p>
+</li>
+</ul>
+<p><strong>Documentación técnica</strong>:</p>
+<ul>
+<li>
+<p><a href="https://www.rfc-editor.org/">RFC Editor</a> - Repositorio oficial de documentos RFC</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/standards">IETF RFCs Standards Track</a> - Estándares oficiales de Internet</li>
+</ul>
+</li>
+<li>
+<p><a href="https://www.iana.org">IANA - Internet Assigned Numbers Authority</a> - Registro de parámetros de protocolos</p>
+</li>
+</ul>
+<p><strong>RFC fundamentales</strong></p>
+<p><strong>Protocolos básicos</strong>:</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc791">RFC 791</a>: Internet Protocol (IPv4)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc793">RFC 793</a>: Transmission Control Protocol (TCP)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc768">RFC 768</a>: User Datagram Protocol (UDP)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc2460">RFC 2460</a>: Internet Protocol, Version 6 (IPv6)</li>
+</ul>
+<p><strong>Servicios de aplicación</strong>:</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc1034">RFC 1034</a>, <a href="https://www.rfc-editor.org/info/rfc1035">1035</a>: Domain Name System (DNS)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc2616">RFC 2616</a>: Hypertext Transfer Protocol (HTTP/1.1)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc7540">RFC 7540</a>: Hypertext Transfer Protocol Version 2 (HTTP/2)</li>
+<li><a href="https://www.rfc-editor.org/info/rfc5321">RFC 5321</a>: Simple Mail Transfer Protocol (SMTP)</li>
+</ul>
+<p><strong>Seguridad</strong>:</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/info/rfc8446">RFC 8446</a>: The Transport Layer Security (TLS) Protocol Version 1.3</li>
+<li><a href="https://www.rfc-editor.org/info/rfc4301">RFC 4301</a>: Security Architecture for Internet Protocol (IPsec)</li>
+</ul>
+<p><strong>Sitios web especializados</strong>:</p>
+<ul>
+<li>
+<p><a href="https://www.internethalloffame.org">Internet Hall of Fame</a> - Historia y pioneros de Internet</p>
+</li>
+<li>
+<p><a href="https://computerhistory.org">Computer History Museum</a> - Historia de la computación y redes</p>
+<ul>
+<li>
+<ul>
+<li><a href="https://www.computerhistory.org/internethistory/">Computer History Museum - Internet History</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/">Internet Society - Brief History of the Internet</a></p>
+</li>
+</ul>
+<p><strong>Visualización de datos de crecimiento de Internet:</strong></p>
+<ul>
+<li>
+<p>OurWorldInData Datos sobre la evolución de Internet:<a href="https://ourworldindata.org/internet"> https://ourworldindata.org/internet</a></p>
+</li>
+<li>
+<p>Stackscale - Datos sobre la evolución de Internet: https://www.stackscale.com/blog/internet-evolution-statistics/</p>
+</li>
+<li>
+<p>Visualcapitalist: Evolución tráfico de Internet: https://www.visualcapitalist.com/desktop-vs-mobile-global-web-traffic/</p>
+</li>
+<li>
+<p>Mapa de interconexiones de internet 2025 <a href="https://kmcd.dev/posts/internet-map-2025/">https://kmcd.dev/posts/internet-map-2025/</a></p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>

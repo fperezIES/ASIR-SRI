@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+<meta charset="utf-8">
+<!--
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+-->
+
+<title>Presentación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="dist/reveal.css">
+<link rel="stylesheet" href="dist/theme/black.css" id="theme">
+<link rel="stylesheet" href="plugin/highlight/monokai.css">
+<!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
+</head>
+
+<body>
+
+<div class="reveal">
+   <div class="slides">
+
+        <section data-markdown 
+               data-separator="^\n---\n"
+					data-separator-vertical="^\n--\n"
+					data-separator-notes="^Note:"
+					data-charset="utf-8">>
+         <textarea data-template id="mdcontent">
+
+             <!-- CONTENIDO EN FORMATO MARKDOWN PARA LAS DIAPOSITIVAS -->
+            
+             <!--  
+            ## Slide 1
+            A paragraph with some text and a [link](https://hakim.se).
+            ---
+            ## Slide 2
+            ---
+            ## Slide 3
+
+            -->
+         </textarea>
+      </section>
+
+    </div>
+
+</div>
+
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/zoom/zoom.js"></script>
+<script src="plugin/markdown/markdown.js"></script>
+<script src="plugin/highlight/highlight.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script src="../js/loadmd.js"></script>
+
+<!-- Código JS movido a "app.js", para invocarse justo después de cargar
+el contenido con "fetch" (llamada asíncrona)
+<script>
+   	Reveal.initialize({
+		width: 1280,
+		height: 720,
+		margin: 0.05,
+		controls: true,
+		progress: true,
+		history: true,
+   	center: true,
+		hash: true,
+		navigationMode: 'linear',
+		slideNumber: true,
+		showSlideNumber: 'all',
+		slideNumber: 'c/t',
+		plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
+	});
+</script>
+-->
+</body>
+</html>

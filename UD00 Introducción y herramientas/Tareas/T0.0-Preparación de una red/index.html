@@ -1,0 +1,1810 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.0-Preparaci%C3%B3n%20de%20una%20red/">
+      
+      
+        <link rel="prev" href="../../5.Herramientas/">
+      
+      
+        <link rel="next" href="../T0.1-Config-interfaces/">
+      
+      
+      <link rel="icon" href="../../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Instalación de servidores y clientes - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instalacion-de-servidores-y-clientes" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Instalación de servidores y clientes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../0-presentacion-modulo-SRI/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    UD00 Introducción y herramientas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00 Introducción y herramientas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0.Diapositivas-md/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../1.Introduccion-servicios-red/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2.Historia-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia y evolución de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../2.Virtualizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Virtualizacion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../3.Distribuciones-Linux-servidores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sistemas Operativos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../5.Herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5.Herramientas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación de servidores y clientes
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Virtualización
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Virtualización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-virtualizacion-concepto-tipos-y-soluciones-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Virtualización: concepto, tipos y soluciones disponibles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-soluciones-disponibles-en-el-mercado" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Soluciones disponibles en el mercado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-que-vamos-a-utilizar-en-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 ¿Qué vamos a utilizar en clase?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 ¿Qué vamos a utilizar en clase?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-virtualbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3.1 VirtualBox
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-vmware-workstation-fusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3.2 VmWare Workstation / Fusion
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3.3 Proxmox
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      ---
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-servidores" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Servidores
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 Servidores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ubuntu-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Ubuntu server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-almalinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Almalinux
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Clientes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 Clientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-xubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Xubuntu
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Xubuntu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#311-11-actualizacion-de-la-lista-de-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1.1 1.1 Actualización de la lista de paquetes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#312-12-actualizacion-de-paquetes-instalados" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1.2 1.2 Actualización de paquetes instalados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ---
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-escenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 ** Escenario**
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-parte-0-verificar-configuracion-actual-de-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 ** Parte 0: Verificar configuración actual de red**
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 ** Parte 0: Verificar configuración actual de red**">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-1-listar-interfaces-y-direcciones-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 1. Listar interfaces y direcciones IP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-2-mostrar-solo-ipv4" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 2. Mostrar solo IPv4
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-3-revisar-tabla-de-rutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 3. Revisar tabla de rutas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-4-comprobar-estado-de-conexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 4. Comprobar estado de conexión
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-5-probar-conectividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 5. Probar conectividad
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-parte-1-configuracion-en-ubuntu-netplan" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Parte 1: Configuración en Ubuntu (Netplan)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 Parte 1: Configuración en Ubuntu (Netplan)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-1-localizar-interfaces-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 1. Localizar interfaces disponibles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-2-editar-la-configuracion-de-netplan" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 2. Editar la configuración de Netplan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-3-aplicar-cambios" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 3. Aplicar cambios
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-4-verificar-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 4. Verificar configuración
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-parte-2-configuracion-en-red-hat-almalinux-networkmanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      7 Parte 2: Configuración en Red Hat / AlmaLinux (NetworkManager)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 Parte 2: Configuración en Red Hat / AlmaLinux (NetworkManager)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-1-listar-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 1. Listar interfaces
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-2-configurar-ip-estatica-en" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 2. Configurar IP estática en
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-ens18" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 ens18
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-3-configurar-dhcp-en" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 3. Configurar DHCP en
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-ens19" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 ens19
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-4-activar-conexiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.6 4. Activar conexiones
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-5-verificar" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.7 5. Verificar
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-parte-3-comprobaciones-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      8 🔹 Parte 3: Comprobaciones y pruebas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      10 Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../T0.1-Config-interfaces/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Práctica: Configuración de interfaces de red en servidores Linux (Ubuntu y Red Hat)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../T0.2-WireShark/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../T0.3-Monitorizacion-local/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../T0.4-Monitorizacion-centralizada-draft/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización centralizada
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../UD01%20DNS/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01 DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01 DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/1.Introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/2.Funcionamiento%20DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Funcionamiento DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/3.Seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3.Seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tasks
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/Tasks/BIND-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BIND 9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/Tasks/Comandos-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comandos DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/Tasks/Wireshark-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Análisis del protocolo DNS con Wireshark (DNS, DoH y DoT)**
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UD01%20DNS/Tasks/hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fichero Hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reveal
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reveal
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reveal/demo-slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Demo slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="instalacion-de-servidores-y-clientes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span>  Instalación de servidores y clientes<a class="headerlink" href="#instalacion-de-servidores-y-clientes" title="Permanent link">&para;</a></h1>
+<h2 id="1-virtualizacion">1 Virtualización<a class="headerlink" href="#1-virtualizacion" title="Permanent link">&para;</a></h2>
+<h3 id="11-virtualizacion-concepto-tipos-y-soluciones-disponibles">1.1 <strong>Virtualización: concepto, tipos y soluciones disponibles</strong><a class="headerlink" href="#11-virtualizacion-concepto-tipos-y-soluciones-disponibles" title="Permanent link">&para;</a></h3>
+<p>La <strong>virtualización</strong> es una tecnología que permite crear entornos informáticos simulados, llamados <em>máquinas virtuales</em>, que funcionan como si fueran equipos físicos reales. Gracias a ella, un único ordenador físico (host) puede ejecutar varios sistemas operativos y aplicaciones de forma aislada, optimizando el uso de recursos como la CPU, la memoria o el almacenamiento.</p>
+<p>En otras palabras, con la virtualización se consigue <strong>aprovechar mejor el hardware</strong> y dar flexibilidad a la hora de desplegar, probar o gestionar sistemas informáticos.</p>
+<p>Aquí tienes un texto redactado en tono didáctico y claro, que puedes usar como sección para tus clases o apuntes:</p>
+<h3 id="12-soluciones-disponibles-en-el-mercado">1.2 <strong>Soluciones disponibles en el mercado</strong><a class="headerlink" href="#12-soluciones-disponibles-en-el-mercado" title="Permanent link">&para;</a></h3>
+<p>En la actualidad existen múltiples herramientas de virtualización, tanto de código abierto como comerciales:</p>
+<ul>
+<li>
+<p><strong>Hipervisores de tipo 1 (bare-metal):</strong> se instalan directamente sobre el hardware.</p>
+<ul>
+<li>
+<p>VMware ESXi</p>
+</li>
+<li>
+<p>Microsoft Hyper-V</p>
+</li>
+<li>
+<p>Proxmox VE</p>
+</li>
+<li>
+<p>Xen / Citrix Hypervisor</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Hipervisores de tipo 2 (sobre un sistema operativo):</strong> funcionan como aplicaciones dentro de un SO anfitrión.</p>
+<ul>
+<li>
+<p>Oracle VirtualBox</p>
+</li>
+<li>
+<p>VMware Workstation / VMware Player</p>
+</li>
+<li>
+<p>Parallels Desktop (macOS)</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Contenedores (virtualización ligera):</strong> no crean máquinas virtuales completas, sino entornos aislados que comparten el kernel del sistema.</p>
+<ul>
+<li>
+<p>Docker</p>
+</li>
+<li>
+<p>Podman</p>
+</li>
+<li>
+<p>Kubernetes (orquestación de contenedores)</p>
+</li>
+<li>
+<p>LXC / LXD</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="13-que-vamos-a-utilizar-en-clase">1.3 <strong>¿Qué vamos a utilizar en clase?</strong><a class="headerlink" href="#13-que-vamos-a-utilizar-en-clase" title="Permanent link">&para;</a></h3>
+<p>De las opciones nombradas a continuación se usará VirtualBox como hipervisor de referencia en las prácticas. Cada sistema de virtualización tiene sus particularidades y pueden generar diferentes problemas en una misma situación. Se permite el uso de otros sistemas de vritualizaicón pero no se ofrece soporte en la solución de posibles problemas derivados de dicho sistema.</p>
+<h4 id="131-virtualbox">1.3.1 VirtualBox<a class="headerlink" href="#131-virtualbox" title="Permanent link">&para;</a></h4>
+<p><strong>Oracle VM VirtualBox</strong> es un software de <strong>virtualización de tipo 2</strong>, lo que significa que funciona como una aplicación que se instala sobre un sistema operativo anfitrión (Windows, Linux, macOS).</p>
+<p>Su principal función es permitir la creación y gestión de <strong>máquinas virtuales</strong>, dentro de las cuales se pueden ejecutar diferentes sistemas operativos (Windows, Linux, BSD, Solaris, etc.) de forma aislada, sin necesidad de tener varios ordenadores físicos.</p>
+<p>Es una herramienta <strong>gratuita y de código abierto</strong>, muy utilizada en entornos educativos, de pruebas y desarrollo,</p>
+<div class="admonition note">
+<p class="admonition-title">Es la opción recomendada para clase</p>
+<p>En los ordenadores del instituto encontraremos instado <strong>VirtualBox</strong>. </p>
+<p>Esta será la plataforma de virtualizaicón de referencia en los apuntes del módulo.</p>
+</div>
+<h4 id="132-vmware-workstation-fusion">1.3.2 VmWare Workstation / Fusion<a class="headerlink" href="#132-vmware-workstation-fusion" title="Permanent link">&para;</a></h4>
+<p><strong>VMware Workstation</strong> (para Windows y Linux) y <strong>VMware Fusion</strong> (para macOS) son aplicaciones de <strong>virtualización de tipo 2</strong>, desarrolladas por VMware.  </p>
+<p>Estos programas permiten crear y ejecutar <strong>máquinas virtuales</strong> dentro de un ordenador personal, de forma similar a VirtualBox, pero con un enfoque más profesional y con <strong>mejores opciones de integración y rendimiento</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">VmWare Workstatio/Fusion gratuito</p>
+<p>Si alguien prefiere VmWare a VirtualBox, existen versiones gratuitas de VmWare Workstation / Fusion que puede utilizar.</p>
+<p>Requiere un proceso de registro para poder acceder al software que está descrito en el siguiente enlace:    <a href="https://knowledge.broadcom.com/external/article?articleNumber=368734">Download Desktop Hypervisor (Workstation and Fusion) Products</a></p>
+<p><strong>Pasos resumidos:</strong> </p>
+<p>Debes registrarte en el portal de soporte de Broadcom:
+<a href="https://support.broadcom.com">https://support.broadcom.com</a></p>
+<p>Una vez registrado debes iniciar sesión, las descargas gratuítas están en:
+<a href="https://support.broadcom.com/group/ecx/free-downloads">https://support.broadcom.com/group/ecx/free-downloads</a></p>
+</div>
+<h4 id="133-proxmox">1.3.3 Proxmox<a class="headerlink" href="#133-proxmox" title="Permanent link">&para;</a></h4>
+<p><strong>Proxmox Virtual Environment (Proxmox VE)</strong> es una plataforma de <strong>virtualización de tipo 1 (bare-metal)</strong> y de <strong>código abierto</strong>, diseñada para gestionar servidores de forma profesional.</p>
+<p>Se instala directamente sobre el hardware y permite:</p>
+<ul>
+<li>
+<p>Crear y administrar <strong>máquinas virtuales</strong> mediante <strong>KVM (Kernel-based Virtual Machine)</strong>.</p>
+</li>
+<li>
+<p>Ejecutar <strong>contenedores ligeros</strong> con <strong>LXC</strong>, optimizando el uso de recursos.</p>
+</li>
+<li>
+<p>Gestionar almacenamiento, redes y copias de seguridad desde una interfaz web muy completa.</p>
+</li>
+<li>
+<p>Configurar <strong>alta disponibilidad (HA)</strong> y <strong>clústeres</strong>, lo que lo hace ideal para centros de datos y laboratorios avanzados.</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Advertencia</p>
+<p>Esta opción tiene el inconveniente de que no será transportable y requiere un ordenador dedicado. Por estos motivos no se recomienda.</p>
+<p>Durante el curso tendréis sesiones de defensa de prácticas y es recomendable disponer de las máquinas virtuales usadas para enseñar al profesor en caso de ser necesario.</p>
+</div>
+<h2 id="-">---<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<h2 id="2-servidores">2 Servidores<a class="headerlink" href="#2-servidores" title="Permanent link">&para;</a></h2>
+<h3 id="21-ubuntu-server">2.1 Ubuntu server<a class="headerlink" href="#21-ubuntu-server" title="Permanent link">&para;</a></h3>
+<h3 id="22-almalinux">2.2 Almalinux<a class="headerlink" href="#22-almalinux" title="Permanent link">&para;</a></h3>
+<h2 id="3-clientes">3 Clientes<a class="headerlink" href="#3-clientes" title="Permanent link">&para;</a></h2>
+<h3 id="31-xubuntu">3.1 Xubuntu<a class="headerlink" href="#31-xubuntu" title="Permanent link">&para;</a></h3>
+<p>Para trabajar con máquinas virtuales se recomienda una distribución ligera, con bajos requisitos de memoria. En este caso, utilizaremos <strong>Xubuntu</strong>, que combina la base de Ubuntu con un entorno de escritorio optimizado para equipos con menos recursos (<a href="https://www.xfce.org">Xfce</a>).</p>
+<p><strong>Requisitos mínimos recomendados:</strong></p>
+<ul>
+<li>
+<p>2 GB de memoria RAM</p>
+</li>
+<li>
+<p>20 GB de espacio en disco</p>
+</li>
+</ul>
+<h4 id="311-11-actualizacion-de-la-lista-de-paquetes">3.1.1 <strong>1.1 Actualización de la lista de paquetes</strong><a class="headerlink" href="#311-11-actualizacion-de-la-lista-de-paquetes" title="Permanent link">&para;</a></h4>
+<p>Antes de instalar cualquier software, es aconsejable actualizar la base de datos de paquetes del sistema:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span></code></pre></div>
+<h4 id="312-12-actualizacion-de-paquetes-instalados">3.1.2 <strong>1.2 Actualización de  paquetes instalados</strong><a class="headerlink" href="#312-12-actualizacion-de-paquetes-instalados" title="Permanent link">&para;</a></h4>
+<p>Como acabamos de instalar la distribución, vamos a proceder a actualizar los paquetes por si hubiera actualizaciones disponibles en los repositorios.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</span></code></pre></div>
+<h2 id="-_1">---<a class="headerlink" href="#-_1" title="Permanent link">&para;</a></h2>
+<h2 id="4-escenario">4 ** Escenario**<a class="headerlink" href="#4-escenario" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>1 servidor Ubuntu Server 22.04+</p>
+</li>
+<li>
+<p>1 servidor AlmaLinux/RHEL 10</p>
+</li>
+<li>
+<p>Acceso con usuario administrador (root o con sudo)</p>
+</li>
+<li>
+<p>Dos interfaces de red en cada servidor:</p>
+<ul>
+<li>
+<p>ens18 (para red interna)</p>
+</li>
+<li>
+<p>ens19 (para pruebas)</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="5-parte-0-verificar-configuracion-actual-de-red">5 ** Parte 0: Verificar configuración actual de red**<a class="headerlink" href="#5-parte-0-verificar-configuracion-actual-de-red" title="Permanent link">&para;</a></h2>
+<p>Antes de modificar nada, se recomienda comprobar el estado actual de las interfaces.</p>
+<h3 id="51-1-listar-interfaces-y-direcciones-ip">5.1 <strong>1. Listar interfaces y direcciones IP</strong><a class="headerlink" href="#51-1-listar-interfaces-y-direcciones-ip" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ip a
+</span></code></pre></div>
+<p>o</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ip addr
+</span></code></pre></div>
+<p>Muestra todas las interfaces (lo, ens18, ens19, etc.) y sus direcciones.</p>
+<h3 id="52-2-mostrar-solo-ipv4">5.2 <strong>2. Mostrar solo IPv4</strong><a class="headerlink" href="#52-2-mostrar-solo-ipv4" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ip -4 addr
+</span></code></pre></div>
+<h3 id="53-3-revisar-tabla-de-rutas">5.3 <strong>3. Revisar tabla de rutas</strong><a class="headerlink" href="#53-3-revisar-tabla-de-rutas" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ip route show
+</span></code></pre></div>
+<p>Aquí se ve la puerta de enlace (gateway).</p>
+<h3 id="54-4-comprobar-estado-de-conexion">5.4 <strong>4. Comprobar estado de conexión</strong><a class="headerlink" href="#54-4-comprobar-estado-de-conexion" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nmcli device status   # En Red Hat / AlmaLinux
+</span></code></pre></div>
+<h3 id="55-5-probar-conectividad">5.5 <strong>5. Probar conectividad</strong><a class="headerlink" href="#55-5-probar-conectividad" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ping -c 4 8.8.8.8      # Prueba contra DNS público de Google
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ping -c 4 google.com   # Verifica resolución DNS
+</span></code></pre></div>
+<p>Con estas pruebas iniciales se tiene una <strong>fotografía de la red actual</strong>, útil para comparar con la configuración que se aplicará después.</p>
+<h2 id="6-parte-1-configuracion-en-ubuntu-netplan">6 <strong>Parte 1: Configuración en Ubuntu (Netplan)</strong><a class="headerlink" href="#6-parte-1-configuracion-en-ubuntu-netplan" title="Permanent link">&para;</a></h2>
+<h3 id="61-1-localizar-interfaces-disponibles">6.1 <strong>1. Localizar interfaces disponibles</strong><a class="headerlink" href="#61-1-localizar-interfaces-disponibles" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ip link show
+</span></code></pre></div>
+<p>👉 Verás nombres como ens18, ens19, eth0 (según la versión).</p>
+<h3 id="62-2-editar-la-configuracion-de-netplan">6.2 <strong>2. Editar la configuración de Netplan</strong><a class="headerlink" href="#62-2-editar-la-configuracion-de-netplan" title="Permanent link">&para;</a></h3>
+<p>Los ficheros están en /etc/netplan/. Normalmente encontrarás uno llamado 00-installer-config.yaml.</p>
+<p>Ejemplo para configurar <strong>IP estática</strong> en ens18 y <strong>DHCP</strong> en ens19:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>network:
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  version: 2
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  ethernets:
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    ens18:
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>      addresses:
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        - 192.168.1.50/24
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>      gateway4: 192.168.1.1
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>      nameservers:
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        addresses:
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>          - 8.8.8.8
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>          - 1.1.1.1
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    ens19:
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>      dhcp4: true
+</span></code></pre></div>
+<p>⚠️ Atención: La indentación en YAML es crítica (2 espacios).</p>
+<h3 id="63-3-aplicar-cambios">6.3 <strong>3. Aplicar cambios</strong><a class="headerlink" href="#63-3-aplicar-cambios" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo netplan apply
+</span></code></pre></div>
+<h3 id="64-4-verificar-configuracion">6.4 <strong>4. Verificar configuración</strong><a class="headerlink" href="#64-4-verificar-configuracion" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ip addr show ens18
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>ping -c 4 8.8.8.8
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>ping -c 4 google.com
+</span></code></pre></div>
+<hr />
+<h2 id="7-parte-2-configuracion-en-red-hat-almalinux-networkmanager">7 <strong>Parte 2: Configuración en Red Hat / AlmaLinux (NetworkManager)</strong><a class="headerlink" href="#7-parte-2-configuracion-en-red-hat-almalinux-networkmanager" title="Permanent link">&para;</a></h2>
+<p>En RHEL y derivados se gestiona con <strong>nmcli</strong> o editando ficheros en /etc/NetworkManager/system-connections/.</p>
+<h3 id="71-1-listar-interfaces">7.1 <strong>1. Listar interfaces</strong><a class="headerlink" href="#71-1-listar-interfaces" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>nmcli device status
+</span></code></pre></div>
+<h3 id="72-2-configurar-ip-estatica-en">7.2 <strong>2. Configurar IP estática en</strong><a class="headerlink" href="#72-2-configurar-ip-estatica-en" title="Permanent link">&para;</a></h3>
+<h3 id="73-ens18">7.3 <strong>ens18</strong><a class="headerlink" href="#73-ens18" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo nmcli con add type ethernet ifname ens18 con-name static-ens18 ipv4.addresses 192.168.1.60/24 ipv4.gateway 192.168.1.1 ipv4.dns &quot;8.8.8.8 1.1.1.1&quot; ipv4.method manual
+</span></code></pre></div>
+<h3 id="74-3-configurar-dhcp-en">7.4 <strong>3. Configurar DHCP en</strong><a class="headerlink" href="#74-3-configurar-dhcp-en" title="Permanent link">&para;</a></h3>
+<h3 id="75-ens19">7.5 <strong>ens19</strong><a class="headerlink" href="#75-ens19" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo nmcli con add type ethernet ifname ens19 con-name dhcp-ens19 ipv4.method auto
+</span></code></pre></div>
+<h3 id="76-4-activar-conexiones">7.6 <strong>4. Activar conexiones</strong><a class="headerlink" href="#76-4-activar-conexiones" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo nmcli con up static-ens18
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo nmcli con up dhcp-ens19
+</span></code></pre></div>
+<h3 id="77-5-verificar">7.7 <strong>5. Verificar</strong><a class="headerlink" href="#77-5-verificar" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ip addr show ens18
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ping -c 4 8.8.8.8
+</span></code></pre></div>
+<hr />
+<h2 id="8-parte-3-comprobaciones-y-pruebas">8 <strong>🔹 Parte 3: Comprobaciones y pruebas</strong><a class="headerlink" href="#8-parte-3-comprobaciones-y-pruebas" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Hacer un ping entre el servidor Ubuntu y Red Hat usando las IP configuradas.</p>
+</li>
+<li>
+<p>Comprobar acceso a internet desde ambas máquinas.</p>
+</li>
+<li>
+<p>Reiniciar los equipos y verificar que la configuración persiste.</p>
+</li>
+</ol>
+<h2 id="9-bibliografia-y-referencias">9 Bibliografía y referencias<a class="headerlink" href="#9-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><a href="https://linuxhint.com/ubuntu_20-04_network_configuration/#4">LinuxHint: Ubuntu Network Configuration</a></p>
+<h2 id="10-bibliografia-y-referencias">10 Bibliografía y referencias<a class="headerlink" href="#10-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><strong>Virtualización:</strong></p>
+<ul>
+<li>
+<p><a href="https://www.virtualbox.org">VitualBox</a></p>
+</li>
+<li>
+<p><a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">VmWare Fusion / Workstation</a></p>
+</li>
+<li>
+<p><a href="https://www.proxmox.com">Proxmox</a></p>
+</li>
+</ul>
+<p><strong>Sistemas operativos:</strong></p>
+<ul>
+<li><a href="https://xubuntu.org">Xubuntu</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>

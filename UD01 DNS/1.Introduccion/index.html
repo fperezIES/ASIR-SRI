@@ -1,0 +1,2928 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD01%20DNS/1.Introduccion/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../2.Funcionamiento%20DNS/">
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>1. Introducción al DNS - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-introduccion-al-dns" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Introducción al DNS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    UD00 Introducción y herramientas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00 Introducción y herramientas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/0.Diapositivas-md/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/1.Introduccion-servicios-red/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/2.Historia-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia y evolución de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/2.Virtualizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Virtualizacion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/3.Distribuciones-Linux-servidores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sistemas Operativos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/5.Herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5.Herramientas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.0-Preparaci%C3%B3n%20de%20una%20red/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.1-Config-interfaces/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Práctica: Configuración de interfaces de red en servidores Linux (Ubuntu y Red Hat)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.2-WireShark/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.3-Monitorizacion-local/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00%20Introduccio%CC%81n%20y%20herramientas/Tareas/T0.4-Monitorizacion-centralizada-draft/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización centralizada
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01 DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01 DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción al DNS
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introducción
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fundamentos-de-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fundamentos de DNS
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-authority-and-delegation" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4.2. Authority and Delegation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-root-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4.3. Root Servers
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-name-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4.4. Name Resolution
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-dns-protocol-and-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4.5. DNS Protocol and Queries
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      ----
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-funcionamiento-basico-del-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Funcionamiento básico del DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Funcionamiento básico del DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iana-internet-assigned-numbers-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      IANA - Internet Assigned Numbers Authority
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seguridad
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dominios-de-uso-especial" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dominios de uso especial
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dominios-de-nivel-superior" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dominios de nivel superior
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bibliografía
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      ---
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion-y-origen-del-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. INTRODUCCIÓN Y ORIGEN DEL DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. INTRODUCCIÓN Y ORIGEN DEL DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-antecedentes-historicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Antecedentes históricos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-problemas-del-sistema-hoststxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Problemas del sistema hosts.txt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-nacimiento-del-dns-1983-1987" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Nacimiento del DNS (1983-1987)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-que-problema-resuelve-el-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. ¿QUÉ PROBLEMA RESUELVE EL DNS?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. ¿QUÉ PROBLEMA RESUELVE EL DNS?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-problema-fundamental" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Problema fundamental
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-problemas-especificos-que-resuelve" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Problemas específicos que resuelve
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-caracteristicas-importantes-del-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. CARACTERÍSTICAS IMPORTANTES DEL DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. CARACTERÍSTICAS IMPORTANTES DEL DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sistema-distribuido" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Sistema distribuido
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-sistema-jerarquico" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Sistema jerárquico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-sistema-de-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Sistema de caché
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-redundancia-y-tolerancia-a-fallos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Redundancia y tolerancia a fallos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-protocolo-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Protocolo simple
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estructura-del-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. ESTRUCTURA DEL DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. ESTRUCTURA DEL DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-espacio-de-nombres-jerarquico" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Espacio de nombres jerárquico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-componentes-de-un-fqdn-fully-qualified-domain-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Componentes de un FQDN (Fully Qualified Domain Name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-tipos-de-dominios-de-nivel-superior-tld" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Tipos de dominios de nivel superior (TLD)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Tipos de dominios de nivel superior (TLD)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tld-genericos-gtld" class="md-nav__link">
+    <span class="md-ellipsis">
+      TLD genéricos (gTLD)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tld-de-codigo-de-pais-cctld" class="md-nav__link">
+    <span class="md-ellipsis">
+      TLD de código de país (ccTLD)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nuevos-gtld" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nuevos gTLD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tipos-de-servidores-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. TIPOS DE SERVIDORES DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. TIPOS DE SERVIDORES DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-servidores-raiz-root-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Servidores raíz (Root Servers)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-servidores-tld-top-level-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Servidores TLD (Top Level Domain)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-servidores-autoritarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Servidores autoritarios
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-servidores-recursivos-resolvers" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Servidores recursivos (resolvers)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-tipos-de-registros-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. TIPOS DE REGISTROS DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. TIPOS DE REGISTROS DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-registros-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Registros principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-registros-especializados" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Registros especializados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-proceso-de-resolucion-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. PROCESO DE RESOLUCIÓN DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. PROCESO DE RESOLUCIÓN DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-resolucion-recursiva-paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Resolución recursiva (paso a paso)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-cache-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Caché DNS
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-zonas-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. ZONAS DNS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. ZONAS DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-concepto-de-zona" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Concepto de zona
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-tipos-de-zonas" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Tipos de zonas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-archivo-de-zona-ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Archivo de zona (ejemplo)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-seguridad-en-dns-dnssec" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. SEGURIDAD EN DNS - DNSSEC
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. SEGURIDAD EN DNS - DNSSEC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-problemas-de-seguridad-en-dns-tradicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Problemas de seguridad en DNS tradicional
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-que-es-dnssec" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 ¿Qué es DNSSEC?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-como-funciona-dnssec" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Cómo funciona DNSSEC
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-proceso-de-validacion-dnssec" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Proceso de validación DNSSEC
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-configuracion-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. CONFIGURACIÓN PRÁCTICA
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. CONFIGURACIÓN PRÁCTICA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-servidores-dns-publicos-conocidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 Servidores DNS públicos conocidos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-configuracion-en-linux-ubuntudebian" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 Configuración en Linux (Ubuntu/Debian)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-herramientas-de-diagnostico" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 Herramientas de diagnóstico
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.3 Herramientas de diagnóstico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nslookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      nslookup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dig-mas-potente" class="md-nav__link">
+    <span class="md-ellipsis">
+      dig (más potente)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host" class="md-nav__link">
+    <span class="md-ellipsis">
+      host
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-instalacion-y-configuracion-de-bind9" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. INSTALACIÓN Y CONFIGURACIÓN DE BIND9
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. INSTALACIÓN Y CONFIGURACIÓN DE BIND9">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-instalacion-en-ubuntudebian" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.1 Instalación en Ubuntu/Debian
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-archivos-de-configuracion-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.2 Archivos de configuración principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-configuracion-basica-namedconfoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.3 Configuración básica (named.conf.options)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-configuracion-de-zona-namedconflocal" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.4 Configuración de zona (named.conf.local)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-resolucion-inversa" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. RESOLUCIÓN INVERSA
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. RESOLUCIÓN INVERSA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-concepto" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.1 Concepto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-zona-de-resolucion-inversa" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.2 Zona de resolución inversa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-ejemplo-de-archivo-de-zona-inversa" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.3 Ejemplo de archivo de zona inversa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-dns-dinamico-ddns" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. DNS DINÁMICO (DDNS)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. DNS DINÁMICO (DDNS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-concepto" class="md-nav__link">
+    <span class="md-ellipsis">
+      13.1 Concepto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-servicios-ddns-populares" class="md-nav__link">
+    <span class="md-ellipsis">
+      13.2 Servicios DDNS populares
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-configuracion-basica" class="md-nav__link">
+    <span class="md-ellipsis">
+      13.3 Configuración básica
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-rendimiento-y-optimizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. RENDIMIENTO Y OPTIMIZACIÓN
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. RENDIMIENTO Y OPTIMIZACIÓN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-factores-que-afectan-el-rendimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.1 Factores que afectan el rendimiento
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-tecnicas-de-optimizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.2 Técnicas de optimización
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-monitorizacion-y-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. MONITORIZACIÓN Y TROUBLESHOOTING
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. MONITORIZACIÓN Y TROUBLESHOOTING">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-comandos-de-diagnostico" class="md-nav__link">
+    <span class="md-ellipsis">
+      15.1 Comandos de diagnóstico
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152-problemas-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      15.2 Problemas comunes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153-herramientas-de-monitorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      15.3 Herramientas de monitorización
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-seguridad-avanzada" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. SEGURIDAD AVANZADA
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. SEGURIDAD AVANZADA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-dns-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      16.1 DNS Filtering
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-dns-over-tls-dot-y-dns-over-https-doh" class="md-nav__link">
+    <span class="md-ellipsis">
+      16.2 DNS over TLS (DoT) y DNS over HTTPS (DoH)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-configuracion-de-dot-en-systemd-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      16.3 Configuración de DoT en systemd-resolved
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-casos-practicos-y-ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. CASOS PRÁCTICOS Y EJERCICIOS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. CASOS PRÁCTICOS Y EJERCICIOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#171-ejercicio-1-configuracion-basica" class="md-nav__link">
+    <span class="md-ellipsis">
+      17.1 Ejercicio 1: Configuración básica
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#172-ejercicio-2-resolucion-inversa" class="md-nav__link">
+    <span class="md-ellipsis">
+      17.2 Ejercicio 2: Resolución inversa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#173-ejercicio-3-diagnostico" class="md-nav__link">
+    <span class="md-ellipsis">
+      17.3 Ejercicio 3: Diagnóstico
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-aspectos-legales-y-regulatorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      18. ASPECTOS LEGALES Y REGULATORIOS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. ASPECTOS LEGALES Y REGULATORIOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#181-gobernanza-de-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      18.1 Gobernanza de Internet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#182-registro-de-dominios-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      18.2 Registro de dominios .es
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-tendencias-y-futuro" class="md-nav__link">
+    <span class="md-ellipsis">
+      19. TENDENCIAS Y FUTURO
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. TENDENCIAS Y FUTURO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#191-ipv6-y-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      19.1 IPv6 y DNS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#192-dns-en-la-nube" class="md-nav__link">
+    <span class="md-ellipsis">
+      19.2 DNS en la nube
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#193-edge-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      19.3 Edge DNS
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-evaluacion-y-objetivos-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      20. EVALUACIÓN Y OBJETIVOS DE APRENDIZAJE
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. EVALUACIÓN Y OBJETIVOS DE APRENDIZAJE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#201-resultados-de-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      20.1 Resultados de aprendizaje
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#202-criterios-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      20.2 Criterios de evaluación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#203-actividades-de-evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      20.3 Actividades de evaluación
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-adicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      RECURSOS ADICIONALES
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RECURSOS ADICIONALES">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      Documentación técnica
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#herramientas-recomendadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Herramientas recomendadas
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enlaces-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enlaces útiles
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Funcionamiento%20DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2.Funcionamiento DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Seguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3.Seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tasks
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tasks
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tasks/BIND-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BIND 9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tasks/Comandos-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Comandos DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tasks/Wireshark-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Análisis del protocolo DNS con Wireshark (DNS, DoH y DoT)**
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tasks/hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fichero Hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reveal
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reveal
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reveal/demo-slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Demo slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-introduccion-al-dns">1. Introducción al DNS<a class="headerlink" href="#1-introduccion-al-dns" title="Permanent link">&para;</a></h1>
+<h2 id="introduccion">Introducción<a class="headerlink" href="#introduccion" title="Permanent link">&para;</a></h2>
+<p>En Internet hay millones de ordenadores conectados. Si solo usáramos sus direcciones numéricas (IP) sería muy complicado recordarlas. Por eso necesitamos nombres fáciles de entender y recordar, como cuando guardamos un contacto en el móvil para poder obtener el  número de teléfono a partir de un nombre. </p>
+<p>El DNS (Domain Name System) consiste en el servicio de directorio de Internet. Permite traducir nombres amigables para humanos (por ejemplo, www.ejemplo.com) ) a direcciones IP usadas en las comunicaciones de red (192.0.2.1 o 2001:db8::1 en IPv6).</p>
+<p>En los inicios de ARPANET, los nombres y direcciones IP de los ordenadores se guardaban en un archivo llamado <strong>hosts.txt</strong>, que cada máquina descargaba diariamente. Este sistema funcionaba para unas pocas centenas de equipos, pero no era viable a gran escala por el crecimiento del archivo y los conflictos de nombres que surgían. Operativamente, un sistema así se volvió rápidamente insostenible lo que llevó a la especificación e implementación del Sistema de Nombres de Dominio (DNS) que usamos hoy en día.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>En los ordenadores actuales queda un vestigio de este archivo hosts de ARPANET, un fichero local que contiene equivalencias entre IPs y nombres de host. Este fichero es consultado por el sistema antes de realizar resoluciones DNS y si contiene una correspondencia es usada en lugar de realizar una consulta DNS.</p>
+<ul>
+<li>Linux / macOS: /etc/hosts</li>
+<li>Windows: C:\Windows\System32\drivers\etc\hosts</li>
+</ul>
+</div>
+<p>Organizaciones relacionadas con la normativa de internet</p>
+<p>ICANN
+<a href="https://www.icann.org/">https://www.icann.org/</a></p>
+<h2 id="fundamentos-de-dns"><strong>Fundamentos de DNS</strong><a class="headerlink" href="#fundamentos-de-dns" title="Permanent link">&para;</a></h2>
+<p>El sistema de nombres de dominio (DNS) está organizado como una estructura en forma de árbol con varios niveles, lo que de manera natural lo convierte en un sistema distribuido.</p>
+<p>Cada nodo del árbol recibe una <strong>etiqueta</strong>, la cual define su <strong>Dominio</strong> (su área o zona) de <strong>Autoridad</strong>.</p>
+<p>El nodo más alto del árbol es el <strong>Dominio Raíz</strong> (<em>Root Domain</em>); este delega en los <strong>Dominios</strong> del siguiente nivel, conocidos de manera general como <strong>Dominios de Nivel Superior (TLDs)</strong>.</p>
+<p>A su vez, estos delegan en los <strong>Dominios de Segundo Nivel (SLDs)</strong>, y así sucesivamente.</p>
+<p>Dentro de los Dominios de Nivel Superior (TLDs) existe un grupo especial llamado <strong>Dominios de Nivel Superior con Código de País (ccTLDs)</strong>. En este grupo, a cada país se le asigna un código único de dos caracteres tomado del estándar ISO 3166 para ser usado como su dominio.</p>
+<div class="admonition note">
+<p class="admonition-title"><strong>Nota</strong></p>
+<p>El Sistema de Nombres de Dominio está controlado por <strong>ICANN</strong> (<a href="https://www.icann.org/">https://www.icann.org</a>), una entidad sin ánimo de lucro (501c). Su política actual establece que cualquier nuevo TLD, compuesto por tres o más caracteres, puede ser propuesto por un grupo de patrocinadores comerciales y, si cumple con los criterios de ICANN, se añadirá a la lista de TLDs.</p>
+</div>
+<figure id="__figure-caption_1">
+<p><strong>El concepto de delegación y autoridad desciende a lo largo del árbol de DNS (la jerarquía de DNS), como se muestra a continuación:</strong>
+<img alt="" src="../img/dns-tree.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figure 1.</span> Delegation and Authority in the DNS Name Space</p>
+</figcaption>
+</figure>
+<p>A domain is the label of a node in the tree. A <strong>domain name</strong> uniquely identifies any node in the DNS tree and is written, left to right, by combining all the domain labels (each of which are unique within their parent’s zone or domain of authority), with a dot separating each component, up to the root domain. In the above diagram the following are all domain names:</p>
+<p>example.com
+b.com
+ac.uk
+us
+org</p>
+<p>The root has a unique label of “.” (dot), which is normally omitted when it is written as a domain name, but when it is written as a <strong>Fully Qualified Domain Name (FQDN)</strong> the dot must be present. Thus:</p>
+<p>example.com     # domain name
+example.com.    # FQDN</p>
+<h2 id="142-authority-and-delegation">1.4.2. Authority and Delegation<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#authority-and-delegation" title="Link to this heading"></a><a class="headerlink" href="#142-authority-and-delegation" title="Permanent link">&para;</a></h2>
+<p>Each domain (node) has been <strong>delegated</strong> the authority from its parent domain. The delegated authority includes specific responsibilities to ensure that every domain it delegates has a unique name or label within its zone or domain of authority, and that it maintains an <strong>authoritative</strong> list of its delegated domains. The responsibilities further include an operational requirement to operate two (or more) name servers (which may be contracted to a third party) which will contain the authoritative data for all the domain labels within its zone of authority in a <a href="https://bind9.readthedocs.io/en/latest/chapter3.html#zone-file">zone file</a>. Again, the tree structure ensures that the DNS name space is naturally distributed.</p>
+<p>The following diagram illustrates that <strong>Authoritative Name Servers</strong> exist for every level and every domain in the DNS name space:</p>
+<p><img alt="_images/dns-servers.png" src="https://bind9.readthedocs.io/en/latest/_images/dns-servers.png" /></p>
+<p>Authoritative Name Servers in the DNS Name Space<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#id4" title="Link to this image"></a></p>
+<p>Note</p>
+<p>The difference between a domain and a zone can appear confusing. Practically, the terms are generally used synonymously in the DNS. If, however, you are into directed graphs and tree structure theory or similar exotica, a zone can be considered as an arc through any node (or domain) with the domain at its apex. The zone therefore encompasses all the name space below the domain. This can, however, lead to the concept of subzones and these were indeed defined in the original DNS specifications. Thankfully the term subzone has been lost in the mists of time.</p>
+<h2 id="143-root-servers">1.4.3. Root Servers<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#root-servers" title="Link to this heading"></a><a class="headerlink" href="#143-root-servers" title="Permanent link">&para;</a></h2>
+<p>The <strong>root servers</strong> are a critical part of the DNS authoritative infrastructure. There are 13 root servers (<em>a.root-servers.net</em> to <em>m.root-servers.net</em>). The number 13 is historically based on the maximum amount of name and IPv4 data that could be packed into a 512-byte UDP message, and not a perverse affinity for a number that certain cultures treat as unlucky. The 512-byte UDP data limit is no longer a limiting factor and all root servers now support both IPv4 and IPv6. In addition, almost all the root servers use <strong>anycast</strong>, with well over 300 instances of the root servers now providing service worldwide (see further information at <a href="https://root-servers.org/">https://root-servers.org</a>). The root servers are the starting point for all <strong>name resolution</strong> within the DNS.</p>
+<h2 id="144-name-resolution">1.4.4. Name Resolution<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#name-resolution" title="Link to this heading"></a><a class="headerlink" href="#144-name-resolution" title="Permanent link">&para;</a></h2>
+<p>So far all the emphasis has been on how the DNS stores its authoritative domain (zone) data. End-user systems use names (an email address or a web address) and need to access this authoritative data to obtain an IP address, which they use to contact the required network resources such as web, FTP, or mail servers. The process of converting a domain name to a result (typically an IP address, though other types of data may be obtained) is generically called <strong>name resolution</strong>, and is handled by <strong>resolvers</strong> (also known as <strong>caching name servers</strong> and many other terms). The following diagram shows the typical name resolution process:</p>
+<p><img alt="_images/name-resolution.png" src="https://bind9.readthedocs.io/en/latest/_images/name-resolution.png" /></p>
+<p>Authoritative Name Servers and Name Resolution<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#id5" title="Link to this image"></a></p>
+<p>An end-user application, such as a browser (1), when needing to resolve a name such as <strong>www.example.com</strong>, makes an internal system call to a minimal function resolution entity called a <strong>stub resolver</strong> (2). The stub resolver (using stored IP addresses) contacts a resolver (a caching name server or full-service resolver) (3), which in turn contacts all the necessary authoritative name servers (4, 5, and 6) to provide the answer that it then returns to the user (2, 1). To improve performance, all resolvers (including most stub resolvers) cache (store) their results such that a subsequent request for the same data is taken from the resolver’s cache, removing the need to repeat the name resolution process and use time-consuming resources. All communication between the stub resolver, the resolver, and the authoritative name servers uses the DNS protocol’s query and response message pair.</p>
+<h2 id="145-dns-protocol-and-queries">1.4.5. DNS Protocol and Queries<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#dns-protocol-and-queries" title="Link to this heading"></a><a class="headerlink" href="#145-dns-protocol-and-queries" title="Permanent link">&para;</a></h2>
+<p>DNS <strong>queries</strong> use the UDP protocol over the reserved port 53 (but both TCP and TLS can optionally be used in some parts of the network).</p>
+<p>The following diagram shows the name resolution process expressed in terms of DNS queries and responses.</p>
+<p><img alt="_images/recursive-query.png" src="https://bind9.readthedocs.io/en/latest/_images/recursive-query.png" /></p>
+<p>Resolvers and Queries<a href="https://bind9.readthedocs.io/en/latest/chapter1.html#id6" title="Link to this image"></a></p>
+<p>The stub resolver sends a <strong>recursive query</strong> message (with the required domain name in the QUESTION section of the query) (2) to the resolver. A <strong>recursive</strong> query simply requests the resolver to find the complete answer. A stub resolver only ever sends recursive queries and always needs the service of a resolver. The response to a recursive query can be:</p>
+<ol>
+<li>
+<p>The answer to the user’s QUESTION in the ANSWER section of the query response.</p>
+</li>
+<li>
+<p>An error (such as NXDOMAIN - the name does not exist).</p>
+</li>
+</ol>
+<p>The resolver, on receipt of the user’s recursive query, either responds immediately, if the ANSWER is in its cache, or accesses the DNS hierarchy to obtain the answer. The resolver always starts with root servers and sends an <strong>iterative query</strong> (4, 5, and 6). The response to an iterative query can be:</p>
+<ol>
+<li>
+<p>The answer to the resolver’s QUESTION in the ANSWER section of the query response.</p>
+</li>
+<li>
+<p>A <strong>referral</strong> (indicated by an empty ANSWER section but data in the AUTHORITY section, and typically IP addresses in the ADDITIONAL section of the response).</p>
+</li>
+<li>
+<p>An error (such as NXDOMAIN - the name does not exist).</p>
+</li>
+</ol>
+<p>If the response is either an answer or an error, these are returned immediately to the user (and cached for future use). If the response is a referral, the resolver needs to take additional action to respond to the user’s recursive query.</p>
+<p>A referral, in essence, indicates that the queried server does not know the answer (the ANSWER section of the response is empty), but it refers the resolver to the authoritative name servers (in the AUTHORITY section of the response) which it knows about in the domain name supplied in the QUESTION section of the query. Thus, if the QUESTION is for the domain name <strong>www.example.com</strong>, the root server to which the iterative query was sent adds a list of the <strong>.com authoritative name servers</strong> in the AUTHORITY section. The resolver selects one of the servers from the AUTHORITY section and sends an iterative query to it. Similarly, the .com authoritative name servers send a referral containing a list of the <strong>example.com</strong> authoritative name servers. This process continues down the DNS hierarchy until either an ANSWER or an error is received, at which point the user’s original recursive query is sent a response.</p>
+<p>Note</p>
+<p>The DNS hierarchy is always accessed starting at the root servers and working down; there is no concept of “up” in the DNS hierarchy. Clearly, if the resolver has already cached the list of .com authoritative name servers and the user’s recursive query QUESTION contains a domain name ending in .com, it can omit access to the root servers. However, that is simply an artifact (in this case a performance benefit) of caching and does not change the concept of top-down access within the DNS hierarchy.</p>
+<p>The insatiably curious may find reading <a href="https://datatracker.ietf.org/doc/html/rfc1034.html"><strong>RFC 1034</strong></a> and <a href="https://datatracker.ietf.org/doc/html/rfc1035.html"><strong>RFC 1035</strong></a> a useful starting point for further information.</p>
+<h2 id="-">----<a class="headerlink" href="#-" title="Permanent link">&para;</a></h2>
+<h2 id="2-funcionamiento-basico-del-dns"><strong>2. Funcionamiento básico del DNS</strong><a class="headerlink" href="#2-funcionamiento-basico-del-dns" title="Permanent link">&para;</a></h2>
+<p>El DNS se compone de:</p>
+<ul>
+<li>
+<p><strong>Clientes DNS (resolvers)</strong>: Solicitan la traducción de nombres.</p>
+</li>
+<li>
+<p><strong>Servidores recursivos</strong>: Realizan consultas a otros servidores en nombre del cliente.</p>
+</li>
+<li>
+<p><strong>Servidores autoritativos</strong>: Contienen la información definitiva sobre un dominio.</p>
+</li>
+<li>
+<p><strong>Servidores raíz</strong>: El punto de inicio para las consultas.</p>
+</li>
+</ul>
+<p>Cuando un usuario escribe www.ejemplo.com en su navegador:</p>
+<ol>
+<li>
+<p>El cliente pregunta al <strong>resolver</strong> configurado (por ejemplo, el del proveedor de Internet).</p>
+</li>
+<li>
+<p>El resolver consulta los <strong>servidores raíz</strong> para saber quién gestiona .com.</p>
+</li>
+<li>
+<p>Luego consulta al <strong>servidor TLD</strong> de .com para encontrar quién es autoritativo de ejemplo.com.</p>
+</li>
+<li>
+<p>Finalmente, pregunta al <strong>servidor autoritativo</strong> de ejemplo.com la dirección IP de www.ejemplo.com.</p>
+</li>
+</ol>
+<p>Este proceso, aunque rápido, implica múltiples intercambios que pueden ser objeto de ataques.</p>
+<hr />
+<h3 id="iana-internet-assigned-numbers-authority"><strong>IANA - Internet Assigned Numbers Authority</strong><a class="headerlink" href="#iana-internet-assigned-numbers-authority" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>Función:</strong> Departamento de ICANN que gestiona:</p>
+<ul>
+<li>
+<p>Asignación global de direcciones IP.</p>
+</li>
+<li>
+<p>Gestión de la zona raíz del DNS.</p>
+</li>
+<li>
+<p>Asignación de números de protocolo de Internet.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Web:</strong> <a href="https://www.iana.org">https://www.iana.org</a></p>
+</li>
+</ul>
+<p><a href="https://www.ietf.org">https://www.ietf.org</a></p>
+<p>root domain db
+https://www.iana.org/domains/root/db</p>
+<p>whois
+https://www.iana.org/whois</p>
+<p>https://www.iana.org/dnssec/ceremonies</p>
+<p>Nombres de dominio reservados</p>
+<p>https://www.iana.org/domains/reserved</p>
+<h2 id="seguridad">Seguridad<a class="headerlink" href="#seguridad" title="Permanent link">&para;</a></h2>
+<p>Las 7 llaves de internet</p>
+<p>https://www.iana.org/dnssec/ceremonies</p>
+<p>https://www.youtube.com/watch?v=g4L0kxVIxGY</p>
+<p>https://www.youtube.com/watch?v=fUJM9tTvCG4</p>
+<h2 id="dominios-de-uso-especial">Dominios de uso especial<a class="headerlink" href="#dominios-de-uso-especial" title="Permanent link">&para;</a></h2>
+<p>https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xhtml</p>
+<h2 id="dominios-de-nivel-superior">Dominios de nivel superior<a class="headerlink" href="#dominios-de-nivel-superior" title="Permanent link">&para;</a></h2>
+<p><a href="https://www.icann.org/en/contracted-parties/registry-operators/resources/list-of-top-level-domains">Lista de dominios de nivel superrior mantenida por IANA</a></p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<p><a href="https://bind9.readthedocs.io/en/latest/chapter1.html#introduction-to-dns-and-bind-9">Introduction to DNS and Bind 9</a></p>
+<h2 id="-_1">---<a class="headerlink" href="#-_1" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduccion-y-origen-del-dns">1. INTRODUCCIÓN Y ORIGEN DEL DNS<a class="headerlink" href="#1-introduccion-y-origen-del-dns" title="Permanent link">&para;</a></h2>
+<h3 id="11-antecedentes-historicos">1.1 Antecedentes históricos<a class="headerlink" href="#11-antecedentes-historicos" title="Permanent link">&para;</a></h3>
+<p>En los primeros días de Internet (ARPANET, años 70), la resolución de nombres se realizaba mediante un archivo de texto llamado <code>hosts.txt</code> que contenía la correspondencia entre nombres de host y direcciones IP. Este archivo se mantenía de forma centralizada en el Stanford Research Institute (SRI) y se distribuía manualmente a todos los equipos de la red.</p>
+<h3 id="12-problemas-del-sistema-hoststxt">1.2 Problemas del sistema hosts.txt<a class="headerlink" href="#12-problemas-del-sistema-hoststxt" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Escalabilidad</strong>: Con el crecimiento de la red, el archivo se volvía inmanejable</li>
+<li><strong>Actualización</strong>: Los cambios requerían distribución manual a todos los hosts</li>
+<li><strong>Colisiones de nombres</strong>: No había un sistema de registro centralizado</li>
+<li><strong>Tráfico de red</strong>: La distribución del archivo generaba tráfico innecesario</li>
+<li><strong>Punto único de fallo</strong>: Dependencia total del servidor central</li>
+</ul>
+<h3 id="13-nacimiento-del-dns-1983-1987">1.3 Nacimiento del DNS (1983-1987)<a class="headerlink" href="#13-nacimiento-del-dns-1983-1987" title="Permanent link">&para;</a></h3>
+<p>El DNS fue diseñado por Paul Mockapetris en 1983 (RFC 882 y 883, posteriormente RFC 1034 y 1035) para resolver estos problemas mediante un sistema distribuido, jerárquico y escalable.</p>
+<hr />
+<h2 id="2-que-problema-resuelve-el-dns">2. ¿QUÉ PROBLEMA RESUELVE EL DNS?<a class="headerlink" href="#2-que-problema-resuelve-el-dns" title="Permanent link">&para;</a></h2>
+<h3 id="21-problema-fundamental">2.1 Problema fundamental<a class="headerlink" href="#21-problema-fundamental" title="Permanent link">&para;</a></h3>
+<p>Los seres humanos recordamos mejor los nombres que los números, pero las máquinas trabajan eficientemente con direcciones numéricas. El DNS actúa como un "directorio telefónico" de Internet que traduce nombres de dominio legibles (como <code>www.google.com</code>) a direcciones IP numéricas (como <code>142.250.185.46</code>).</p>
+<h3 id="22-problemas-especificos-que-resuelve">2.2 Problemas específicos que resuelve<a class="headerlink" href="#22-problemas-especificos-que-resuelve" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Memorización</strong>: Es más fácil recordar <code>facebook.com</code> que <code>157.240.241.35</code></li>
+<li><strong>Flexibilidad</strong>: Los servidores pueden cambiar de IP sin afectar al usuario</li>
+<li><strong>Distribución de carga</strong>: Un nombre puede resolver a múltiples IPs</li>
+<li><strong>Redundancia</strong>: Múltiples servidores pueden responder al mismo nombre</li>
+<li><strong>Organización</strong>: Estructura jerárquica que refleja la organización de Internet</li>
+</ul>
+<hr />
+<h2 id="3-caracteristicas-importantes-del-dns">3. CARACTERÍSTICAS IMPORTANTES DEL DNS<a class="headerlink" href="#3-caracteristicas-importantes-del-dns" title="Permanent link">&para;</a></h2>
+<h3 id="31-sistema-distribuido">3.1 Sistema distribuido<a class="headerlink" href="#31-sistema-distribuido" title="Permanent link">&para;</a></h3>
+<ul>
+<li>No existe un único servidor DNS central</li>
+<li>La información está repartida entre miles de servidores</li>
+<li>Cada organización puede gestionar su propio espacio de nombres</li>
+</ul>
+<h3 id="32-sistema-jerarquico">3.2 Sistema jerárquico<a class="headerlink" href="#32-sistema-jerarquico" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Estructura en árbol invertido con la raíz en la parte superior</li>
+<li>Cada nivel delega autoridad al nivel inferior</li>
+<li>Permite escalabilidad y gestión descentralizada</li>
+</ul>
+<h3 id="33-sistema-de-cache">3.3 Sistema de caché<a class="headerlink" href="#33-sistema-de-cache" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Los servidores almacenan temporalmente las respuestas</li>
+<li>Reduce la carga en los servidores autoritarios</li>
+<li>Mejora los tiempos de respuesta</li>
+</ul>
+<h3 id="34-redundancia-y-tolerancia-a-fallos">3.4 Redundancia y tolerancia a fallos<a class="headerlink" href="#34-redundancia-y-tolerancia-a-fallos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Múltiples servidores raíz (13 clusters)</li>
+<li>Replicación de datos en servidores secundarios</li>
+<li>Balanceado de carga automático</li>
+</ul>
+<h3 id="35-protocolo-simple">3.5 Protocolo simple<a class="headerlink" href="#35-protocolo-simple" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Utiliza UDP en el puerto 53 (principalmente)</li>
+<li>TCP para transferencias de zona y respuestas grandes</li>
+<li>Formato de mensaje estandarizado</li>
+</ul>
+<hr />
+<h2 id="4-estructura-del-dns">4. ESTRUCTURA DEL DNS<a class="headerlink" href="#4-estructura-del-dns" title="Permanent link">&para;</a></h2>
+<h3 id="41-espacio-de-nombres-jerarquico">4.1 Espacio de nombres jerárquico<a class="headerlink" href="#41-espacio-de-nombres-jerarquico" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>                    . (raíz)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                    |
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        ┌───────────┼───────────┐
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        |           |           |
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>       com         org         es
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        |           |           |
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ┌───┼───┐       |      ┌────┼────┐
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    |   |   |       |      |    |    |
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  google |  amazon  |    gva  com   org
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    |    |    |     |     |    |    |
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   www  mail ftp   www   www  elpais marca
+</span></code></pre></div>
+<h3 id="42-componentes-de-un-fqdn-fully-qualified-domain-name">4.2 Componentes de un FQDN (Fully Qualified Domain Name)<a class="headerlink" href="#42-componentes-de-un-fqdn-fully-qualified-domain-name" title="Permanent link">&para;</a></h3>
+<p>Ejemplo: <code>www.informatica.cv.gva.es.</code></p>
+<ul>
+<li><strong>Host</strong>: <code>www</code></li>
+<li><strong>Subdominio</strong>: <code>informatica</code></li>
+<li><strong>Dominio de segundo nivel</strong>: <code>cv</code></li>
+<li><strong>Dominio de primer nivel</strong>: <code>gva</code></li>
+<li><strong>Dominio de nivel superior (TLD)</strong>: <code>es</code></li>
+<li><strong>Raíz</strong>: <code>.</code> (punto final, normalmente omitido)</li>
+</ul>
+<h3 id="43-tipos-de-dominios-de-nivel-superior-tld">4.3 Tipos de dominios de nivel superior (TLD)<a class="headerlink" href="#43-tipos-de-dominios-de-nivel-superior-tld" title="Permanent link">&para;</a></h3>
+<h4 id="tld-genericos-gtld">TLD genéricos (gTLD)<a class="headerlink" href="#tld-genericos-gtld" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>.com</code> - Comercial</li>
+<li><code>.org</code> - Organizaciones</li>
+<li><code>.net</code> - Redes</li>
+<li><code>.edu</code> - Educativo</li>
+<li><code>.gov</code> - Gubernamental</li>
+<li><code>.mil</code> - Militar</li>
+</ul>
+<h4 id="tld-de-codigo-de-pais-cctld">TLD de código de país (ccTLD)<a class="headerlink" href="#tld-de-codigo-de-pais-cctld" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>.es</code> - España</li>
+<li><code>.fr</code> - Francia</li>
+<li><code>.uk</code> - Reino Unido</li>
+<li><code>.de</code> - Alemania</li>
+</ul>
+<h4 id="nuevos-gtld">Nuevos gTLD<a class="headerlink" href="#nuevos-gtld" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>.tech</code>, <code>.blog</code>, <code>.shop</code>, <code>.online</code>, etc.</li>
+</ul>
+<hr />
+<h2 id="5-tipos-de-servidores-dns">5. TIPOS DE SERVIDORES DNS<a class="headerlink" href="#5-tipos-de-servidores-dns" title="Permanent link">&para;</a></h2>
+<h3 id="51-servidores-raiz-root-servers">5.1 Servidores raíz (Root Servers)<a class="headerlink" href="#51-servidores-raiz-root-servers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>13 clusters de servidores identificados de la A a la M</li>
+<li>Conocen la ubicación de todos los servidores TLD</li>
+<li>Gestionados por diferentes organizaciones mundiales</li>
+<li>Responden consultas sobre TLD</li>
+</ul>
+<h3 id="52-servidores-tld-top-level-domain">5.2 Servidores TLD (Top Level Domain)<a class="headerlink" href="#52-servidores-tld-top-level-domain" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Gestionan dominios de nivel superior (.com, .org, .es, etc.)</li>
+<li>Conocen los servidores autoritarios de cada dominio</li>
+<li>Ejemplo: servidores para <code>.es</code> conocen dónde está <code>marca.es</code></li>
+</ul>
+<h3 id="53-servidores-autoritarios">5.3 Servidores autoritarios<a class="headerlink" href="#53-servidores-autoritarios" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Contienen información oficial sobre un dominio específico</li>
+<li>Responden consultas sobre hosts dentro de su zona</li>
+<li>Ejemplo: servidores de Google para <code>google.com</code></li>
+</ul>
+<h3 id="54-servidores-recursivos-resolvers">5.4 Servidores recursivos (resolvers)<a class="headerlink" href="#54-servidores-recursivos-resolvers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Realizan consultas en nombre de los clientes</li>
+<li>Implementan caché para mejorar rendimiento</li>
+<li>Normalmente proporcionados por ISP o servicios públicos</li>
+</ul>
+<hr />
+<h2 id="6-tipos-de-registros-dns">6. TIPOS DE REGISTROS DNS<a class="headerlink" href="#6-tipos-de-registros-dns" title="Permanent link">&para;</a></h2>
+<h3 id="61-registros-principales">6.1 Registros principales<a class="headerlink" href="#61-registros-principales" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Propósito</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Dirección IPv4</td>
+<td><code>www.ejemplo.com. IN A 192.168.1.10</code></td>
+</tr>
+<tr>
+<td><strong>AAAA</strong></td>
+<td>Dirección IPv6</td>
+<td><code>www.ejemplo.com. IN AAAA 2001:db8::1</code></td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td>Alias/nombre canónico</td>
+<td><code>mail.ejemplo.com. IN CNAME correo.ejemplo.com.</code></td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td>Servidor de correo</td>
+<td><code>ejemplo.com. IN MX 10 mail.ejemplo.com.</code></td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td>Servidor de nombres</td>
+<td><code>ejemplo.com. IN NS ns1.ejemplo.com.</code></td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td>Resolución inversa</td>
+<td><code>10.1.168.192.in-addr.arpa. IN PTR www.ejemplo.com.</code></td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td>Inicio de autoridad</td>
+<td>Define parámetros de la zona</td>
+</tr>
+<tr>
+<td><strong>TXT</strong></td>
+<td>Texto libre</td>
+<td><code>ejemplo.com. IN TXT "v=spf1 include:_spf.google.com ~all"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-registros-especializados">6.2 Registros especializados<a class="headerlink" href="#62-registros-especializados" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>SRV</strong>: Servicios específicos</li>
+<li><strong>CAA</strong>: Autoridad de certificación</li>
+<li><strong>DNSKEY</strong>: Claves para DNSSEC</li>
+<li><strong>DS</strong>: Delegated Signer para DNSSEC</li>
+</ul>
+<hr />
+<h2 id="7-proceso-de-resolucion-dns">7. PROCESO DE RESOLUCIÓN DNS<a class="headerlink" href="#7-proceso-de-resolucion-dns" title="Permanent link">&para;</a></h2>
+<h3 id="71-resolucion-recursiva-paso-a-paso">7.1 Resolución recursiva (paso a paso)<a class="headerlink" href="#71-resolucion-recursiva-paso-a-paso" title="Permanent link">&para;</a></h3>
+<p><strong>Consulta</strong>: Usuario solicita <code>www.marca.es</code></p>
+<ol>
+<li><strong>Cliente → Resolver recursivo</strong>: "¿Cuál es la IP de www.marca.es?"</li>
+<li><strong>Resolver → Servidor raíz</strong>: "¿Quién gestiona .es?"</li>
+<li><strong>Servidor raíz → Resolver</strong>: "Los servidores de .es están en X.X.X.X"</li>
+<li><strong>Resolver → Servidor .es</strong>: "¿Quién gestiona marca.es?"</li>
+<li><strong>Servidor .es → Resolver</strong>: "Los servidores de marca.es están en Y.Y.Y.Y"</li>
+<li><strong>Resolver → Servidor marca.es</strong>: "¿Cuál es la IP de www.marca.es?"</li>
+<li><strong>Servidor marca.es → Resolver</strong>: "www.marca.es es Z.Z.Z.Z"</li>
+<li><strong>Resolver → Cliente</strong>: "www.marca.es es Z.Z.Z.Z"</li>
+</ol>
+<h3 id="72-cache-dns">7.2 Caché DNS<a class="headerlink" href="#72-cache-dns" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cada respuesta incluye un TTL (Time To Live)</li>
+<li>Los resolvers almacenan respuestas durante el TTL</li>
+<li>Consultas posteriores se responden desde caché</li>
+<li>Reduce latencia y carga en servidores autoritarios</li>
+</ul>
+<hr />
+<h2 id="8-zonas-dns">8. ZONAS DNS<a class="headerlink" href="#8-zonas-dns" title="Permanent link">&para;</a></h2>
+<h3 id="81-concepto-de-zona">8.1 Concepto de zona<a class="headerlink" href="#81-concepto-de-zona" title="Permanent link">&para;</a></h3>
+<p>Una zona DNS es una porción del espacio de nombres DNS que está bajo el control administrativo de una entidad específica.</p>
+<h3 id="82-tipos-de-zonas">8.2 Tipos de zonas<a class="headerlink" href="#82-tipos-de-zonas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Zona primaria (master)</strong>: Contiene datos originales</li>
+<li><strong>Zona secundaria (slave)</strong>: Copia de seguridad de la primaria</li>
+<li><strong>Zona de búsqueda directa</strong>: Nombre → IP</li>
+<li><strong>Zona de búsqueda inversa</strong>: IP → Nombre</li>
+</ul>
+<h3 id="83-archivo-de-zona-ejemplo">8.3 Archivo de zona (ejemplo)<a class="headerlink" href="#83-archivo-de-zona-ejemplo" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$TTL 86400
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ejemplo.com.    IN  SOA ns1.ejemplo.com. admin.ejemplo.com. (
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                    2024081801  ; Serial
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                    3600        ; Refresh
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                    1800        ; Retry
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                    604800      ; Expire
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>                    86400       ; Minimum TTL
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                    )
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>ejemplo.com.    IN  NS      ns1.ejemplo.com.
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>ejemplo.com.    IN  NS      ns2.ejemplo.com.
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>ejemplo.com.    IN  A       192.168.1.10
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>www             IN  A       192.168.1.10
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>mail            IN  A       192.168.1.20
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>ftp             IN  CNAME   www.ejemplo.com.
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>ejemplo.com.    IN  MX  10  mail.ejemplo.com.
+</span></code></pre></div>
+<hr />
+<h2 id="9-seguridad-en-dns-dnssec">9. SEGURIDAD EN DNS - DNSSEC<a class="headerlink" href="#9-seguridad-en-dns-dnssec" title="Permanent link">&para;</a></h2>
+<h3 id="91-problemas-de-seguridad-en-dns-tradicional">9.1 Problemas de seguridad en DNS tradicional<a class="headerlink" href="#91-problemas-de-seguridad-en-dns-tradicional" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Spoofing</strong>: Falsificación de respuestas DNS</li>
+<li><strong>Cache poisoning</strong>: Contaminación de caché con datos falsos</li>
+<li><strong>Man-in-the-middle</strong>: Interceptación y modificación de consultas</li>
+<li><strong>DNS hijacking</strong>: Redirección maliciosa de consultas</li>
+</ul>
+<h3 id="92-que-es-dnssec">9.2 ¿Qué es DNSSEC?<a class="headerlink" href="#92-que-es-dnssec" title="Permanent link">&para;</a></h3>
+<p>DNSSEC (DNS Security Extensions) es un conjunto de extensiones que añaden autenticación y integridad al DNS mediante criptografía de clave pública.</p>
+<h3 id="93-como-funciona-dnssec">9.3 Cómo funciona DNSSEC<a class="headerlink" href="#93-como-funciona-dnssec" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Firma digital</strong>: Cada registro DNS se firma criptográficamente</li>
+<li><strong>Cadena de confianza</strong>: Desde la raíz hasta el dominio final</li>
+<li><strong>Validación</strong>: Los resolvers pueden verificar la autenticidad</li>
+<li><strong>Registros adicionales</strong>: DNSKEY, DS, RRSIG, NSEC</li>
+</ul>
+<h3 id="94-proceso-de-validacion-dnssec">9.4 Proceso de validación DNSSEC<a class="headerlink" href="#94-proceso-de-validacion-dnssec" title="Permanent link">&para;</a></h3>
+<ol>
+<li>El resolver obtiene la clave pública de la raíz (trust anchor)</li>
+<li>Valida la firma de la zona TLD</li>
+<li>Obtiene la clave del dominio desde el TLD</li>
+<li>Valida la firma del registro solicitado</li>
+<li>Si todas las validaciones son correctas, la respuesta es auténtica</li>
+</ol>
+<hr />
+<h2 id="10-configuracion-practica">10. CONFIGURACIÓN PRÁCTICA<a class="headerlink" href="#10-configuracion-practica" title="Permanent link">&para;</a></h2>
+<h3 id="101-servidores-dns-publicos-conocidos">10.1 Servidores DNS públicos conocidos<a class="headerlink" href="#101-servidores-dns-publicos-conocidos" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Google</strong>: 8.8.8.8 y 8.8.4.4</li>
+<li><strong>Cloudflare</strong>: 1.1.1.1 y 1.0.0.1</li>
+<li><strong>OpenDNS</strong>: 208.67.222.222 y 208.67.220.220</li>
+<li><strong>Quad9</strong>: 9.9.9.9</li>
+</ul>
+<h3 id="102-configuracion-en-linux-ubuntudebian">10.2 Configuración en Linux (Ubuntu/Debian)<a class="headerlink" href="#102-configuracion-en-linux-ubuntudebian" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Archivo /etc/resolv.conf</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>nameserver<span class="w"> </span><span class="m">8</span>.8.8.8
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>nameserver<span class="w"> </span><span class="m">8</span>.8.4.4
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>search<span class="w"> </span>ejemplo.com
+</span></code></pre></div>
+<h3 id="103-herramientas-de-diagnostico">10.3 Herramientas de diagnóstico<a class="headerlink" href="#103-herramientas-de-diagnostico" title="Permanent link">&para;</a></h3>
+<h4 id="nslookup">nslookup<a class="headerlink" href="#nslookup" title="Permanent link">&para;</a></h4>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>nslookup<span class="w"> </span>www.google.com
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>nslookup<span class="w"> </span>www.google.com<span class="w"> </span><span class="m">8</span>.8.8.8
+</span></code></pre></div>
+<h4 id="dig-mas-potente">dig (más potente)<a class="headerlink" href="#dig-mas-potente" title="Permanent link">&para;</a></h4>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>dig<span class="w"> </span>www.google.com
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>dig<span class="w"> </span>@8.8.8.8<span class="w"> </span>www.google.com<span class="w"> </span>MX
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>dig<span class="w"> </span>+trace<span class="w"> </span>www.google.com
+</span></code></pre></div>
+<h4 id="host">host<a class="headerlink" href="#host" title="Permanent link">&para;</a></h4>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>host<span class="w"> </span>www.google.com
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>host<span class="w"> </span>-t<span class="w"> </span>MX<span class="w"> </span>google.com
+</span></code></pre></div>
+<hr />
+<h2 id="11-instalacion-y-configuracion-de-bind9">11. INSTALACIÓN Y CONFIGURACIÓN DE BIND9<a class="headerlink" href="#11-instalacion-y-configuracion-de-bind9" title="Permanent link">&para;</a></h2>
+<h3 id="111-instalacion-en-ubuntudebian">11.1 Instalación en Ubuntu/Debian<a class="headerlink" href="#111-instalacion-en-ubuntudebian" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>bind9<span class="w"> </span>bind9utils<span class="w"> </span>bind9-doc
+</span></code></pre></div>
+<h3 id="112-archivos-de-configuracion-principales">11.2 Archivos de configuración principales<a class="headerlink" href="#112-archivos-de-configuracion-principales" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>/etc/bind/named.conf</code> - Configuración principal</li>
+<li><code>/etc/bind/named.conf.local</code> - Zonas locales</li>
+<li><code>/etc/bind/named.conf.options</code> - Opciones del servidor</li>
+<li><code>/etc/bind/db.ejemplo.com</code> - Archivo de zona</li>
+</ul>
+<h3 id="113-configuracion-basica-namedconfoptions">11.3 Configuración básica (named.conf.options)<a class="headerlink" href="#113-configuracion-basica-namedconfoptions" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>options {
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    directory &quot;/var/cache/bind&quot;;
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    forwarders {
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        8.8.8.8;
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        8.8.4.4;
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    };
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    dnssec-validation auto;
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    listen-on-v6 { any; };
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    allow-query { any; };
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    recursion yes;
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>};
+</span></code></pre></div>
+<h3 id="114-configuracion-de-zona-namedconflocal">11.4 Configuración de zona (named.conf.local)<a class="headerlink" href="#114-configuracion-de-zona-namedconflocal" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>zone &quot;ejemplo.com&quot; {
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    type master;
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    file &quot;/etc/bind/db.ejemplo.com&quot;;
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>};
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>zone &quot;1.168.192.in-addr.arpa&quot; {
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    type master;
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    file &quot;/etc/bind/db.192.168.1&quot;;
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>};
+</span></code></pre></div>
+<hr />
+<h2 id="12-resolucion-inversa">12. RESOLUCIÓN INVERSA<a class="headerlink" href="#12-resolucion-inversa" title="Permanent link">&para;</a></h2>
+<h3 id="121-concepto">12.1 Concepto<a class="headerlink" href="#121-concepto" title="Permanent link">&para;</a></h3>
+<p>La resolución inversa permite obtener el nombre de dominio a partir de una dirección IP.</p>
+<h3 id="122-zona-de-resolucion-inversa">12.2 Zona de resolución inversa<a class="headerlink" href="#122-zona-de-resolucion-inversa" title="Permanent link">&para;</a></h3>
+<p>Para la red 192.168.1.0/24, la zona sería <code>1.168.192.in-addr.arpa</code></p>
+<h3 id="123-ejemplo-de-archivo-de-zona-inversa">12.3 Ejemplo de archivo de zona inversa<a class="headerlink" href="#123-ejemplo-de-archivo-de-zona-inversa" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$TTL 86400
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>1.168.192.in-addr.arpa. IN SOA ns1.ejemplo.com. admin.ejemplo.com. (
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>                        2024081801
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>                        3600
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>                        1800
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>                        604800
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>                        86400
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>                        )
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>1.168.192.in-addr.arpa. IN NS ns1.ejemplo.com.
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>10.1.168.192.in-addr.arpa. IN PTR www.ejemplo.com.
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>20.1.168.192.in-addr.arpa. IN PTR mail.ejemplo.com.
+</span></code></pre></div>
+<hr />
+<h2 id="13-dns-dinamico-ddns">13. DNS DINÁMICO (DDNS)<a class="headerlink" href="#13-dns-dinamico-ddns" title="Permanent link">&para;</a></h2>
+<h3 id="131-concepto">13.1 Concepto<a class="headerlink" href="#131-concepto" title="Permanent link">&para;</a></h3>
+<p>Permite actualizar automáticamente los registros DNS cuando cambian las direcciones IP, especialmente útil para:</p>
+<ul>
+<li>Conexiones domésticas con IP dinámica</li>
+<li>Dispositivos móviles</li>
+<li>Servicios en la nube</li>
+</ul>
+<h3 id="132-servicios-ddns-populares">13.2 Servicios DDNS populares<a class="headerlink" href="#132-servicios-ddns-populares" title="Permanent link">&para;</a></h3>
+<ul>
+<li>No-IP</li>
+<li>DynDNS</li>
+<li>Duck DNS</li>
+<li>FreeDNS</li>
+</ul>
+<h3 id="133-configuracion-basica">13.3 Configuración básica<a class="headerlink" href="#133-configuracion-basica" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ejemplo con ddclient</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ddclient
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Configuración en /etc/ddclient.conf</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nv">protocol</span><span class="o">=</span>dyndns2
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="nv">use</span><span class="o">=</span>web
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nv">server</span><span class="o">=</span>members.dyndns.org
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="nv">login</span><span class="o">=</span>usuario
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="nv">password</span><span class="o">=</span>contraseña
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>midominio.dyndns.org
+</span></code></pre></div>
+<hr />
+<h2 id="14-rendimiento-y-optimizacion">14. RENDIMIENTO Y OPTIMIZACIÓN<a class="headerlink" href="#14-rendimiento-y-optimizacion" title="Permanent link">&para;</a></h2>
+<h3 id="141-factores-que-afectan-el-rendimiento">14.1 Factores que afectan el rendimiento<a class="headerlink" href="#141-factores-que-afectan-el-rendimiento" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Latencia de red</strong>: Distancia física a los servidores</li>
+<li><strong>TTL</strong>: Valores bajos aumentan consultas, valores altos reducen flexibilidad</li>
+<li><strong>Caché</strong>: Configuración adecuada mejora respuesta</li>
+<li><strong>Anycast</strong>: Múltiples servidores con la misma IP</li>
+</ul>
+<h3 id="142-tecnicas-de-optimizacion">14.2 Técnicas de optimización<a class="headerlink" href="#142-tecnicas-de-optimizacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>DNS prefetching</strong>: Resolución anticipada de nombres</li>
+<li><strong>Reducir consultas</strong>: Minimizar subdominios en páginas web</li>
+<li><strong>CDN con DNS inteligente</strong>: Respuestas basadas en geolocalización</li>
+<li><strong>DNS over HTTPS (DoH)</strong>: Seguridad y rendimiento</li>
+</ul>
+<hr />
+<h2 id="15-monitorizacion-y-troubleshooting">15. MONITORIZACIÓN Y TROUBLESHOOTING<a class="headerlink" href="#15-monitorizacion-y-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="151-comandos-de-diagnostico">15.1 Comandos de diagnóstico<a class="headerlink" href="#151-comandos-de-diagnostico" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Verificar configuración</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>named-checkconf
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>named-checkzone<span class="w"> </span>ejemplo.com<span class="w"> </span>/etc/bind/db.ejemplo.com
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Logs del servicio</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>bind9
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1"># Estado del servicio</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>bind9
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="c1"># Recarga de configuración</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>bind9
+</span></code></pre></div>
+<h3 id="152-problemas-comunes">15.2 Problemas comunes<a class="headerlink" href="#152-problemas-comunes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Errores de sintaxis</strong>: Verificar puntos finales, paréntesis</li>
+<li><strong>TTL excesivos</strong>: Cambios tardan en propagarse</li>
+<li><strong>Servidores caídos</strong>: Configurar múltiples NS</li>
+<li><strong>Zonas mal delegadas</strong>: Verificar registros NS</li>
+</ul>
+<h3 id="153-herramientas-de-monitorizacion">15.3 Herramientas de monitorización<a class="headerlink" href="#153-herramientas-de-monitorizacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>dig +trace</strong>: Seguir la resolución completa</li>
+<li><strong>nslookup</strong>: Consultas básicas</li>
+<li><strong>host</strong>: Información específica de registros</li>
+<li><strong>whois</strong>: Información de registro del dominio</li>
+</ul>
+<hr />
+<h2 id="16-seguridad-avanzada">16. SEGURIDAD AVANZADA<a class="headerlink" href="#16-seguridad-avanzada" title="Permanent link">&para;</a></h2>
+<h3 id="161-dns-filtering">16.1 DNS Filtering<a class="headerlink" href="#161-dns-filtering" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Bloqueo de dominios maliciosos</li>
+<li>Control parental</li>
+<li>Protección contra phishing</li>
+<li>Servicios como OpenDNS, CleanBrowsing</li>
+</ul>
+<h3 id="162-dns-over-tls-dot-y-dns-over-https-doh">16.2 DNS over TLS (DoT) y DNS over HTTPS (DoH)<a class="headerlink" href="#162-dns-over-tls-dot-y-dns-over-https-doh" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>DoT</strong>: Puerto 853, cifrado TLS</li>
+<li><strong>DoH</strong>: Puerto 443, a través de HTTPS</li>
+<li><strong>Ventajas</strong>: Privacidad, integridad, autenticación</li>
+<li><strong>Desventajas</strong>: Mayor latencia, complejidad</li>
+</ul>
+<h3 id="163-configuracion-de-dot-en-systemd-resolved">16.3 Configuración de DoT en systemd-resolved<a class="headerlink" href="#163-configuracion-de-dot-en-systemd-resolved" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># /etc/systemd/resolved.conf</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="o">[</span>Resolve<span class="o">]</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nv">DNS</span><span class="o">=</span><span class="m">1</span>.1.1.1#cloudflare-dns.com
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">DNSOverTLS</span><span class="o">=</span>yes
+</span></code></pre></div>
+<hr />
+<h2 id="17-casos-practicos-y-ejercicios">17. CASOS PRÁCTICOS Y EJERCICIOS<a class="headerlink" href="#17-casos-practicos-y-ejercicios" title="Permanent link">&para;</a></h2>
+<h3 id="171-ejercicio-1-configuracion-basica">17.1 Ejercicio 1: Configuración básica<a class="headerlink" href="#171-ejercicio-1-configuracion-basica" title="Permanent link">&para;</a></h3>
+<p>Configurar un servidor DNS para la empresa "TechValencia" con dominio <code>techvalencia.local</code>:</p>
+<ul>
+<li>Servidor web: <code>www.techvalencia.local</code> (192.168.10.10)</li>
+<li>Servidor correo: <code>mail.techvalencia.local</code> (192.168.10.20)</li>
+<li>Servidor FTP: <code>ftp.techvalencia.local</code> (alias de www)</li>
+</ul>
+<h3 id="172-ejercicio-2-resolucion-inversa">17.2 Ejercicio 2: Resolución inversa<a class="headerlink" href="#172-ejercicio-2-resolucion-inversa" title="Permanent link">&para;</a></h3>
+<p>Configurar zona inversa para la red 192.168.10.0/24</p>
+<h3 id="173-ejercicio-3-diagnostico">17.3 Ejercicio 3: Diagnóstico<a class="headerlink" href="#173-ejercicio-3-diagnostico" title="Permanent link">&para;</a></h3>
+<p>Dado un problema de resolución DNS, identificar la causa usando herramientas de diagnóstico.</p>
+<hr />
+<h2 id="18-aspectos-legales-y-regulatorios">18. ASPECTOS LEGALES Y REGULATORIOS<a class="headerlink" href="#18-aspectos-legales-y-regulatorios" title="Permanent link">&para;</a></h2>
+<h3 id="181-gobernanza-de-internet">18.1 Gobernanza de Internet<a class="headerlink" href="#181-gobernanza-de-internet" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ICANN</strong>: Coordinación global de identificadores únicos</li>
+<li><strong>IANA</strong>: Asignación de números y nombres de Internet</li>
+<li><strong>Registradores</strong>: Empresas autorizadas para vender dominios</li>
+</ul>
+<h3 id="182-registro-de-dominios-es">18.2 Registro de dominios .es<a class="headerlink" href="#182-registro-de-dominios-es" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Red.es</strong>: Entidad gestora del ccTLD .es</li>
+<li><strong>Requisitos</strong>: Presencia en España para ciertos tipos</li>
+<li><strong>Proceso</strong>: A través de agentes registradores</li>
+</ul>
+<hr />
+<h2 id="19-tendencias-y-futuro">19. TENDENCIAS Y FUTURO<a class="headerlink" href="#19-tendencias-y-futuro" title="Permanent link">&para;</a></h2>
+<h3 id="191-ipv6-y-dns">19.1 IPv6 y DNS<a class="headerlink" href="#191-ipv6-y-dns" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Registros AAAA para direcciones IPv6</li>
+<li>Resolución inversa en ip6.arpa</li>
+<li>Dual stack: IPv4 e IPv6 simultáneamente</li>
+</ul>
+<h3 id="192-dns-en-la-nube">19.2 DNS en la nube<a class="headerlink" href="#192-dns-en-la-nube" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Servicios gestionados</strong>: Route 53 (AWS), Cloud DNS (Google)</li>
+<li><strong>Ventajas</strong>: Escalabilidad, disponibilidad, facilidad de gestión</li>
+<li><strong>Desafíos</strong>: Dependencia del proveedor, costes</li>
+</ul>
+<h3 id="193-edge-dns">19.3 Edge DNS<a class="headerlink" href="#193-edge-dns" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Servidores DNS en ubicaciones próximas al usuario</li>
+<li>Mejora significativa de latencia</li>
+<li>Integración con CDN</li>
+</ul>
+<hr />
+<h2 id="20-evaluacion-y-objetivos-de-aprendizaje">20. EVALUACIÓN Y OBJETIVOS DE APRENDIZAJE<a class="headerlink" href="#20-evaluacion-y-objetivos-de-aprendizaje" title="Permanent link">&para;</a></h2>
+<h3 id="201-resultados-de-aprendizaje">20.1 Resultados de aprendizaje<a class="headerlink" href="#201-resultados-de-aprendizaje" title="Permanent link">&para;</a></h3>
+<p>Al finalizar este tema, el alumno debe ser capaz de:</p>
+<ul>
+<li>Explicar el funcionamiento del sistema DNS</li>
+<li>Instalar y configurar un servidor DNS básico</li>
+<li>Diagnosticar problemas de resolución DNS</li>
+<li>Implementar medidas de seguridad básicas</li>
+<li>Comprender la importancia del DNS en Internet</li>
+</ul>
+<h3 id="202-criterios-de-evaluacion">20.2 Criterios de evaluación<a class="headerlink" href="#202-criterios-de-evaluacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Conceptual</strong>: Comprensión de la jerarquía y funcionamiento</li>
+<li><strong>Práctico</strong>: Configuración correcta de zonas DNS</li>
+<li><strong>Diagnóstico</strong>: Uso de herramientas de troubleshooting</li>
+<li><strong>Seguridad</strong>: Implementación de DNSSEC básico</li>
+</ul>
+<h3 id="203-actividades-de-evaluacion">20.3 Actividades de evaluación<a class="headerlink" href="#203-actividades-de-evaluacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Configuración práctica de servidor DNS</li>
+<li>Resolución de casos problemáticos</li>
+<li>Análisis de tráfico DNS con Wireshark</li>
+<li>Implementación de políticas de seguridad</li>
+</ul>
+<hr />
+<h2 id="recursos-adicionales">RECURSOS ADICIONALES<a class="headerlink" href="#recursos-adicionales" title="Permanent link">&para;</a></h2>
+<h3 id="documentacion-tecnica">Documentación técnica<a class="headerlink" href="#documentacion-tecnica" title="Permanent link">&para;</a></h3>
+<ul>
+<li>RFC 1034: Domain Names - Concepts and Facilities</li>
+<li>RFC 1035: Domain Names - Implementation and Specification</li>
+<li>RFC 4033-4035: DNSSEC Resource Records</li>
+</ul>
+<h3 id="herramientas-recomendadas">Herramientas recomendadas<a class="headerlink" href="#herramientas-recomendadas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>BIND9: Servidor DNS más utilizado</li>
+<li>PowerDNS: Alternativa moderna</li>
+<li>Unbound: Resolver recursivo seguro</li>
+<li>DNSViz: Visualización de DNSSEC</li>
+</ul>
+<h3 id="enlaces-utiles">Enlaces útiles<a class="headerlink" href="#enlaces-utiles" title="Permanent link">&para;</a></h3>
+<ul>
+<li>ISC BIND: https://www.isc.org/bind/</li>
+<li>Red.es: https://www.red.es/</li>
+<li>DNS-OARC: https://www.dns-oarc.net/</li>
+</ul>
+<hr />
+<p><em>Tema desarrollado para el módulo "Servicios de Red e Internet" del ciclo formativo de grado superior en Administración de Sistemas Informáticos en Red (ASIR) - Comunidad Valenciana</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
