@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+<meta charset="utf-8">
+<!--
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+-->
+
+ <title>Diapositivas de Introducción a los servicios de red e Internet</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css" id="theme">
+<link rel="stylesheet" href="../reveal/plugin/highlight/monokai.css">
+<!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
+</head>
+
+<body>   
+ <div class="reveal">
+    <div class="slides">
+            <section data-markdown 
+                data-separator="^\n---\n"
+                        data-separator-vertical="^\n--\n"
+                        data-separator-notes="^Note:"
+                        data-charset="utf-8">>
+                <textarea data-template id="mdcontent">
+                    <!-- .slide: data-background="#1e3a5f" -->
+## Introducción a los servicios de red e Internet 
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Internet
+
+--
+
+### Origen del término Internet
+
+- Término internet:  **interc**onnected-**net**works
+	- Varias redes interconectadas
+	- Originalmente no se usaba para la referise a la red global
+
+- Actualmente  **Internet** (en mayúsculas):
+	- Sistema **global** de redes de computadoras interconectadas. 
+
+- Internet: **red de redes** de alcance global.
+
+--
+
+### Origen
+
+
+- Surge en el contexto de la guerra fría con Rusia.
+
+- 1969: **ARPA** (_Advanced Research Projects Agency_) desarrolló **ARPANET**
+
+- Objetivo:  Crear red de comunicaciones capaz de seguir funcionando incluso si alguno de sus enlaces o nodos quedaba fuera de servicio. 
+
+- ARPA pasó a llamarse DARPA más tarde.  (_Defense Advanced Research Projects Agency_) 
+
+![](img/ARPA-Logo.jpg)<!-- .element: width="20%" -->
+
+--
+
+### Fundamentos de Internet
+
+ - Basada en el **intercambio de paquetes** (packet switching)
+ 
+![](img/Circuits-Switching-and-Packet-Switching.png)
+
+- Funciona gracias a un  conjunto de **protocolos comunes**
+	- Los más importantes TCP/IP
+ 
+
+
+--
+
+### Importancia de las redes en la sociedad actual
+
+- 📲 **Comunicar a personas** en tiempo real 
+	- Ej: Mensajería, videollamadas o redes sociales
+- 🌐 **Acceder a información y contenidos** 
+	- de manera instantánea desde cualquier lugar
+- 💻 **Facilitar el trabajo remoto** y la colaboración en línea
+- 🏪 **Impulsar la economía digital**, 
+	- el comercio electrónico y los servicios en la nube
+- 🏦 **Soportar sistemas críticos** 
+	- Ej: banca, la sanidad, la educación o el transporte
+
+--
+
+### Servicios de Internet
+
+- Internet -> **infraestructura de red** 
+	- Proporciona la capacidad de transporte de la información
+
+- **Servicios** constituyen la capa funcional 
+	- Aporta valor 
+	- Aportan utilidad práctica a conectividad ofrecida por Internet.
+
+--
+
+### **servicios** que utilizamos diariamente:
+
+- **World Wide Web (WWW)**: HTTP/HTTPS
+	- acceso a contenidos y aplicaciones 
+- **Correo electrónico**: SMTP, IMAP o POP3
+	- servicio estandarizado de mensajería electrónica
+- **DNS** (_Domain Name System_)
+	- sistema jerárquico y distribuido que resuelve nombres de dominio en direcciones IP
+- **Transferencia de ficheros**: FTP, SFTP, BitTorrent, etc.
+- **Servicios de comunicación en tiempo real**: 
+	- mensajería instantánea, voz sobre IP (VoIP) y streaming
+
+
+---
+
+
+## Evolucción de internet
+
+<!-- .slide: data-background="#4a5568" -->
+
+--
+
+### Línea del tiempo de los servicios
+
+
+|**Año**|**Hito**  |**Impacto**   | 
+|---|---|---|
+| **1969** | Nacimiento **ARPANET**      | Red precursora de Internet |
+| **1971** | Primer **email** con @ ✉️      | Inicio de las comunicaciones electrónicas   |
+| **1989** | Propuesta de la **WWW** 🌐     | Fundamentos de la Web|
+| **1993** | Navegador Mosaic              | Popularización de la navegación web         |
+| **1995** | Comercialización de Internet  | Internet abierto al uso comercial           |
+| **1998** | Fundación de **Google**       | Revolución en la búsqueda de información    |
+| **2004** | Lanzamiento de **Facebook** #️⃣ | Web 2.0: Wikipedia, Youtube, RRSS         |
+| **2007** | Lanzamiento del **iPhone** 📱  | Revolución del Internet móvil               |
+
+
+--
+
+### Número de usuarios de Internet
+
+<iframe src="https://ourworldindata.org/grapher/number-of-internet-users?tab=line" loading="lazy" style="width: 100%; height: 600px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
+
+--
+
+
+###  tiempo empleado al día consumiendo servicios digitales
+
+<iframe src="https://ourworldindata.org/grapher/daily-hours-spent-with-digital-media-per-adult-user?tab=chart" loading="lazy" style="width: 100%; height: 600px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
+
+
+--
+
+![](img/SICOS-iPhone-1-generacion.png)
+
+--
+
+### Porcentaje de población usando Internet
+
+
+<iframe src="https://ourworldindata.org/grapher/share-of-individuals-using-the-internet?mapSelect=~ATF&tab=map" loading="lazy" style="width: 100%; height: 600px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
+
+--
+
+### % Adopción de tecnologías de comunicación
+
+
+<iframe src="https://ourworldindata.org/grapher/ict-adoption-per-100-people" loading="lazy" style="width: 100%; height: 600px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
+
+--
+
+### Evolución de la infraestructura de interconexión
+
+<iframe src="https://map.kmcd.dev/?year=2025" loading="lazy" style="width: 100%; height: 600px; border: 0px none;" allow="web-share; clipboard-write"></iframe>
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Componentes de una red
+
+--
+
+Esquema con algunos de los componentes de Internet
+
+![](img/componentes-Internet.drawio.svg)<!-- .element: width="65%" -->
+
+--
+### Tipos de dispositivos
+
+- **Dispositivos finales**
+	- Usados por los usuarios y aplicaciones, permiten acceder a servicios
+- **Dispositivos de interconexión** 
+	- Permiten la interconexión de los dispositivos finales
+- **Medios de transmisión**
+	- Canales físicos por los que viaja la información
+
+--
+
+### Dispositivos finales (Hosts)
+
+Constituyen el **punto de inicio y destino** de las comunicaciones.
+Ofrecen servicios o son usados por los usuarios finales.
+
+
+- **Ordenadores personales y portátiles**
+- **Dispositivos móviles**: _smartphones_, tabletas... 
+- **Servidores**: 
+	- ofrecen servicios: páginas web, correo electrónico, bases de datos, DNS, etc.
+- **Dispositivos IoT** (_Internet of Things_): objetos cotidianos conectados, como cámaras IP, altavoces inteligentes, sensores o electrodomésticos
+
+
+--
+
+### Dispositivos de interconexión
+
+Permiten **conectar entre sí los dispositivos finales** y dirigir el tráfico de datos para que llegue correctamente a su destino.
+
+- **Switch** (conmutador): conecta  dispositivos en misma red local (LAN)
+- **Router** (enrutador): conecta diferentes redes entre sí (por ejemplo, la red local con Internet) y determina la mejor ruta para el transporte de los paquetes
+- **Punto de acceso** (_Access Point_): permite conectar dispositivos inalámbricos (Wi-Fi) a una red cableada
+- **Firewall** (cortafuegos): controla el tráfico que entra y sale de una red, aplicando reglas de seguridad para prevenir accesos no autorizados
+
+--
+
+### Medios de transmisión
+
+- Son los **canales físicos o inalámbricos** a través de los cuales viajan los datos en forma de señales.
+
+- Determina en gran medida la **velocidad, distancia y calidad** de la comunicación en la red.
+
+--
+
+#### **Medios de transmisión cableados:**
+
+- **UTP** (_Unshielded Twisted Pair_): 
+	- el cable más común en redes LAN
+- **Fibra óptica**: 
+	- transmite mediante pulsos de luz, ofreciendo mayor velocidad y alcance que el cobre
+	- menor sensibilidad a interferencias
+
+--
+
+#### **Medios inalámbricos:**
+
+- **Wi-Fi**: 
+	- transmisión por ondas de radio en redes locales
+- **Bluetooth**: 
+	- corto alcance
+- **4G/5G**: 
+	- conexiones móviles
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+
+## Modelos de referencia
+
+ ### **modelo OSI** y el **modelo TCP/IP**
+
+--
+
+### Modelos de referencia
+
+
+- Modelo **OSI** (Años 80)
+	- de **ISO** (_International Organization for Standardization_)
+	- define **marco de referencia** para la interconexión de sistemas abiertos v**álido actualmente**.
+	- Ya **no se utilizan los _protocolos_** asociados con el modelo OSI
+
+- El modelo **TCP/IP** (años 70) tiene las propiedades opuestas: 
+	- resultado de la experiencia práctica en redes en desarrollo de ARPANET
+	- **el modelo teórico no se utiliza** estrictamente
+	- pero los **protocolos son empleados universalmente**
+
+--
+
+### Modelos de referencia
+
+-  Dividen la complejidad de la comunicación en **capas**:
+	- Cada capa tiene funciones específicas 
+	- Cada capa usa los servicios de la capa inferior
+	- Permite abstraer de los detalles de los problemas resueltos por cada capa al resto.
+
+--
+
+
+### Comparación entre los modelos OSI y TCP/IP
+
+![](img/modelos-referencia-OSI-TCPIP.drawio.svg)
+
+--
+
+### OSI: Servicios, interfaces y protocolos I
+
+1. **Servicios**
+	- Conjunto de primitivas (operaciones) que una capa proporciona a la capa superior
+2. **Interfaces**
+	- Define la comunicación entre dos capas. 
+	- La capa superior usa los servicios proporcionados por la capa inferior.
+	- Permite reemplazar la implementación de una capa sin cambiar el resto.
+3. **Protocolos**
+	- Conjunto de reglas que rigen el formato y significado de los paquetes o mensajes intercambiados entre entidades del mismo nivel en diferentes sistemas
+
+--
+
+### Servicios, interfaces y protocolos II
+![](img/relacion-servicio-protocolo.png)
+
+--
+
+### Capas Modelo OSI (_Open Systems Interconnection_) I
+
+1. **Capa física**
+	- Se encarga de la **transmisión de bits** (señales, medios y conectores)   
+2. **Capa de enlace de datos**
+	- organiza los datos en **tramas**, comprueba **errores de transmisión**, acceso a canal compartido (subcapa MAC). 
+3. **Capa de red**   
+	- Función  principal: **encaminamiento de paquetes** desde origen hasta destino
+4. **Capa de transporte**
+	- Es una **capa de extremo a extremo** (capas anteriores nodo a nodo)
+	- Garantiza que los datos lleguen íntegros, ordenados y sin errores
+	- Puede definir diferentes **tipos de servicio**: TCP vs UDP
+
+--
+
+### Capas Modelo OSI (_Open Systems Interconnection_) II
+
+5. **Capa de sesión**
+	- **Control de diálogo** , **Manejo de tokens** , **Sincronización** 
+6. **Capa de presentación**
+	- Representación de los datos: cifrado, compresión, formatos de imágenes...
+7. **Capa de aplicación**
+	- Contiene los **protocolos utilizados directamente por los usuarios**
+	- Ejemplos representativos:
+	     - **HTTP/HTTPS** para navegación web
+	     - **FTP/SFTP** para transferencia de archivos
+	     - **SMTP/POP3/IMAP** para correo electrónico
+
+
+--
+### Modelo TCP/IP
+
+
+1. **Capa de enlace**: 
+	- No constituye una capa formal, sólo una **interfaz**
+2. **Capa de Internet (IP)**	
+3. **Capa de transporte**: comunicación extremo a extremo
+	- **TCP** (_Transmission Control Protocol_):
+	- **UDP** (_User Datagram Protocol_):
+	
+4. **Capa de aplicación**
+	   - Integra  las funciones de **aplicación, sesión y presentación.** 
+
+
+--
+
+### Modelo utilizado en Internet (5 capas)
+
+- La capa de aplicación incluye también las funcionalidades de sesión y presentación.
+
+![](img/modelo-internet.drawio.svg)
+
+---
+
+### Encapsulación de protocolos
+
+--
+
+#### Estructura de un paquete
+
+- En cada capa, un **paquete** se compone de:
+
+	- **Cabecera (_Header_)**: información de control específica de la capa
+	- **Carga útil (_Payload_)**: el paquete procedente de la capa superior
+
+- La terminología del paquete varía según la capa:
+
+	- **Aplicación**: Mensaje
+	- **Transporte**: Segmento
+	- **Red**: Datagrama
+	- **Enlace**: Trama (_Frame_)
+
+--
+
+#### Encapsulación de protocolos en distintos dispositivos de red
+
+![](img/encapsulacion.drawio.svg)
+
+--
+
+#### El proceso de **encapsulación** funciona de la siguiente manera:
+
+1. **Capa de aplicación → Capa de transporte**:
+	- El mensaje de la aplicación (**M**) recibe una **cabecera de transporte (Ht)**
+	- Se forma un **segmento**. La cabecera incluye datos para dirigir el mensaje a la aplicación correcta y detectar errores.
+
+2. **Capa de transporte → Capa de red**:
+	- Al segmento se le añade la **cabecera de red (Hn)**, creando un datagrama
+	 que incluye direcciones de red origen y destino
+
+3. **Capa de red → Capa de enlace**:
+	- La capa de enlace incorpora su propia cabecera, formando una **trama**. Se añade información específica para la transmisión en el medio físico
+
+--
+
+### Ventajas de modelos de referencia
+
+- Estas arquitecturas en capas
+	- proporcionan **modularidad**
+	- facilitando el desarrollo, mantenimiento y evolución de los protocolos de red.
+
+- Cada servicio o protocolo se puede **ubicar en una capa específica** de estos modelos:
+	
+	- **HTTP/HTTPS** → capa de **Aplicación** (navegación web)
+	- **TCP/UDP** → capa de **Transporte**
+	- **IP** → capa de **Red/Internet**
+	- **Ethernet, Wi-Fi** → capa de **Enlace/Acceso a la red**
+
+--
+### Relación entre capas y servicios de red
+
+- Los servicios de red que estudiaremos durante este curso:
+	- pertenecen a la **capa de aplicación** (que incluye sesión y presentación) 
+
+
+Observaremos cómo los **protocolos colaboran entre sí**: por ejemplo, al acceder a una página web, el navegador utiliza **HTTP** (aplicación), que se apoya en **TCP** (transporte), que a su vez emplea **IP** (red), y finalmente se transmite mediante **Ethernet o Wi-Fi** (enlace/física).
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+
+## Protocolo IP
+
+--
+
+### Protocolo IP (Internet Protocol)
+
+- constituye el núcleo del modelo TCP/IP 
+- se encarga del **encaminamiento** de paquetes desde el origen el destino
+
+- IP ofrece un **servicio de entrega de datagramas sin conexión y no confiable**, pero flexible y universal, lo que lo convierte en el fundamento de Internet.
+
+--
+### Características principales
+
+- **No orientado a conexión**:
+	- Cada paquete se envía de manera independiente
+
+- **Entrega no confiable**:
+  - IP no garantiza la entrega de los paquetes
+  - no asegura el orden, ni la ausencia de duplicados
+  - La confiabilidad debe implementarse en capas superiores (por ejemplo, TCP).
+
+- **Encapsulación en datagramas**:
+  La unidad de transmisión de IP es el **datagrama IP**, que contiene dirección de origen, dirección de destino y campos adicionales de control.
+
+- **Direccionamiento jerárquico**:
+  Cada host en la red posee una **dirección IP única** que identifica tanto la red específica como el dispositivo dentro de ella.
+
+- **Enrutamiento dinámico**:
+  IP determina la ruta óptima que deben seguir los paquetes para alcanzar su destino, lo que puede implicar atravesar múltiples routers intermedios.
+
+- **Independencia del medio físico**:
+  IP puede funcionar sobre diferentes tecnologías de enlace (Ethernet, Wi-Fi, fibra óptica, etc.), proporcionando una capa de abstracción común para la interconexión de redes heterogéneas.
+
+--
+
+### **Protocolos auxiliares**:
+
+  - **ICMP** (_Internet Control Message Protocol_): 
+	  - utilizado para mensajes de error y control de red
+  - **ARP/RARP** (_Address Resolution Protocol / Reverse ARP_):
+	  - empleados para la resolución entre direcciones IP y direcciones físicas (MAC)
+
+--
+
+
+### **IPv4**: (agotadas en 2011)
+
+- Estructura de **32 bits** organizada en 4 octetos
+    - _Ejemplo_: 192.168.1.100 (cada número representa 8 bits)
+- Sistema de **clases** tradicional (**A, B, C)** y notación **CIDR** moderna
+    - _Clase A_: 10.0.0.0/8 (redes grandes, 16 millones de hosts)
+    - _Clase B_: 172.16.0.0/16 (redes medianas, 65,536 hosts)
+    - _Clase C_: 192.168.1.0/24 (redes pequeñas, 254 hosts)
+    - _CIDR moderno_: 203.45.67.0/25 (128 direcciones disponibles)
+- Uso de máscaras de subred para definir límites de red
+    - _Ejemplo_: IP 192.168.1.50 con máscara 255.255.255.0 (/24)
+    - _Red_: 192.168.1.0, _Broadcast_: 192.168.1.255
+
+
+--
+
+### **IPv6**
+
+- Estructura de **128 bits** con notación hexadecimal
+    - _Ejemplo completo_: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+    - _Ejemplo comprimido_: 2001:db8:85a3::8a2e:370:7334
+- Mejoras en **seguridad, autoconfiguración y eficiencia** de enrutamiento
+- Espacio de direcciones **prácticamente ilimitado**
+	- **2^128** ~=**3,4 × 10^38**
+	-  **340.282.366.920.938.463.463.374.607.431.768.211.456**
+    - Si **cada átomo** del planeta Tierra fuera un dispositivo, IPv6 tendría direcciones suficientes para asignar **varios trillones de direcciones a cada átomo**
+
+--
+
+### Configuración IP de un dispositivo final
+
+- **Dirección IP**:
+	- Debe ser única dentro del mismo dominio de broadcast
+- **Máscara de subred**:
+	- Define **qué porción de la dirección IP corresponde a la red** y cuál al host
+		- Ejemplo: 255.255.255.0 (/24): primeros 24 bits identifican la red
+	- Permite al host determinar si otro dispositivo está en la misma red local
+- **Puerta de enlace predeterminada**:
+	- Dirección IP del **router que proporciona conectividad** a otras redes
+- **Servidor(es) DNS**:
+	- Traducen nombres de dominio a direcciones IP (usados en WEB y email)
+	- Pueden configurarse múltiples servidores para redundancia
+
+--
+
+### Direcciones IP privadas
+
+- **No son enrutables directamente por Internet**.  
+- Requieren usar NAT para acceder a Internet
+- Están definidas en [**RFC 1918**](https://www.rfc-editor.org/info/rfc1918)
+
+| **Clase** | **Rango de direcciones**      | **Máscara**| **Uso típico**|
+|---------|-----------------------------|-----------------|------------------------------------|
+| A         | 10.0.0.0 – 10.255.255.255     | 255.0.0.0 (/8)    | Grandes redes corporativas           |
+| B         | 172.16.0.0 – 172.31.255.255   | 255.240.0.0 (/12) | Redes de tamaño mediano              |
+| C         | 192.168.0.0 – 192.168.255.255 | 255.255.0.0 (/16) | Redes domésticas y pequeñas oficinas |
+
+--
+
+### Direcciones IP reservadas
+
+
+| **Dirección**                   | **Propósito específico**|
+|--------------------------------|-------------------------------------------------------|
+| 127.0.0.0/8|**Loopback**: pruebas locales (127.0.0.1)   |
+| 0.0.0.0|IP no especificada, usada en inicio del host |
+| 169.254.0.0/16                 |**APIPA**: asignación automática (sin DHCP)  |
+| 224.0.0.0 – 239.255.255.255    |**Multicast**: comunicación uno-a-muchos            |
+| 240.0.0.0 – 255.255.255.254    |**Experimentales**: reservadas para uso futuro       |
+| 255.255.255.255                |**Broadcast limitado**: difusión en la red local     |
+
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+
+## Protocolos de transporte de Internet
+
+--
+
+### Protocolos de Transporte: **TCP** y **UDP**
+
+
+ - **Protocolo de Control de Transmisión (TCP)**
+	 - Protocolo **orientado a conexión** que ofrece un  servicio **confiable**
+	 - Control de flujo. **Detección y corrección de errores**
+	 - **Flujo de bytes** (garantiza entrega en orden y correcta)
+ 
+- **Protocolo de Datagrama de Usuario (UDP)** 
+	- protocolo **sin conexión**
+	- no confiable, **no garantiza la entrega ni el orden** de los datos.
+	- checksum opcional en IPv4. No corrige erroes
+	- Sin control de flujo ni congestión
+	- Tiene **menor latencia y es más eficiente** (caberceras más pequeñas)
+
+--
+
+### Comparació TCP vs UDP
+
+![](img/TCP-vs-UDP.drawio.svg)
+
+--
+
+### UDP (_User Datagram Protocol_)
+
+ - Para aplicaciones que priorizan la **velocidad y simplicidad** sobre la fiabilidad.
+	 - Aplicación: encargada de controlar el flujo y gestionar retransmisiones
+ 
+![](img/TCP-vs-UDP-02.png)
+
+--
+
+#### **Aplicaciones típicas de UDP:**
+
+-  Servicios DNS (consultas rápidas)
+- Streaming de audio y video
+- Videojuegos en línea
+- Protocolos de tiempo (NTP)
+- Servicios de configuración (DHCP)
+
+--
+
+### TCP (_Transmission Control Protocol_)
+
+ Para aplicaciones que requieren garantías de entrega e integridad de datos.
+
+![](img/TCP-vs-UDP-01.png)
+
+--
+
+#### **Aplicaciones típicas de TCP:**
+
+- Navegación web (HTTP/HTTPS)
+- Correo electrónico (SMTP, POP3, IMAP)
+- Transferencia de archivos (FTP, SFTP)
+- Acceso remoto (SSH, Telnet)
+- Aplicaciones de base de datos
+
+--
+
+### Comparación TCP vs UDP
+
+
+![](img/meme-TCP-UDP.jpeg)
+
+---
+
+## Multiplexación de aplicaciones
+
+--
+
+### Puertos
+
+Un **puerto** es un identificador numérico de 16 bits utilizado para distinguir diferentes aplicaciones o servicios en un dispositivo de red. 
+
+#### Características de los puertos
+
+- **Rango**: 0 a 65,535 (2^16 - 1)
+- **Función**: Identificación única de aplicaciones en un host
+- **Uso**: Tanto TCP como UDP utilizan puertos para multiplexación
+- **Administración**: Gestionados por la IANA (_Internet Assigned Numbers Authority_)
+
+--
+
+#### Categorías de puertos
+
+- Clasificación en tres rangos según su propósito:
+
+	- **1. Puertos conocidos (0-1023)**
+		- Reservados para **servicios estándar** del sistema
+		- Requieren **privilegios administrativos** para su uso
+	- **2. Puertos registrados (1024-49151)**
+		- Asignados a **aplicaciones específicas** para evitar conflictos
+	- **3. Puertos dinámicos o privados (49152-65535)**
+		- Utilizados por **aplicaciones cliente** para conexiones temporales
+		- Asignados dinámicamente por SO.
+
+--
+
+#### **1. Algunos Puertos conocidos (0-1023)**
+
+
+| **Puerto** | **Protocolo** | **Servicio**|
+|------------|---------------|--------------------------------|
+| 22         | TCP           | SSH (acceso remoto seguro)     |
+| 25         | TCP           | SMTP (envío de correo)         |
+| 53         | UDP/TCP       | DNS (resolución de nombres)    |
+| 80         | TCP           | HTTP (web)|
+| 110        | TCP           | POP3 (recepción de correo)     |
+| 143        | TCP           | IMAP (acceso a correo)         |
+| 443        | TCP           | HTTPS (web segura)             |
+| 993        | TCP           | IMAPS (IMAP sobre SSL)         |
+| 995        | TCP           | POP3S (POP3 sobre SSL)         |
+
+--
+
+#### **2. Algunos Puertos registrados (1024-49151)**
+
+| **Puerto** | **Protocolo** | **Aplicación**                 |
+|------------|---------------|--------------------------------|
+| 3306       | TCP           | MySQL|
+| 5432       | TCP           | PostgreSQL|
+| 1433       | TCP           | Microsoft SQL Server           |
+| 3389       | TCP           | RDP (Escritorio remoto)        |
+| 5060       | UDP/TCP       | SIP (VoIP)                     |
+
+--
+
+
+### Funcionamiento de los puertos
+
+Cuando una aplicación necesita comunicarse:
+
+1. **Servidor**: Se vincula (_bind_) a un puerto específico y escucha conexiones entrantes
+2. **Cliente**: El sistema operativo le asigna un puerto dinámico disponible
+3. **Comunicación**: Se establece mediante la **combinación IP:Puerto en ambos extremos**
+
+--
+
+#### Sockets
+
+- Un **socket** representa un punto final de comunicación 
+	- permite el intercambio de datos entre procesos, 
+		- localmente o a través de la red. 
+
+- **Socket = IP + Puerto**
+	- Dirección **IP**: identifica el **dispositivo** en la red
+	- Número de **puerto**: especifica la **aplicación o servicio** dentro del dispositivo
+
+--
+
+#### Definición de conexión
+
+En cualquier comunicación de red se distinguen dos sockets:
+
+- **Socket origen**: IP y puerto del emisor
+- **Socket destino**: IP y puerto del receptor
+
+La combinación de ambos forma el **par de sockets**, que identifica de manera única una **conexión** extremo a extremo.
+
+--
+
+#### Ejemplo práctico conexión
+
+- Una conexión web típica podría representarse como:
+
+```txt
+Cliente: 128.123.1.20:54321 ←→ Servidor: 93.184.216.34:443
+```
+
+
+- 128.123.1.20:54321
+	- es el socket del cliente (IP pública + puerto dinámico)
+- 93.184.216.34:443
+	- es el socket del servidor web (IP pública + puerto HTTPS)
+
+--
+
+
+#### Estados de los sockets TCP
+
+Los sockets **TCP** pueden encontrarse en diferentes estados durante su ciclo de vida:
+
+- **CLOSED**: Socket cerrado, sin conexión
+- **LISTEN**: Servidor esperando conexiones entrantes
+- **SYN-SENT**: Cliente ha enviado solicitud de conexión
+- **ESTABLISHED**: Conexión activa y funcional
+- **FIN-WAIT**: Iniciando cierre de conexión
+- **TIME-WAIT**: Esperando para asegurar el cierre completo
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+
+## Arquitecturas de Servicios 
+
+--
+
+### Arquitecturas de servicios
+
+- Modelos  que definen cómo se organizan y comunican los componentes en sistemas distribuidos. 
+
+- Las arquitecturas más importantes y ampliamente utilizadas
+	- Cliente-Servidor 
+	- arquitectura Peer-to-Peer (P2P).
+
+--
+
+![](img/client-server-vs-p2p.drawio.svg)
+
+--
+
+### Arquitectura Cliente-Servidor: Características
+
+
+
+- **Modelo centralizado**: 
+	- Los **servidores**: puntos centrales de control y almacenamiento de datos. 
+	
+
+- **Especialización de roles**: 
+	- Los servidores se especializan en proporcionar servicios 
+	- Los clientes se centran en la interfaz de usuario y la presentación
+
+- **Escalabilidad limitada**: 
+	- Es posible escalar el sistema agregando más servidores 
+	- Mejorando la capacidad del hardware existente
+	- Requiere planificación y recursos considerables
+
+--
+
+### Arquitectura Cliente-Servidor: Ventajas
+
+- **Seguridad centralizada**: 
+	- Es más fácil implementar políticas de seguridad, realizar respaldos y mantener la integridad de los datos desde un punto central.
+- **Mantenimiento simplificado**: 
+	- Las actualizaciones y el mantenimiento se realizan principalmente en los servidores, reduciendo la complejidad administrativa.
+- **Control de acceso**: 
+	- Los administradores pueden gestionar fácilmente quién tiene acceso a qué recursos y servicios.
+
+--
+### Arquitectura Cliente-Servidor:  Desventajas
+
+- **Punto único de falla**: 
+	- Si el servidor falla, todo el sistema puede quedar inoperativo
+- **Cuellos de botella**: 
+	- Un gran número de clientes puede saturar la capacidad del servidor
+- **Costos de infraestructura**: 
+	- Requiere inversión significativa en hardware de servidores potente
+	- Infraestructura de red robusta
+
+
+--
+### Arquitectura Cliente-Servidor:  Aplicaciones
+
+- Aplicaciones web tradicionales
+- Sistemas de gestión de bases de datos empresariales
+- Servicios de correo electrónico corporativo
+- Aplicaciones bancarias y financieras
+
+--
+### Arquitectura Peer-to-Peer: Características
+
+
+- **Descentralización**: 
+	- No hay un punto central de control. Cada peer contribuye con recursos como ancho de banda, potencia de procesamiento y almacenamiento.
+
+- **Autonomía**: 
+	- Los peers pueden unirse o abandonar la red libremente sin afectar significativamente el funcionamiento global del sistema.
+
+- **Distribución de carga**: 
+	- Las tareas y recursos se distribuyen entre todos los participantes, creando un sistema más resiliente.
+
+--
+### Arquitectura Peer-to-Peer: Ventajas
+
+- **Alta disponibilidad**: La falla de algunos nodos no compromete el funcionamiento de toda la red.
+- **Escalabilidad natural**: El sistema se vuelve más potente a medida que se agregan más peers.
+- **Costos reducidos**: No requiere infraestructura centralizada costosa, ya que cada participante contribuye con sus propios recursos.
+- **Resistencia a la censura**: La naturaleza distribuida hace difícil que una autoridad central pueda controlar o censurar el sistema.
+
+--
+### Arquitectura Peer-to-Peer:  Desventajas
+
+- **Complejidad de coordinación**: Es más difícil mantener la consistencia de datos y coordinar actividades sin una autoridad central.
+- **Seguridad distribuida**: Implementar medidas de seguridad uniformes es más complejo cuando no hay control centralizado.
+- **Calidad de servicio variable**: El rendimiento puede fluctuar dependiendo de los peers disponibles en un momento dado.
+
+--
+
+### Arquitectura Peer-to-Peer:  Aplicaciones
+
+- Sistemas de compartición de archivos (Ej: BitTorrent)
+- Criptomonedas y blockchain (Ej: Bitcoin)
+- Redes sociales descentralizadas (Ej: Mastodon)
+- Sistemas de comunicación distribuida (Ej: jami.net)
+
+--
+
+### Arquitecturas Híbridas
+
+Combinan la confiabilidad del cliente-servidor con la escalabilidad del P2P
+
+- **Sistemas de distribución de contenido**:
+	- **Windows Update**: Servidor central + P2P para reducir consumo de ancho de banda
+	- **Steam**: Servidor central + P2P para distribución de contenido
+	- CDN (**Akamai/Cloudflare**): Servidores distribuidos + cachés P2P entre nodos
+- **Redes sociales y mensajería**:
+	- WhatsApp, Telegram, Discord: Servidor central para autenticación + P2P para llamadas
+- **Juegos online**:
+	- **Fortnite/PUBG**: Servidores para matchmaking + P2P para gameplay
+
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Seguridad en redes
+
+--
+
+
+### Seguridad en redes
+
+
+Basada en tres pilares conocidos como la **tríada CIA**:
+  
+- **Confidencialidad**: garantizar que la información solo sea accesible a personas autorizadas
+
+- **Integridad**: asegurar que los datos no sean modificados sin autorización
+
+- **Disponibilidad**: mantener los servicios y recursos accesibles cuando se necesiten
+
+--
+  
+### Tipos de amenazas
+ 
+
+- **Amenazas pasivas**:
+
+	- **Interceptación**: captura de datos sin alterar la comunicación
+	
+	- **Análisis de tráfico**: estudio de patrones de comunicación para extraer información
+  
+
+- **Amenazas activas**:
+
+	- **Modificación**: alteración de datos en tránsito
+	
+	- **Suplantación**: hacerse pasar por otro usuario o sistema
+	
+	- **Denegación de servicio**: impedir el acceso legítimo a recursos
+
+--
+
+ 
+### Protección: Cortafuegos (_Firewalls_)
+
+- Son sistemas que controlan el tráfico de red entre diferentes zonas de seguridad 
+	- Aplican reglas predefinidas para permitir o bloquear comunicaciones
+
+- **Tipos de cortafuegos**:
+
+	1. **Filtrado de paquetes**: examina cabeceras de paquetes (IP, puertos)
+	2. **Cortafuegos de estado**: mantiene información sobre conexiones activas
+	3. **Cortafuegos de aplicación**: inspecciona el contenido de las aplicaciones
+	4. **Cortafuegos de próxima generación**: combina múltiples tecnologías de inspección
+
+--
+
+### Protección: Cifrado 
+ 
+- **Cifrado simétrico**:
+
+	- Una sola clave para cifrar y descifrar
+	
+	- Rápido y eficiente para grandes volúmenes de datos
+	
+	- Ejemplos: AES, ChaCha20
+
+
+- **Cifrado asimétrico**:
+
+	- Par de claves (pública/privada)
+	
+	- Permite intercambio seguro de claves e identidad
+	
+	- Ejemplos: RSA, ECC (Elliptic Curve Cryptography)
+
+
+--
+
+### Protocolos de seguridad
+
+  
+
+- **TLS** (_Transport Layer Security_):
+	- Sucesor de SSL, proporciona cifrado de capa de transporte	
+	- Utilizado en HTTPS, SMTP seguro, etc.	
+	- Versión actual: TLS 1.3
+
+  
+
+- **IPSec** (_Internet Protocol Security_):
+
+	- Cifrado a nivel de red (capa 3)
+	
+	- Dos modos: transporte (solo datos) y túnel (paquete completo)
+	
+	- Protocolos: ESP (cifrado) y AH (autenticación)
+
+
+---
+
+### Mejores prácticas en seguridad
+
+--
+
+#### Mejores Prácticas
+
+- La seguridad en redes es un **proceso continuo** que requiere vigilancia constante:
+	- **actualización** regular de medidas de protección y 
+	- **adaptación** a nuevas amenazas emergentes. 
+	- La implementación de una **estrategia de seguridad en capas** (defensa en profundidad) 
+
+
+--
+
+####  Actualizaciones y mantenimiento
+
+- Aplicar **actualizaciones de seguridad** tan pronto como estén disponibles
+
+- Mantener **inventario actualizado** de dispositivos y software de red
+
+- Realizar **copias de seguridad** regulares de configuraciones críticas
+
+- Implementar **monitoreo continuo** de la actividad de red
+
+
+--
+
+####  Educación y concienciación
+  
+- **Capacitar a los usuarios** sobre amenazas comunes como phishing
+
+- Establecer **políticas claras** de uso aceptable de recursos de red
+
+- Realizar **simulaciones de ataques** para evaluar la preparación
+
+- Mantener **documentación actualizada** de procedimientos de seguridad
+
+
+  
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+
+## Gobernanza de Internet
+
+--
+
+### Gobernanza de Internet
+
+- Internet funciona como una red global **descentralizada** que 
+- comprende múltiples **redes autónomas interconectadas voluntariamente**, 
+- operando **sin un órgano central de gobierno**. 
+
+Existen diversos organismos especializados que garantizan su correcto funcionamiento, estabilidad y evolución continua.
+
+
+--
+
+### IETF (_Internet Engineering Task Force_)
+
+![Logo IETF](img/ietf-logo.svg)<!-- .element: width="20%" -->
+
+- Grupo de Trabajo de Ingeniería de Internet 
+	- organización internacional abierta compuesta por expertos, ingenieros y voluntarios 
+	- -**desarrollan y promueven estándares técnicos para Internet** (RFCs)
+
+--
+#### RFC (_Request for Comments_)
+
+Los **RFC** constituyen la serie de documentos técnicos publicados por la IETF donde se describen protocolos, procedimientos, métodos y mejores prácticas para Internet.
+
+- **Características de los RFC:**
+	- **Numeración secuencial**: cada RFC recibe un número único e inmutable
+	- **Acceso público**: disponibles gratuitamente en [rfc-editor.org](https://www.rfc-editor.org/)
+	- **Proceso de revisión**: sometidos a revisión por expertos antes de su publicación
+	- **Diferentes categorías**: estándares, informativos, experimentales, mejores prácticas
+
+--
+
+**Ejemplos de RFC fundamentales:**
+- **[RFC 791](https://www.rfc-editor.org/info/rfc791)**: Internet Protocol (IPv4)
+- **[RFC 793](https://www.rfc-editor.org/info/rfc793)**: Transmission Control Protocol (TCP)
+- **RFC 2460**: Internet Protocol, Version 6 (IPv6)
+- **RFC 7540**: HTTP/2
+- **RFC 8446**: Transport Layer Security (TLS) 1.3
+
+--
+
+### IRTF (_Internet Research Task Force_)
+
+![Logo IRTF](img/irtf-logo.svg)<!-- .element: width="20%" -->
+
+La **Internet Research Task Force** es el organismo dedicado a la **investigación y desarrollo de nuevas tecnologías** para Internet a largo plazo.
+
+-  Diferencias con IETF
+	- **IETF**: se centra en la **estandarización** y operación práctica actual
+	- **IRTF**: se enfoca en la **investigación** y exploración de tecnologías futuras
+
+
+--
+
+### ICANN (_Internet Corporation for Assigned Names and Numbers_)
+
+
+
+ICANN es responsable de **coordinar y supervisar la infraestructura global de identificadores únicos de Internet**. Funciones:
+
+1. **Administración del DNS**: gestiona el sistema de nombres de dominio raíz y coordina la asignación de dominios de nivel superior (TLDs)	
+2. **Gestión de direcciones IP**: coordina la distribución global de bloques de direcciones IPv4 e IPv6 a través de los Registros Regionales de Internet (RIRs)	
+3. **Asignación de números de protocolo**: coordina la asignación de parámetros técnicos utilizados en protocolos de Internet
+
+--
+
+### ISOC (_Internet Society_)
+
+![Logo ISOC](img/isoc-logo.svg.png)<!-- .element: width="20%" -->
+
+La **Internet Society** es una organización global sin ánimo de lucro que promueve el **desarrollo abierto, uso libre y evolución segura de Internet** en todo el mundo.
+
+--
+#### ISOC Funciones principales
+
+1. **Promoción de políticas**: fomenta políticas públicas que mantengan Internet abierta, globalmente conectada, segura y confiable
+
+2. **Apoyo a estándares abiertos**: respalda financiera y organizativamente el trabajo de IETF e IRTF
+
+3. **Desarrollo de capacidades**: proporciona educación y recursos sobre conectividad, seguridad y gobernanza de Internet
+
+4. **Defensa de principios fundamentales**: promueve la neutralidad de red, privacidad, libertad de expresión y acceso universal
+
+5. **Investigación y análisis**: publica informes sobre el estado global de Internet y tendencias emergentes
+
+--
+
+#### ISOC: Relación con otros organismos
+
+- **Con IETF**:
+	- ISOC actúa como **hogar administrativo** de la IETF
+	- Proporciona **apoyo financiero y logístico** para el desarrollo de estándares
+
+- **Con IRTF**:
+	- Respalda la **investigación de largo plazo** para la evolución de Internet
+	- Facilita la **transferencia de conocimiento** desde la academia hacia la práctica
+- **Con ICANN**:
+	- Colabora en la **gobernanza global** de nombres de dominio y direcciones IP
+
+--
+
+### Otros organismos relevantes
+
+- **W3C** (_World Wide Web Consortium_)
+
+	- Desarrolla estándares para la World Wide Web, incluyendo HTML, CSS, XML y tecnologías web semánticas.
+
+-  IEEE (_Institute of Electrical and Electronics Engineers_)
+	- Desarrolla estándares para tecnologías de red de nivel físico y de enlace, como Ethernet (802.3) y Wi-Fi (802.11).
+
+-  ITU (_International Telecommunication Union_)
+	- Agencia especializada de las Naciones Unidas para tecnologías de información y comunicación, que coordina servicios de telecomunicaciones globales.
+
+---
+
+## FIN
+
+
+
+
+
+
+
+
+
+                </textarea>
+            </section>
+        </div>
+    </div>
+
+
+    <script src="../reveal/dist/reveal.js"></script>
+    <script src="../reveal/plugin/zoom/zoom.js"></script>
+    <script src="../reveal/plugin/markdown/markdown.js"></script>
+    <script src="../reveal/plugin/highlight/highlight.js"></script>
+    <script src="../reveal/plugin/notes/notes.js"></script>
+    <script src="../reveal/plugin/math/math.js"></script>
+
+    <script>
+        Reveal.initialize({
+                width: "80%",
+    //	    	width: 1280,
+    //		    height: 720,
+    //	    	margin: 0.05,
+                controls: true,
+                progress: true,
+                history: true,
+                center: true,
+                hash: true,
+                navigationMode: 'linear',
+                slideNumber: true,
+                showSlideNumber: 'all',
+                slideNumber: 'c/t',
+                plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
+        });
+    </script>
+</body>
+</html>
+
+
+
