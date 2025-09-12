@@ -2,58 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fperezies.github.com/ASIR-SRI/index.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <lastmod>2025-09-12</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/ASIR-SRI/0-presentacion-modulo-SRI.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <lastmod>2025-09-12</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/1.0.Diapositivas-Introduccion-servicios-red.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <loc>https://fperezies.github.com/ASIR-SRI/UD00/index.html</loc>
+         <lastmod>2025-09-12</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/1.Introduccion-servicios-red.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <loc>https://fperezies.github.com/ASIR-SRI/UD00/0.Historia-internet.html</loc>
+         <lastmod>2025-09-12</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/2.Historia-internet.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <loc>https://fperezies.github.com/ASIR-SRI/UD00/1.Introduccion-servicios-red.html</loc>
+         <lastmod>2025-09-12</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/5.Herramientas.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.0-Virtualizacion-cliente-servidor.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.1-Config-interfaces.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.3-Monitorizacion-local.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.3-WireShark.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.4-Monitorizacion-centralizada-draft.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UD00%20Introducci%C3%B3n%20a%20los%20servicios%20de%20red/Tareas/T0.4-nmap.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/UDXX%20HTTP/Http3.html</loc>
-         <lastmod>2025-09-11</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/ASIR-SRI/reveal/demo-slides.html</loc>
-         <lastmod>2025-09-11</lastmod>
+         <loc>https://fperezies.github.com/ASIR-SRI/UD00/1a.Slides-Introduccion-servicios-red.html</loc>
+         <lastmod>2025-09-12</lastmod>
     </url>
 </urlset>
