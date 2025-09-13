@@ -1,0 +1,1202 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00/Tareas/T0.0-virtualbox.html">
+      
+      
+        <link rel="prev" href="../2.Virtualizacion-OS.html">
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Virtualización de Linux con VirtualBox - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#virtualizacion-de-linux-con-virtualbox" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Virtualización de Linux con VirtualBox
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="T0.0-virtualbox.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-antes-de-empezar" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Antes de empezar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-instalar-virtualbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Instalar VirtualBox
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-descargar-la-iso-de-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Descargar la ISO de Linux
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-crear-la-maquina-virtual-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 Crear la máquina virtual (VM)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-instalar-ubuntu-server-en-la-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 Instalar Ubuntu Server en la VM
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-primeros-pasos-y-actualizacion-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Primeros pasos y actualización del sistema
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-configurar-acceso-ssh-desde-el-anfitrion" class="md-nav__link">
+    <span class="md-ellipsis">
+      7 Configurar acceso SSH desde el anfitrión
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-instantaneas-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      8 Instantáneas (snapshots)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-clonado-de-maquinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Clonado de máquinas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-mini-servidor-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      10 mini-servidor web
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-modos-de-red-de-virtualbox-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      11 Modos de red de VirtualBox y pruebas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-exportar-e-importar-la-vm-ova" class="md-nav__link">
+    <span class="md-ellipsis">
+      12 Exportar e importar la VM (OVA)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-cuestiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      13 Cuestiones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-entrega-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      14 Entrega (resumen)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-anexo-comandos-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      16 Anexo: comandos útiles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-solucion-de-problemas-faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      17 Solución de problemas (FAQ)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      18 Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="virtualizacion-de-linux-con-virtualbox"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span>   Virtualización de Linux con VirtualBox<a class="headerlink" href="#virtualizacion-de-linux-con-virtualbox" title="Permanent link">&para;</a></h1>
+<p>En esta práctica aprenderás virtualización con <strong>VirtualBox</strong> instalando y administrando un <strong>servidor Linux</strong>. Trabajarás redes (NAT, puente, host-only/interna), <strong>actualizaciones</strong>, <strong>SSH</strong>, <strong>snapshots</strong>, <strong>clonación</strong> y <strong>exportación</strong>.</p>
+<hr />
+<h2 id="1-antes-de-empezar">1 Antes de empezar<a class="headerlink" href="#1-antes-de-empezar" title="Permanent link">&para;</a></h2>
+<p><strong>Requisitos mínimos del equipo anfitrión</strong></p>
+<ul>
+<li>CPU <strong>x64</strong> con virtualización activada en BIOS/UEFI (Intel VT-x/AMD‑V).</li>
+<li>8 GB RAM (recomendado) y 30 GB libres en disco.</li>
+<li>Sistema operativo anfitrión (Windows/macOS/Linux) con permisos de instalación.</li>
+<li><strong>VirtualBox</strong> (última versión estable instalada).</li>
+<li><strong>ISO Linux</strong>: Ubuntu Server LTS (versión más reciente)</li>
+</ul>
+<p><strong>Entregables al finalizar</strong> (sube a tu plataforma):</p>
+<ol>
+<li>Informe breve (2‑4 páginas) con capturas y respuestas a preguntas de la guía.</li>
+<li>Fichero <strong>OVA</strong> de tu VM exportada.</li>
+<li>Listado de <strong>snapshots</strong> (nombres y descripción).</li>
+<li>Comprobaciones de red: salida de <code>ip a</code>, <code>ip route</code>, <code>ping</code> y pruebas de SSH.</li>
+</ol>
+<!--
+**Tiempo estimado:** 4-6 horas.
+-->
+
+<hr />
+<h2 id="2-instalar-virtualbox">2 Instalar VirtualBox<a class="headerlink" href="#2-instalar-virtualbox" title="Permanent link">&para;</a></h2>
+<div class="admonition warning aviso">
+<p class="admonition-title">Warning</p>
+<p>Si estás usando el ordenador del aula VirtualBox ya estará instalado y listo para usar. Puedes omitir este apartado.</p>
+</div>
+<ol>
+<li>Descarga <strong><em>VirtualBox</em></strong> desde el <a href="https://www.virtualbox.org">sitio oficial</a> según tu SO.</li>
+<li>Descarga también "<strong><em>VirtualBox Extension Pack</em></strong>" desde la misma página de descargas.</li>
+<li>Instala con <em>VirtualBox</em> con opciones por defecto. </li>
+<li>Instala el <em>VirtualBox Extension Pack</em></li>
+<li>Abre VirtualBox y revisa que aparece la pantalla principal.</li>
+</ol>
+<blockquote>
+<p><strong>Comprobación</strong>: Menú <strong>Archivo → Herramientas → Red</strong> existe y puedes abrirlo.</p>
+</blockquote>
+<hr />
+<h2 id="3-descargar-la-iso-de-linux">3 Descargar la ISO de Linux<a class="headerlink" href="#3-descargar-la-iso-de-linux" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Descarga la ISO de la versión más reciente de <strong><a href="https://ubuntu.com/download/server">Ubuntu Server LTS</a></strong> .</li>
+<li>Verifica el tamaño (≈ 2–3 GB) y guarda la ruta del fichero.</li>
+</ol>
+<blockquote>
+<p><strong>Consejo</strong>: crea una carpeta <code>SRI/ISOs</code> para mantener ordenado el material.</p>
+</blockquote>
+<hr />
+<h2 id="4-crear-la-maquina-virtual-vm">4 Crear la máquina virtual (VM)<a class="headerlink" href="#4-crear-la-maquina-virtual-vm" title="Permanent link">&para;</a></h2>
+<ol>
+<li>En VirtualBox pulsa <strong>Nueva</strong>.</li>
+<li>Rellena:</li>
+<li><strong>Nombre</strong>: <code>SRI-apello</code>, en mi caso sería <code>SRI-perez</code></li>
+<li><strong>Tipo</strong>: Linux</li>
+<li><strong>Versión</strong>: Ubuntu (64‑bit) </li>
+<li>Desmarca la casilla "<strong><em>Proceed with Unattended Installation</em></strong>"   </li>
+<li><strong>Memoria</strong>: 2048 MB (2 GB) mínimo; si puedes, 4096 MB.</li>
+<li><strong>CPU</strong>: 1 vCPU (si tu equipo lo permite, 2 vCPU).</li>
+<li><strong>Disco</strong>: crear disco virtual <strong>VDI</strong>, <strong>dinámico</strong>, <strong>20 GB</strong>.</li>
+<li>En <strong>Configuración → Almacenamiento</strong>: selecciona la unidad óptica vacía. Haz click sobre el icono de un CD que aparece a la derecha → <strong>Elegir un archivo de disco (Choose a Disk File..)</strong> → selecciona tu <strong>ISO</strong>.</li>
+<li>En <strong>Red</strong> (de momento): <strong>Adaptador 1 → NAT</strong> (por defecto).</li>
+</ol>
+<blockquote>
+<p><strong>Checkpoint 1 (captura)</strong>: Configuración de la VM mostrando memoria, CPU, disco y adaptador NAT.</p>
+</blockquote>
+<hr />
+<h2 id="5-instalar-ubuntu-server-en-la-vm">5 Instalar Ubuntu Server en la VM<a class="headerlink" href="#5-instalar-ubuntu-server-en-la-vm" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Inicia la VM (doble clic o botón "<strong><em>Iniciar</em></strong>"). Arrancará desde la ISO.</li>
+<li>Sigue el instalador: <ul>
+<li>En el instalador en modo texto se cambia de campo con la tecla tabulador y se elige con espacio o intro. </li>
+<li>Si tienes dudas tienes un tutorial: <a href="https://ubuntu.com/tutorials/install-ubuntu-server#1-overview">Ubuntu Server installation tutorial</a></li>
+</ul>
+</li>
+<li>Idioma y teclado: Español (o el que uses).</li>
+<li>Red: acepta <strong>DHCP</strong> por ahora (con NAT tendrás Internet).</li>
+<li>Particionado: <strong>guiado, usar disco entero</strong>. (Opciones por defecto)</li>
+<li><strong>Nombre del equipo (server name)</strong>: <code>sri-tu_apellido</code>. En mi caso sería <code>sri-perez</code></li>
+<li>Usuario: <code>tu_nombre</code> y contraseña segura (<em>1234</em> 🤣 para que  se olvide).</li>
+<li>Selección de paquetes: <strong>marca “OpenSSH server”</strong> para acceder por SSH (pulsa espacio para marcar).</li>
+<li>Finaliza e <strong>inicia desde disco</strong> (si te lo pide, quita la ISO: <strong>Dispositivos → Unidades ópticas → Quitar disco (Remove Disk)</strong>).</li>
+</ol>
+<blockquote>
+<p><strong>Checkpoint 2</strong>: Inicia sesión en la consola con tu usuario.</p>
+</blockquote>
+<div class="admonition danger">
+<p class="admonition-title">Advertencia</p>
+<p>Es importante que aparezca tu apellido en el nombre de las máquinas y que tu usuario sea tu nombre. Si no es así las memorias que entregues de las futuras prácticas no serán aceptadas por el profesor.</p>
+</div>
+<hr />
+<h2 id="6-primeros-pasos-y-actualizacion-del-sistema">6 Primeros pasos y actualización del sistema<a class="headerlink" href="#6-primeros-pasos-y-actualizacion-del-sistema" title="Permanent link">&para;</a></h2>
+<p>Ejecuta estos comandos dentro de la VM:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Actualizar índices y paquetes</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>full-upgrade<span class="w"> </span>-y
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Mostramos la información de la distribución</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>lsb_release<span class="w"> </span>-a
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Otra forma de ver información de la distribución</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>cat<span class="w"> </span>/etc/os-release
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Mostramos la versión del kernel</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>uname<span class="w"> </span>-r
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># habilitar UFW (firewall) y permitir SSH</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ufw
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<p><strong>Conectividad básica</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ip<span class="w"> </span>a<span class="w">               </span><span class="c1"># ver interfaces e IP</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ip<span class="w"> </span>route<span class="w">           </span><span class="c1"># ver gateway</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.com<span class="w">  </span><span class="c1"># prueba IP y DNS</span>
+</span></code></pre></div>
+<blockquote>
+<p><strong>Checkpoint 3 (capturas)</strong>: salida de <code>ip a</code>, <code>ip route</code> y ping.</p>
+</blockquote>
+<hr />
+<h2 id="7-configurar-acceso-ssh-desde-el-anfitrion">7 Configurar acceso SSH desde el anfitrión<a class="headerlink" href="#7-configurar-acceso-ssh-desde-el-anfitrion" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Obtén la IP de la VM: <code>ip a</code> (en NAT suele ser 10.0.2.x, accesible solo desde dentro de la VM).</li>
+<li>En <strong>NAT</strong> no puedes entrar por SSH desde el host directamente, salvo que configures <strong>redirecciones de puertos</strong>.</li>
+<li>
+<p><strong>Opción alternativa (recomendada)</strong>: Añadir una interfaz "Host only" para gestión.</p>
+<ul>
+<li>Apaga la máquina con el comando:</li>
+</ul>
+<p><code>sudo shutdown now</code></p>
+<ul>
+<li>Ve a la <strong>Configuración</strong> → <strong>Red</strong><ul>
+<li><strong>mantén Adaptador 1 = NAT</strong> para Internet</li>
+<li>añade un <strong>Adaptador 2 = Solo‑anfitrión</strong> para conectarte desde tu host. <ul>
+<li>En VirtualBox: <strong>Configuración → Red → Adaptador 2 → Habilitar → Adaptador solo‑anfitrión</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Si no existe, crea uno en <strong>Archivo → Herramientas → Red → Red solo‑anfitrión → Crear</strong> (por defecto <code>192.168.56.1/24</code>).</li>
+</ul>
+</li>
+<li>
+<p>Arranca la VM y configura <strong>IP estática</strong> en la interfaz del Adaptador 2 (ej.: <code>enp0s8</code>):</p>
+</li>
+</ol>
+<p><strong>Ubuntu usa Netplan</strong></p>
+<p>Ahora tenemos 2 NICs, dejaremos el original en DHCP y el nuevo lo configuraremos con una IP estática, para ello edita el fichero:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo nano /etc/netplan/01-netcfg.yaml
+</span></code></pre></div>
+<p>El fichero debe tener el siguiente contenido:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># /etc/netplan/01-netcfg.yaml</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 1 (NAT)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">enp0s8</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 2 (Host-only)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">192.168.56.10/24</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.1.1.1</span><span class="p p-Indicator">,</span><span class="nv">8.8.8.8</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<p>Aplica cambios:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ip<span class="w"> </span>a
+</span></code></pre></div>
+<p>Desde tu <strong>equipo anfitrión</strong> abre una consola de comandos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>tu_nombre@192.168.56.10
+</span></code></pre></div>
+<blockquote>
+<p><strong>Checkpoint 4</strong>: Demostración de sesión SSH desde el host (captura de terminal del host conectado por ssh con la máquina).</p>
+</blockquote>
+<hr />
+<h2 id="8-instantaneas-snapshots">8 Instantáneas (<em>snapshots</em>)<a class="headerlink" href="#8-instantaneas-snapshots" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Con la VM <strong>apagada</strong> (recomendado), ve a <strong>Instantáneas → Tomar</strong> y pon nombre: <code>Base limpia</code>.</p>
+</li>
+<li>
+<p>Enciende la VM y realiza un cambio <strong>intencionadamente arriesgado</strong>:</p>
+</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>-y<span class="w"> </span>openssh-server
+</span></code></pre></div>
+<ol>
+<li>Verifica que <strong>no</strong> puedes entrar por SSH.</li>
+<li><strong>Restaura</strong> la instantánea <code>Base limpia</code> y comprueba que vuelve a funcionar.</li>
+</ol>
+<blockquote>
+<p><strong>Checkpoint 5</strong>: Lista de instantáneas y evidencia de restauración.</p>
+</blockquote>
+<p>tip "Recomendación"
+    Toma instantáneas de los sistemas operativos recién instalados y actualizados para evitar tiempo y trabajo en las prácticas futuras.</p>
+<hr />
+<h2 id="9-clonado-de-maquinas">9 Clonado de máquinas<a class="headerlink" href="#9-clonado-de-maquinas" title="Permanent link">&para;</a></h2>
+<ol>
+<li>VM <strong>apagada</strong> → clic derecho → <strong>Clonar</strong>. <ul>
+<li>Si no aparece la opción ve a "<strong>Configuración</strong>" y marca el modo "<strong>Expert</strong>". Vuelve a intentarlo ahora.</li>
+</ul>
+</li>
+<li>Elige:</li>
+<li><strong>Clon completo</strong> (Copia independiente, ocupa más, tarda más).</li>
+<li><strong>Clon enlazado</strong> (Se crea rápido y ocupa poco, depende del original).</li>
+<li>Marca <strong>Generar nuevas direcciones MAC para todos los adaptadores de red</strong>.<ul>
+<li>Este paso es extremadamente importante. Si no lo haces habrá conflictos de red.</li>
+<li>Si lo has olvidado, es posible cambiar las MAC de los adaptadores posteriormente desde la configuración.</li>
+</ul>
+</li>
+</ol>
+<p>Arranca el clon. Para distinguir las máquinas y evitar conflictos deberíamos seguir los siguientes pasos:</p>
+<h5 id="a-cambiar-el-hostname-no-necesita-reiniciar">A) Cambiar el hostname (no necesita reiniciar)<a class="headerlink" href="#a-cambiar-el-hostname-no-necesita-reiniciar" title="Permanent link">&para;</a></h5>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>hostname<span class="w"> </span>sri-tu_apellido-clon
+</span></code></pre></div>
+<p>Alternativamente puedes editar el fichero (pero requiere reiniciar después):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo nano /etc/hostname
+</span></code></pre></div>
+<p>También tendrás que sustituir el nombre que aparece en el fichero hosts:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo nano /etc/hosts
+</span></code></pre></div>
+<p>Tendrás que cambiar el nombre que aparece en la línea de la IP '127.0.1.1'</p>
+<h5 id="b-revisar-adaptadores-de-red">B) <strong>Revisar adaptadores de red</strong><a class="headerlink" href="#b-revisar-adaptadores-de-red" title="Permanent link">&para;</a></h5>
+<p>VirtualBox suele generar una nueva <strong>MAC address</strong>, pero conviene comprobarlo en:</p>
+<ul>
+<li>VirtualBox → Configuración de la VM → Red.</li>
+</ul>
+<p>Si se usaba IP estática, revisar /etc/netplan/ y asignar una IP diferente a la original. (Revisar configuración de IP estática hecha anteriormente)</p>
+<hr />
+<h5 id="c-regenerar-el-machine-id">C) Regenerar el machine-id<a class="headerlink" href="#c-regenerar-el-machine-id" title="Permanent link">&para;</a></h5>
+<p>Ubuntu identifica de forma única la instalación con /etc/machine-id. Si se clona, ambas máquinas tendrán el mismo valor.
+Solución:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo truncate -s 0 /etc/machine-id
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo systemd-machine-id-setup
+</span></code></pre></div>
+<h5 id="d-regenerar-claves-ssh-si-se-usara-como-servidor">D) Regenerar claves SSH (si se usará como servidor)<a class="headerlink" href="#d-regenerar-claves-ssh-si-se-usara-como-servidor" title="Permanent link">&para;</a></h5>
+<p>Las claves heredadas hacen que el clon y el original tengan la misma huella digital. Para regenerarlas:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo rm /etc/ssh/ssh_host_*
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo dpkg-reconfigure openssh-server
+</span></code></pre></div>
+<h5 id="e-comprueba-conectividad-y-ssh-del-clon">E) Comprueba conectividad y SSH del clon.<a class="headerlink" href="#e-comprueba-conectividad-y-ssh-del-clon" title="Permanent link">&para;</a></h5>
+<p>Finalmente comprueba que todo está correcto haciendo un ping a google y conectándote por ssh.</p>
+<p>tip "Recomendación"
+    Usa el clonado de máquinas para generar nuevos equipos cuando tengas que realizar prácticas. Ahorrarás tiempo y espacio en disco.</p>
+<hr />
+<h2 id="10-mini-servidor-web">10  mini-servidor web<a class="headerlink" href="#10-mini-servidor-web" title="Permanent link">&para;</a></h2>
+<p>Instala <strong>nginx</strong> y prueba desde el host:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>http
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://192.168.56.10
+</span></code></pre></div>
+<p>Para saber qué puertos están escuchando podemos usar el comando:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>`ss -tulpen`
+</span></code></pre></div>
+<p>Intenta conectar al servidor web desde un navergador web:</p>
+<blockquote>
+<p><strong>Checkpoint 6</strong>: Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.
+Introduce la url: http://192.168.56.10</p>
+</blockquote>
+<hr />
+<h2 id="11-modos-de-red-de-virtualbox-y-pruebas">11 Modos de red de VirtualBox y pruebas<a class="headerlink" href="#11-modos-de-red-de-virtualbox-y-pruebas" title="Permanent link">&para;</a></h2>
+<p><strong>¿Qué modo usar y cuándo?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Para qué sirve</th>
+<th>Visibilidad</th>
+<th>Internet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Salida a Internet sencilla</td>
+<td>La VM no es accesible desde la LAN</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Puente (Bridged)</strong></td>
+<td>Integrar la VM en la red del centro</td>
+<td>Accesible desde la LAN</td>
+<td>Sí (depende de la LAN)</td>
+</tr>
+<tr>
+<td><strong>Solo‑anfitrión</strong></td>
+<td>Conexión VM↔host aislada</td>
+<td>Solo host↔VM</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Red interna</strong></td>
+<td>Laboratorios entre VMs</td>
+<td>Solo VMs de la misma red</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pruebas que debes realizar</strong> (documenta con capturas y texto):</p>
+<ol>
+<li><strong>NAT</strong> (Adaptador 1): es el que hemos estado utilizando hasta ahora.</li>
+<li><strong>Puente</strong> (sustituye el Adaptador 1): averigua la IP y <strong>haz ping</strong> desde <strong>otro equipo</strong> de la LAN (si las políticas del centro lo permiten).</li>
+<li><strong>Red interna</strong>: crea <strong>dos VMs</strong> (o un clon) en la misma red interna y verifica conectividad entre ellas.</li>
+</ol>
+<blockquote>
+<p><strong>Checkpoint 7</strong>: Captura que muestre la conectividad entre las dos máquinas.</p>
+</blockquote>
+<hr />
+<h2 id="12-exportar-e-importar-la-vm-ova">12 Exportar e importar la VM (OVA)<a class="headerlink" href="#12-exportar-e-importar-la-vm-ova" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Archivo → Exportar servicio virtualizado</strong>.</li>
+<li>Selecciona tu VM original (no el clon, salvo que se pida) → formato <strong>OVA</strong>.</li>
+<li>En las opciones, <strong>limpia MAC</strong> si vas a compartir la VM.</li>
+<li>Exporta y guarda el fichero <code>.ova</code>.</li>
+<li><strong>Importar</strong> (prueba en otra máquina o compañero): <strong>Archivo → Importar servicio virtualizado</strong> y selecciona la OVA.</li>
+</ol>
+<blockquote>
+<p><strong>Checkpoint 7</strong>: Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.</p>
+</blockquote>
+<hr />
+<h2 id="13-cuestiones">13 Cuestiones<a class="headerlink" href="#13-cuestiones" title="Permanent link">&para;</a></h2>
+<p>1) ¿Qué significa la opción '-c' en el comando 'ping -c 4 google.com?'</p>
+<p>2) ¿Para qué sirve el comando 'ss'? ¿que significan las opciones '-tulpen'?</p>
+<p>3) ¿Qué diferencias observas entre NAT, Puente, Solo‑anfitrión y Red interna en cuanto a enrutamiento, seguridad y usabilidad?</p>
+<p>4) ¿Qué significa el número al principio del nombre de los ficheros .yaml que hay en la carpeta '/etc/netplan/' ?</p>
+<p>5) ¿Para qué sirve el fichero '/etc/hosts'? </p>
+<p>6) ¿Cuándo preferirías clonado completo vs enlazado?</p>
+<hr />
+<h2 id="14-entrega-resumen">14 Entrega (resumen)<a class="headerlink" href="#14-entrega-resumen" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Informe PDF con:</li>
+<li>Descripción de configuración (RAM/CPU/disco), capturas de los Checkpoints.</li>
+<li>Tabla comparativa de modos de red + conclusiones.</li>
+<li>Evidencias de SSH y de restauración de snapshot.</li>
+<li>Listado de <strong>instantáneas</strong> con nombres/fechas.</li>
+<li>Respuestas a las cuestiones.</li>
+</ul>
+<!--
+---
+
+## 15 Criterios de evaluación
+
+- 10% Comprensión teórica (respuestas y comparativa de redes).
+- 20% Creación e instalación correcta de la VM.
+- 25% Actualización, configuración de red y acceso SSH.
+- 20% Gestión de snapshots y clonación (evidencias correctas).
+- 15% Exportación/Importación OVA.
+- 10% Calidad del informe (claridad, capturas, orden).
+-->
+
+<hr />
+<h2 id="16-anexo-comandos-utiles">16 Anexo: comandos útiles<a class="headerlink" href="#16-anexo-comandos-utiles" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Red</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ip<span class="w"> </span>a
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>ip<span class="w"> </span>route
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.es
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>traceroute<span class="w"> </span>google.es<span class="w">   </span><span class="c1"># sudo apt install -y traceroute</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>ss<span class="w"> </span>-tulpen
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># Sistema</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>lsb_release<span class="w"> </span>-a<span class="w"> </span><span class="o">||</span><span class="w"> </span>cat<span class="w"> </span>/etc/os-release
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>uname<span class="w"> </span>-r
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>hostnamectl
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>free<span class="w"> </span>-h<span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-h
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="c1"># Paquetes</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server<span class="w"> </span>nginx
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="c1"># Servicios</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="c1"># Transferencia de ficheros</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>scp<span class="w"> </span>fichero<span class="w"> </span>alumno@192.168.56.10:/home/alumno/
+</span></code></pre></div>
+<hr />
+<h2 id="17-solucion-de-problemas-faq">17 Solución de problemas (FAQ)<a class="headerlink" href="#17-solucion-de-problemas-faq" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No veo opciones de 64‑bit al crear la VM</strong>: habilita VT‑x/AMD‑V en BIOS/UEFI. En Windows, desactiva temporalmente <strong>Plataforma de máquina virtual</strong>/Hyper‑V si interfiere.</li>
+<li><strong>La red en modo Puente no me da IP</strong>: prueba con otro adaptador físico (Ethernet en lugar de Wi‑Fi) o usa la combinación <strong>NAT + Host‑only</strong>.</li>
+<li><strong>Host‑only sin Internet</strong>: es normal; úsalo solo para conectar host↔VM. Mantén <strong>NAT</strong> en el Adaptador 1 para Internet.</li>
+<li><strong>No puedo montar Guest Additions</strong> (opcional): <code>Dispositivos → Insertar imagen de CD de las Guest Additions…</code> y dentro de la VM:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>dkms<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/cdrom<span class="w"> </span>/mnt
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>/mnt/VBoxLinuxAdditions.run
+</span></code></pre></div></li>
+<li><strong>SSH rechazado</strong>: comprueba <code>systemctl status ssh</code>, <code>ufw status</code> y que usas la IP del <strong>Adaptador 2</strong> (host‑only).</li>
+</ul>
+<h2 id="18-bibliografia-y-referencias">18 Bibliografía y referencias<a class="headerlink" href="#18-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><a href="https://www.virtualbox.org">VirtualBox</a></p>
+</li>
+<li>
+<p><a href="https://ubuntu.com/tutorials/install-ubuntu-server#1-overview">Ubuntu Server installation tutorial</a></p>
+</li>
+<li>
+<p>Netplan: <a href="https://netplan.io">https://netplan.io</a></p>
+<ul>
+<li>Netplan docs: <a href="https://netplan.readthedocs.io/">https://netplan.readthedocs.io/</a></li>
+</ul>
+</li>
+<li>
+<p>Comandos Linux: <a href="https://www.server-world.info/en/">Server-World.info</a></p>
+</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>

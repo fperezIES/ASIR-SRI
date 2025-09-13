@@ -1,0 +1,964 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00/2.Virtualizacion-OS.html">
+      
+      
+        <link rel="prev" href="1a.Slides-Introduccion-servicios-red.html">
+      
+      
+        <link rel="next" href="Tareas/T0.0-virtualbox.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Virtualización de servidores y clientes - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#virtualizacion-de-servidores-y-clientes" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Virtualización de servidores y clientes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2.Virtualizacion-OS.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Virtualización
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Virtualización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-virtualizacion-concepto-tipos-y-soluciones-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Virtualización: concepto, tipos y soluciones disponibles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-soluciones-disponibles-en-el-mercado" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Soluciones disponibles en el mercado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-que-vamos-a-utilizar-en-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 ¿Qué vamos a utilizar en clase?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sistemas-operativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Sistemas Operativos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 Sistemas Operativos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-principales-distribuciones-de-linux-para-servidores" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Principales distribuciones de Linux para servidores
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sistemas-operativos-para-clientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sistemas operativos para clientes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      12 Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T0.0-virtualbox.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="virtualizacion-de-servidores-y-clientes">Virtualización de servidores y clientes<a class="headerlink" href="#virtualizacion-de-servidores-y-clientes" title="Permanent link">&para;</a></h1>
+<h2 id="1-virtualizacion">1 Virtualización<a class="headerlink" href="#1-virtualizacion" title="Permanent link">&para;</a></h2>
+<h3 id="11-virtualizacion-concepto-tipos-y-soluciones-disponibles">1.1 <strong>Virtualización: concepto, tipos y soluciones disponibles</strong><a class="headerlink" href="#11-virtualizacion-concepto-tipos-y-soluciones-disponibles" title="Permanent link">&para;</a></h3>
+<p>La <strong>virtualización</strong> es una tecnología que permite crear entornos informáticos simulados, llamados <em>máquinas virtuales</em>, que funcionan como si fueran equipos físicos reales. Gracias a ella, un único ordenador físico (host) puede ejecutar varios sistemas operativos y aplicaciones de forma aislada, optimizando el uso de recursos como la CPU, la memoria o el almacenamiento.</p>
+<p>En otras palabras, con la virtualización se consigue <strong>aprovechar mejor el hardware</strong> y se obtiene flexibilidad a la hora de desplegar, probar o gestionar sistemas informáticos.</p>
+<h3 id="12-soluciones-disponibles-en-el-mercado">1.2 <strong>Soluciones disponibles en el mercado</strong><a class="headerlink" href="#12-soluciones-disponibles-en-el-mercado" title="Permanent link">&para;</a></h3>
+<p>En la actualidad existen múltiples herramientas de virtualización, tanto de código abierto como comerciales:</p>
+<ul>
+<li>
+<p><strong>Hipervisores de tipo 1 (bare-metal):</strong> se instalan directamente sobre el hardware.</p>
+<ul>
+<li>
+<p>VMware ESXi</p>
+</li>
+<li>
+<p>Microsoft Hyper-V</p>
+</li>
+<li>
+<p>Proxmox VE</p>
+</li>
+<li>
+<p>Xen / Citrix Hypervisor </p>
+</li>
+<li>
+<p>XCP-ng (basado en Xen)</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Hipervisores de tipo 2 (sobre un sistema operativo):</strong> funcionan como aplicaciones dentro de un SO anfitrión.</p>
+<ul>
+<li>
+<p>Oracle VirtualBox</p>
+</li>
+<li>
+<p>VMware Workstation / VMware Player</p>
+</li>
+<li>
+<p>Parallels Desktop (macOS)</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Contenedores (virtualización ligera):</strong> no crean máquinas virtuales completas, sino entornos aislados que comparten el kernel del sistema.</p>
+<ul>
+<li>
+<p>Docker</p>
+</li>
+<li>
+<p>Podman</p>
+</li>
+<li>
+<p>Kubernetes (orquestación de contenedores)</p>
+</li>
+<li>
+<p>LXC / LXD</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="13-que-vamos-a-utilizar-en-clase">1.3 <strong>¿Qué vamos a utilizar en clase?</strong><a class="headerlink" href="#13-que-vamos-a-utilizar-en-clase" title="Permanent link">&para;</a></h3>
+<p>De las opciones nombradas a continuación, se usará <strong>VirtualBox</strong> como hipervisor de referencia en las prácticas. Cada sistema de virtualización tiene sus particularidades y puede generar problemas distintos en situaciones similares. Se permite el uso de otros sistemas de virtualización, pero no se ofrece soporte para la resolución de problemas derivados de dichos sistemas.</p>
+<h4 id="131-virtualbox">1.3.1 VirtualBox<a class="headerlink" href="#131-virtualbox" title="Permanent link">&para;</a></h4>
+<p><strong>Oracle VM VirtualBox</strong> es un software de <strong>virtualización de tipo 2</strong>, lo que significa que funciona como una aplicación que se instala sobre un sistema operativo anfitrión (Windows, Linux, macOS).</p>
+<p>Su principal función es permitir la creación y gestión de <strong>máquinas virtuales</strong>, dentro de las cuales se pueden ejecutar diferentes sistemas operativos (Windows, Linux, BSD, Solaris, etc.) de forma aislada, sin necesidad de disponer de varios ordenadores físicos.</p>
+<p>Es una herramienta <strong>gratuita y de código abierto</strong>, muy utilizada en entornos educativos, de pruebas y desarrollo.</p>
+<p>Es una herramienta <strong>gratuita y de código abierto</strong>, muy utilizada en entornos educativos, de pruebas y desarrollo,</p>
+<div class="admonition tip">
+<p class="admonition-title">Es la opción recomendada para clase</p>
+<p>En los ordenadores del instituto encontraremos instado <strong>VirtualBox</strong>. </p>
+<p>Esta será la plataforma de virtualizaicón de referencia en los apuntes del módulo.</p>
+</div>
+<h4 id="132-vmware-workstation-fusion">1.3.2 VmWare Workstation / Fusion<a class="headerlink" href="#132-vmware-workstation-fusion" title="Permanent link">&para;</a></h4>
+<p><strong>VMware Workstation</strong> (para Windows y Linux) y <strong>VMware Fusion</strong> (para macOS) son aplicaciones de <strong>virtualización de tipo 2</strong>, desarrolladas por VMware.  </p>
+<p>Estos programas permiten crear y ejecutar <strong>máquinas virtuales</strong> dentro de un ordenador personal, de forma similar a VirtualBox, pero con un enfoque más profesional y con <strong>mejores opciones de integración y rendimiento</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">VmWare Workstation/Fusion gratuito</p>
+<p>Si alguien prefiere VmWare a VirtualBox, existen versiones gratuitas de VmWare Workstation / Fusion que puede utilizar.</p>
+<p>Requiere un proceso de registro para poder acceder al software que está descrito en el siguiente enlace:    <a href="https://knowledge.broadcom.com/external/article?articleNumber=368734">Download Desktop Hypervisor (Workstation and Fusion) Products</a></p>
+<p><strong>Pasos resumidos:</strong> </p>
+<p>Debes registrarte en el portal de soporte de Broadcom:
+<a href="https://support.broadcom.com">https://support.broadcom.com</a></p>
+<p>Una vez registrado debes iniciar sesión, las descargas gratuítas están en:
+<a href="https://support.broadcom.com/group/ecx/free-downloads">https://support.broadcom.com/group/ecx/free-downloads</a></p>
+</div>
+<h4 id="133-proxmox">1.3.3 Proxmox<a class="headerlink" href="#133-proxmox" title="Permanent link">&para;</a></h4>
+<p><strong>Proxmox Virtual Environment (Proxmox VE)</strong> es una plataforma de <strong>virtualización de tipo 1 (bare-metal)</strong> y de <strong>código abierto</strong>, diseñada para gestionar servidores de forma profesional.</p>
+<p>Se instala directamente sobre el hardware y permite:</p>
+<ul>
+<li>
+<p>Crear y administrar <strong>máquinas virtuales</strong> mediante <strong>KVM (Kernel-based Virtual Machine)</strong>.</p>
+</li>
+<li>
+<p>Ejecutar <strong>contenedores ligeros</strong> con <strong>LXC</strong>, optimizando el uso de recursos.</p>
+</li>
+<li>
+<p>Gestionar almacenamiento, redes y copias de seguridad desde una interfaz web muy completa.</p>
+</li>
+<li>
+<p>Configurar <strong>alta disponibilidad (HA)</strong> y <strong>clústeres</strong>, lo que lo hace ideal para centros de datos y laboratorios avanzados.</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Advertencia</p>
+<p>Esta opción tiene el inconveniente de que no será transportable y requiere un ordenador dedicado. Por estos motivos no se recomienda.</p>
+<p>Durante el curso tendréis sesiones de defensa de prácticas y es recomendable disponer de las máquinas virtuales usadas para enseñar al profesor en caso de ser necesario.</p>
+<p>Si disponéis de un sistema de acceso remoto, puede llegar a a ser una opción. El firewall del centro es bastante restrictivo, así que se debería probar al principio si se optara por esta opción.</p>
+</div>
+<hr />
+<h2 id="2-sistemas-operativos">2 Sistemas Operativos<a class="headerlink" href="#2-sistemas-operativos" title="Permanent link">&para;</a></h2>
+<p>Los sistemas operativos más usados incluyen Linux , Windows Server y FreeBSD.</p>
+<p>Características y usos principales:</p>
+<ul>
+<li>
+<p>Linux es muy popular por su flexibilidad, seguridad, estabilidad y amplio soporte para bases de datos (MySQL, PostgreSQL, MongoDB), servidores de correo (Postfix, Sendmail, Exim) y aplicaciones empresariales. Muchas distribuciones ofrecen un fuerte apoyo comunitario y opciones de código abierto.</p>
+</li>
+<li>
+<p>Windows Server se destaca en entornos empresariales que usan servicios Microsoft como IIS web server, Exchange para correo, y SQL Server para bases de datos. Su interfaz gráfica facilita la administración para ciertos equipos.</p>
+</li>
+<li>
+<p>FreeBSD ofrece especialmente buen rendimiento y seguridad para redes y servidores robustos, siendo usado en aplicaciones que requieren alta estabilidad.</p>
+</li>
+</ul>
+<p>Durante este curso se utilizará principalmente Linux como sistema operativo base para el despliegue de los servicios.</p>
+<h3 id="21-principales-distribuciones-de-linux-para-servidores">2.1 <strong>Principales distribuciones de Linux para servidores</strong><a class="headerlink" href="#21-principales-distribuciones-de-linux-para-servidores" title="Permanent link">&para;</a></h3>
+<p>La elección de la distribución de Linux para un servidor en producción es un factor crítico, ya que de ella dependen la estabilidad, la seguridad, el rendimiento y la facilidad de administración del sistema. Una distribución con <strong>soporte a largo plazo</strong> (<strong>LTS</strong>: long term support) y actualizaciones regulares garantiza que el servidor se mantenga protegido frente a <strong>vulnerabilidades</strong> y que disponga de las mejoras necesarias sin comprometer la continuidad del servicio. Además, optar por una distribución con amplia <strong>comunidad o respaldo</strong> empresarial facilita la resolución de incidencias y asegura disponibilidad de <strong>documentación y soporte técnico</strong>. </p>
+<p>En entornos de producción, donde la fiabilidad es prioritaria, una elección adecuada puede marcar la diferencia entre un sistema sólido y sostenible o un entorno expuesto a fallos y riesgos operativos.</p>
+<h4 id="211-debian">2.1.1 <strong>Debian</strong><a class="headerlink" href="#211-debian" title="Permanent link">&para;</a></h4>
+<p><img alt="" src="img/debian-logo.svg" width="10%" /></p>
+<ul>
+<li>
+<p>Lanzada en 1993, es una de las distribuciones más veteranas.</p>
+</li>
+<li>
+<p>Se caracteriza por su estabilidad y por mantener un fuerte compromiso con el software libre.</p>
+</li>
+<li>
+<p>Muy utilizada en servidores que requieren alta disponibilidad y fiabilidad.</p>
+</li>
+<li>
+<p>Inconveniente: el software suele estar menos actualizado debido a su enfoque conservador.</p>
+</li>
+</ul>
+<h4 id="212-ubuntu-server">2.1.2 <strong>Ubuntu Server</strong><a class="headerlink" href="#212-ubuntu-server" title="Permanent link">&para;</a></h4>
+<p><img alt="" src="img/Ubuntu-logo.svg" width="30%" /></p>
+<ul>
+<li>
+<p>Derivada de Debian, mantiene compatibilidad pero añade facilidad de instalación y administración.</p>
+</li>
+<li>
+<p>Muy popular en servidores de empresas, entornos cloud y contenedores.</p>
+</li>
+<li>
+<p>Canonical ofrece soporte técnico empresarial y versiones LTS (Long Term Support) con hasta 10 años de mantenimiento.</p>
+</li>
+<li>
+<p>Ventaja: gran comunidad y abundante documentación.</p>
+</li>
+</ul>
+<h4 id="213-red-hat-enterprise-linux-rhel">2.1.3 <strong>Red Hat Enterprise Linux (RHEL)</strong><a class="headerlink" href="#213-red-hat-enterprise-linux-rhel" title="Permanent link">&para;</a></h4>
+<p><img alt="" src="img/redhat-logo.svg" width="30%" /></p>
+<ul>
+<li>
+<p>Distribución comercial ampliamente adoptada en empresas y administraciones.</p>
+</li>
+<li>
+<p>Ofrece estabilidad a largo plazo, certificaciones y soporte técnico oficial.</p>
+</li>
+<li>
+<p>Los ciclos de vida de sus versiones pueden llegar a 10 años.</p>
+</li>
+<li>
+<p>Inconveniente: requiere suscripción de pago.</p>
+</li>
+</ul>
+<h4 id="214-centos-stream-almalinux-rocky-linux">2.1.4 <strong>CentOS Stream / AlmaLinux / Rocky Linux</strong><a class="headerlink" href="#214-centos-stream-almalinux-rocky-linux" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p>CentOS fue durante años la versión gratuita y estable de RHEL. Hoy en día ha sido sustituida por CentOS Stream, más orientada a pruebas intermedias.</p>
+<p><img alt="" src="img/Centos-logo.svg" width="30%" /></p>
+</li>
+<li>
+<p>AlmaLinux y Rocky Linux surgen como alternativas comunitarias al cambio de CentOS por CentOS Stream,  <strong>100 % compatibles con RHEL</strong>, pero gratuitas.</p>
+<p><img alt="" src="img/AlmaLinux_Icon_Logo.svg" width="10%" /><img alt="" src="img/Rocky_Linux_logo.svg" width="10%" /></p>
+</li>
+<li>
+<p>Se utilizan en entornos de producción donde se busca la estabilidad de <strong>RHEL sin coste de licencias</strong>.</p>
+</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio</p>
+<p>Investiga la duración del soporte de las versiones LTS de las distribuciones indicadas previamente. Consejo, busca el "<em>Roadmap</em>" o "<a href="">Life cycle</a>" de cada distribución.</p>
+</div>
+<h3 id="sistemas-operativos-para-clientes">Sistemas operativos para clientes<a class="headerlink" href="#sistemas-operativos-para-clientes" title="Permanent link">&para;</a></h3>
+<p>En el caso de las máquinas virtuales destinadas a clientes, conviene tener en cuenta el <strong>consumo de recursos</strong>. Al ejecutar varios sistemas virtualizados en un mismo equipo, la memoria RAM y la CPU disponibles son limitadas. Por ello es recomendable utilizar distribuciones ligeras que reduzcan el consumo sin perder funcionalidad.</p>
+<p>Algunas opciones adecuadas son:</p>
+<ul>
+<li>
+<p><strong>Xubuntu</strong>: basada en Ubuntu, incorpora el entorno de escritorio XFCE, ligero y estable.</p>
+</li>
+<li>
+<p><strong>Lubuntu</strong>: también derivada de Ubuntu, emplea el entorno LXQt, aún más ligero que XFCE.</p>
+</li>
+<li>
+<p><strong>Linux Mint XFCE</strong> o <strong>Linux Lite</strong>: distribuciones orientadas a equipos con recursos limitados.</p>
+</li>
+</ul>
+<p>Estas alternativas permiten mantener un buen rendimiento en las prácticas, incluso cuando se ejecutan varias máquinas virtuales simultáneamente.</p>
+<h2 id="12-bibliografia-y-referencias">12 Bibliografía y referencias<a class="headerlink" href="#12-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><strong>Virtualización:</strong></p>
+<ul>
+<li>
+<p><a href="https://www.virtualbox.org">VitualBox</a></p>
+</li>
+<li>
+<p><a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">VmWare Fusion / Workstation</a></p>
+</li>
+<li>
+<p><a href="https://www.proxmox.com">Proxmox</a></p>
+</li>
+</ul>
+<p><strong>Sistemas operativos:</strong></p>
+<ul>
+<li>
+<p><a href="https://ubuntu.com/download/server">Ubuntu Server</a></p>
+</li>
+<li>
+<p><a href="https://almalinux.org/get-almalinux/">Almalinux</a></p>
+</li>
+<li>
+<p><a href="https://xubuntu.org">Xubuntu</a></p>
+</li>
+<li>
+<p>Distribuciones ligeras:</p>
+<ul>
+<li><a href="https://xubuntu.org/requirements/">Requisitos de Xubuntu</a></li>
+<li><a href="https://lubuntu.me">Lubuntu</a></li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
