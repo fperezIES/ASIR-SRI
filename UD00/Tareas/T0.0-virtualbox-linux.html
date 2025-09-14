@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00/Tareas/T0.0-virtualbox.html">
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00/Tareas/T0.0-virtualbox-linux.html">
       
       
         <link rel="prev" href="../2.Virtualizacion-OS.html">
@@ -505,7 +505,7 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="T0.0-virtualbox.html" class="md-nav__link md-nav__link--active">
+      <a href="T0.0-virtualbox-linux.html" class="md-nav__link md-nav__link--active">
         
   
   
@@ -760,8 +760,8 @@
 <ol>
 <li>Descarga <strong><em>VirtualBox</em></strong> desde el <a href="https://www.virtualbox.org">sitio oficial</a> según tu SO.</li>
 <li>Descarga también "<strong><em>VirtualBox Extension Pack</em></strong>" desde la misma página de descargas.</li>
-<li>Instala con <em>VirtualBox</em> con opciones por defecto. </li>
-<li>Instala el <em>VirtualBox Extension Pack</em></li>
+<li>Instala  <em>VirtualBox</em> con opciones por defecto. </li>
+<li>Después, Instala el <em>VirtualBox Extension Pack</em></li>
 <li>Abre VirtualBox y revisa que aparece la pantalla principal.</li>
 </ol>
 <blockquote>
@@ -792,9 +792,12 @@
 <li>En <strong>Configuración → Almacenamiento</strong>: selecciona la unidad óptica vacía. Haz click sobre el icono de un CD que aparece a la derecha → <strong>Elegir un archivo de disco (Choose a Disk File..)</strong> → selecciona tu <strong>ISO</strong>.</li>
 <li>En <strong>Red</strong> (de momento): <strong>Adaptador 1 → NAT</strong> (por defecto).</li>
 </ol>
-<blockquote>
-<p><strong>Checkpoint 1 (captura)</strong>: Configuración de la VM mostrando memoria, CPU, disco y adaptador NAT.</p>
-</blockquote>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 1 (capturas):</p>
+<ul>
+<li>Configuración de la VM mostrando memoria, CPU, disco y adaptador NAT.</li>
+</ul>
+</div>
 <hr />
 <h2 id="5-instalar-ubuntu-server-en-la-vm">5 Instalar Ubuntu Server en la VM<a class="headerlink" href="#5-instalar-ubuntu-server-en-la-vm" title="Permanent link">&para;</a></h2>
 <ol>
@@ -812,9 +815,10 @@
 <li>Selección de paquetes: <strong>marca “OpenSSH server”</strong> para acceder por SSH (pulsa espacio para marcar).</li>
 <li>Finaliza e <strong>inicia desde disco</strong> (si te lo pide, quita la ISO: <strong>Dispositivos → Unidades ópticas → Quitar disco (Remove Disk)</strong>).</li>
 </ol>
-<blockquote>
-<p><strong>Checkpoint 2</strong>: Inicia sesión en la consola con tu usuario.</p>
-</blockquote>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 2 (captura)</strong>:</p>
+<p>Inicia sesión en la consola con tu usuario.</p>
+</div>
 <div class="admonition danger">
 <p class="admonition-title">Advertencia</p>
 <p>Es importante que aparezca tu apellido en el nombre de las máquinas y que tu usuario sea tu nombre. Si no es así las memorias que entregues de las futuras prácticas no serán aceptadas por el profesor.</p>
@@ -843,9 +847,12 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ip<span class="w"> </span>route<span class="w">           </span><span class="c1"># ver gateway</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.com<span class="w">  </span><span class="c1"># prueba IP y DNS</span>
 </span></code></pre></div>
-<blockquote>
-<p><strong>Checkpoint 3 (capturas)</strong>: salida de <code>ip a</code>, <code>ip route</code> y ping.</p>
-</blockquote>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 3 (capturas)</strong></p>
+<ul>
+<li>Salida de <code>ip a</code>, <code>ip route</code> y ping.</li>
+</ul>
+</div>
 <hr />
 <h2 id="7-configurar-acceso-ssh-desde-el-anfitrion">7 Configurar acceso SSH desde el anfitrión<a class="headerlink" href="#7-configurar-acceso-ssh-desde-el-anfitrion" title="Permanent link">&para;</a></h2>
 <ol>
@@ -896,9 +903,10 @@
 <p>Desde tu <strong>equipo anfitrión</strong> abre una consola de comandos:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>tu_nombre@192.168.56.10
 </span></code></pre></div>
-<blockquote>
-<p><strong>Checkpoint 4</strong>: Demostración de sesión SSH desde el host (captura de terminal del host conectado por ssh con la máquina).</p>
-</blockquote>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 4</strong></p>
+<p>– Demostración de sesión SSH desde el host (captura de terminal del host conectado por ssh con la máquina).</p>
+</div>
 <hr />
 <h2 id="8-instantaneas-snapshots">8 Instantáneas (<em>snapshots</em>)<a class="headerlink" href="#8-instantaneas-snapshots" title="Permanent link">&para;</a></h2>
 <ol>
@@ -915,11 +923,16 @@
 <li>Verifica que <strong>no</strong> puedes entrar por SSH.</li>
 <li><strong>Restaura</strong> la instantánea <code>Base limpia</code> y comprueba que vuelve a funcionar.</li>
 </ol>
-<blockquote>
-<p><strong>Checkpoint 5</strong>: Lista de instantáneas y evidencia de restauración.</p>
-</blockquote>
-<p>tip "Recomendación"
-    Toma instantáneas de los sistemas operativos recién instalados y actualizados para evitar tiempo y trabajo en las prácticas futuras.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 5 (capturas):</strong></p>
+<ul>
+<li>Lista de instantáneas y evidencia de restauración.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Recomendación</p>
+<p>Toma instantáneas de los sistemas operativos recién instalados y actualizados para evitar tiempo y trabajo en las prácticas futuras.</p>
+</div>
 <hr />
 <h2 id="9-clonado-de-maquinas">9 Clonado de máquinas<a class="headerlink" href="#9-clonado-de-maquinas" title="Permanent link">&para;</a></h2>
 <ol>
@@ -937,7 +950,7 @@
 </li>
 </ol>
 <p>Arranca el clon. Para distinguir las máquinas y evitar conflictos deberíamos seguir los siguientes pasos:</p>
-<h5 id="a-cambiar-el-hostname-no-necesita-reiniciar">A) Cambiar el hostname (no necesita reiniciar)<a class="headerlink" href="#a-cambiar-el-hostname-no-necesita-reiniciar" title="Permanent link">&para;</a></h5>
+<p><strong>A) Cambiar el hostname (no necesita reiniciar)</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>hostname<span class="w"> </span>sri-tu_apellido-clon
 </span></code></pre></div>
 <p>Alternativamente puedes editar el fichero (pero requiere reiniciar después):</p>
@@ -947,25 +960,24 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo nano /etc/hosts
 </span></code></pre></div>
 <p>Tendrás que cambiar el nombre que aparece en la línea de la IP '127.0.1.1'</p>
-<h5 id="b-revisar-adaptadores-de-red">B) <strong>Revisar adaptadores de red</strong><a class="headerlink" href="#b-revisar-adaptadores-de-red" title="Permanent link">&para;</a></h5>
+<p><strong>B) Revisar adaptadores de red</strong></p>
 <p>VirtualBox suele generar una nueva <strong>MAC address</strong>, pero conviene comprobarlo en:</p>
 <ul>
 <li>VirtualBox → Configuración de la VM → Red.</li>
 </ul>
 <p>Si se usaba IP estática, revisar /etc/netplan/ y asignar una IP diferente a la original. (Revisar configuración de IP estática hecha anteriormente)</p>
-<hr />
-<h5 id="c-regenerar-el-machine-id">C) Regenerar el machine-id<a class="headerlink" href="#c-regenerar-el-machine-id" title="Permanent link">&para;</a></h5>
+<p><strong>C) Regenerar el machine-id</strong></p>
 <p>Ubuntu identifica de forma única la instalación con /etc/machine-id. Si se clona, ambas máquinas tendrán el mismo valor.
 Solución:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo truncate -s 0 /etc/machine-id
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo systemd-machine-id-setup
 </span></code></pre></div>
-<h5 id="d-regenerar-claves-ssh-si-se-usara-como-servidor">D) Regenerar claves SSH (si se usará como servidor)<a class="headerlink" href="#d-regenerar-claves-ssh-si-se-usara-como-servidor" title="Permanent link">&para;</a></h5>
+<p><strong>D) Regenerar claves SSH (si se usará como servidor)</strong></p>
 <p>Las claves heredadas hacen que el clon y el original tengan la misma huella digital. Para regenerarlas:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo rm /etc/ssh/ssh_host_*
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo dpkg-reconfigure openssh-server
 </span></code></pre></div>
-<h5 id="e-comprueba-conectividad-y-ssh-del-clon">E) Comprueba conectividad y SSH del clon.<a class="headerlink" href="#e-comprueba-conectividad-y-ssh-del-clon" title="Permanent link">&para;</a></h5>
+<p><strong>E) Comprueba conectividad y SSH del clon.</strong></p>
 <p>Finalmente comprueba que todo está correcto haciendo un ping a google y conectándote por ssh.</p>
 <p>tip "Recomendación"
     Usa el clonado de máquinas para generar nuevos equipos cuando tengas que realizar prácticas. Ahorrarás tiempo y espacio en disco.</p>
@@ -980,12 +992,15 @@ Solución:</p>
 <p>Para saber qué puertos están escuchando podemos usar el comando:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>`ss -tulpen`
 </span></code></pre></div>
-<p>Intenta conectar al servidor web desde un navergador web:</p>
-<blockquote>
-<p><strong>Checkpoint 6</strong>: Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.
-Introduce la url: http://192.168.56.10</p>
-</blockquote>
-<hr />
+<p>Intenta conectar al servidor web desde un navergador web desde el host:</p>
+<p>Introduce la url: http://192.168.56.10</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 6</strong></p>
+<ul>
+<li>Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.</li>
+<li>Muestra una captura de la página de bienvenida cargada en el navegador.</li>
+</ul>
+</div>
 <h2 id="11-modos-de-red-de-virtualbox-y-pruebas">11 Modos de red de VirtualBox y pruebas<a class="headerlink" href="#11-modos-de-red-de-virtualbox-y-pruebas" title="Permanent link">&para;</a></h2>
 <p><strong>¿Qué modo usar y cuándo?</strong></p>
 <table>
@@ -1030,9 +1045,12 @@ Introduce la url: http://192.168.56.10</p>
 <li><strong>Puente</strong> (sustituye el Adaptador 1): averigua la IP y <strong>haz ping</strong> desde <strong>otro equipo</strong> de la LAN (si las políticas del centro lo permiten).</li>
 <li><strong>Red interna</strong>: crea <strong>dos VMs</strong> (o un clon) en la misma red interna y verifica conectividad entre ellas.</li>
 </ol>
-<blockquote>
-<p><strong>Checkpoint 7</strong>: Captura que muestre la conectividad entre las dos máquinas.</p>
-</blockquote>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 7</strong></p>
+<ul>
+<li>Captura que muestre la conectividad entre las dos máquinas.</li>
+</ul>
+</div>
 <hr />
 <h2 id="12-exportar-e-importar-la-vm-ova">12 Exportar e importar la VM (OVA)<a class="headerlink" href="#12-exportar-e-importar-la-vm-ova" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1042,26 +1060,63 @@ Introduce la url: http://192.168.56.10</p>
 <li>Exporta y guarda el fichero <code>.ova</code>.</li>
 <li><strong>Importar</strong> (prueba en otra máquina o compañero): <strong>Archivo → Importar servicio virtualizado</strong> y selecciona la OVA.</li>
 </ol>
-<blockquote>
-<p><strong>Checkpoint 7</strong>: Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.</p>
-</blockquote>
+<p>!!! question "<strong>Checkpoint 7</strong>"
+      - Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.</p>
 <hr />
 <h2 id="13-cuestiones">13 Cuestiones<a class="headerlink" href="#13-cuestiones" title="Permanent link">&para;</a></h2>
 <p>1) ¿Qué significa la opción '-c' en el comando 'ping -c 4 google.com?'</p>
 <p>2) ¿Para qué sirve el comando 'ss'? ¿que significan las opciones '-tulpen'?</p>
-<p>3) ¿Qué diferencias observas entre NAT, Puente, Solo‑anfitrión y Red interna en cuanto a enrutamiento, seguridad y usabilidad?</p>
-<p>4) ¿Qué significa el número al principio del nombre de los ficheros .yaml que hay en la carpeta '/etc/netplan/' ?</p>
-<p>5) ¿Para qué sirve el fichero '/etc/hosts'? </p>
-<p>6) ¿Cuándo preferirías clonado completo vs enlazado?</p>
+<!--
+
+El comando ss en sistemas GNU/Linux significa **Socket Statistics** y se utiliza para mostrar información sobre las conexiones de red y los sockets abiertos en el sistema.
+
+Es considerado el sucesor moderno de netstat, ya que es más rápido, eficiente y forma parte de las utilidades de iproute2.
+
+
+### **Finalidad principal**
+
+- Mostrar conexiones **TCP**, **UDP**, **RAW** o de otros protocolos.
+
+- Indicar qué procesos están usando cada socket.
+
+- Ver puertos en escucha y conexiones activas.
+
+- Diagnosticar problemas de red o verificar servicios.
+
+---
+
+- -t → Muestra sockets **TCP**.
+
+- -u → Muestra sockets **UDP**.
+
+- -l → Limita la salida a sockets en **escucha** (_listening_).
+
+- -p → Incluye el **proceso** y su **PID** que está usando el socket.
+
+- -e → Muestra información **extendida** (flags, uid, timers…).
+
+- -n → Presenta direcciones y puertos en formato **numérico**, sin intentar resolverlos a nombres de host o servicios.
+
+---
+
+- -a → Muestra todos los sockets (en escucha y activos).
+
+- -s → Muestra estadísticas generales de sockets.
+
+-->
+
+<p>3) ¿Para qué sirve "Virtual Box Extension Pack"?</p>
+<p>4) ¿Qué diferencias observas entre NAT, Puente, Solo‑anfitrión y Red interna en cuanto a enrutamiento, seguridad y usabilidad?</p>
+<p>5) ¿Qué significa el número al principio del nombre de los ficheros .yaml que hay en la carpeta '/etc/netplan/' ?</p>
+<p>6) ¿Para qué se utiliza la IP 127.0.0.1?¿Para qué se utiliza la IP 127.0.1.1?</p>
+<p>7) ¿Para qué sirve el fichero '/etc/hosts'? </p>
+<p>8) ¿Ventajas e inconvenientes de clonado completo vs enlazado?</p>
 <hr />
 <h2 id="14-entrega-resumen">14 Entrega (resumen)<a class="headerlink" href="#14-entrega-resumen" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Informe PDF con:</li>
-<li>Descripción de configuración (RAM/CPU/disco), capturas de los Checkpoints.</li>
-<li>Tabla comparativa de modos de red + conclusiones.</li>
-<li>Evidencias de SSH y de restauración de snapshot.</li>
-<li>Listado de <strong>instantáneas</strong> con nombres/fechas.</li>
-<li>Respuestas a las cuestiones.</li>
+<li>Informe en formato <strong>PDF</strong> con:</li>
+<li>Capturas de los Checkpoints identificadas.</li>
+<li>Respuesta a las preguntas del apartado "Cuestiones".</li>
 </ul>
 <!--
 ---
@@ -1116,10 +1171,17 @@ Introduce la url: http://192.168.56.10</p>
 <li><strong>SSH rechazado</strong>: comprueba <code>systemctl status ssh</code>, <code>ufw status</code> y que usas la IP del <strong>Adaptador 2</strong> (host‑only).</li>
 </ul>
 <h2 id="18-bibliografia-y-referencias">18 Bibliografía y referencias<a class="headerlink" href="#18-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h5 id="software">Software<a class="headerlink" href="#software" title="Permanent link">&para;</a></h5>
 <ul>
 <li>
-<p><a href="https://www.virtualbox.org">VirtualBox</a></p>
+<p>VirtualBox: <a href="https://www.virtualbox.org">https://www.virtualbox.org</a></p>
 </li>
+<li>
+<p>Ubuntu Server LTS: <a href="https://ubuntu.com/download/server">https://ubuntu.com/download/server</a> </p>
+</li>
+</ul>
+<h5 id="configuracion-ubuntu">Configuración Ubuntu<a class="headerlink" href="#configuracion-ubuntu" title="Permanent link">&para;</a></h5>
+<ul>
 <li>
 <p><a href="https://ubuntu.com/tutorials/install-ubuntu-server#1-overview">Ubuntu Server installation tutorial</a></p>
 </li>
@@ -1129,9 +1191,12 @@ Introduce la url: http://192.168.56.10</p>
 <li>Netplan docs: <a href="https://netplan.readthedocs.io/">https://netplan.readthedocs.io/</a></li>
 </ul>
 </li>
-<li>
-<p>Comandos Linux: <a href="https://www.server-world.info/en/">Server-World.info</a></p>
-</li>
+</ul>
+<h5 id="comandos-linux">Comandos Linux<a class="headerlink" href="#comandos-linux" title="Permanent link">&para;</a></h5>
+<ul>
+<li>The Linux command line for beginners: <a href="https://ubuntu.com/tutorials/command-line-for-beginners">https://ubuntu.com/tutorials/command-line-for-beginners </a></li>
+<li>Linux Commands by William Shotts: <a href="https://linuxcommand.org/">https://linuxcommand.org/</a></li>
+<li>Configuración de servicios:<a href="https://www.server-world.info/en/">Server-World.info</a></li>
 </ul>
 
 
