@@ -740,12 +740,13 @@
 <li><strong>ISO Linux</strong>: Ubuntu Server LTS (versión más reciente)</li>
 </ul>
 <p><strong>Entregables al finalizar</strong> (sube a tu plataforma):</p>
-<ol>
-<li>Informe breve (2‑4 páginas) con capturas y respuestas a preguntas de la guía.</li>
-<li>Fichero <strong>OVA</strong> de tu VM exportada.</li>
-<li>Listado de <strong>snapshots</strong> (nombres y descripción).</li>
-<li>Comprobaciones de red: salida de <code>ip a</code>, <code>ip route</code>, <code>ping</code> y pruebas de SSH.</li>
-</ol>
+<ul>
+<li>Informe en formato <strong>PDF</strong> con:<ul>
+<li>Capturas de los Checkpoints identificadas.</li>
+<li>Respuesta a las preguntas del apartado "Cuestiones".</li>
+</ul>
+</li>
+</ul>
 <!--
 **Tiempo estimado:** 4-6 horas.
 -->
@@ -863,7 +864,8 @@
 <ul>
 <li>Apaga la máquina con el comando:</li>
 </ul>
-<p><code>sudo shutdown now</code></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo shutdown now
+</span></code></pre></div>
 <ul>
 <li>Ve a la <strong>Configuración</strong> → <strong>Red</strong><ul>
 <li><strong>mantén Adaptador 1 = NAT</strong> para Internet</li>
@@ -882,26 +884,26 @@
 </ol>
 <p><strong>Ubuntu usa Netplan</strong></p>
 <p>Ahora tenemos 2 NICs, dejaremos el original en DHCP y el nuevo lo configuraremos con una IP estática, para ello edita el fichero:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo nano /etc/netplan/01-netcfg.yaml
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo nano /etc/netplan/01-netcfg.yaml
 </span></code></pre></div>
 <p>El fichero debe tener el siguiente contenido:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># /etc/netplan/01-netcfg.yaml</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">network</span><span class="p">:</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 1 (NAT)</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">enp0s8</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 2 (Host-only)</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">192.168.56.10/24</span><span class="p p-Indicator">]</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.1.1.1</span><span class="p p-Indicator">,</span><span class="nv">8.8.8.8</span><span class="p p-Indicator">]</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># /etc/netplan/01-netcfg.yaml</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 1 (NAT)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">enp0s8</span><span class="p">:</span><span class="w">          </span><span class="c1"># Adaptador 2 (Host-only)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">192.168.56.10/24</span><span class="p p-Indicator">]</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.1.1.1</span><span class="p p-Indicator">,</span><span class="nv">8.8.8.8</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <p>Aplica cambios:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ip<span class="w"> </span>a
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ip<span class="w"> </span>a
 </span></code></pre></div>
 <p>Desde tu <strong>equipo anfitrión</strong> abre una consola de comandos:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>tu_nombre@192.168.56.10
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ssh<span class="w"> </span>tu_nombre@192.168.56.10
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>Checkpoint 4</strong></p>
@@ -917,7 +919,7 @@
 <p>Enciende la VM y realiza un cambio <strong>intencionadamente arriesgado</strong>:</p>
 </li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>-y<span class="w"> </span>openssh-server
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>-y<span class="w"> </span>openssh-server
 </span></code></pre></div>
 <ol>
 <li>Verifica que <strong>no</strong> puedes entrar por SSH.</li>
@@ -951,13 +953,13 @@
 </ol>
 <p>Arranca el clon. Para distinguir las máquinas y evitar conflictos deberíamos seguir los siguientes pasos:</p>
 <p><strong>A) Cambiar el hostname (no necesita reiniciar)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>hostname<span class="w"> </span>sri-tu_apellido-clon
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>hostname<span class="w"> </span>sri-tu_apellido-clon
 </span></code></pre></div>
 <p>Alternativamente puedes editar el fichero (pero requiere reiniciar después):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo nano /etc/hostname
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo nano /etc/hostname
 </span></code></pre></div>
 <p>También tendrás que sustituir el nombre que aparece en el fichero hosts:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo nano /etc/hosts
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo nano /etc/hosts
 </span></code></pre></div>
 <p>Tendrás que cambiar el nombre que aparece en la línea de la IP '127.0.1.1'</p>
 <p><strong>B) Revisar adaptadores de red</strong></p>
@@ -969,13 +971,13 @@
 <p><strong>C) Regenerar el machine-id</strong></p>
 <p>Ubuntu identifica de forma única la instalación con /etc/machine-id. Si se clona, ambas máquinas tendrán el mismo valor.
 Solución:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo truncate -s 0 /etc/machine-id
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo systemd-machine-id-setup
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo truncate -s 0 /etc/machine-id
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo systemd-machine-id-setup
 </span></code></pre></div>
 <p><strong>D) Regenerar claves SSH (si se usará como servidor)</strong></p>
 <p>Las claves heredadas hacen que el clon y el original tengan la misma huella digital. Para regenerarlas:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo rm /etc/ssh/ssh_host_*
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo dpkg-reconfigure openssh-server
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo rm /etc/ssh/ssh_host_*
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo dpkg-reconfigure openssh-server
 </span></code></pre></div>
 <p><strong>E) Comprueba conectividad y SSH del clon.</strong></p>
 <p>Finalmente comprueba que todo está correcto haciendo un ping a google y conectándote por ssh.</p>
@@ -984,13 +986,13 @@ Solución:</p>
 <hr />
 <h2 id="10-mini-servidor-web">10  mini-servidor web<a class="headerlink" href="#10-mini-servidor-web" title="Permanent link">&para;</a></h2>
 <p>Instala <strong>nginx</strong> y prueba desde el host:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>http
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://192.168.56.10
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>http
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://192.168.56.10
 </span></code></pre></div>
 <p>Para saber qué puertos están escuchando podemos usar el comando:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>`ss -tulpen`
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>`ss -tulpen`
 </span></code></pre></div>
 <p>Intenta conectar al servidor web desde un navergador web desde el host:</p>
 <p>Introduce la url: http://192.168.56.10</p>
@@ -1060,7 +1062,7 @@ Solución:</p>
 <li>Exporta y guarda el fichero <code>.ova</code>.</li>
 <li><strong>Importar</strong> (prueba en otra máquina o compañero): <strong>Archivo → Importar servicio virtualizado</strong> y selecciona la OVA.</li>
 </ol>
-<p>!!! question "<strong>Checkpoint 7</strong>"
+<p>!!! question "<strong>Checkpoint 8</strong>"
       - Muestra una captura de pantalla en la que se aprecie el tamaño del archivo .ova.</p>
 <hr />
 <h2 id="13-cuestiones">13 Cuestiones<a class="headerlink" href="#13-cuestiones" title="Permanent link">&para;</a></h2>
@@ -1114,11 +1116,14 @@ Es considerado el sucesor moderno de netstat, ya que es más rápido, eficiente 
 <hr />
 <h2 id="14-entrega-resumen">14 Entrega (resumen)<a class="headerlink" href="#14-entrega-resumen" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Informe en formato <strong>PDF</strong> con:</li>
+<li>Informe en formato <strong>PDF</strong> con:<ul>
 <li>Capturas de los Checkpoints identificadas.</li>
 <li>Respuesta a las preguntas del apartado "Cuestiones".</li>
 </ul>
+</li>
+</ul>
 <!--
+
 ---
 
 ## 15 Criterios de evaluación
@@ -1133,29 +1138,29 @@ Es considerado el sucesor moderno de netstat, ya que es más rápido, eficiente 
 
 <hr />
 <h2 id="16-anexo-comandos-utiles">16 Anexo: comandos útiles<a class="headerlink" href="#16-anexo-comandos-utiles" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Red</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>ip<span class="w"> </span>a
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>ip<span class="w"> </span>route
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.es
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>traceroute<span class="w"> </span>google.es<span class="w">   </span><span class="c1"># sudo apt install -y traceroute</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>ss<span class="w"> </span>-tulpen
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># Sistema</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>lsb_release<span class="w"> </span>-a<span class="w"> </span><span class="o">||</span><span class="w"> </span>cat<span class="w"> </span>/etc/os-release
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>uname<span class="w"> </span>-r
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>hostnamectl
-</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>free<span class="w"> </span>-h<span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-h
-</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>
-</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="c1"># Paquetes</span>
-</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
-</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server<span class="w"> </span>nginx
-</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>
-</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="c1"># Servicios</span>
-</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
-</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
-</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
-</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="c1"># Transferencia de ficheros</span>
-</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>scp<span class="w"> </span>fichero<span class="w"> </span>alumno@192.168.56.10:/home/alumno/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Red</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ip<span class="w"> </span>a
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>ip<span class="w"> </span>route
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>google.es
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>traceroute<span class="w"> </span>google.es<span class="w">   </span><span class="c1"># sudo apt install -y traceroute</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>ss<span class="w"> </span>-tulpen
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># Sistema</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>lsb_release<span class="w"> </span>-a<span class="w"> </span><span class="o">||</span><span class="w"> </span>cat<span class="w"> </span>/etc/os-release
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>uname<span class="w"> </span>-r
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>hostnamectl
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>free<span class="w"> </span>-h<span class="p">;</span><span class="w"> </span>df<span class="w"> </span>-h
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="c1"># Paquetes</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server<span class="w"> </span>nginx
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="c1"># Servicios</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="c1"># Transferencia de ficheros</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>scp<span class="w"> </span>fichero<span class="w"> </span>alumno@192.168.56.10:/home/alumno/
 </span></code></pre></div>
 <hr />
 <h2 id="17-solucion-de-problemas-faq">17 Solución de problemas (FAQ)<a class="headerlink" href="#17-solucion-de-problemas-faq" title="Permanent link">&para;</a></h2>
@@ -1164,9 +1169,9 @@ Es considerado el sucesor moderno de netstat, ya que es más rápido, eficiente 
 <li><strong>La red en modo Puente no me da IP</strong>: prueba con otro adaptador físico (Ethernet en lugar de Wi‑Fi) o usa la combinación <strong>NAT + Host‑only</strong>.</li>
 <li><strong>Host‑only sin Internet</strong>: es normal; úsalo solo para conectar host↔VM. Mantén <strong>NAT</strong> en el Adaptador 1 para Internet.</li>
 <li><strong>No puedo montar Guest Additions</strong> (opcional): <code>Dispositivos → Insertar imagen de CD de las Guest Additions…</code> y dentro de la VM:
-  <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>dkms<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/cdrom<span class="w"> </span>/mnt
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>/mnt/VBoxLinuxAdditions.run
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>dkms<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/cdrom<span class="w"> </span>/mnt
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>/mnt/VBoxLinuxAdditions.run
 </span></code></pre></div></li>
 <li><strong>SSH rechazado</strong>: comprueba <code>systemctl status ssh</code>, <code>ufw status</code> y que usas la IP del <strong>Adaptador 2</strong> (host‑only).</li>
 </ul>
