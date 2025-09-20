@@ -1,0 +1,1359 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD00/Tareas/T0.1.NAT.html">
+      
+      
+        <link rel="prev" href="T0.0-virtualbox-linux.html">
+      
+      
+        <link rel="next" href="T0.2-Monitorizacion-local.html">
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Acceso a redes públicas usando NAT - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#acceso-a-redes-publicas-usando-nat" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Acceso a redes públicas usando NAT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="T0.0-virtualbox-linux.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Acceso a redes públicas usando NAT
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="T0.1.NAT.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Acceso a redes públicas usando NAT
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion-teorica" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Introducción teórica
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Introducción teórica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 ¿Qué es NAT?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-configuracion-de-red-en-ubuntu-y-almalinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Configuración de red en Ubuntu y AlmaLinux
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Objetivos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-escenario-de-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Escenario de red
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-virtualbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 Configuración de VirtualBox
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-configuracion-del-router-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 Configuración del router Ubuntu
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 Configuración del router Ubuntu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-interfaces-de-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Interfaces de red
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-reenvio-de-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Reenvío de paquetes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-configurar-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Configurar NAT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-reenvio-de-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Reenvío de puertos
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configuracion-de-servidores" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Configuración de servidores
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 Configuración de servidores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-ubuntu-server-100010" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Ubuntu Server (10.0.0.10)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-almalinux-100020" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 AlmaLinux (10.0.0.20)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      7 Actualización e instalación de servicios en AlmaLinux
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 Actualización e instalación de servicios en AlmaLinux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-actualizar-el-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Actualizar el sistema
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-instalar-el-servidor-web-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Instalar el servidor web nginx
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-configurar-firewalld-en-almalinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Configurar firewalld en Almalinux
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pruebas-de-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      8 Pruebas de funcionamiento
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cuestiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Cuestiones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      10 Entrega
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      11 Bibliografía y Referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="T0.2-Monitorizacion-local.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="T0.3-WireShark-setup.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="acceso-a-redes-publicas-usando-nat"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Acceso a redes públicas usando NAT<a class="headerlink" href="#acceso-a-redes-publicas-usando-nat" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion-teorica">1 Introducción teórica<a class="headerlink" href="#1-introduccion-teorica" title="Permanent link">&para;</a></h2>
+<h3 id="11-que-es-nat">1.1 ¿Qué es NAT?<a class="headerlink" href="#11-que-es-nat" title="Permanent link">&para;</a></h3>
+<p><strong>NAT</strong> (Network Address Translation) es una técnica que permite a un dispositivo, normalmente un router o cortafuegos, modificar las direcciones IP en los paquetes que atraviesan sus interfaces. Su función principal es posibilitar que <strong>múltiples equipos de una red privada accedan a redes externas (como Internet) utilizando una única dirección pública</strong>.</p>
+<p>Tipos principales de NAT:</p>
+<ul>
+<li><strong>SNAT</strong> (Source NAT): modifica la dirección IP de origen. Se usa cuando una red privada necesita salir a Internet, sustituyendo las direcciones privadas por la dirección pública del router. En Linux se implementa habitualmente con la acción <code>MASQUERADE</code>.</li>
+<li><strong>DNAT</strong> (Destination NAT): modifica la dirección IP de destino. Permite redirigir conexiones entrantes hacia servidores internos, lo que se conoce como reenvío de puertos.</li>
+<li><strong>PAT</strong> (Port Address Translation): varias conexiones comparten una sola dirección IP pública, diferenciándose por el número de puerto.</li>
+</ul>
+<p>En este escenario se utilizarán:</p>
+<ul>
+<li>SNAT/MASQUERADE para que los servidores internos accedan a Internet.</li>
+<li>DNAT para acceder desde el exterior a servicios internos (por ejemplo SSH o HTTP).</li>
+</ul>
+<h3 id="12-configuracion-de-red-en-ubuntu-y-almalinux">1.2 Configuración de red en Ubuntu y AlmaLinux<a class="headerlink" href="#12-configuracion-de-red-en-ubuntu-y-almalinux" title="Permanent link">&para;</a></h3>
+<p>Ambos sistemas operativos utilizan herramientas distintas para la gestión de red:</p>
+<ul>
+<li>
+<p><strong>Ubuntu</strong> (desde 18.04 en adelante):</p>
+<ul>
+<li>Utiliza <strong>Netplan</strong> como sistema de configuración.</li>
+<li>Los parámetros de red se definen en ficheros YAML en <code>/etc/netplan/</code>.</li>
+<li>La configuración se aplica en bloque mediante el comando <code>netplan apply</code>.</li>
+<li>Ejemplo:
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.10/24</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">      </span><span class="nt">gateway4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8.8.8.8</span><span class="p p-Indicator">]</span>
+</span></code></pre></div></li>
+</ul>
+</li>
+<li>
+<p><strong>AlmaLinux</strong> (derivado de RHEL):</p>
+<ul>
+<li>Utiliza <strong>NetworkManager</strong> como gestor de red.</li>
+<li>Puede configurarse dinámicamente con <code>nmcli</code> o mediante ficheros en <code>/etc/sysconfig/network-scripts/</code>.</li>
+<li>Ejemplo con <code>nmcli</code>:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.addresses<span class="w"> </span><span class="m">10</span>.0.0.20/24
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.gateway<span class="w"> </span><span class="m">10</span>.0.0.1
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.dns<span class="w"> </span><span class="s2">&quot;8.8.8.8&quot;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.method<span class="w"> </span>manual
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>nmcli<span class="w"> </span>con<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>
+</span></code></pre></div></li>
+</ul>
+</li>
+</ul>
+<p>Diferencias principales:</p>
+<ul>
+<li>En Ubuntu, los cambios se definen en un fichero y se aplican todos de una vez.</li>
+<li>En AlmaLinux, la configuración es más interactiva y se gestiona con comandos en tiempo real o modificando scripts de red.</li>
+<li>En ambos casos, la comprobación puede realizarse con <code>ip a</code> o <code>nmcli con show &lt;nombre&gt;</code>.</li>
+</ul>
+<h2 id="2-objetivos">2 Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Configurar un escenario de red virtual en VirtualBox con tres máquinas:<ul>
+<li>Router NAT (Ubuntu Server).</li>
+<li>Servidor Ubuntu.</li>
+<li>Servidor AlmaLinux.</li>
+</ul>
+</li>
+<li>Comprender los fundamentos de NAT y reenvío de puertos.</li>
+<li>Configurar interfaces de red en Ubuntu y AlmaLinux.</li>
+<li>Comprobar el acceso a servicios internos desde el exterior mediante reenvío de puertos.</li>
+<li>Documentar ficheros de configuración, comandos utilizados y pruebas de conectividad.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Consejo</p>
+<p>Ahorrarás tiempo y espacio en disco si utilizas el clonado enlazado para crear máquinas de un mismo sistema operativo. Recuerda que esto se trabajó en prácticas anteriores.
+Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los nombres de las máquinas y asegurarte de que las MACs de las interfaces de red son distitnas.</p>
+</div>
+<h2 id="3-escenario-de-red">3 Escenario de red<a class="headerlink" href="#3-escenario-de-red" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="" src="img/nat.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de red de esta práctica</p>
+</figcaption>
+</figure>
+<ol>
+<li>Router NAT (Ubuntu)<ul>
+<li>Nombre de equipo: <code>nat-tu_apellido</code></li>
+<li>Dos interfaces:<ul>
+<li><code>enp0s3</code> en modo puente (acceso a Internet y red del aula).</li>
+<li><code>enp0s8</code> en red interna (<code>red_interna</code>).</li>
+</ul>
+</li>
+<li>Actúa como puerta de enlace para los servidores.</li>
+</ul>
+</li>
+<li>Servidor Ubuntu Server<ul>
+<li>Nombre de equipo: <code>ubuntu-tu_apellido</code></li>
+<li>Una interfaz <code>enp0s3</code> en la red interna (<code>red_interna</code>).</li>
+<li>Dirección IP estática: <code>10.0.0.10/24</code>.</li>
+<li>Puerta de enlace: <code>10.0.0.1</code>.</li>
+</ul>
+</li>
+<li>Servidor AlmaLinux 10<ul>
+<li>Nombre de equipo: <code>almalinux-tu_apellido</code></li>
+<li>Una interfaz <code>ens33</code> en la red interna (<code>red_interna</code>).</li>
+<li>Dirección IP estática: <code>10.0.0.20/24</code>.</li>
+<li>Puerta de enlace: <code>10.0.0.1</code>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-configuracion-de-virtualbox">4 Configuración de VirtualBox<a class="headerlink" href="#4-configuracion-de-virtualbox" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Crear una red interna llamada <code>red_interna</code>.</li>
+<li>Asignar adaptadores de red:<ul>
+<li>Router: Adaptador 1 en modo puente, Adaptador 2 en <code>red_interna</code>.</li>
+<li>Servidores: Adaptador en <code>red_interna</code>.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 1</p>
+<ul>
+<li>Captura de la configuración de red de cada máquina en VirtualBox (pantalla de adaptadores).</li>
+</ul>
+</div>
+<h2 id="5-configuracion-del-router-ubuntu">5 Configuración del router Ubuntu<a class="headerlink" href="#5-configuracion-del-router-ubuntu" title="Permanent link">&para;</a></h2>
+<h3 id="51-interfaces-de-red">5.1 Interfaces de red<a class="headerlink" href="#51-interfaces-de-red" title="Permanent link">&para;</a></h3>
+<p>Fichero <code>/etc/netplan/01-netcfg.yaml</code>:
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">renderer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networkd</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">enp0s8</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1/24</span>
+</span></code></pre></div></p>
+<p>Aplicar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ip<span class="w"> </span>a
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 2</p>
+<ul>
+<li>Captura <ul>
+<li>Fichero netplan </li>
+<li>Salida de <code>ip a</code></li>
+</ul>
+</li>
+</ul>
+</div>
+<h3 id="52-reenvio-de-paquetes">5.2 Reenvío de paquetes<a class="headerlink" href="#52-reenvio-de-paquetes" title="Permanent link">&para;</a></h3>
+<p>Vamos a configurar el servidor para que pueda reenviar paquetes, es decir, funcionar como router.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/proc/sys/net/ipv4/ip_forward
+</span></code></pre></div>
+<p>Edita el fichero <code>/etc/sysctl.conf</code> y quita el comentario a la línea:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>net.ipv4.ip_forward=1
+</span></code></pre></div>
+<p>Aplicar:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>sysctl<span class="w"> </span>-p
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 3</p>
+<ul>
+<li>Captura <ul>
+<li>contenido de <code>sysctl.conf</code> </li>
+<li>salida de <code>sysctl net.ipv4.ip_forward</code>.</li>
+</ul>
+</li>
+</ul>
+</div>
+<h3 id="53-configurar-nat">5.3 Configurar NAT<a class="headerlink" href="#53-configurar-nat" title="Permanent link">&para;</a></h3>
+<p><strong>Introducción a iptables</strong></p>
+<p><img alt="" src="img/netfilter-logo3.png" width="30%" /></p>
+<p>iptables es la herramienta tradicional de filtrado de paquetes en sistemas Linux. Permite definir reglas que controlan cómo se procesan, aceptan, descartan o modifican los paquetes de red que atraviesan el sistema. Funciona en el espacio de usuario, pero se apoya en el subsistema de filtrado de paquetes del kernel (netfilter).</p>
+<p><strong>Conceptos básicos</strong></p>
+<ul>
+<li>
+<p><strong>Tablas</strong>: agrupan reglas según la función que cumplen. Las más utilizadas son:</p>
+<ul>
+<li>filter: reglas de filtrado de paquetes (permitir/denegar tráfico).</li>
+<li>nat: reglas de traducción de direcciones (NAT, port forwarding).</li>
+<li>mangle: manipulación avanzada de paquetes (QoS, marcas).</li>
+<li>raw: excepciones al seguimiento de conexiones.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cadenas</strong> (chains): cada tabla contiene cadenas que representan distintos puntos del recorrido del paquete:</p>
+<ul>
+<li>INPUT: paquetes dirigidos a la propia máquina.</li>
+<li>OUTPUT: paquetes generados por la máquina.</li>
+<li>FORWARD: paquetes que atraviesan la máquina (encaminamiento).</li>
+<li>PREROUTING: modificación antes del enrutamiento (típico en DNAT).</li>
+<li>POSTROUTING: modificación después del enrutamiento (típico en SNAT/MASQUERADE).</li>
+<li>Reglas: condiciones y acciones aplicadas a los paquetes. Una regla evalúa origen, destino, protocolo, puertos, interfaz, etc. y define un objetivo (ACCEPT, DROP, REJECT, MASQUERADE, DNAT, etc.).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Flujo de funcionamiento:</strong></p>
+<ol>
+<li>Cuando un paquete llega al sistema, entra en la tabla/cadena correspondiente según su dirección y fase de tránsito.</li>
+<li>Se evalúan las reglas en orden. La primera que coincida determina la acción.</li>
+<li>Si ninguna regla coincide, se aplica la política por defecto de la cadena (por ejemplo, ACCEPT o DROP).</li>
+</ol>
+<p><strong>Configuración del router NAT</strong>;</p>
+<p>Instalamos el paquete que nos permitirá hacer persistentes las configuraicones:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>iptables-persistent<span class="w"> </span>-y
+</span></code></pre></div></p>
+<p>Configuramos SNAT:</p>
+<p>Primero limpiamos las tablas de iptables:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ssudo<span class="w"> </span>iptables<span class="w"> </span>-F
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-X
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>–Z
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-F
+</span></code></pre></div></p>
+<p>A continuación:</p>
+<ul>
+<li>
+<p>El primer comando permite que el router reenvíe tráfico.</p>
+</li>
+<li>
+<p>El segundo aplica la traducción de direcciones (NAT) para que los equipos de la red interna puedan salir a Internet usando la IP del router.</p>
+</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo iptables -A FORWARD -j ACCEPT
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo iptables -t nat -A POSTROUTING -s 10.0.0.0/24 -o enp0s3 -j MASQUERADE
+</span></code></pre></div>
+<p>Guardar:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>netfilter-persistent<span class="w"> </span>save
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 4</p>
+<ul>
+<li>Captura de <code>sudo iptables -t nat -L -n -v</code>.</li>
+</ul>
+</div>
+<h3 id="54-reenvio-de-puertos">5.4 Reenvío de puertos<a class="headerlink" href="#54-reenvio-de-puertos" title="Permanent link">&para;</a></h3>
+<p>SSH hacia Ubuntu:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">2222</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.10:22
+</span></code></pre></div>
+HTTP hacia AlmaLinux:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">8080</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.20:80
+</span></code></pre></div></p>
+<p>Vuelve a guardar:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>netfilter-persistent<span class="w"> </span>save
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 5</p>
+<ul>
+<li>Captura de las reglas PREROUTING con <code>iptables -t nat -L -n -v</code>.</li>
+</ul>
+</div>
+<h2 id="6-configuracion-de-servidores">6 Configuración de servidores<a class="headerlink" href="#6-configuracion-de-servidores" title="Permanent link">&para;</a></h2>
+<h3 id="61-ubuntu-server-100010">6.1 Ubuntu Server (10.0.0.10)<a class="headerlink" href="#61-ubuntu-server-100010" title="Permanent link">&para;</a></h3>
+<p>Fichero <code>/etc/netplan/01-netcfg.yaml</code>:
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">  </span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.10/24</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">      </span><span class="nt">gateway4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8.8.8.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.1.1.1</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+Aplicar:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 6</p>
+<ul>
+<li>Captura del fichero netplan y salida de <code>ip a</code>.</li>
+</ul>
+</div>
+<h3 id="62-almalinux-100020">6.2 AlmaLinux (10.0.0.20)<a class="headerlink" href="#62-almalinux-100020" title="Permanent link">&para;</a></h3>
+<p>Para ver las conexiones:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>nmcli con show
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ip a
+</span></code></pre></div>
+<p>Para configurar el adaptador de red:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>ipv4.addresses<span class="w"> </span><span class="m">10</span>.0.0.20/24
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.gateway<span class="w"> </span><span class="m">10</span>.0.0.1
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.dns<span class="w"> </span><span class="s2">&quot;8.8.8.8 1.1.1.1&quot;</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.method<span class="w"> </span>manual
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 7</p>
+<ul>
+<li>Una vez configurado, captura de la salida de los comandos:<ul>
+<li><code>nmcli con show "enp0s3"</code> </li>
+<li><code>ip a</code></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="7-actualizacion-e-instalacion-de-servicios-en-almalinux">7 <strong>Actualización e instalación de servicios en AlmaLinux</strong><a class="headerlink" href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" title="Permanent link">&para;</a></h2>
+<p>En <strong>AlmaLinux</strong>, la gestión de paquetes se realiza con <strong>dnf</strong> (sucesor de yum en RHEL/CentOS).</p>
+<h3 id="71-actualizar-el-sistema">7.1 <strong>Actualizar el sistema</strong><a class="headerlink" href="#71-actualizar-el-sistema" title="Permanent link">&para;</a></h3>
+<p>Para asegurarse de que todos los paquetes estén actualizados:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo dnf update -y
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Consejo</p>
+<p>Recuerda tomar una instantánea del servidor Almalinux recién instalado y actualizado para poder volver al principio si fuera necesario. También puede ser buena idea dejar esta máquina como plantilla y crear clones enlazados, así trabajarás más rápido y ocuparás menos sitio en futuras prácticas.</p>
+</div>
+<h3 id="72-instalar-el-servidor-web-nginx">7.2 <strong>Instalar el servidor web nginx</strong><a class="headerlink" href="#72-instalar-el-servidor-web-nginx" title="Permanent link">&para;</a></h3>
+<p>Para instalar y habilitar el servicio:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo dnf install -y nginx
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sudo systemctl enable nginx
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>sudo systemctl start nginx
+</span></code></pre></div>
+<p>Comprobar el estado del servicio:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>systemctl status nginx
+</span></code></pre></div>
+<p>La página de prueba de nginx quedará accesible desde la dirección IP del servidor (10.0.0.20 en este escenario) y, gracias al reenvío de puertos configurado en el router, también desde el exterior usando:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>http://IP_DEL_ROUTER:8080
+</span></code></pre></div>
+<p><strong>Si no funciona, es porque no hemos abierto los puertos en el firewall</strong></p>
+<h3 id="73-configurar-firewalld-en-almalinux">7.3 Configurar firewalld en Almalinux<a class="headerlink" href="#73-configurar-firewalld-en-almalinux" title="Permanent link">&para;</a></h3>
+<p>1) Comprobar el estado de firewalld</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo systemctl status firewalld
+</span></code></pre></div>
+<p>Debe estar active (running).</p>
+<p>2) Abrir el puerto 80/TCP</p>
+<p>Hay dos formas equivalentes:</p>
+<p>•   Específicamente por puerto:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo firewall-cmd --permanent --add-port=80/tcp
+</span></code></pre></div>
+<p>•   O bien habilitando directamente el servicio http:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo firewall-cmd --permanent --add-service=http
+</span></code></pre></div>
+<p>3) Recargar reglas (necesario para que se apliquen)</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo firewall-cmd --reload
+</span></code></pre></div>
+<p>4) Verificar que el puerto está permitido</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo firewall-cmd --list-all
+</span></code></pre></div>
+<p>En la lista debe aparecer services: http o ports: 80/tcp.</p>
+<h2 id="8-pruebas-de-funcionamiento">8 Pruebas de funcionamiento<a class="headerlink" href="#8-pruebas-de-funcionamiento" title="Permanent link">&para;</a></h2>
+<p>1)  Desde el router:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 8</p>
+<ul>
+<li>Captura de salida.</li>
+</ul>
+</div>
+<p>2) Desde los servidores:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
+</span></code></pre></div></p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 9</p>
+<ul>
+<li>Captura de salida en ambos servidores.</li>
+</ul>
+</div>
+<p>3) Desde el host físico:</p>
+<ul>
+<li>Acceso SSH:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>usuario@IP_DEL_ROUTER
+</span></code></pre></div></li>
+<li>Acceso HTTP: <code>http://IP_DEL_ROUTER:8080</code></li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 10</p>
+<ul>
+<li>Capturas<ul>
+<li>Sesión SSH </li>
+<li>Página web en navegador.</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="9-cuestiones">9 Cuestiones<a class="headerlink" href="#9-cuestiones" title="Permanent link">&para;</a></h2>
+<p>1) ¿Por qué es necesario activar el reenvío de paquetes (ip_forward) en el router Ubuntu para que funcione como puerta de enlace?</p>
+<p>2) Explica la diferencia entre <strong>SNAT (o MASQUERADE)</strong> y <strong>DNAT</strong>. ¿En qué parte de la práctica se ha aplicado cada uno y con qué finalidad?</p>
+<p>3) En Ubuntu la configuración de red se gestiona con <strong>Netplan</strong>, mientras que en AlmaLinux se utiliza <strong>NetworkManager</strong>. ¿Qué ventajas e inconvenientes encuentras en cada sistema?</p>
+<p>4) ¿Por qué no es posible realizar las pruebas de conectividad con ping en la red del aula y qué alternativa se ha utilizado en esta práctica?</p>
+<p>5) Si quisieras publicar un servicio adicional (por ejemplo, un servidor FTP en el Ubuntu interno en el puerto 21), ¿qué regla de iptables deberías añadir en el router? Explica los parámetros principales.</p>
+<p>6) Imagina que un compañero configuró mal la máscara de red en su servidor interno (por ejemplo 255.255.255.0 en lugar de 255.255.255.0/24). ¿Qué problemas de conectividad podrían aparecer y cómo lo comprobarías?</p>
+<h2 id="10-entrega">10 Entrega<a class="headerlink" href="#10-entrega" title="Permanent link">&para;</a></h2>
+<p>El informe en formato 'PDF' que debe incluir:</p>
+<ul>
+<li>Capturas de todos los checkpoints.</li>
+<li>Respuestas a las cuestiones.</li>
+</ul>
+<h2 id="11-bibliografia-y-referencias">11 Bibliografía y Referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Configuraicón de red</p>
+<ul>
+<li><a href="https://netplan.io/examples">Netplan en Ubuntu</a></li>
+<li><a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/managing_network-connections_configuring-and-managing-networking">nmcli en Red Hat/AlmaLinux</a></li>
+</ul>
+</li>
+<li>
+<p>iptables:</p>
+<ul>
+<li><a href="https://www.netfilter.org/index.html">netfilter</a></li>
+<li>Debian wiki: <a href="https://wiki.debian.org/iptables">iptables</a></li>
+<li>Ubuntu wiki: <a href="https://help.ubuntu.com/community/IptablesHowTo">iptables</a></li>
+</ul>
+</li>
+<li>
+<p>Comandos Linux: <a href="https://www.server-world.info/en/">server-world.info</a></p>
+</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
