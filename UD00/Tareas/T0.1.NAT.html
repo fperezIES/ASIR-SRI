@@ -988,6 +988,10 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 </ul>
 </li>
 </ol>
+<div class="admonition warning">
+<p class="admonition-title">Almalinux en hardware antiguo</p>
+<p>Si tu ordenador tiene algunos años, es probable que durante la instalación de Almalinux te aparezca un <strong>kernel panic</strong>. Es debido a que la versión descargada por defecto es para hardware más moderno. Existe una versión compilada para hardware más antiguo: <a href="https://mirrors.almalinux.org/isos/x86_64_v2/10.0.html">Intel/AMD (x86-64-v2)</a></p>
+</div>
 <h2 id="4-configuracion-de-virtualbox">4 Configuración de VirtualBox<a class="headerlink" href="#4-configuracion-de-virtualbox" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Crear una red interna llamada <code>red_interna</code>.</li>
@@ -1073,9 +1077,9 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <li>FORWARD: paquetes que atraviesan la máquina (encaminamiento).</li>
 <li>PREROUTING: modificación antes del enrutamiento (típico en DNAT).</li>
 <li>POSTROUTING: modificación después del enrutamiento (típico en SNAT/MASQUERADE).</li>
-<li>Reglas: condiciones y acciones aplicadas a los paquetes. Una regla evalúa origen, destino, protocolo, puertos, interfaz, etc. y define un objetivo (ACCEPT, DROP, REJECT, MASQUERADE, DNAT, etc.).</li>
 </ul>
 </li>
+<li><strong>Reglas</strong>: condiciones y acciones aplicadas a los paquetes. Una regla evalúa origen, destino, protocolo, puertos, interfaz, etc. y define un objetivo (ACCEPT, DROP, REJECT, MASQUERADE, DNAT, etc.).</li>
 </ul>
 <p><strong>Flujo de funcionamiento:</strong></p>
 <ol>
@@ -1286,6 +1290,12 @@ Aplicar:
 </li>
 <li>
 <p>Comandos Linux: <a href="https://www.server-world.info/en/">server-world.info</a></p>
+</li>
+<li>
+<p>Almalinux:<a href="https://almalinux.org"> https://almalinux.org</a></p>
+<ul>
+<li><a href="https://mirrors.almalinux.org/isos/x86_64_v2/10.0.html">x86 v2 (para hardware más antiguo)</a></li>
+</ul>
 </li>
 </ul>
 
