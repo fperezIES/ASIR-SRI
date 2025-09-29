@@ -1129,64 +1129,37 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-lista-de-comprobacion-final-entregable" class="md-nav__link">
+  <a href="#9-apendice-plantillas-de-comandos-por-sistema" class="md-nav__link">
     <span class="md-ellipsis">
-      9 Lista de comprobación final (entregable)
+      9 Apéndice: plantillas de comandos por sistema
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-apendice-plantillas-de-comandos-por-sistema" class="md-nav__link">
-    <span class="md-ellipsis">
-      10 Apéndice: plantillas de comandos por sistema
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10 Apéndice: plantillas de comandos por sistema">
+    <nav class="md-nav" aria-label="9 Apéndice: plantillas de comandos por sistema">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#101-windows-cmdpowershell" class="md-nav__link">
+  <a href="#91-windows-cmdpowershell" class="md-nav__link">
     <span class="md-ellipsis">
-      10.1 Windows (CMD/PowerShell)
+      9.1 Windows (CMD/PowerShell)
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#102-gnulinux" class="md-nav__link">
+  <a href="#92-gnulinux" class="md-nav__link">
     <span class="md-ellipsis">
-      10.2 GNU/Linux
+      9.2 GNU/Linux
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#103-macos" class="md-nav__link">
+  <a href="#93-macos" class="md-nav__link">
     <span class="md-ellipsis">
-      10.3 macOS
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#104-captura" class="md-nav__link">
-    <span class="md-ellipsis">
-      10.4 Captura
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#105-checkpoints-resumidos" class="md-nav__link">
-    <span class="md-ellipsis">
-      10.5 Checkpoints resumidos
+      9.3 macOS
     </span>
   </a>
   
@@ -1691,42 +1664,8 @@
 <li>Si falla, probar DNS público temporal (8.8.8.8) para aislar la causa.</li>
 </ul>
 <hr />
-<h2 id="9-lista-de-comprobacion-final-entregable">9 Lista de comprobación final (entregable)<a class="headerlink" href="#9-lista-de-comprobacion-final-entregable" title="Permanent link">&para;</a></h2>
-<ul>
-<li>
-<p>Se adjunta captura Wireshark con DORA completo y campos de opciones resaltados.</p>
-</li>
-<li>
-<p>Se documenta la salida de:</p>
-</li>
-<li>
-<p>Windows: <code>ipconfig /all</code> y <code>Resolve-DnsName</code>.</p>
-</li>
-<li>
-<p>GNU/Linux: <code>nmcli device show &lt;interfaz&gt;</code> o <code>networkctl status &lt;interfaz&gt;</code> y <code>ip route</code>.</p>
-</li>
-<li>
-<p>macOS: <code>ipconfig getifaddr en0</code> e <code>ipconfig getpacket en0</code>.</p>
-</li>
-<li>
-<p>Se incluye evidencia de:</p>
-</li>
-<li>
-<p>Tiempo de concesión (Option 51) y T1/T2 (58/59) o equivalentes en DHCPv6.</p>
-</li>
-<li>
-<p>Gateway y DNS correctos (opciones 3 y 6).</p>
-</li>
-<li>
-<p>Pruebas de conectividad (ICMP) y resolución DNS exitosas.</p>
-</li>
-<li>
-<p>Se añade un breve análisis: qué ocurre si se libera la IP y se desconecta el cable/ Wi-Fi antes de renovar; impacto observado en la traza.</p>
-</li>
-</ul>
-<hr />
-<h2 id="10-apendice-plantillas-de-comandos-por-sistema">10 Apéndice: plantillas de comandos por sistema<a class="headerlink" href="#10-apendice-plantillas-de-comandos-por-sistema" title="Permanent link">&para;</a></h2>
-<h3 id="101-windows-cmdpowershell">10.1 Windows (CMD/PowerShell)<a class="headerlink" href="#101-windows-cmdpowershell" title="Permanent link">&para;</a></h3>
+<h2 id="9-apendice-plantillas-de-comandos-por-sistema">9 Apéndice: plantillas de comandos por sistema<a class="headerlink" href="#9-apendice-plantillas-de-comandos-por-sistema" title="Permanent link">&para;</a></h2>
+<h3 id="91-windows-cmdpowershell">9.1 Windows (CMD/PowerShell)<a class="headerlink" href="#91-windows-cmdpowershell" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>ipconfig /all
 </span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>
 </span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a>ipconfig /release
@@ -1741,7 +1680,7 @@
 </span><span id="__span-48-12"><a id="__codelineno-48-12" name="__codelineno-48-12" href="#__codelineno-48-12"></a>
 </span><span id="__span-48-13"><a id="__codelineno-48-13" name="__codelineno-48-13" href="#__codelineno-48-13"></a>PowerShell: Get-WinEvent -LogName System | ? {$_.ProviderName -match &quot;Dhcp-Client&quot;} | select -First 20 TimeCreated, Id, LevelDisplayName, Message
 </span></code></pre></div>
-<h3 id="102-gnulinux">10.2 GNU/Linux<a class="headerlink" href="#102-gnulinux" title="Permanent link">&para;</a></h3>
+<h3 id="92-gnulinux">9.2 GNU/Linux<a class="headerlink" href="#92-gnulinux" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>nmcli general status
 </span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>
 </span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>nmcli device status
@@ -1780,7 +1719,7 @@
 </span><span id="__span-49-36"><a id="__codelineno-49-36" name="__codelineno-49-36" href="#__codelineno-49-36"></a>
 </span><span id="__span-49-37"><a id="__codelineno-49-37" name="__codelineno-49-37" href="#__codelineno-49-37"></a>journalctl -u systemd-networkd -b -n 200
 </span></code></pre></div>
-<h3 id="103-macos">10.3 macOS<a class="headerlink" href="#103-macos" title="Permanent link">&para;</a></h3>
+<h3 id="93-macos">9.3 macOS<a class="headerlink" href="#93-macos" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>networksetup -listallnetworkservices
 </span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
 </span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>ipconfig getifaddr en0
@@ -1797,32 +1736,6 @@
 </span><span id="__span-50-14"><a id="__codelineno-50-14" name="__codelineno-50-14" href="#__codelineno-50-14"></a>
 </span><span id="__span-50-15"><a id="__codelineno-50-15" name="__codelineno-50-15" href="#__codelineno-50-15"></a>log show --last 30m --predicate &#39;process == &quot;configd&quot; OR process CONTAINS &quot;bootp&quot;&#39;
 </span></code></pre></div>
-<h3 id="104-captura">10.4 Captura<a class="headerlink" href="#104-captura" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>Wireshark (IPv4): bootp
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>
-</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>Wireshark (IPv6): dhcpv6
-</span></code></pre></div>
-<h3 id="105-checkpoints-resumidos">10.5 Checkpoints resumidos<a class="headerlink" href="#105-checkpoints-resumidos" title="Permanent link">&para;</a></h3>
-<ul>
-<li>
-<p>CP0: interfaz activa y sin IP estática.</p>
-</li>
-<li>
-<p>CP1: renovación ejecutada sin errores.</p>
-</li>
-<li>
-<p>CP2: DORA completo en captura.</p>
-</li>
-<li>
-<p>CP3: IP, máscara, gateway y DNS correctos.</p>
-</li>
-<li>
-<p>CP4: conectividad y resolución DNS operativas.</p>
-</li>
-<li>
-<p>CP5: tiempos de concesión y T1/T2 coherentes con la política de red.</p>
-</li>
-</ul>
 
 
 
