@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+<meta charset="utf-8">
+<!--
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+-->
+
+ <title>Diapositivas DHCP</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css" id="theme">
+<link rel="stylesheet" href="../reveal/plugin/highlight/monokai.css">
+<!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
+</head>
+
+<body>   
+ <div class="reveal">
+    <div class="slides">
+            <section data-markdown 
+                data-separator="^\n---\n"
+                        data-separator-vertical="^\n--\n"
+                        data-separator-notes="^Note:"
+                        data-charset="utf-8">>
+                <textarea data-template id="mdcontent">
+                    <!-- .slide: data-background="#1e3a5f" -->
+### DHCP
+#### Dynamic Host Configuration Protocol
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Introducción al Protocolo DHCP
+
+--
+
+### DHCP ( [RFC 2131](https://www.rfc-editor.org/info/rfc2131) ): Objetivo y alcance 
+
+- Automatiza la entrega de 
+	- IP
+	- , máscara/prefijo
+	- , gateway,
+	- DNS y más 
+
+- Acelera el **alta** de dispositivos y reduce **errores**
+
+- Asegura **homogeneidad** en LAN, WLAN y redes empresariales
+
+--
+
+
+### Dónde aporta más valor
+
+- Aulas, oficinas flexibles y Wi-Fi público con **alta rotación**
+
+- Redes residenciales y campus con **cambios de subred**
+
+- **Despliegues masivos**: VDI, IoT, TPVs
+
+--
+
+### Ventajas clave
+
+- Escalabilidad y homogeneidad de la configuración
+
+- Concesiones temporales, reservas y opciones por subred/VLAN o clase
+
+- Integración con alta disponibilidad, DDNS y políticas de seguridad
+
+--
+
+
+### Riesgos y limitaciones
+
+- **Dependencia** del servicio: caída de servidor o relays
+
+- **Servidores no autorizados** que entregan parámetros erróneos
+
+- **Agotamiento** de ámbitos en horas punta
+
+- Opciones mal definidas que degradan servicios (mala configuración)
+
+- Cambio de IP al cambiar de subred interrumpe sesiones
+
+
+--
+
+
+### Historia: De RARP a BOOTP y DHCP
+
+- **RARP** (1984): 
+	- obtiene IPv4 desde MAC; 
+	- **sin máscara/gateway/DNS**; 
+	- requiere mismo dominio de broadcast
+
+- **BOOTP** (1985): 
+	- añade parámetros de arranque 
+	- y **relay** agent entre subredes
+
+- **DHCP** (1993): **extensión compatible con BOOTP**;
+	- modelo cliente-servidor sobre **UDP**
+	- entrega parámetros en un intercambio
+
+  
+
+
+  
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Arquitectura DHCP
+
+--
+
+### Arquitectura: modelo básico
+
+- **Cliente sin IP** difunde solicitud
+
+- Servidor ofrece y, tras aceptación, registra concesión temporal
+
+
+--
+
+### Uso de IP antes de “tener IP”
+
+- Broadcast
+	- **Origen** **0.0.0.0** 
+	- y **destino 255.255.255.255** en la solicitud inicial 
+- El servidor suele responder 
+	- por difusión 
+	- o genera entrada ARP temporal para **enviar a nivel de enlace**
+
+--
+
+### Topologías habituales
+
+- **Servidor por subred** 
+	- entornos pequeños
+
+- **Servidor central** con **relays** en routers o switches de las VLAN
+	- Grandes redes corporativas
+
+- **Alta disponibilidad** 
+	- mediante **clúster** 
+	- o **failover** según fabricante
+
+
+--
+
+## Topología de Servidor con Relay
+
+![](img/DHCP-Clientes-Servidores.png)<!-- .element: width="50%" -->
+
+--
+
+### Relay y option 82
+
+- Relay reenvía solicitudes a través de límites de broadcast 
+	- usando `giaddr`:  Gateway IP Address
+
+- **Opción 82** añade datos como puerto, VLAN o identificador de circuito
+
+- Permite políticas por puerto/VLAN y trazabilidad
+
+--
+
+### Hosts multihomed
+
+- Varias interfaces en redes distintas
+
+- Cada interfaz negocia de forma independiente
+
+- Estados y concesiones separadas por interfaz
+
+    
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## DHCPv4: flujo DORA
+
+--
+
+
+### DHCPv4: flujo DORA
+
+- **Discover**: cliente difunde DHCPDISCOVER
+
+- **Offer**: servidor(es) ofrecen IP y lease
+
+- **Request**: cliente solicita oferta elegida
+
+- **Ack**: servidor confirma; 
+	- DHCPNAK ante conflicto
+
+--
+
+### Mensajes y campos relevantes
+
+- **DHCPINFORM**: solo opciones
+
+- **DHCPRELEASE**: libera IP
+
+- Identificación: 
+	- client-id (opción 61) o chaddr (client hardware addres);
+	- server-identifier (54)
+
+- parameter-request-list (55), vendor-class (60), PXE (66/67)
+
+  
+
+--
+
+  
+
+### Transporte y fiabilidad
+
+- **Puertos UDP 67 (servidor) y 68 (cliente)**
+
+- **Múltiples respuestas toleradas**
+	- Se acepta la primera válida
+
+- Retransmisiones con backoff exponencial y jitter
+	- Evita **tormentas de broadcast** en reinicios masivos
+  
+
+--
+
+### Intercambio de mensajes DHCP DORA
+
+ 
+
+![](img/DHCP-protocolo.png)<!-- .element: width="35%" -->
+
+
+  
+
+--
+
+
+  
+
+### IPv6: RA y SLAAC
+
+- **RA**: Router Advertisements 
+	- anuncian prefijos y puerta de enlace
+
+- **SLAAC** ( _Stateless Address Autoconfiguration_)
+	- genera dirección global 
+	- y realiza **DAD** (_Duplicate Address Detection_)
+		- Neighbor Discovery Protocol (NDP)
+
+- **DHCPv6** coexiste para direcciones y/o opciones
+
+  
+
+--
+
+  
+
+### IPv6: banderas y SARR
+
+- M=0/O=0: SLAAC puro (RDNSS opcional en RA)
+
+- M=1/O=0: direcciones y opciones por DHCPv6
+
+- M=0/O=1: dirección por SLAAC y opciones por DHCPv6
+
+- Flujo SARR: Solicit, Advertise, Request, Reply; renovación y liberación análogas
+
+
+  
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Ciclo de vida de la concesión
+
+
+--
+
+### Ciclo de vida de la concesión
+
+- INITIALIZE → SELECT → REQUEST → BOUND
+
+- RENEW (T1 ≈ 50 %) con el servidor original
+
+- REBIND (T2 ≈ 87,5 %) a cualquier servidor si no hay respuesta
+
+- Expiración devuelve al estado inicial
+
+--
+
+### Estados adicionales y liberación
+
+- INIT-REBOOT/REBOOT: intento de reutilizar IP anterior
+
+- DHCPRELEASE: terminación anticipada y liberación inmediata
+
+--
+
+### Estados del cliente DHCP
+
+![](img/DHCP-estados.png)<!-- .element: width="50%" -->
+
+
+
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Políticas habituales
+
+--
+
+### Tipos de asignación
+
+- **Dinámica**: IP del pool con tiempo definido
+
+- **Automática**: primera IP libre recordada indefinidamente
+
+- **Estática por servidor** (reserva): mapeo identificador→IP fija
+
+- **Estática manual en host**: útil pero propensa a errores y solapamientos
+
+--
+
+### Políticas habituales
+
+- Clases por 
+	- OUI/MAC, vendor-class 
+		- _Organizationally Unique Identifier_: Fabricante según Mac
+	- opción 82 (circuit-id, remote-id)
+
+- Exclusiones de rangos para evitar conflictos
+
+- Duración de lease por red/perfil; 
+	- precaución con “infinitos”
+
+--
+
+### Opciones de configuración comunes
+
+- 1: máscara de subred (IPv4)
+
+- 3: puerta de enlace
+
+- 6: servidores DNS
+
+- 15: dominio de búsqueda
+
+- 42: NTP
+
+- 66/67: TFTP y bootfile (PXE)
+
+- 119: búsqueda DNS extendida
+
+- En IPv6: dns-servers y domain-search por DHCPv6 o RDNSS en RA
+
+
+--
+
+### Alta disponibilidad e integración
+
+- Failover DHCPv4 (según fabricante): 
+	- reparto y sincronización de concesiones
+
+- **Relays** por VLAN/subred para centralizar control
+
+- **DDNS** (RFC 2136): actualización automática de nombres
+
+- Separación de ámbitos por VLAN con opción 82
+
+
+---
+
+<!-- .slide: data-background="#4a5568" -->
+## Problemas típicos
+
+
+--
+
+### Problemas típicos: síntomas
+
+- IP 169.254.x.y (APIPA): 
+	- sin respuesta DHCP o fallo de VLAN/relay/enlace
+
+- Conectividad limitada o sin DNS: 
+	- opciones 3/6 incorrectas o filtrado UDP 67/68
+
+- Intermitencias al moverse entre VLANs: 
+	- leases largos
+
+- Direcciones duplicadas:  reservas solapadas o estáticas en el rango
+
+- Agotamiento de pool:
+	- más dispositivos, NICs múltiples o “fantasma”
+
+
+--
+
+
+### Problemas típicos: diagnóstico
+
+- **Capturas** en cliente y relay (DORA/SARR y tiempos)
+
+- Verificación de option 82 y giaddr en paquetes reenviados
+
+- Revisión de **tablas** de **DHCP Snooping** y **ARP**
+
+- Comprobación de relojes/NTP en servidor y clientes
+
+
+
+--
+
+
+### Resumen operativo
+
+- Planificar ámbitos por VLAN con **20-30 % de margen**
+
+- Implementar **relays** en L3 y habilitar opción 82
+
+- Activar **DHCP Snooping/DAI/IP Source Guard y definir puertos confiables**
+
+- Integrar con DDNS
+
+- **Monitorizar DORA**, expiraciones y agotamientos para ajustar
+
+  
+
+
+                </textarea>
+            </section>
+        </div>
+    </div>
+
+
+    <script src="../reveal/dist/reveal.js"></script>
+    <script src="../reveal/plugin/zoom/zoom.js"></script>
+    <script src="../reveal/plugin/markdown/markdown.js"></script>
+    <script src="../reveal/plugin/highlight/highlight.js"></script>
+    <script src="../reveal/plugin/notes/notes.js"></script>
+    <script src="../reveal/plugin/math/math.js"></script>
+
+    <script>
+        Reveal.initialize({
+                width: "80%",
+    //	    	width: 1280,
+    //		    height: 720,
+    //	    	margin: 0.05,
+                controls: true,
+                progress: true,
+                history: true,
+                center: true,
+                hash: true,
+                navigationMode: 'linear',
+                slideNumber: true,
+                showSlideNumber: 'all',
+                slideNumber: 'c/t',
+                plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
+        });
+    </script>
+</body>
+</html>
+
+
+
