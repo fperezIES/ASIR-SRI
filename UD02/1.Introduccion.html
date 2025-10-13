@@ -1089,28 +1089,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-funcionamiento-basico-del-dns" class="md-nav__link">
+  <a href="#7-organismos-y-roles-del-ecosistema" class="md-nav__link">
     <span class="md-ellipsis">
-      7 Funcionamiento básico del DNS
+      7 Organismos y roles del ecosistema
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-organismos-y-roles-del-ecosistema" class="md-nav__link">
-    <span class="md-ellipsis">
-      8 Organismos y roles del ecosistema
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8 Organismos y roles del ecosistema">
+    <nav class="md-nav" aria-label="7 Organismos y roles del ecosistema">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#81-registro-de-dominios-es" class="md-nav__link">
+  <a href="#71-registro-de-dominios-es" class="md-nav__link">
     <span class="md-ellipsis">
-      8.1 Registro de dominios .es
+      7.1 Registro de dominios .es
     </span>
   </a>
   
@@ -1122,9 +1113,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-bibliografia-y-referencias" class="md-nav__link">
+  <a href="#8-bibliografia-y-referencias" class="md-nav__link">
     <span class="md-ellipsis">
-      9 Bibliografía y referencias
+      8 Bibliografía y referencias
     </span>
   </a>
   
@@ -1480,7 +1471,7 @@ MAD     NYC     TYO
 <p class="admonition-title">Nota</p>
 <p>La jerarquía DNS siempre se accede comenzando en los servidores raíz y descendiendo; no existe el concepto de “subir” en la jerarquía DNS. Es evidente que, si el <em>resolver</em> ya ha cacheado la lista de servidores de nombres autorizativos de .com y la QUESTION de la consulta recursiva del usuario termina en .com, puede omitir el acceso a los servidores raíz. Sin embargo, eso es simplemente un efecto (en este caso, una mejora de rendimiento) del <em>caching</em> y no cambia el concepto de acceso descendente dentro de la jerarquía del DNS.</p>
 </div>
-<p>Resumen:</p>
+<h5 id="resumen">Resumen:<a class="headerlink" href="#resumen" title="Permanent link">&para;</a></h5>
 <ul>
 <li>
 <p><strong>Clientes DNS (stub resolvers)</strong>: bibliotecas del SO que consultan a un resolver.</p>
@@ -1495,10 +1486,8 @@ MAD     NYC     TYO
 <p><strong>Servidores raíz</strong>: punto de entrada para descubrir TLD.</p>
 </li>
 </ul>
-<p>Puedes consultar <strong>RFC 1034</strong> y <strong>RFC 1035</strong> para ampliar información.</p>
-<hr />
-<h2 id="7-funcionamiento-basico-del-dns">7 Funcionamiento básico del DNS<a class="headerlink" href="#7-funcionamiento-basico-del-dns" title="Permanent link">&para;</a></h2>
-<p>Cuando un usuario escribe <code>www.ejemplo.com</code>:</p>
+<h5 id="601-funcionamiento-basico-del-dns">6.0.1 Funcionamiento básico del DNS<a class="headerlink" href="#601-funcionamiento-basico-del-dns" title="Permanent link">&para;</a></h5>
+<p>Cuando un usuario escribe <code>www.elpais.com</code>:</p>
 <ol>
 <li>
 <p>El <strong>cliente</strong> pregunta al <strong>resolver</strong> configurado (p. ej., el de su ISP).</p>
@@ -1507,16 +1496,18 @@ MAD     NYC     TYO
 <p>El resolver consulta a un <strong>root server</strong> para saber quién gestiona <code>.com</code>.</p>
 </li>
 <li>
-<p>Contacta al <strong>TLD .com</strong> para averiguar los <strong>NS autoritativos</strong> de <code>ejemplo.com</code>.</p>
+<p>Contacta al <strong>TLD .com</strong> para averiguar los <strong>NS autoritativos</strong> de <code>elpais.com</code>.</p>
 </li>
 <li>
-<p>Pregunta al <strong>autoritativo de ejemplo.com</strong> por la IP de <code>www.ejemplo.com</code>.</p>
+<p>Pregunta al <strong>autoritativo de ejemplo.com</strong> por la IP de <code>www.elpais.com</code>.</p>
 </li>
 <li>
 <p>Devuelve la respuesta al cliente y la <strong>cachea</strong> según TTL.</p>
 </li>
 </ol>
-<h2 id="8-organismos-y-roles-del-ecosistema">8 Organismos y roles del ecosistema<a class="headerlink" href="#8-organismos-y-roles-del-ecosistema" title="Permanent link">&para;</a></h2>
+<hr />
+<p>Puedes consultar <strong>RFC 1034</strong> y <strong>RFC 1035</strong> para ampliar información.</p>
+<h2 id="7-organismos-y-roles-del-ecosistema">7 Organismos y roles del ecosistema<a class="headerlink" href="#7-organismos-y-roles-del-ecosistema" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p><strong>ICANN</strong>: coordina identificadores únicos (nombres de dominio, direcciones IP, parámetros de protocolo).</p>
@@ -1537,13 +1528,13 @@ MAD     NYC     TYO
 <p><strong>RIRs</strong> (Registros Regionales de Internet): RIPE NCC (Europa), ARIN (Norteamérica), etc. Gestionan bloques IP y, por tanto, delegaciones de <strong>DNS inverso</strong>.</p>
 </li>
 </ul>
-<h3 id="81-registro-de-dominios-es">8.1 Registro de dominios .es<a class="headerlink" href="#81-registro-de-dominios-es" title="Permanent link">&para;</a></h3>
+<h3 id="71-registro-de-dominios-es">7.1 Registro de dominios .es<a class="headerlink" href="#71-registro-de-dominios-es" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Red.es</strong>: Entidad gestora del ccTLD .es</li>
 <li><strong>Requisitos</strong>: Presencia en España para ciertos tipos</li>
 <li><strong>Proceso</strong>: A través de agentes registradores</li>
 </ul>
-<h2 id="9-bibliografia-y-referencias">9 Bibliografía y referencias<a class="headerlink" href="#9-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="8-bibliografia-y-referencias">8 Bibliografía y referencias<a class="headerlink" href="#8-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>RFC 1034, <em>Domain Names – Concepts and Facilities</em>: <a href="https://www.rfc-editor.org/info/rfc1034">https://www.rfc-editor.org/info/rfc1034</a></p>
