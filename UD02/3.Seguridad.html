@@ -1,0 +1,1779 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD02/3.Seguridad.html">
+      
+      
+        <link rel="prev" href="2.Operacion-administracion.html">
+      
+      
+        <link rel="next" href="Tareas/T1.Comandos-DNS.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Seguridad y protección del sistema de nombres - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#seguridad-y-proteccion-del-sistema-de-nombres" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Seguridad y protección del sistema de nombres
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/2.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Acceso a redes públicas usando NAT
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1a.Slides-DHCP.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Clientes DHCP (Windows, GNU/Linux y macOS)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Estudio de DORA en Linux con Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y configuración de DHCP en Linux (Kea)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="3.Seguridad.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-amenazas-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Amenazas DNS
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-2-endurecimiento-del-servicio-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 2. Endurecimiento del servicio (hardening)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-integridad-y-autenticidad-de-datos-dnssec" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Integridad y autenticidad de datos: DNSSEC
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 Integridad y autenticidad de datos: DNSSEC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-fundamentos-conceptuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Fundamentos conceptuales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-operacion-y-gestion-de-claves" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Operación y gestión de claves
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-extensiones-y-aplicaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Extensiones y aplicaciones
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proteccion-de-transferencias-y-actualizaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 Protección de transferencias y actualizaciones
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4 Protección de transferencias y actualizaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-transferencias-de-zona" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Transferencias de zona
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-autenticacion-mediante-tsig-y-tkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Autenticación mediante TSIG y TKEY
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-control-de-actualizaciones-dinamicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Control de actualizaciones dinámicas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-proteccion-del-canal-y-politicas-de-privacidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 Protección del canal y políticas de privacidad
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5 Protección del canal y políticas de privacidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-dns-sobre-tls-dot" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 DNS sobre TLS (DoT)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-dns-sobre-https-doh" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 DNS sobre HTTPS (DoH)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-dns-sobre-quic-doq" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 DNS sobre QUIC (DoQ)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-politicas-de-privacidad-y-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Políticas de privacidad y control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-filtrado-y-reputacion-de-dominios" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 Filtrado y reputación de dominios
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-disponibilidad-y-resiliencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Disponibilidad y resiliencia
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 Disponibilidad y resiliencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-multiples-servidores-autoritativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Múltiples servidores autoritativos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-anycast-y-distribucion-geografica" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Anycast y distribución geográfica
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-gestion-de-ttl-y-mecanismos-de-failover" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Gestión de TTL y mecanismos de failover
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-copias-de-seguridad-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Copias de seguridad y restauración
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliograia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bibliograía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T1.Comandos-DNS.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diagnóstico de DNS y gestión de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T2.hosts.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Fichero hosts: desarrollo local y bloqueo de sitios
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T3.1.recursive-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS Resolver recursivo con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T3.2.forwarder-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS forwarder con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/T4.autoritativo-BIND.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Servidor autoritativo con BIND9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="seguridad-y-proteccion-del-sistema-de-nombres">Seguridad y protección del sistema de nombres<a class="headerlink" href="#seguridad-y-proteccion-del-sistema-de-nombres" title="Permanent link">&para;</a></h1>
+<h2 id="1-amenazas-dns">1 <strong>Amenazas DNS</strong><a class="headerlink" href="#1-amenazas-dns" title="Permanent link">&para;</a></h2>
+<p>El Sistema de Nombres de Dominio (DNS) es una infraestructura crítica de Internet. Su diseño original priorizó la eficiencia y la disponibilidad, no la seguridad, lo que lo hace especialmente vulnerable a manipulaciones y abusos. Comprender el modelo de amenazas del DNS implica analizar cómo un atacante puede alterar la resolución de nombres o aprovechar el propio protocolo como vector de ataque.</p>
+<ul>
+<li>
+<p><strong>Envenenado de caché (cache poisoning)</strong> consiste en introducir información falsa en la caché de un resolutor recursivo. Si el atacante logra que el servidor almacene un registro fraudulento, todos los usuarios que confíen en ese resolutor serán redirigidos a destinos controlados. Este ataque explota la ausencia de autenticación en las respuestas DNS tradicionales.</p>
+</li>
+<li>
+<p>La <strong>suplantación o falsificación de respuestas</strong> es una variante activa del anterior: el atacante genera respuestas DNS falsas más rápidamente que el servidor legítimo, aprovechando identificadores predecibles o débiles en las consultas. Ambas técnicas apuntan a comprometer la <strong>integridad</strong> y la <strong>autenticidad</strong> de los datos.</p>
+</li>
+<li>
+<p>En el plano de la <strong>disponibilidad</strong>, el DNS también puede ser víctima o instrumento de ataques distribuidos de denegación de servicio (<strong>DDoS</strong>). La <strong>amplificación DNS</strong> se produce cuando un atacante envía consultas pequeñas con direcciones IP falsificadas y provoca que los servidores autoritativos respondan con grandes volúmenes de datos hacia la víctima, multiplicando la carga. La topología jerárquica y el uso de UDP facilitan este tipo de abuso.</p>
+</li>
+<li>
+<p>Otra amenaza es el <strong>secuestro de dominios o del registrador</strong>. Aquí no se ataca el protocolo en sí, sino la capa administrativa: el atacante accede al panel del registrador o suplanta la identidad del titular para modificar los registros del dominio, desviando el tráfico legítimo hacia sus propios servidores.</p>
+</li>
+<li>
+<p>Los <strong>túneles DNS</strong> son un uso encubierto del protocolo para exfiltrar datos o establecer canales de comunicación no autorizados. Mediante codificación dentro de consultas o respuestas (por ejemplo, en etiquetas de nombre), un atacante puede burlar cortafuegos o mecanismos de filtrado tradicionales.</p>
+</li>
+<li>
+<p>El <strong>typosquatting</strong> explota el error humano: se registran dominios con nombres similares a los legítimos (por ejemplo, <em>gooogle.com</em>) para atraer tráfico, robar credenciales o distribuir malware. Aunque no es un ataque técnico sobre el protocolo, sí forma parte del ecosistema de amenazas asociado a DNS.</p>
+</li>
+</ul>
+<p>En conjunto, estas amenazas demuestran que la seguridad del DNS no puede basarse únicamente en la robustez del software o en la configuración del servidor, sino que requiere mecanismos de validación, control de políticas y supervisión constante de la integridad de las zonas y resolutores.</p>
+<h2 id="2-2-endurecimiento-del-servicio-hardening">2 <strong>2. Endurecimiento del servicio (hardening)</strong><a class="headerlink" href="#2-2-endurecimiento-del-servicio-hardening" title="Permanent link">&para;</a></h2>
+<p>El <strong>endurecimiento</strong> o <em>hardening</em> del servicio DNS busca reducir la superficie de ataque y limitar el impacto de posibles vulnerabilidades. No se trata de añadir nuevas funciones, sino de ajustar el comportamiento del servidor para que haga solo lo estrictamente necesario y lo haga de forma segura. En un entorno corporativo o de red crítica, la configuración por defecto rara vez es suficiente.</p>
+<p>Un principio básico es <strong>restringir la recursión</strong>. Un servidor recursivo no debería aceptar consultas de cualquier origen, ya que esto lo convierte en una herramienta potencial para ataques de amplificación o en una fuente de datos manipulables. Por tanto, la recursión debe limitarse a redes internas o a clientes explícitamente autorizados. <strong>Los servidores autoritativos, en cambio, no deberían ofrecer recursión en absoluto.</strong></p>
+<p>El <strong>Rate Limiting (RRL)</strong> o limitación de tasa es una contramedida contra abusos de amplificación: impide que un servidor autoritativo responda de forma masiva a solicitudes idénticas o sospechosas, mitigando su uso en ataques DDoS. La idea es sencilla: si una misma dirección IP o patrón de consulta genera tráfico anómalo, se ralentiza o descarta la respuesta.</p>
+<p>Las <strong>respuestas mínimas</strong> y la <strong>desactivación del tipo de consulta ANY</strong> también reducen la exposición. El tipo ANY solicita todos los registros asociados a un nombre, lo cual es útil para el atacante y casi nunca necesario para el usuario legítimo. Al devolver solo la información imprescindible (por ejemplo, una única dirección A o AAAA), se reduce el tamaño del paquete y la información que un atacante podría recolectar.</p>
+<p>El control del <strong>tamaño máximo de las respuestas UDP</strong> y del uso de <strong>EDNS (Extension Mechanisms for DNS)</strong> es otra medida de defensa. Aunque EDNS mejora la eficiencia y permite características modernas, también aumenta el tamaño de los mensajes, favoreciendo la amplificación si no se gestiona con cuidado.</p>
+<p>Más allá del protocolo, el servidor DNS debe ejecutarse en un entorno <strong>aislado y con privilegios mínimos</strong>. Esto significa correr el <em>daemon</em> bajo un usuario sin permisos administrativos, enjaulado mediante <strong>chroot</strong> o <strong>jail</strong>, y protegido por sistemas de control de acceso como <strong>SELinux</strong> o <strong>AppArmor</strong>. De esta forma, incluso si el proceso se ve comprometido, el atacante no podrá acceder al resto del sistema.</p>
+<p>La <strong>actualización periódica</strong> del software DNS y la ocultación de su versión pública son elementos esenciales del hardening. Los atacantes suelen explotar vulnerabilidades conocidas; limitar la información sobre la versión y aplicar parches con rapidez reduce drásticamente el riesgo de explotación.</p>
+<p>Finalmente, la <strong>gestión de registros de logs</strong> y métricas de seguridad cumple un doble papel: facilita la detección temprana de anomalías y contribuye a la trazabilidad de incidentes. Un sistema de registro eficaz debe rotar archivos para evitar el desbordamiento del almacenamiento y aplicar políticas de retención acordes con las normativas de privacidad y auditoría.</p>
+<p>El endurecimiento del DNS, por tanto, no es una medida aislada, sino una práctica continua que equilibra seguridad, rendimiento y mantenimiento. Su efectividad depende tanto del conocimiento del protocolo como de la comprensión del contexto operativo en el que se despliega.</p>
+<h2 id="3-integridad-y-autenticidad-de-datos-dnssec">3 <strong>Integridad y autenticidad de datos: DNSSEC</strong><a class="headerlink" href="#3-integridad-y-autenticidad-de-datos-dnssec" title="Permanent link">&para;</a></h2>
+<p>El DNS, por diseño, no incluye mecanismos de autenticación ni de integridad. Esto significa que, en su forma original, cualquier respuesta puede ser falsificada sin que el cliente pueda distinguir entre datos legítimos y manipulados. Para resolver este problema estructural se creó <strong>DNSSEC (Domain Name System Security Extensions)</strong>, un conjunto de extensiones que introducen <strong>firmas digitales</strong> en el ecosistema del DNS.</p>
+<p>El objetivo de DNSSEC no es cifrar las comunicaciones —el tráfico sigue siendo visible— sino <strong>garantizar que los datos no han sido modificados</strong> y que provienen de una fuente legítima. En otras palabras, protege la <em>integridad</em> y la <em>autenticidad</em>, no la <em>confidencialidad</em>.</p>
+<h3 id="31-fundamentos-conceptuales">3.1 <strong>Fundamentos conceptuales</strong><a class="headerlink" href="#31-fundamentos-conceptuales" title="Permanent link">&para;</a></h3>
+<p>DNSSEC añade varios tipos nuevos de registros.</p>
+<p>El más importante es <strong>RRSIG</strong>, que contiene la firma digital de un conjunto de registros (un <em>Resource Record Set</em> o RRset). Esta firma se genera con la clave privada correspondiente al dominio, y se valida mediante el registro <strong>DNSKEY</strong>, que contiene la clave pública.</p>
+<p>Para enlazar una zona firmada con su delegación superior se utiliza el registro <strong>DS (Delegation Signer)</strong>, almacenado en la zona padre. Este enlace crea lo que se conoce como la <strong>cadena de confianza</strong>, que permite al resolutor validar desde la raíz del DNS hasta la zona consultada.</p>
+<p>Cuando un nombre no existe, el servidor autoritativo debe demostrarlo sin dejar espacio para el engaño. Para ello se usan los registros <strong>NSEC</strong> y <strong>NSEC3</strong>, que certifican la inexistencia de un nombre o tipo de registro dentro de la zona, evitando que el atacante invente respuestas falsas a nombres no delegados. NSEC3, además, evita la enumeración directa de la zona, que en NSEC era trivial.</p>
+<h3 id="32-operacion-y-gestion-de-claves">3.2 <strong>Operación y gestión de claves</strong><a class="headerlink" href="#32-operacion-y-gestion-de-claves" title="Permanent link">&para;</a></h3>
+<p>Las zonas firmadas utilizan dos claves distintas con propósitos diferenciados:</p>
+<p>la <strong>ZSK (Zone Signing Key)</strong> firma los registros de la zona, mientras que la <strong>KSK (Key Signing Key)</strong> firma el registro DNSKEY que contiene la ZSK. Este sistema jerárquico reduce el riesgo y facilita la <strong>rotación o rollover</strong> de claves, proceso mediante el cual se reemplazan las claves criptográficas de forma controlada sin invalidar la cadena de confianza.</p>
+<p>El <strong>rollover seguro</strong> es un aspecto crítico: una rotación mal gestionada puede dejar la zona temporalmente inválida y provocar errores de resolución. Por ello, la operación de DNSSEC exige una planificación cuidadosa y una sincronización correcta con el <strong>registrador</strong>, responsable de publicar el registro <strong>DS</strong> en la zona superior.</p>
+<h3 id="33-extensiones-y-aplicaciones">3.3 <strong>Extensiones y aplicaciones</strong><a class="headerlink" href="#33-extensiones-y-aplicaciones" title="Permanent link">&para;</a></h3>
+<p>Sobre esta base, DNSSEC sirve como ancla para mecanismos de autenticación adicionales. Uno de los más notables es <strong>DANE (DNS-based Authentication of Named Entities)</strong>, que utiliza registros <strong>TLSA</strong> para asociar certificados TLS a nombres de dominio. Esto permite verificar la identidad de un servidor sin depender exclusivamente de las autoridades de certificación tradicionales, fortaleciendo la confianza en servicios como HTTPS, SMTP o XMPP.</p>
+<h2 id="4-proteccion-de-transferencias-y-actualizaciones">4 <strong>Protección de transferencias y actualizaciones</strong><a class="headerlink" href="#4-proteccion-de-transferencias-y-actualizaciones" title="Permanent link">&para;</a></h2>
+<p>El DNS no es un sistema estático: las zonas deben replicarse entre servidores autoritativos y, en muchos entornos, actualizarse dinámicamente. Estos procesos —transferencias y actualizaciones— representan puntos críticos de exposición, ya que implican la transmisión de datos de autoridad y la posibilidad de modificación de registros. Asegurarlos es esencial para evitar filtraciones, alteraciones o secuestros de información.</p>
+<h3 id="41-transferencias-de-zona">4.1 <strong>Transferencias de zona</strong><a class="headerlink" href="#41-transferencias-de-zona" title="Permanent link">&para;</a></h3>
+<p>Las <strong>transferencias de zona</strong> (<em>zone transfers</em>) permiten que un servidor secundario obtenga una copia exacta de la base de datos de nombres mantenida por el servidor primario. Existen dos modos principales: <strong>AXFR</strong>, que transfiere la zona completa, y <strong>IXFR</strong>, que solo envía los cambios incrementales desde la última sincronización.</p>
+<p>Aunque funcionalmente necesarias, estas transferencias pueden revelar información sensible sobre la estructura interna de un dominio, los servidores involucrados o las direcciones internas. Por ello, deben restringirse únicamente a los servidores secundarios legítimos mediante listas de control específicas, como las directivas <strong>allow-transfer</strong>. Dejar una zona accesible sin restricción equivale, en la práctica, a publicar un mapa detallado de la red.</p>
+<h3 id="42-autenticacion-mediante-tsig-y-tkey">4.2 <strong>Autenticación mediante TSIG y TKEY</strong><a class="headerlink" href="#42-autenticacion-mediante-tsig-y-tkey" title="Permanent link">&para;</a></h3>
+<p>Para asegurar que las transferencias y actualizaciones provienen de fuentes confiables, el DNS implementa mecanismos criptográficos ligeros. El más extendido es <strong>TSIG (Transaction Signature)</strong>, que utiliza una clave compartida y un algoritmo de hash (por ejemplo, HMAC-SHA256) para firmar cada mensaje DNS. El receptor puede verificar la integridad y autenticidad del paquete comparando la firma con su propia copia de la clave secreta.</p>
+<p>El proceso de intercambio de claves puede automatizarse con <strong>TKEY</strong>, una extensión que permite negociar claves de sesión dinámicas entre los servidores mediante protocolos como Diffie–Hellman. De esta forma se evita la gestión manual de claves precompartidas y se incrementa la seguridad en entornos de gran escala.</p>
+<p>TSIG no cifra el contenido, pero sí garantiza que las operaciones de transferencia y actualización no sean manipuladas ni suplantadas, y que solo los servidores autorizados participen en el intercambio de datos.</p>
+<h3 id="43-control-de-actualizaciones-dinamicas">4.3 <strong>Control de actualizaciones dinámicas</strong><a class="headerlink" href="#43-control-de-actualizaciones-dinamicas" title="Permanent link">&para;</a></h3>
+<p>Las <strong>actualizaciones dinámicas</strong> (<em>Dynamic DNS</em>, o <strong>DDNS</strong>) permiten modificar registros de una zona sin editar manualmente los archivos de configuración. Esto es útil en redes donde las direcciones IP cambian con frecuencia, como entornos corporativos con DHCP. Sin embargo, abrir la posibilidad de escritura sobre la zona implica un riesgo considerable si no se controla cuidadosamente.</p>
+<p>Por esta razón, las políticas <strong>allow-update</strong> deben limitar los orígenes de las actualizaciones a hosts o redes de confianza, y preferiblemente exigir autenticación mediante TSIG. En entornos complejos, las <strong>vistas</strong> o <strong>ACLs (Access Control Lists)</strong> permiten definir qué clientes pueden consultar, transferir o modificar determinadas partes de la información DNS, aplicando así el principio de menor privilegio.</p>
+<h2 id="5-proteccion-del-canal-y-politicas-de-privacidad">5 <strong>Protección del canal y políticas de privacidad</strong><a class="headerlink" href="#5-proteccion-del-canal-y-politicas-de-privacidad" title="Permanent link">&para;</a></h2>
+<p>Aunque DNSSEC aporta integridad y autenticidad a los datos, no protege el canal de comunicación entre cliente y servidor. <strong>Las consultas y respuestas DNS tradicionales viajan en texto claro sobre UDP o TCP</strong>, lo que permite a cualquier intermediario observar, registrar o manipular las peticiones. En un contexto de creciente preocupación por la privacidad y la vigilancia, esto convierte al DNS en una fuente sensible de metadatos sobre el comportamiento de los usuarios.</p>
+<p>Para mitigar estos riesgos se han desarrollado varios protocolos que encapsulan el tráfico DNS en canales cifrados.</p>
+<h3 id="51-dns-sobre-tls-dot">5.1 <strong>DNS sobre TLS (DoT)</strong><a class="headerlink" href="#51-dns-sobre-tls-dot" title="Permanent link">&para;</a></h3>
+<p><strong>DNS over TLS (DoT)</strong> cifra la comunicación entre el resolutor y el cliente mediante el protocolo TLS, el mismo que se utiliza para proteger el tráfico HTTPS. De esta forma, las consultas y respuestas viajan dentro de un canal cifrado y autenticado, evitando la inspección o manipulación por terceros.</p>
+<p>DoT usa el puerto 853 de forma estándar y se adapta bien a entornos corporativos donde se permite un control explícito de los puertos y del tráfico saliente. Su uso implica que el cliente confía en un resolutor que presenta un certificado válido, lo que añade una capa de autenticación adicional.</p>
+<h3 id="52-dns-sobre-https-doh">5.2 <strong>DNS sobre HTTPS (DoH)</strong><a class="headerlink" href="#52-dns-sobre-https-doh" title="Permanent link">&para;</a></h3>
+<p><strong>DNS over HTTPS (DoH)</strong> persigue el mismo objetivo —proteger la confidencialidad de las consultas—, pero lo hace encapsulando el tráfico DNS dentro de conexiones HTTPS (normalmente por el puerto 443).</p>
+<p>Al camuflarse dentro del tráfico web ordinario, <strong>DoH dificulta la censura o el filtrado por parte de intermediarios de red</strong>, pero también reduce la visibilidad para los administradores de sistemas. En entornos corporativos o educativos, donde el DNS se utiliza como herramienta de control o auditoría, esto plantea dilemas de política: la privacidad del usuario frente a la necesidad institucional de supervisión.</p>
+<h3 id="53-dns-sobre-quic-doq">5.3 <strong>DNS sobre QUIC (DoQ)</strong><a class="headerlink" href="#53-dns-sobre-quic-doq" title="Permanent link">&para;</a></h3>
+<p>Más reciente es <strong>DNS over QUIC (DoQ)</strong>, que traslada el cifrado a una capa de transporte moderna basada en UDP y diseñada para reducir la latencia y mejorar la fiabilidad de las conexiones. QUIC incorpora cifrado obligatorio mediante TLS 1.3, por lo que DoQ combina las ventajas de DoT con una mayor eficiencia en redes de alta latencia o dispositivos móviles.</p>
+<h3 id="54-politicas-de-privacidad-y-control">5.4 <strong>Políticas de privacidad y control</strong><a class="headerlink" href="#54-politicas-de-privacidad-y-control" title="Permanent link">&para;</a></h3>
+<p>El despliegue de estos mecanismos exige definir <strong>políticas de privacidad</strong> claras. No basta con cifrar: es necesario determinar <em>dónde</em> y <em>con quién</em> se cifra. <strong>Utilizar un resolutor externo de confianza pública (como los de Cloudflare, Google o Quad9)</strong> puede mejorar la privacidad frente a intermediarios locales, pero también implica delegar la información de consultas a un tercero global.</p>
+<p>Por ello, muchas organizaciones optan por resolutores internos con soporte DoT o DoH, de modo que los datos de navegación permanecen dentro de la infraestructura corporativa. Esta decisión debe alinearse con las políticas de cumplimiento normativo (por ejemplo, GDPR en Europa) y con los requisitos operativos de visibilidad y trazabilidad.</p>
+<h3 id="55-filtrado-y-reputacion-de-dominios">5.5 <strong>Filtrado y reputación de dominios</strong><a class="headerlink" href="#55-filtrado-y-reputacion-de-dominios" title="Permanent link">&para;</a></h3>
+<p>La <strong>filtración mediante RPZ (Response Policy Zones)</strong> ofrece un mecanismo para aplicar políticas de seguridad sin modificar el protocolo. Las zonas de política de respuesta permiten reescribir respuestas DNS en función de listas negras o reputaciones de dominio. Así se pueden <strong>bloquear resoluciones hacia sitios maliciosos, dominios asociados a phishing o infraestructuras de <em>command and control</em></strong>.</p>
+<p>El filtrado por reputación debe aplicarse con cautela, ya que un exceso de confianza en fuentes externas puede afectar la disponibilidad o generar <strong>falsos positivos</strong>. Su eficacia depende de la calidad de la inteligencia de amenazas y de la actualización constante de las zonas.</p>
+<h2 id="6-disponibilidad-y-resiliencia">6 <strong>Disponibilidad y resiliencia</strong><a class="headerlink" href="#6-disponibilidad-y-resiliencia" title="Permanent link">&para;</a></h2>
+<p>El valor del DNS depende de su disponibilidad. Un sistema de nombres puede ser perfectamente seguro e íntegro, pero si deja de responder, el efecto práctico es el mismo que si hubiera sido atacado: la comunicación se detiene.</p>
+<p>La <strong>resiliencia</strong> del DNS se refiere a su capacidad de mantener la operación y recuperarse frente a fallos o agresiones. Esto implica tanto redundancia técnica como diversidad lógica y organizativa.</p>
+<h3 id="61-multiples-servidores-autoritativos">6.1 <strong>Múltiples servidores autoritativos</strong><a class="headerlink" href="#61-multiples-servidores-autoritativos" title="Permanent link">&para;</a></h3>
+<p>El diseño del DNS ya prevé la existencia de varios <strong>servidores autoritativos (NS)</strong> para cada zona. Esta multiplicidad asegura que la caída o desconexión de uno no afecte a la resolución global del dominio. La especificación recomienda al menos dos servidores, idealmente situados en ubicaciones físicas y redes distintas, para evitar dependencias únicas de hardware, proveedor o conectividad.</p>
+<p>La diversidad no debe limitarse al número: es igualmente importante que los servidores pertenezcan a <strong>autónomos de red distintos (ASNs)</strong> y estén bajo <strong>administraciones separadas</strong>, reduciendo la posibilidad de un fallo común o un compromiso simultáneo.</p>
+<h3 id="62-anycast-y-distribucion-geografica">6.2 <strong>Anycast y distribución geográfica</strong><a class="headerlink" href="#62-anycast-y-distribucion-geografica" title="Permanent link">&para;</a></h3>
+<p>El uso de <strong>anycast</strong> —una técnica en la que múltiples instancias comparten la misma dirección IP y el enrutamiento dirige la consulta a la más cercana— ha transformado la forma de escalar la infraestructura DNS.</p>
+<p>Con anycast, los resolutores se benefician de latencias bajas y los ataques de denegación de servicio se dispersan entre muchas réplicas, diluyendo su impacto. Los grandes TLD (como <em>.com</em> o <em>.org</em>) y los operadores de resolutores públicos usan este enfoque para combinar rendimiento y resistencia.</p>
+<p>La <strong>diversidad geográfica</strong> y de <strong>proveedores de red</strong> complementa este modelo. Un fallo regional, un corte de fibra o una interrupción eléctrica no deberían bastar para aislar una zona completa. En entornos corporativos, esta práctica se extiende al uso de nubes híbridas o replicación entre centros de datos.</p>
+<h3 id="63-gestion-de-ttl-y-mecanismos-de-failover">6.3 <strong>Gestión de TTL y mecanismos de failover</strong><a class="headerlink" href="#63-gestion-de-ttl-y-mecanismos-de-failover" title="Permanent link">&para;</a></h3>
+<p>El <strong>TTL (Time To Live)</strong> define cuánto tiempo puede permanecer una respuesta DNS en caché. Configurarlo correctamente influye en la estabilidad del servicio: un TTL alto reduce la carga sobre los servidores, pero ralentiza la propagación de cambios; uno demasiado bajo mejora la agilidad, pero incrementa el tráfico y la dependencia del servidor autoritativo.</p>
+<p>En escenarios de conmutación por error (<strong>failover</strong>), TTL cortos permiten redirigir tráfico rápidamente a servidores alternativos o IPs de contingencia cuando se detecta un fallo, aunque a costa de mayor volatilidad en la caché de los resolutores.</p>
+<h3 id="64-copias-de-seguridad-y-restauracion">6.4 <strong>Copias de seguridad y restauración</strong><a class="headerlink" href="#64-copias-de-seguridad-y-restauracion" title="Permanent link">&para;</a></h3>
+<p>La resiliencia no se limita al tráfico en vivo: también abarca la <strong>recuperación de datos</strong>. Mantener <strong>copias de seguridad de las zonas</strong> —incluyendo claves DNSSEC y configuraciones de los servidores— es esencial para garantizar una restauración rápida en caso de corrupción, pérdida de datos o error humano.</p>
+<p>Las copias deben probarse periódicamente mediante <strong>ensayos de restauración</strong>, no solo almacenarse. Un respaldo no verificado equivale, en la práctica, a no tener respaldo alguno.</p>
+<hr />
+<h2 id="bibliograia-y-referencias"><strong>Bibliograía y referencias</strong><a class="headerlink" href="#bibliograia-y-referencias" title="Permanent link">&para;</a></h2>
+<h5 id="documentacion-tecnica-y-guias-de-implementacion"><strong>Documentación técnica y guías de implementación</strong><a class="headerlink" href="#documentacion-tecnica-y-guias-de-implementacion" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>Cloudflare Learning Center — What is DNS Security?</strong></p>
+<p><a href="https://www.cloudflare.com/learning/dns/dns-security/">https://www.cloudflare.com/learning/dns/dns-security/</a></p>
+</li>
+<li>
+<p><strong>Google Public DNS — Privacy and Security overview</strong></p>
+<p><a href="https://developers.google.com/speed/public-dns/docs/security">https://developers.google.com/speed/public-dns/docs/security</a></p>
+</li>
+</ul>
+<h5 id="material-complementario-y-recursos-formativos"><strong>Material complementario y recursos formativos</strong><a class="headerlink" href="#material-complementario-y-recursos-formativos" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>European Union Agency for Cybersecurity (ENISA) — Guidelines on Securing DNS</strong></p>
+<p><a href="https://www.enisa.europa.eu/publications/security-and-privacy-for-public-dns-resolvers">https://www.enisa.europa.eu/publications/security-and-privacy-for-public-dns-resolvers</a></p>
+</li>
+<li>
+<p><strong>IETF DNSOP Working Group</strong> (grupo que define estándares y buenas prácticas para DNS)</p>
+<p><a href="https://datatracker.ietf.org/wg/dnsop/about/">https://datatracker.ietf.org/wg/dnsop/about/</a></p>
+</li>
+</ul>
+<h5 id="normas-y-especificaciones"><strong>Normas y especificaciones</strong><a class="headerlink" href="#normas-y-especificaciones" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>RFC 1034</strong> – <em>Domain Names: Concepts and Facilities</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1034.html">https://www.rfc-editor.org/rfc/rfc1034.html </a></p>
+</li>
+<li>
+<p><strong>RFC 1035</strong> – <em>Domain Names: Implementation and Specification</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1035.html">https://www.rfc-editor.org/rfc/rfc1035.html</a></p>
+</li>
+<li>
+<p><strong>RFC 4033 – DNS Security Introduction and Requirements</strong></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4033.html">https://www.rfc-editor.org/rfc/rfc4033.html</a></p>
+</li>
+<li>
+<p><strong>RFC 4034 – Resource Records for the DNS Security Extensions</strong></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4034.html">https://www.rfc-editor.org/rfc/rfc4034.html</a></p>
+</li>
+<li>
+<p><strong>RFC 4035 – Protocol Modifications for the DNS Security Extensions</strong></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4035.html">https://www.rfc-editor.org/rfc/rfc4035.html</a></p>
+</li>
+<li>
+<p><strong>RFC 7766</strong> – <em>DNS Transport over TCP — Implementation Requirements</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7766.html">https://www.rfc-editor.org/rfc/rfc7766.html</a></p>
+</li>
+<li>
+<p><strong>RFC 7858</strong> – <em>Specification for DNS over TLS (DoT)</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7858.html">https://www.rfc-editor.org/rfc/rfc7858.html</a></p>
+</li>
+<li>
+<p><strong>RFC 8484</strong> – <em>DNS Queries over HTTPS (DoH)</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8484.html">https://www.rfc-editor.org/rfc/rfc8484.html</a></p>
+</li>
+<li>
+<p><strong>RFC 9250</strong> – <em>DNS over QUIC (DoQ)</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9250.html">https://www.rfc-editor.org/rfc/rfc9250.html</a></p>
+</li>
+<li>
+<p><strong>RFC 2845</strong> – <em>Secret Key Transaction Authentication for DNS (TSIG)</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc2845.html">https://www.rfc-editor.org/rfc/rfc2845.html</a></p>
+</li>
+<li>
+<p><strong>RFC 2136</strong> – <em>Dynamic Updates in the Domain Name System (DDNS)</em></p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc2136.html">https://www.rfc-editor.org/rfc/rfc2136.html</a></p>
+</li>
+</ul>
+<!--
+## 7 **7. Respuesta ante incidentes**
+
+
+
+Ningún sistema, por endurecido que esté, es completamente inmune a los fallos o a los ataques. La **respuesta ante incidentes DNS** no se basa solo en reparar daños, sino en **detectar, contener, recuperar y aprender**. Un incidente en el DNS puede comprometer la disponibilidad de servicios, redirigir tráfico hacia actores maliciosos o quebrar la confianza de los usuarios. Por ello, la gestión de incidentes debe ser un componente estructural de la seguridad operativa.
+
+
+
+### 7.1 **Detección y alerta temprana**
+
+
+
+El primer paso es **detectar desviaciones del comportamiento normal**. Esto incluye la identificación de cambios inesperados en los registros de zona, firmas DNSSEC caducadas, aumentos anómalos de tráfico o patrones de consulta inusuales.
+
+La monitorización debe abarcar tanto el plano técnico —logs del daemon, métricas de consulta, alertas automáticas— como el administrativo —notificaciones de registradores o proveedores de infraestructura—.
+
+Las herramientas de supervisión (como sistemas SIEM o monitores de integridad de zonas) permiten generar alertas en tiempo real, evitando que una manipulación pase inadvertida durante horas o días.
+
+
+
+### 7.2 **Contención y mitigación**
+
+
+
+Una vez detectado un incidente, el objetivo inmediato es **contenerlo**.
+
+Si el ataque proviene del uso indebido del servidor recursivo, puede ser necesario **cerrar temporalmente la recursión** para evitar su abuso. En casos de envenenamiento o suplantación, las **listas negras temporales** o la reconfiguración del resolutor pueden impedir la propagación de datos falsos.
+
+Para los incidentes de amplificación o DDoS, activar políticas de **Rate Limiting (RRL)**, desviar tráfico a redes de mitigación o reducir el tamaño de las respuestas puede aliviar la carga mientras se coordina una respuesta más amplia.
+
+
+
+La contención requiere una visión equilibrada: actuar rápido sin desestabilizar el servicio. En ocasiones, aislar una zona comprometida o revocar una clave DNSSEC es preferible a mantener operativa una infraestructura contaminada.
+
+
+
+### 7.3 **Recuperación y restauración**
+
+
+
+Superado el momento crítico, el siguiente paso es **restaurar la normalidad**. Esto incluye revertir cambios no autorizados (rollbacks), restaurar zonas a partir de copias verificadas y generar nuevas claves en caso de compromiso criptográfico.
+
+En entornos DNSSEC, la recuperación implica además **republicar registros DS** y verificar la validez de la cadena de confianza completa. Cada operación debe realizarse siguiendo procedimientos documentados, minimizando el riesgo de errores adicionales.
+
+
+
+La comunicación juega un papel esencial: informar a los usuarios, al registrador y a los proveedores de conectividad forma parte de la recuperación. La transparencia controlada refuerza la confianza y evita rumores o interpretaciones erróneas del incidente.
+
+
+
+### 7.4 **Lecciones y mejora continua**
+
+
+
+La última fase, a menudo la más olvidada, es el **análisis post-incidente**. Revisar la secuencia de eventos, identificar las causas raíz y documentar las medidas correctivas transforma un fallo puntual en una oportunidad de aprendizaje institucional.
+
+La revisión debe derivar en **ajustes de configuración, políticas de acceso, alertas o formación del personal**. Sin este ciclo de mejora continua, la respuesta se convierte en simple reacción y el mismo error volverá a repetirse.
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
