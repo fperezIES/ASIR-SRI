@@ -2237,11 +2237,17 @@
 <h3 id="74-logs-consolidados">7.4 Logs (consolidados)<a class="headerlink" href="#74-logs-consolidados" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>log show --last 30m --predicate &#39;process == &quot;configd&quot; OR process CONTAINS &quot;bootp&quot;&#39;
 </span></code></pre></div>
-<p>!!!!question "Checkpoint macOS"
-    - Tras renovar, <code>ipconfig getifaddr en0</code> devuelve IP válida; <code>ipconfig getpacket en0</code> muestra opciones 3 (router) y 6 (DNS).</p>
-<div class="language-text highlight"><pre><span></span><code>- Se confirma conectividad y resolución con los comandos anteriores.
-</code></pre></div>
-<hr />
+<div class="admonition question">
+<p class="admonition-title">Checkpoint macOS</p>
+<ul>
+<li>
+<p>Tras renovar, <code>ipconfig getifaddr en0</code> devuelve IP válida; <code>ipconfig getpacket en0</code> muestra opciones 3 (router) y 6 (DNS).</p>
+</li>
+<li>
+<p>Se confirma conectividad y resolución con los comandos anteriores.</p>
+</li>
+</ul>
+</div>
 <hr />
 <h2 id="8-guia-de-diagnostico-rapido">8 Guía de diagnóstico rápido<a class="headerlink" href="#8-guia-de-diagnostico-rapido" title="Permanent link">&para;</a></h2>
 <h3 id="81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos">8.1 Fallo al obtener IP (APIPA 169.254.x.x en Windows o sin IP en Linux/macOS)<a class="headerlink" href="#81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos" title="Permanent link">&para;</a></h3>
