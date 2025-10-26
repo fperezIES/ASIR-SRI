@@ -1,0 +1,2263 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD03/1.http.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="Tareas/1.1.Apeche-Install.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Introducción al Protocolo HTTP (Hypertext Transfer Protocol) - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduccion-al-protocolo-http-hypertext-transfer-protocol" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Introducción al Protocolo HTTP (Hypertext Transfer Protocol)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/2.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Acceso a redes públicas usando NAT
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1a.Slides-DHCP.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Clientes DHCP (Windows, GNU/Linux y macOS)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Estudio de DORA en Linux con Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y configuración de DHCP en Linux (Kea)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/2.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/3.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/Tareas/T1.Comandos-DNS.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diagnóstico de DNS y gestión de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/Tareas/T2.hosts.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Fichero hosts: desarrollo local y bloqueo de sitios
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/Tareas/T3.1.recursive-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS Resolver recursivo con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/Tareas/T3.2.forwarder-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS forwarder con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/Tareas/T4.autoritativo-BIND.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Servidor autoritativo con BIND9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Introducción al Protocolo HTTP (Hypertext Transfer Protocol)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.http.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción al Protocolo HTTP (Hypertext Transfer Protocol)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-breve-historia-y-evolucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Breve Historia y Evolución
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-identificando-recursos-uri-url-y-urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Identificando Recursos: URI, URL y URN
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Identificando Recursos: URI, URL y URN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anatomia-de-una-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      Anatomía de una URL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-funcionamiento-basico-y-caracteristicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Funcionamiento Básico y Características
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-metodos-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Métodos HTTP
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-codigos-de-estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Códigos de Estado
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mecanismos-de-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Mecanismos de Caché
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-evolucion-de-las-versiones-de-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Evolución de las Versiones de HTTP
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Evolución de las Versiones de HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#http10-1996" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP/1.0 (1996)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http11-1997" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP/1.1 (1997)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http2-2015" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP/2 (2015)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http3-2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP/3 (2022)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-organizaciones-clave-en-la-estandarizacion-de-la-web-y-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Organizaciones Clave en la Estandarización de la Web y HTTP
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Organizaciones Clave en la Estandarización de la Web y HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ietf-internet-engineering-task-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      IETF (Internet Engineering Task Force)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#w3c-world-wide-web-consortium" class="md-nav__link">
+    <span class="md-ellipsis">
+      W3C (World Wide Web Consortium)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whatwg-web-hypertext-application-technology-working-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      WHATWG (Web Hypertext Application Technology Working Group)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-y-enlaces-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recursos y Enlaces de Interés
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/1.1.Apeche-Install.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y Configuración básica de Apache2 en Ubuntu
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/1.2.http-browser-devtools.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Introducción al Protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Tareas/1.3.http-wireshark-telnet.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Análisis de Protocolo HTTP con Wireshark y Telnet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="introduccion-al-protocolo-http-hypertext-transfer-protocol">Introducción al Protocolo HTTP (Hypertext Transfer Protocol)<a class="headerlink" href="#introduccion-al-protocolo-http-hypertext-transfer-protocol" title="Permanent link">&para;</a></h1>
+<p>El <strong>Protocolo de Transferencia de Hipertexto (HTTP)</strong> es el fundamento de la World Wide Web. Es el protocolo de capa de aplicación que define cómo los clientes (como los navegadores web) y los servidores se comunican entre sí para intercambiar información. Prácticamente todo el contenido que consumimos en la web —documentos HTML, imágenes, hojas de estilo, scripts, datos JSON— se transfiere utilizando HTTP.</p>
+<p>Comprender su funcionamiento es esencial para cualquier administrador de sistemas, ya que sustenta la mayoría de los servicios orientados al usuario en Internet.</p>
+<h2 id="1-breve-historia-y-evolucion">1. Breve Historia y Evolución<a class="headerlink" href="#1-breve-historia-y-evolucion" title="Permanent link">&para;</a></h2>
+<p>Los inicios de HTTP están intrínsecamente ligados a la creación de la World Wide Web.</p>
+<ul>
+<li>
+<p><strong>Orígenes (HTTP/0.9):</strong> A finales de 1989 y principios de 1990, <strong>Tim Berners-Lee</strong> y su equipo en el CERN (Organización Europea para la Investigación Nuclear) estaban desarrollando el sistema "WorldWideWeb". Para que su navegador (el cliente) pudiera obtener documentos de hipertexto (HTML) de su servidor (httpd), inventaron un protocolo de comunicación extremadamente simple. Esta primera versión, conocida como <strong>HTTP/0.9</strong>, era un protocolo de una sola línea: el cliente enviaba una petición <code>GET</code> seguida de la ruta del documento, y el servidor respondía únicamente con el contenido HTML del archivo, cerrando la conexión inmediatamente.</p>
+</li>
+<li>
+<p><strong>La Formalización (HTTP/1.0):</strong> Con el auge de la web gráfica a mediados de los 90 (gracias a navegadores como Mosaic), el HTTP/0.9 se quedó corto. Se necesitaba más que solo HTML; se requerían imágenes, y se necesitaba metainformación. El <strong>HTTP/1.0</strong> (formalizado en el RFC 1945 en 1996) introdujo características clave:</p>
+<ul>
+<li>
+<p><strong>Cabeceras (Headers):</strong> Metadatos que describían la petición (ej. <code>User-Agent</code>) y la respuesta (ej. <code>Content-Type</code>).</p>
+</li>
+<li>
+<p><strong>Códigos de Estado:</strong> Respuestas numéricas (como <code>200 OK</code> o <code>404 Not Found</code>).</p>
+</li>
+<li>
+<p><strong>Nuevos Métodos:</strong> Se añadió <code>POST</code> (para enviar datos) y <code>HEAD</code> (para obtener solo cabeceras).</p>
+</li>
+<li>
+<p>Su principal inconveniente era que <strong>abría una nueva conexión TCP por cada recurso</strong> (HTML, luego una para cada imagen, CSS, etc.), lo cual era muy ineficiente.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>La Madurez (HTTP/1.1):</strong> Publicado en 1997 (RFC 2616) y revisado en 2014, <strong>HTTP/1.1</strong> ha sido el estándar de la web durante casi dos décadas. Resolvió las principales ineficiencias de la versión 1.0 e introdujo mejoras fundamentales que aún hoy son cruciales, como veremos más adelante.</p>
+</li>
+</ul>
+<h2 id="2-identificando-recursos-uri-url-y-urn">2. Identificando Recursos: URI, URL y URN<a class="headerlink" href="#2-identificando-recursos-uri-url-y-urn" title="Permanent link">&para;</a></h2>
+<p>Para que un cliente (navegador) pueda solicitar un recurso (como un documento HTML o una imagen) a un servidor, primero debe existir una forma estándar de identificar ese recurso de manera inequívoca. Aquí es donde entran los Identificadores Uniformes de Recursos (URI).</p>
+<p>Un <strong>URI (Uniform Resource Identifier)</strong> es una cadena de caracteres que identifica un recurso en la red. Es un concepto general que se divide en dos categorías principales:</p>
+<ul>
+<li>
+<p><strong>URL (Uniform Resource Locator):</strong> Es el tipo de URI más común en la web. No solo identifica el recurso, sino que también proporciona el mecanismo para <strong>localizarlo</strong> (es decir, "dónde" está y "cómo" acceder a él). La dirección que escribes en tu navegador (<code>https://www.ejemplo.com</code>) es una URL.</p>
+</li>
+<li>
+<p><strong>URN (Uniform Resource Name):</strong> Identifica un recurso por un <strong>nombre</strong> único y persistente, pero no indica cómo o dónde encontrarlo. Un ejemplo común es un número ISBN para un libro (ej. <code>urn:isbn:0-486-27557-4</code>).</p>
+</li>
+</ul>
+<p>Una analogía habitual es que un <strong>URI</strong> es como la identidad de una persona. Un <strong>URN</strong> es como su número de DNI o pasaporte (la identifica unívocamente sin importar dónde esté). Una <strong>URL</strong> es como la dirección de su casa (que no solo la identifica, sino que dice exactamente dónde encontrarla).</p>
+<p>Dado que HTTP es un protocolo para <em>transferir</em> datos, depende fundamentalmente de las <strong>URLs</strong> para localizar los recursos que debe solicitar.</p>
+<h3 id="anatomia-de-una-url">Anatomía de una URL<a class="headerlink" href="#anatomia-de-una-url" title="Permanent link">&para;</a></h3>
+<p>Una URL HTTP o HTTPS típica tiene una estructura bien definida que proporciona al cliente toda la información que necesita para conectarse.</p>
+<p>Tomemos como ejemplo: <code>https://www.ejemplo.com:8080/ruta/al/recurso.html?id=123#seccion2</code></p>
+<ol>
+<li>
+<p><strong>Esquema (Scheme):</strong> <code>https://</code></p>
+<ul>
+<li>Indica el protocolo que debe usarse. En nuestro contexto, es <code>http://</code> o, más comúnmente hoy en día, <code>https://</code> (HTTP Seguro).</li>
+</ul>
+</li>
+<li>
+<p><strong>Autoridad (Authority):</strong> <code>www.ejemplo.com:8080</code></p>
+<ul>
+<li>
+<p>Esta parte indica a qué servidor conectarse y se compone de:</p>
+</li>
+<li>
+<p><strong>Host (o Dominio):</strong> <code>www.ejemplo.com</code> - Es el nombre (que se traduce a una dirección IP) del servidor web.</p>
+</li>
+<li>
+<p><strong>Puerto (Port):</strong> <code>:8080</code> - (Opcional) Especifica el "puerto" o canal de comunicación en el servidor. Si se omite, se usan los valores por defecto: puerto <strong>80</strong> para <code>http://</code> y puerto <strong>443</strong> para <code>https://</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Ruta (Path):</strong> <code>/ruta/al/recurso.html</code></p>
+<ul>
+<li>Es la ruta específica del recurso dentro del servidor. Esta es la parte que el cliente pondrá en la línea de inicio de la petición HTTP (ej. <code>GET /ruta/al/recurso.html HTTP/1.1</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Cadena de Consulta (Query String):</strong> <code>?id=123</code></p>
+<ul>
+<li>(Opcional) Comienza con un <code>?</code> y contiene pares <code>clave=valor</code> (separados por <code>&amp;</code> si hay varios). Se usa para enviar datos adicionales al servidor, como términos de búsqueda o filtros.</li>
+</ul>
+</li>
+<li>
+<p><strong>Fragmento (Fragment):</strong> <code>#seccion2</code></p>
+<ul>
+<li>
+<p>(Opcional) Comienza con un <code>#</code> y es un identificador de una parte específica <em>dentro</em> del recurso (como un ancla en una página HTML).</p>
+</li>
+<li>
+<p><strong>Importante:</strong> El fragmento es procesado únicamente por el cliente (el navegador) y <strong>nunca se envía al servidor</strong> en la petición HTTP.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="3-funcionamiento-basico-y-caracteristicas">3. Funcionamiento Básico y Características<a class="headerlink" href="#3-funcionamiento-basico-y-caracteristicas" title="Permanent link">&para;</a></h2>
+<p>HTTP es un protocolo que sigue un modelo de comunicación <strong>cliente-servidor</strong> basado en un esquema de <strong>petición-respuesta</strong> (request-response).</p>
+<ol>
+<li>
+<p><strong>El Cliente (Navegador):</strong> Inicia la comunicación. Abre una conexión (generalmente TCP por el puerto 80 para HTTP o 443 para HTTPS) con el servidor.</p>
+</li>
+<li>
+<p><strong>La Petición (Request):</strong> El cliente envía un mensaje de petición HTTP. Este mensaje, en sus versiones 1.x, es de texto plano y consta de:</p>
+<ul>
+<li>
+<p><strong>Línea de Inicio:</strong> Contiene el método (ej. <code>GET</code>), la URI del recurso (ej. <code>/index.html</code>) y la versión del protocolo (ej. <code>HTTP/1.1</code>).</p>
+</li>
+<li>
+<p><strong>Cabeceras (Headers):</strong> Pares clave-valor que proveen información adicional (ej. <code>Host: www.ejemplo.com</code>, <code>Accept-Language: es-ES</code>).</p>
+</li>
+<li>
+<p><strong>Cuerpo (Body):</strong> (Opcional) Contiene los datos que se envían al servidor, como la información de un formulario (usado con <code>POST</code> o <code>PUT</code>).</p>
+</li>
+</ul>
+</li>
+</ol>
+<figure>
+<p><img alt="" src="img/http.solicitud.png" width="60%" /></p>
+<figcaption>
+<p>Petición HTTP</p>
+</figcaption>
+</figure>
+<ol>
+<li>
+<p><strong>El Servidor (Servidor Web):</strong> Recibe la petición, la procesa (busca el archivo, ejecuta un script, consulta una base de datos) y genera una respuesta.</p>
+</li>
+<li>
+<p><strong>La Respuesta (Response):</strong> El servidor envía un mensaje de respuesta HTTP, que consta de:</p>
+<ul>
+<li>
+<p><strong>Línea de Estado:</strong> Contiene la versión del protocolo, un código de estado numérico y un mensaje descriptivo (ej. <code>HTTP/1.1 200 OK</code>).</p>
+</li>
+<li>
+<p><strong>Cabeceras (Headers):</strong> Pares clave-valor que describen la respuesta (ej. <code>Content-Type: text/html</code>, <code>Content-Length: 1234</code>).</p>
+</li>
+<li>
+<p><strong>Cuerpo (Body):</strong> (Opcional) El contenido del recurso solicitado (el HTML, la imagen, el JSON, etc.).</p>
+</li>
+</ul>
+</li>
+</ol>
+<figure>
+<p><img alt="" src="img/http.resputesta.png" width="60%" /></p>
+<figcaption>
+<p>Respuesta HTTP</p>
+</figcaption>
+</figure>
+<p>Una característica fundamental de HTTP es que es un <strong>protocolo sin estado (stateless)</strong>. Esto significa que cada petición es tratada por el servidor como una transacción independiente y aislada. El servidor no guarda memoria de las peticiones anteriores del mismo cliente. Para gestionar sesiones de usuario (como un inicio de sesión), se desarrollaron mecanismos externos al protocolo, como las <strong>cookies</strong>.</p>
+<h2 id="4-metodos-http">4. Métodos HTTP<a class="headerlink" href="#4-metodos-http" title="Permanent link">&para;</a></h2>
+<p>Los métodos, a veces llamados "verbos HTTP", indican la acción que el cliente desea realizar sobre el recurso solicitado. Los más comunes son:</p>
+<ul>
+<li>
+<p><strong>GET:</strong> El método más usado. Solicita la recuperación de un recurso. Es un método seguro (no debería alterar el estado del servidor) e <strong>idempotente</strong> (múltiples peticiones idénticas tienen el mismo efecto que una sola).</p>
+</li>
+<li>
+<p><strong>POST:</strong> Se utiliza para enviar datos a un servidor para que sean procesados, habitualmente para crear un nuevo recurso (ej. publicar un comentario, enviar un formulario). No es idempotente.</p>
+</li>
+<li>
+<p><strong>PUT:</strong> Se usa para crear o reemplazar completamente un recurso en una URI específica. Es idempotente.</p>
+</li>
+<li>
+<p><strong>DELETE:</strong> Elimina el recurso especificado. Es idempotente.</p>
+</li>
+<li>
+<p><strong>HEAD:</strong> Idéntico a <code>GET</code>, pero el servidor <em>no</em> debe devolver el cuerpo (body) en la respuesta. Se usa para comprobar la existencia de un recurso o sus metadatos (como la fecha de modificación) sin descargarlo.</p>
+</li>
+<li>
+<p><strong>OPTIONS:</strong> Devuelve los métodos HTTP que el servidor soporta para una URI específica (usado a menudo en CORS).</p>
+</li>
+<li>
+<p><strong>PATCH:</strong> Se utiliza para aplicar modificaciones parciales a un recurso.</p>
+</li>
+</ul>
+<h2 id="5-codigos-de-estado">5. Códigos de Estado<a class="headerlink" href="#5-codigos-de-estado" title="Permanent link">&para;</a></h2>
+<p>Los <strong>códigos de estado</strong> son números de 3 dígitos que el servidor incluye en la primera línea de la respuesta para indicar el resultado de la petición. Se agrupan en cinco clases:</p>
+<ul>
+<li>
+<p><strong>1xx (Respuestas Informativas):</strong> Indican que la petición fue recibida y el proceso continúa. (Ej. <code>100 Continue</code>).</p>
+</li>
+<li>
+<p><strong>2xx (Respuestas Exitosas):</strong> La petición fue recibida, entendida y aceptada con éxito.</p>
+<ul>
+<li>
+<p><code>200 OK</code>: Petición exitosa.</p>
+</li>
+<li>
+<p><code>201 Created</code>: Se ha creado un nuevo recurso (tras un <code>POST</code> o <code>PUT</code>).</p>
+</li>
+<li>
+<p><code>204 No Content</code>: Petición exitosa, pero no hay contenido que devolver.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>3xx (Redirecciones):</strong> El cliente necesita tomar acciones adicionales para completar la petición.</p>
+<ul>
+<li>
+<p><code>301 Moved Permanently</code>: El recurso ha sido movido permanentemente a una nueva URI.</p>
+</li>
+<li>
+<p><code>302 Found</code>: Redirección temporal.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>4xx (Errores del Cliente):</strong> La petición contiene sintaxis incorrecta o no puede ser procesada. Estos _sí_son "códigos de error" atribuibles al cliente.</p>
+<ul>
+<li>
+<p><code>400 Bad Request</code>: El servidor no pudo entender la petición.</p>
+</li>
+<li>
+<p><code>401 Unauthorized</code>: Se requiere autenticación.</p>
+</li>
+<li>
+<p><code>403 Forbidden</code>: El servidor entiende la petición, pero se niega a autorizarla (un problema de permisos).</p>
+</li>
+<li>
+<p><code>404 Not Found</code>: El recurso solicitado no se encuentra en el servidor.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>5xx (Errores del Servidor):</strong> El servidor falló al intentar procesar una petición aparentemente válida.</p>
+<ul>
+<li>
+<p><code>500 Internal Server Error</code>: Un error genérico inesperado en el servidor.</p>
+</li>
+<li>
+<p><code>503 Service Unavailable</code>: El servidor no está disponible (por sobrecarga o mantenimiento).</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-mecanismos-de-cache">6. Mecanismos de Caché<a class="headerlink" href="#6-mecanismos-de-cache" title="Permanent link">&para;</a></h2>
+<p>Para mejorar el rendimiento y reducir la carga del servidor y la latencia de la red, HTTP define un robusto sistema de caché. El objetivo es almacenar copias locales de las respuestas (en el navegador del cliente o en un proxy intermedio) para evitar tener que solicitarlas de nuevo.</p>
+<figure>
+<p><img alt="" src="img/http.proxy.cache.png" width="50%" /></p>
+<figcaption>
+<p>Proxy caché</p>
+</figcaption>
+</figure>
+<p>El control se realiza mediante cabeceras HTTP:</p>
+<ul>
+<li>
+<p><strong><code>Cache-Control</code>:</strong> Es la cabecera principal. Permite definir directivas como:</p>
+<ul>
+<li>
+<p><code>max-age=3600</code>: Indica que el recurso puede ser reutilizado desde la caché durante 3600 segundos (1 hora).</p>
+</li>
+<li>
+<p><code>no-cache</code>: Obliga al cliente a <em>validar</em> el recurso con el servidor antes de usarlo (ver <code>ETag</code>).</p>
+</li>
+<li>
+<p><code>no-store</code>: Prohíbe almacenar la respuesta en cualquier caché.</p>
+</li>
+<li>
+<p><code>private</code> / <code>public</code>: Indica si la caché es privada (navegador) o compartida (proxy).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Validación de Caché:</strong> Cuando una caché expira (pasa el <code>max-age</code>), el cliente no la descarga de nuevo automáticamente. Primero valida si ha cambiado usando:</p>
+<ul>
+<li>
+<p><strong><code>ETag</code> (Entity Tag):</strong> Un "hash" o identificador único de la versión del recurso. El cliente envía la <code>ETag</code> que tiene en la cabecera <code>If-None-Match</code>. Si el servidor ve que la <code>ETag</code> sigue siendo la misma, responde con un <code>304 Not Modified</code> (sin cuerpo), y el cliente usa su copia local.</p>
+</li>
+<li>
+<p><strong><code>Last-Modified</code>:</strong> Similar, pero usa la fecha de modificación (el cliente la envía de vuelta en <code>If-Modified-Since</code>).</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="7-evolucion-de-las-versiones-de-http">7. Evolución de las Versiones de HTTP<a class="headerlink" href="#7-evolucion-de-las-versiones-de-http" title="Permanent link">&para;</a></h2>
+<p>Las limitaciones de rendimiento de HTTP/1.0 impulsaron una evolución continua del protocolo.</p>
+<h3 id="http10-1996">HTTP/1.0 (1996)<a class="headerlink" href="#http10-1996" title="Permanent link">&para;</a></h3>
+<p>Formalizado en el RFC 1945, esta versión trajo la estructura moderna básica a HTTP, superando la simplicidad extrema de HTTP/0.9.</p>
+<ul>
+<li>
+<p><strong>Cabeceras (Headers):</strong> Introdujo las cabeceras tanto en la petición como en la respuesta, permitiendo la transmisión de metadatos. Ejemplos clave fueron <code>Content-Type</code> (para indicar el tipo de recurso, como <code>image/jpeg</code>) y <code>User-Agent</code>.</p>
+</li>
+<li>
+<p><strong>Códigos de Estado:</strong> Creó el sistema de códigos de estado numéricos (ej. <code>200 OK</code>, <code>404 Not Found</code>) para que el cliente entendiera el resultado de su petición.</p>
+</li>
+<li>
+<p><strong>Nuevos Métodos:</strong> Añadió el método <code>POST</code> (para enviar datos al servidor) y <code>HEAD</code> (para obtener solo las cabeceras).</p>
+</li>
+<li>
+<p><em>Desventaja Principal:</em> Era muy ineficiente. Abría una nueva conexión TCP por cada recurso individual (el HTML, y luego una nueva por cada imagen, etc.), generando una gran latencia.</p>
+</li>
+</ul>
+<figure>
+<p><img alt="" src="img/http.tiempo.recepcion.png" width="60%" /></p>
+<figcaption>
+<p>Retraso en el envío de un objeto HTTP por una conexión TCP</p>
+</figcaption>
+</figure>
+<h3 id="http11-1997">HTTP/1.1 (1997)<a class="headerlink" href="#http11-1997" title="Permanent link">&para;</a></h3>
+<p>Fue el gran estándar durante dos décadas. Sus ventajas sobre HTTP/1.0 fueron cruciales:</p>
+<ul>
+<li>
+<p><strong>Conexiones Persistentes (Keep-Alive):</strong> <strong>La mejora más importante.</strong> HTTP/1.1 reutiliza la misma conexión TCP para múltiples peticiones y respuestas (ej. descargar el HTML, el CSS y las imágenes por la misma conexión), reduciendo drásticamente la latencia de establecimiento de TCP.</p>
+</li>
+<li>
+<p><strong>Cabecera <code>Host</code>:</strong> Permitió el <em>virtual hosting</em>, posibilitando que múltiples sitios web (con diferentes dominios) residieran en la misma dirección IP.</p>
+</li>
+<li>
+<p><strong>Mejoras de Caché:</strong> Introdujo las cabeceras <code>Cache-Control</code> y <code>ETag</code>, mucho más potentes que las de HTTP/1.0 (<code>Expires</code>).</p>
+</li>
+<li>
+<p><strong>Pipelining:</strong> Permitía a un cliente enviar múltiples peticiones por la conexión persistente <em>sin</em> esperar la respuesta de la anterior. Sin embargo, el servidor <em>debía</em> responder en el mismo orden. Esto sufría del problema de <strong>Bloqueo de Cabeza de Línea (Head-of-Line Blocking)</strong>: si la primera petición era lenta, bloqueaba todas las demás detrás de ella.</p>
+</li>
+</ul>
+<h3 id="http2-2015">HTTP/2 (2015)<a class="headerlink" href="#http2-2015" title="Permanent link">&para;</a></h3>
+<p>Nació (basado en el protocolo SPDY de Google) para solucionar las limitaciones de HTTP/1.1, especialmente el HOL Blocking. No cambió la semántica (mismos métodos, códigos), pero sí el <em>transporte</em>.</p>
+<ul>
+<li>
+<p><strong>Protocolo Binario:</strong> A diferencia del texto plano de HTTP/1.x, HTTP/2 es binario. Es más eficiente y menos propenso a errores de "parseo".</p>
+</li>
+<li>
+<p><strong>Multiplexación:</strong> <strong>La característica estrella.</strong> Permite múltiples flujos (streams) de peticiones y respuestas simultáneas sobre una <em>única</em> conexión TCP. Las respuestas pueden llegar desordenadas, solucionando el HOL Blocking a nivel de aplicación.</p>
+</li>
+<li>
+<p><strong>Compresión de Cabeceras (HPACK):</strong> Las cabeceras de peticiones sucesivas suelen ser muy similares. HPACK las comprime de forma muy eficiente, reduciendo el <em>overhead</em>.</p>
+</li>
+<li>
+<p><strong>Server Push:</strong> El servidor puede "empujar" recursos al cliente antes de que este los pida (ej. enviar el CSS junto al HTML), anticipando sus necesidades.</p>
+</li>
+<li>
+<p><em>Desventaja:</em> Aunque soluciona el HOL Blocking de HTTP, sigue sufriendo el <strong>HOL Blocking de TCP</strong>. Si un paquete TCP (que puede contener trozos de varias peticiones multiplexadas) se pierde, toda la conexión TCP debe esperar a su retransmisión.</p>
+</li>
+</ul>
+<h3 id="http3-2022">HTTP/3 (2022)<a class="headerlink" href="#http3-2022" title="Permanent link">&para;</a></h3>
+<p>La versión más reciente, diseñada para solucionar el último gran cuello de botella: la dependencia de TCP.</p>
+<ul>
+<li>
+<p><strong>Basado en QUIC:</strong> HTTP/3 no usa TCP. Utiliza <strong>QUIC</strong>, un nuevo protocolo de transporte construido sobre <strong>UDP</strong>.</p>
+</li>
+<li>
+<p><strong>Streams Nativos:</strong> QUIC implementa la multiplexación a nivel de transporte. Los flujos (streams) son independientes. Si un paquete UDP (perteneciente a un stream, ej. una imagen) se pierde, solo ese stream se detiene, pero los demás (ej. el HTML) continúan. <strong>Soluciona el HOL Blocking de TCP</strong>.</p>
+</li>
+<li>
+<p><strong>Seguridad Integrada:</strong> QUIC integra TLS 1.3 de forma nativa.</p>
+</li>
+<li>
+<p><strong>Establecimiento Rápido:</strong> El "handshake" de conexión (que incluye la negociación de cifrado) es mucho más rápido que la combinación TCP + TLS (0-RTT o 1-RTT).</p>
+</li>
+</ul>
+<h2 id="8-organizaciones-clave-en-la-estandarizacion-de-la-web-y-http">8. Organizaciones Clave en la Estandarización de la Web y HTTP<a class="headerlink" href="#8-organizaciones-clave-en-la-estandarizacion-de-la-web-y-http" title="Permanent link">&para;</a></h2>
+<p>Para que la World Wide Web funcione a escala global, es imprescindible que todos los componentes (navegadores de diferentes fabricantes, servidores web, proxies y otros dispositivos) hablen exactamente el "mismo idioma". Esta interoperabilidad se logra gracias a los estándares abiertos, desarrollados por varias organizaciones clave.</p>
+<p>En el ecosistema de la web, existe una separación de responsabilidades: unas organizaciones definen los protocolos de transporte y comunicación (la "infraestructura"), mientras que otras definen las tecnologías de contenido que se transportan (la "información").</p>
+<h3 id="ietf-internet-engineering-task-force">IETF (Internet Engineering Task Force)<a class="headerlink" href="#ietf-internet-engineering-task-force" title="Permanent link">&para;</a></h3>
+<p>El Grupo de Trabajo de Ingeniería de Internet es la organización más importante en lo que respecta al protocolo HTTP.</p>
+<ul>
+<li>
+<p><strong>Misión:</strong> Su objetivo es "hacer que Internet funcione mejor" mediante la producción de documentos técnicos de alta calidad que influyen en cómo la gente diseña, usa y gestiona Internet.</p>
+</li>
+<li>
+<p><strong>Funcionamiento:</strong> Es una comunidad abierta, no una corporación formal. El trabajo se realiza en "Grupos de Trabajo" (Working Groups) y las decisiones se toman por consenso.</p>
+</li>
+<li>
+<p><strong>Publicaciones (RFCs):</strong> Sus estándares se publican como <strong>RFC (Request for Comments)</strong>. Estos documentos son la especificación técnica definitiva de un protocolo.</p>
+</li>
+<li>
+<p><strong>Relevancia para HTTP:</strong> <strong>El IETF es el dueño del estándar HTTP.</strong> Todas las versiones del protocolo (HTTP/1.0 - RFC 1945, HTTP/1.1 - RFC 2616 y revisiones, HTTP/2 - RFC 7540, y HTTP/3 - RFC 9114) son RFCs del IETF. También estandarizan los protocolos sobre los que HTTP se apoya, como TCP, UDP y QUIC.</p>
+</li>
+<li>
+<p><strong>IANA:</strong> El IETF también supervisa la <strong>IANA (Autoridad de Asignación de Números de Internet)</strong>, que gestiona los registros de parámetros de protocolo, como la lista oficial de códigos de estado, métodos y los números de puerto (ej. el puerto 80 para HTTP y el 443 para HTTPS).</p>
+</li>
+</ul>
+<h3 id="w3c-world-wide-web-consortium">W3C (World Wide Web Consortium)<a class="headerlink" href="#w3c-world-wide-web-consortium" title="Permanent link">&para;</a></h3>
+<p>El Consorcio de la World Wide Web es la organización principal para los estándares del contenido de la web.</p>
+<ul>
+<li>
+<p><strong>Misión:</strong> Fue fundado por el propio inventor de la web, Tim Berners-Lee, para guiar la web a su máximo potencial mediante el desarrollo de protocolos y directrices que aseguren su crecimiento a largo plazo.</p>
+</li>
+<li>
+<p><strong>Publicaciones (Recommendations):</strong> Sus estándares se conocen formalmente como "Recomendaciones del W3C".</p>
+</li>
+<li>
+<p><strong>Relevancia para HTTP:</strong> El W3C no define HTTP en sí mismo, pero define las tecnologías fundamentales que <em>utilizan</em> HTTP para ser transferidas.</p>
+</li>
+<li>
+<p><strong>Estándares Clave:</strong> HTML (Hypertext Markup Language), CSS (Cascading Style Sheets), DOM (Document Object Model), XML, SVG, y directrices de accesibilidad (WCAG).</p>
+</li>
+</ul>
+<p>Para entender la diferencia clave: el <strong>IETF</strong> define <em>cómo</em> se transfiere un documento (HTTP), mientras que el <strong>W3C</strong> define <em>qué es</em> ese documento (HTML) y <em>cómo debe verse</em> (CSS).</p>
+<h3 id="whatwg-web-hypertext-application-technology-working-group">WHATWG (Web Hypertext Application Technology Working Group)<a class="headerlink" href="#whatwg-web-hypertext-application-technology-working-group" title="Permanent link">&para;</a></h3>
+<p>Este grupo cobró una inmensa relevancia en la evolución moderna de la web.</p>
+<ul>
+<li>
+<p><strong>Origen:</strong> Fue formado en 2004 por individuos de los principales fabricantes de navegadores (Apple, Fundación Mozilla y Opera; más tarde se unieron Google y Microsoft) que sentían que el W3C avanzaba demasiado lento y se estaba alejando de las necesidades prácticas de los desarrolladores (especialmente con XHTML 2.0).</p>
+</li>
+<li>
+<p><strong>Enfoque:</strong> El WHATWG se centró en la evolución pragmática de HTML y las APIs del navegador. Son los principales impulsores de lo que hoy conocemos como <strong>HTML5</strong>.</p>
+</li>
+<li>
+<p><strong>Estándares Vivos (Living Standards):</strong> A diferencia de las "versiones" estáticas del IETF o W3C, el WHATWG mantiene "estándares vivos". Esto significa que documentos como el estándar HTML se actualizan continuamente en lugar de publicar una nueva versión cada varios años.</p>
+</li>
+<li>
+<p><strong>Relación Actual:</strong> Tras años de cierta tensión, el W3C y el WHATWG ahora colaboran estrechamente. El WHATWG desarrolla el estándar HTML y DOM, y el W3C participa y lo publica como una Recomendación formal.</p>
+</li>
+</ul>
+<hr />
+<h2 id="recursos-y-enlaces-de-interes">Recursos y Enlaces de Interés<a class="headerlink" href="#recursos-y-enlaces-de-interes" title="Permanent link">&para;</a></h2>
+<p>Para profundizar en el Protocolo de Transferencia de Hipertexto y los estándares web, puedes consultar las siguientes organizaciones y documentos oficiales.</p>
+<h5 id="organizaciones-de-estandarizacion">Organizaciones de Estandarización<a class="headerlink" href="#organizaciones-de-estandarizacion" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>IETF (Internet Engineering Task Force):</strong> Es la organización que desarrolla y publica los estándares de Internet, incluyendo el protocolo HTTP. Sus documentos se publican como RFCs (Request for Comments).</p>
+<ul>
+<li><a href="https://www.ietf.org/">https://www.ietf.org/</a></li>
+</ul>
+</li>
+<li>
+<p><strong>W3C (World Wide Web Consortium):</strong> Liderado por Tim Berners-Lee, el W3C es la principal organización de estándares para las tecnologías de contenido de la web, como HTML, CSS y DOM.</p>
+<ul>
+<li><a href="https://www.w3.org/">https://www.w3.org/</a></li>
+</ul>
+</li>
+<li>
+<p><strong>WHATWG (Web Hypertext Application Technology Working Group):</strong> Grupo de trabajo que mantiene los "estándares vivos" de tecnologías clave para navegadores, incluyendo el estándar HTML y las APIs del DOM.</p>
+<ul>
+<li><a href="https://whatwg.org/">https://whatwg.org/</a></li>
+</ul>
+</li>
+<li>
+<p><strong>IANA (Internet Assigned Numbers Authority):</strong> La autoridad que gestiona los registros oficiales de los parámetros de los protocolos definidos por el IETF.</p>
+</li>
+</ul>
+<h5 id="documentacion-de-referencia-mdn">Documentación de Referencia (MDN)<a class="headerlink" href="#documentacion-de-referencia-mdn" title="Permanent link">&para;</a></h5>
+<p><strong>MDN Web Docs</strong> (desarrollado por Mozilla) es considerado el recurso de referencia más completo y accesible para desarrolladores web.</p>
+<ul>
+<li>
+<p><strong>Visión general de HTTP:</strong> Un portal completo sobre el protocolo, su funcionamiento y sus conceptos.</p>
+<ul>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP">https://developer.mozilla.org/es/docs/Web/HTTP</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Métodos de petición HTTP:</strong> Documentación detallada de cada uno de los "verbos" HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc.).</p>
+<ul>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Methods">https://developer.mozilla.org/es/docs/Web/HTTP/Methods</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Códigos de estado HTTP:</strong> Un listado y explicación de todos los códigos de respuesta, agrupados por categorías (1xx, 2xx, 3xx, 4xx, 5xx).</p>
+<ul>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Status">https://developer.mozilla.org/es/docs/Web/HTTP/Status</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Cabeceras HTTP:</strong> El listado de referencia completo de todas las cabeceras de petición y respuesta.</p>
+<ul>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Headers">https://developer.mozilla.org/es/docs/Web/HTTP/Headers</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Caché en HTTP:</strong> Una guía detallada sobre cómo funciona el sistema de caché, incluyendo el uso de <code>Cache-Control</code> y <code>ETag</code>.</p>
+<ul>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Caching">https://developer.mozilla.org/es/docs/Web/HTTP/Caching</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="registros-oficiales-de-iana">Registros Oficiales de IANA<a class="headerlink" href="#registros-oficiales-de-iana" title="Permanent link">&para;</a></h5>
+<p>Estos son los registros canónicos que listan todos los métodos, códigos de estado y cabeceras reconocidos oficialmente.</p>
+<ul>
+<li>
+<p><strong>Registro de Métodos HTTP:</strong> La lista oficial de métodos (verbos) válidos.</p>
+<ul>
+<li><a href="https://www.iana.org/assignments/http-methods/http-methods.xhtml">https://www.iana.org/assignments/http-methods/http-methods.xhtml</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Registro de Códigos de Estado HTTP:</strong> La lista maestra de todos los códigos de estado.</p>
+<ul>
+<li><a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml">https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Registro de Campos de Cabecera:</strong> El listado de todas las cabeceras estándar.</p>
+<ul>
+<li><a href="https://www.iana.org/assignments/http-fields/http-fields.xhtml">https://www.iana.org/assignments/http-fields/http-fields.xhtml</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="especificaciones-rfcs">Especificaciones (RFCs)<a class="headerlink" href="#especificaciones-rfcs" title="Permanent link">&para;</a></h5>
+<p>Estos son los documentos técnicos que definen formalmente el protocolo.</p>
+<ul>
+<li>
+<p><strong>Especificaciones Actuales (Serie RFC 911x - Junio 2022):</strong> Esta serie actualiza y reemplaza a las RFCs anteriores (como 2616 y 7230-7235 para HTTP/1.1, y 7540 para HTTP/2).</p>
+<ul>
+<li>
+<p><strong>RFC 9110: HTTP Semantics:</strong> Define la semántica central de HTTP (métodos, códigos de estado, cabeceras).</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a></li>
+</ul>
+</li>
+<li>
+<p><strong>RFC 9112: HTTP/1.1:</strong> La especificación actualizada para HTTP/1.1.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9112">https://www.rfc-editor.org/rfc/rfc9112</a></li>
+</ul>
+</li>
+<li>
+<p><strong>RFC 9113: HTTP/2:</strong> La especificación actualizada para HTTP/2.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9113">https://www.rfc-editor.org/rfc/rfc9113</a></li>
+</ul>
+</li>
+<li>
+<p><strong>RFC 9114: HTTP/3:</strong> La especificación formal para HTTP/3.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9114">https://www.rfc-editor.org/rfc/rfc9114</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Protocolos Subyacentes:</strong></p>
+<ul>
+<li>
+<p><strong>RFC 9000: QUIC:</strong> El protocolo de transporte sobre UDP que sirve como base para HTTP/3.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>RFCs Históricos (Mencionados en el texto):</strong></p>
+<ul>
+<li>
+<p><strong>RFC 1945: HTTP/1.0:</strong> La especificación original de HTTP/1.0 (1996).</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1945">https://www.rfc-editor.org/rfc/rfc1945</a></li>
+</ul>
+</li>
+<li>
+<p><strong>RFC 2616: HTTP/1.1:</strong> El estándar de HTTP/1.1 (1999) que definió la web durante casi dos décadas (ahora obsoleto por la serie RFC 911x).</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2616">https://www.rfc-editor.org/rfc/rfc2616</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
