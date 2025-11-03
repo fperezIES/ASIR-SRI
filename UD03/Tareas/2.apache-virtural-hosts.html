@@ -1,0 +1,2512 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD03/Tareas/2.apache-virtural-hosts.html">
+      
+      
+        <link rel="prev" href="1.3.http-wireshark-telnet.html">
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Apache: Configuración de Virtual Hosts (Basados en Nombre) - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#apache-configuracion-de-virtual-hosts-basados-en-nombre" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Apache: Configuración de Virtual Hosts (Basados en Nombre)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contenidos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/0.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historia de Intenet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1a.Slides-Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas de Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Virtualización de Linux con VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Acceso a redes públicas usando NAT
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Monitorización local en servidores Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y uso de Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1a.Slides-DHCP.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diapositivas DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Clientes DHCP (Windows, GNU/Linux y macOS)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Estudio de DORA en Linux con Wireshark
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y configuración de DHCP en Linux (Kea)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/Tareas/T1.Comandos-DNS.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Diagnóstico de DNS y gestión de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/Tareas/T2.hosts.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Fichero hosts: desarrollo local y bloqueo de sitios
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/Tareas/T3.1.recursive-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS Resolver recursivo con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/Tareas/T3.2.forwarder-unbound.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    DNS forwarder con Unbound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/Tareas/T4.autoritativo-BIND.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Servidor autoritativo con BIND9
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introducción al Protocolo HTTP (Hypertext Transfer Protocol)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Servidores Web - Fundamentos y Virtual Hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tareas
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            Tareas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.1.Apeche-Install.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Instalación y Configuración básica de Apache2 en Ubuntu
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.2.http-browser-devtools.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Introducción al Protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.3.http-wireshark-telnet.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Análisis de Protocolo HTTP con Wireshark y Telnet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Apache: Configuración de Virtual Hosts (Basados en Nombre)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2.apache-virtural-hosts.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  
+  <span class="md-ellipsis">
+    Apache: Configuración de Virtual Hosts (Basados en Nombre)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      1 Introducción
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-apache-software-foundation-asf" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Apache Software Foundation (ASF)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-objetivos-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      2 Objetivos de la práctica
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-escenario-de-la-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      3 Escenario de la práctica
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-virtual-hosts-http-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      4 Configuración de Virtual Hosts (HTTP Inicial)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4 Configuración de Virtual Hosts (HTTP Inicial)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-paso-1-crear-la-estructura-de-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Paso 1: Crear la Estructura de Directorios
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-paso-2-crear-contenido-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Paso 2: Crear Contenido de Prueba
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-paso-3-crear-los-archivos-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Paso 3: Crear los Archivos de Configuración
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-paso-4-habilitar-los-nuevos-sitios" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Paso 4: Habilitar los Nuevos Sitios
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-paso-5-verificar-configuracion-y-recargar-apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Paso 5: Verificar Configuración y Recargar Apache
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-paso-6-simular-dns-modificar-etchosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Paso 6: Simular DNS (Modificar /etc/hosts)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pruebas-de-funcionamiento-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 Pruebas de funcionamiento (HTTP)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configuracion-de-autenticacion-basica" class="md-nav__link">
+    <span class="md-ellipsis">
+      6 Configuración de Autenticación Básica
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6 Configuración de Autenticación Básica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-paso-1-instalar-apache2-utils-y-crear-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Paso 1: Instalar apache2-utils y crear usuario
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-paso-2-modificar-el-virtual-host-para-requerir-autenticacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Paso 2: Modificar el Virtual Host para Requerir Autenticación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-paso-3-probar-y-recargar-apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Paso 3: Probar y Recargar Apache
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-configuracion-de-https-ssltls" class="md-nav__link">
+    <span class="md-ellipsis">
+      7 Configuración de HTTPS (SSL/TLS)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7 Configuración de HTTPS (SSL/TLS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-paso-1-habilitar-el-modulo-ssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Paso 1: Habilitar el módulo SSL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-paso-2-generar-un-certificado-autofirmado" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Paso 2: Generar un Certificado Autofirmado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-paso-3-crear-el-virtual-host-ssl-puerto-443" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Paso 3: Crear el Virtual Host SSL (Puerto 443)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-paso-4-redirigir-http-a-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Paso 4: Redirigir HTTP a HTTPS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-paso-5-habilitar-y-recargar" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Paso 5: Habilitar y Recargar
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pruebas-de-funcionamiento-auth-y-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      8 Pruebas de funcionamiento (Auth y HTTPS)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8 Pruebas de funcionamiento (Auth y HTTPS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-prueba-de-autenticacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Prueba de Autenticación
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-prueba-de-https-y-redireccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Prueba de HTTPS y Redirección
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cuestiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Cuestiones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      10 Entrega
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      11 Bibliografía y Referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="apache-configuracion-de-virtual-hosts-basados-en-nombre"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Apache: Configuración de Virtual Hosts (Basados en Nombre)<a class="headerlink" href="#apache-configuracion-de-virtual-hosts-basados-en-nombre" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">1 Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="" src="img/apache-logo.svg" width="60%" /></p>
+<figcaption>
+<p>Apache logo</p>
+</figcaption>
+</figure>
+<p>Ell Servidor HTTP Apache es una aplicación de software de <strong>código abierto</strong> (open source) y de distribución gratuita, diseñada específicamente para funcionar como un <strong>servidor web</strong>.</p>
+<p>Desde su lanzamiento en 1995, se popularizó rápidamente debido a su fiabilidad, seguridad y, de manera notable, su <strong>flexibilidad</strong>. Esta flexibilidad se deriva de su <strong>arquitectura modular</strong>, un diseño que permite a los administradores de sistemas habilitar o deshabilitar funcionalidades "extrayendo" o "insertando" módulos. Esto permite que el servidor sea tan ligero o tan potente como sea necesario, adaptándose para tareas que van desde servir sitios web estáticos simples hasta gestionar complejas aplicaciones web dinámicas.</p>
+<p>Algunas características clave de su diseño incluyen:</p>
+<ul>
+<li>
+<p><strong>Modularidad:</strong> Permite añadir funciones como el soporte SSL/TLS (para HTTPS), la reescritura de URLs o la autenticación de usuarios.</p>
+</li>
+<li>
+<p><strong>Multiplataforma:</strong> Puede operar en la mayoría de los sistemas operativos, incluyendo Linux, Windows Server y macOS.</p>
+</li>
+<li>
+<p><strong>Configuración descentralizada:</strong> Utiliza archivos <code>.htaccess</code> para permitir configuraciones específicas por directorio, facilitando su uso en entornos de alojamiento compartido.</p>
+</li>
+</ul>
+<h3 id="the-apache-software-foundation-asf">The Apache Software Foundation (ASF)<a class="headerlink" href="#the-apache-software-foundation-asf" title="Permanent link">&para;</a></h3>
+<p>El extraordinario éxito del servidor HTTP Apache y, sobre todo, su innovador <strong>modelo de desarrollo colaborativo</strong>(basado en el consenso de una comunidad de desarrolladores voluntarios), sentaron las bases para una entidad que pudiera formalizar y proteger este modo de trabajo.</p>
+<p>Así nació <strong>The Apache Software Foundation (ASF)</strong>.</p>
+<p>La ASF es una organización estadounidense <strong>sin ánimo de lucro</strong> que se estableció formalmente en 1999. Su propósito inicial fue proporcionar un marco legal y organizativo para el proyecto del Servidor HTTP Apache. Sin embargo, su modelo de gobernanza demostró ser tan exitoso que la fundación se expandió para acoger a muchos otros proyectos de software.</p>
+<p>Hoy en día, la ASF alberga cientos de proyectos de código abierto de alta criticidad que van mucho más allá de los servidores web, incluyendo:</p>
+<ul>
+<li>
+<p><strong>Apache Kafka</strong> (Plataforma de streaming de eventos)</p>
+</li>
+<li>
+<p><strong>Apache Hadoop</strong> y <strong>Apache Spark</strong> (Procesamiento de Big Data)</p>
+</li>
+<li>
+<p><strong>Apache Tomcat</strong> (Contenedor de aplicaciones Java)</p>
+</li>
+</ul>
+<h2 id="2-objetivos-de-la-practica">2 Objetivos de la práctica<a class="headerlink" href="#2-objetivos-de-la-practica" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Comprender el concepto y el funcionamiento de los Virtual Hosts basados en nombre en Apache.</p>
+</li>
+<li>
+<p>Crear la estructura de directorios y los ficheros de contenido para dos sitios web locales.</p>
+</li>
+<li>
+<p>Configurar los ficheros <code>.conf</code> de Apache necesarios para definir cada sitio virtual.</p>
+</li>
+<li>
+<p>Utilizar las herramientas de Apache (<code>a2ensite</code>, <code>a2dissite</code>) para gestionar los sitios.</p>
+</li>
+<li>
+<p>Simular la resolución DNS localmente usando el fichero <code>/etc/hosts</code>.</p>
+</li>
+<li>
+<p>Verificar el funcionamiento de ambos sitios de forma independiente en un navegador.</p>
+</li>
+<li>
+<p>Configurar la <strong>Autenticación Básica</strong> (Basic Auth) para proteger un sitio con contraseña.</p>
+</li>
+<li>
+<p>Habilitar el módulo SSL/TLS de Apache.</p>
+</li>
+<li>
+<p>Generar un certificado SSL <strong>autofirmado</strong> para pruebas locales.</p>
+</li>
+<li>
+<p>Configurar un Virtual Host para que sirva contenido de forma segura a través de <strong>HTTPS</strong>(puerto 443) y redirigir el tráfico HTTP.</p>
+</li>
+</ul>
+<h2 id="3-escenario-de-la-practica">3 Escenario de la práctica<a class="headerlink" href="#3-escenario-de-la-practica" title="Permanent link">&para;</a></h2>
+<p>Configuraremos el servidor Apache (que se ejecuta en nuestra máquina Xubuntu) para que sirva dos sitios web locales, <strong>para dificultar las copias llamaremos al primer sitio como tu apellido y el segundo sitio como tu nombre</strong>:</p>
+<ul>
+<li>
+<p><strong>Servidor:</strong> Máquina Xubuntu (actuando como servidor y cliente).</p>
+</li>
+<li>
+<p><strong>Software:</strong> Apache2.</p>
+</li>
+<li>
+<p><strong>Sitio 1 (Apellido):</strong></p>
+<ul>
+<li>
+<p>Dominio HTTP: <code>http://tu_apellido.local</code> (Se redirigirá a HTTPS)</p>
+</li>
+<li>
+<p><strong>Dominio HTTPS:</strong> <code>https://tu_apellido.local</code></p>
+</li>
+<li>
+<p>Directorio raíz (DocumentRoot): <code>/var/www/tu_apellido.local/public_html</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Sitio 2 (Nombre):</strong></p>
+<ul>
+<li>
+<p>Dominio: <code>http://tu_nombre.local</code></p>
+</li>
+<li>
+<p><strong>Protección:</strong> Autenticación Básica (usuario/contraseña).</p>
+</li>
+<li>
+<p>Directorio raíz (DocumentRoot): <code>/var/www/tu_nombre.local/public_html</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Si no tenemos apache instalado, podemos hacerlo siguiente las siguientes instrucciones:</p>
+<p><strong>Instalación de apache:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># Actualiza la lista de paquetes de los repositorios
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo apt update
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a># Instala el paquete &#39;apache2&#39; y sus dependencias
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sudo apt install apache2 -y
+</span></code></pre></div>
+<p><strong>Habilitar puertos en ufw:</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a># Permite el tráfico entrante para el perfil &quot;Apache Full&quot;
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo ufw allow &quot;Apache Full&quot;
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a># Activa el firewall (si no lo estaba ya)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo ufw enable
+</span></code></pre></div>
+<h2 id="4-configuracion-de-virtual-hosts-http-inicial">4 Configuración de Virtual Hosts (HTTP Inicial)<a class="headerlink" href="#4-configuracion-de-virtual-hosts-http-inicial" title="Permanent link">&para;</a></h2>
+<h3 id="41-paso-1-crear-la-estructura-de-directorios">4.1 Paso 1: Crear la Estructura de Directorios<a class="headerlink" href="#41-paso-1-crear-la-estructura-de-directorios" title="Permanent link">&para;</a></h3>
+<p>Por defecto, Apache sirve archivos desde <code>/var/www/html</code>. Crearemos subdirectorios separados dentro de <code>/var/www/</code> para cada uno de nuestros nuevos sitios.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Creamos los directorios raíz para cada sitio</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/tu_apellido.local/public_html
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/tu_nombre.local/public_html
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Asignamos permisos adecuados (propietario www-data)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/tu_apellido.local
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/tu_nombre.local
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Damos permisos de escritura al grupo (para poder editar con nuestro usuario)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>g+w<span class="w"> </span>/var/www/tu_apellido.local
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>g+w<span class="w"> </span>/var/www/tu_nombre.local
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 1: Estructura de directorios</p>
+<ul>
+<li>Captura de la salida del comando <code>ls -l /var/www/</code> donde se vean los nuevos directorios y sus permisos.</li>
+</ul>
+</div>
+<h3 id="42-paso-2-crear-contenido-de-prueba">4.2 Paso 2: Crear Contenido de Prueba<a class="headerlink" href="#42-paso-2-crear-contenido-de-prueba" title="Permanent link">&para;</a></h3>
+<p>Crearemos una página <code>index.html</code> simple para cada sitio, que nos permita identificarlos visualmente en el navegador.</p>
+<p><strong>Para Sitio 1:</strong></p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Creamos la página para el sitio 1</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/var/www/tu_apellido.local/public_html/index.html
+</span></code></pre></div>
+<p>Añada el siguiente contenido HTML:</p>
+<div class="language-HTML highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Sitio 1 - Seguro<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e0f0ff</span><span class="p">;</span><span class="w"> </span><span class="p">}&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Bienvenido a mi sitio: tu_apellido.local (SEGURO)<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Esta es la página de inicio del SITIO HTTPS.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<p><strong>Para Sitio 2:</strong></p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Creamos la página para el sitio 2</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/var/www/tu_nombre.local/public_html/index.html
+</span></code></pre></div>
+<p>Añada el siguiente contenido HTML:</p>
+<div class="language-HTML highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Sitio 2 - Privado<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffebcc</span><span class="p">;</span><span class="w"> </span><span class="p">}&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Bienvenido a tu_nombre.local (PRIVADO)<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Esta es la página de inicio del SEGUNDO sitio virtual (restringido).<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 2: Contenido HTML</p>
+<ul>
+<li>Captura de la salida de <code>cat /var/www/tu_apellido.local/public_html/index.html</code>.</li>
+<li>Captura de la salida de <code>cat /var/www/tu_nombre.local/public_html/index.html</code>.</li>
+</ul>
+</div>
+<h3 id="43-paso-3-crear-los-archivos-de-configuracion">4.3 Paso 3: Crear los Archivos de Configuración<a class="headerlink" href="#43-paso-3-crear-los-archivos-de-configuracion" title="Permanent link">&para;</a></h3>
+<p>Apache almacena las configuraciones de sitios disponibles en <code>/etc/apache2/sites-available/</code>. Usaremos el archivo por defecto (<code>000-default.conf</code>) como plantilla.</p>
+<p><strong>Configuración Sitio 1:</strong></p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Copiamos la configuración por defecto para nuestro primer sitio</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apache2/sites-available/000-default.conf<span class="w"> </span>/etc/apache2/sites-available/tu_apellido.local.conf
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Editamos el nuevo archivo de configuración</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/tu_apellido.local.conf
+</span></code></pre></div>
+<p>Modifique el archivo para que tenga el siguiente contenido (las directivas clave son <code>ServerName</code> y <code>DocumentRoot</code>):</p>
+<div class="language-Apache highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="c"># Dominio principal que debe coincidir con la cabecera Host:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>tu_apellido.local
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="c"># Dominios alternativos (ej. con www)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.tu_apellido.local
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="c"># Ruta a los archivos de este sitio</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/tu_apellido.local/public_html</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="c"># Rutas para los archivos de log específicos de este sitio</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_apellido.local_error.log
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_apellido.local_access.log<span class="w"> </span>combined
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<p><strong>Configuración Sitio 2:</strong></p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Copiamos la plantilla de nuevo</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apache2/sites-available/000-default.conf<span class="w"> </span>/etc/apache2/sites-available/tu_nombre.local.conf
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Editamos el segundo archivo</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/tu_nombre.local.conf
+</span></code></pre></div>
+<p>Modifique el contenido para el <code>tu_nombre.local</code>:</p>
+<div class="language-Apache highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>tu_nombre.local
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.tu_nombre.local
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/tu_nombre.local/public_html</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_nombre.local_error.log
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_nombre.local_access.log<span class="w"> </span>combined
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 3: Ficheros de configuración</p>
+<ul>
+<li>Captura del contenido completo de <code>cat /etc/apache2/sites-available/tu_apellido.local.conf</code>.</li>
+<li>Captura del contenido completo de <code>cat /etc/apache2/sites-available/tu_nombre.local.conf</code>.</li>
+</ul>
+</div>
+<h3 id="44-paso-4-habilitar-los-nuevos-sitios">4.4 Paso 4: Habilitar los Nuevos Sitios<a class="headerlink" href="#44-paso-4-habilitar-los-nuevos-sitios" title="Permanent link">&para;</a></h3>
+<p>Ahora usaremos las herramientas de Apache para activar nuestras nuevas configuraciones y desactivar el sitio por defecto.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Habilitamos nuestros dos nuevos sitios</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>tu_apellido.local.conf
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>tu_nombre.local.conf
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Deshabilitamos el sitio que viene por defecto</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>sudo<span class="w"> </span>a2dissite<span class="w"> </span><span class="m">000</span>-default.conf
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Sites-available vs. Sites-enabled</p>
+<p>El directorio <code>sites-available</code> contiene todas las configuraciones posibles. El directorio <code>sites-enabled</code> contiene enlaces simbólicos a los archivos de <code>sites-available</code> que queremos que estén activos. <code>a2ensite</code> y <code>a2dissite</code> gestionan estos enlaces.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 4: Sitios habilitados</p>
+<ul>
+<li>Captura de la salida del comando <code>ls -l /etc/apache2/sites-enabled/</code>. (Deberían verse los enlaces a <code>tu_apellido.local.conf</code> y <code>tu_nombre.local.conf</code>).</li>
+</ul>
+</div>
+<h3 id="45-paso-5-verificar-configuracion-y-recargar-apache">4.5 Paso 5: Verificar Configuración y Recargar Apache<a class="headerlink" href="#45-paso-5-verificar-configuracion-y-recargar-apache" title="Permanent link">&para;</a></h3>
+<p>Antes de aplicar los cambios, siempre es buena idea verificar la sintaxis de nuestros archivos de configuración.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Comprobar si hay errores en nuestros archivos .conf</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span></code></pre></div>
+<p>Si la salida es <code>Syntax OK</code>, recargamos el servicio Apache para que lea los nuevos Virtual Hosts:</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Recargamos el servicio (sin reinicio completo)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 5: Verificación de sintaxis</p>
+<ul>
+<li>Captura de la salida de <code>sudo apache2ctl configtest</code>.</li>
+</ul>
+</div>
+<h3 id="46-paso-6-simular-dns-modificar-etchosts">4.6 Paso 6: Simular DNS (Modificar /etc/hosts)<a class="headerlink" href="#46-paso-6-simular-dns-modificar-etchosts" title="Permanent link">&para;</a></h3>
+<p>Nuestro servidor Apache ya sabe cómo manejar las peticiones para <code>tu_apellido.local</code> y <code>tu_nombre.local</code>, pero nuestro sistema operativo (el "cliente") no sabe a qué dirección IP debe enviar esas peticiones.</p>
+<p>Vamos a "simular" un registro DNS editando el archivo <code>hosts</code> en nuestra propia máquina cliente.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Editamos el archivo hosts</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/hosts
+</span></code></pre></div>
+<p>Añada las siguientes líneas al final del archivo. <code>127.0.0.1</code> es la dirección de <em>loopback</em> (esta misma máquina).</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>127.0.0.1   tu_apellido.local www.tu_apellido.local
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>127.0.0.1   tu_nombre.local www.tu_nombre.local
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 6: Configuración /etc/hosts</p>
+<ul>
+<li>Captura del contenido de <code>cat /etc/hosts</code> mostrando las nuevas líneas añadidas.</li>
+</ul>
+</div>
+<hr />
+<h2 id="5-pruebas-de-funcionamiento-http">5 Pruebas de funcionamiento (HTTP)<a class="headerlink" href="#5-pruebas-de-funcionamiento-http" title="Permanent link">&para;</a></h2>
+<p>En este punto, ambos sitios deben funcionar por HTTP. Abra el navegador web en su máquina Xubuntu y visite las siguientes URLs:</p>
+<ol>
+<li>
+<p><strong>Visite:</strong> <code>http://tu_apellido.local</code></p>
+<ul>
+<li><strong>Resultado esperado:</strong> Debería ver el mensaje "Bienvenido a mi sitio: TU_APELLIDO.LOCAL (SEGURO)".</li>
+</ul>
+</li>
+<li>
+<p><strong>Visite:</strong> <code>http://tu_nombre.local</code></p>
+<ul>
+<li><strong>Resultado esperado:</strong> Debería ver el mensaje "Bienvenido a tu_nombre.local (PRIVADO)".</li>
+</ul>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 7: Verificación HTTP inicial en navegador</p>
+<ul>
+<li>Captura de pantalla del navegador web mostrando el contenido de <code>http://tu_apellido.local</code>.</li>
+<li>Captura de pantalla del navegador web mostrando el contenido de <code>http://tu_nombre.local</code>.</li>
+</ul>
+</div>
+<h2 id="6-configuracion-de-autenticacion-basica">6 Configuración de Autenticación Básica<a class="headerlink" href="#6-configuracion-de-autenticacion-basica" title="Permanent link">&para;</a></h2>
+<p>Ahora, vamos a restringir el acceso a <code>http://tu_nombre.local</code> para que solicite un usuario y contraseña.</p>
+<h3 id="61-paso-1-instalar-apache2-utils-y-crear-usuario">6.1 Paso 1: Instalar apache2-utils y crear usuario<a class="headerlink" href="#61-paso-1-instalar-apache2-utils-y-crear-usuario" title="Permanent link">&para;</a></h3>
+<p>Usaremos la utilidad <code>htpasswd</code> para crear un archivo de contraseñas. Esta herramienta se encuentra en el paquete <code>apache2-utils</code>.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Instalar el paquete (si no está ya)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>apache2-utils
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1"># Crear el archivo de contraseñas y el primer usuario</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="c1"># Reemplace &lt;tu_usuario&gt; con el nombre de usuario que desee (ej. &quot;admin&quot;)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># El comando -c CREA el archivo. No use -c para añadir usuarios adicionales.</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>sudo<span class="w"> </span>htpasswd<span class="w"> </span>-c<span class="w"> </span>/etc/apache2/.htpasswd<span class="w"> </span>&lt;tu_usuario&gt;
+</span></code></pre></div>
+<p>Se le pedirá que introduzca y confirme una contraseña para <code>&lt;tu_usuario&gt;</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 8: Creación de .htpasswd</p>
+<ul>
+<li>Captura del comando <code>htpasswd</code> y su ejecución.</li>
+<li>Captura de la salida de <code>sudo cat /etc/apache2/.htpasswd</code> (debería mostrar el usuario y una contraseña cifrada).</li>
+</ul>
+</div>
+<h3 id="62-paso-2-modificar-el-virtual-host-para-requerir-autenticacion">6.2 Paso 2: Modificar el Virtual Host para Requerir Autenticación<a class="headerlink" href="#62-paso-2-modificar-el-virtual-host-para-requerir-autenticacion" title="Permanent link">&para;</a></h3>
+<p>Editaremos el archivo de configuración de <code>tu_nombre.local</code> para indicarle que debe proteger el directorio <code>DocumentRoot</code>.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/tu_nombre.local.conf
+</span></code></pre></div>
+<p>Añada el bloque <code>&lt;Directory&gt;</code> dentro del bloque <code>&lt;VirtualHost&gt;</code>, como se muestra a continuación:</p>
+<div class="language-Apache highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>tu_nombre.local
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.tu_nombre.local
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/tu_nombre.local/public_html</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span><span class="c"># --- INICIO BLOQUE DE AUTENTICACIÓN ---</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">    </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/var/www/tu_nombre.local/public_html</span><span class="nt">&gt;</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">        </span><span class="nb">AuthType</span><span class="w"> </span>Basic
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">        </span><span class="nb">AuthName</span><span class="w"> </span><span class="s2">&quot;Acceso Restringido - Solo personal autorizado&quot;</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">        </span><span class="nb">AuthUserFile</span><span class="w"> </span><span class="sx">/etc/apache2/.htpasswd</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>valid-user
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="w">    </span><span class="nt">&lt;/Directory&gt;</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">    </span><span class="c"># --- FIN BLOQUE DE AUTENTICACIÓN ---</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_nombre.local_error.log
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_nombre.local_access.log<span class="w"> </span>combined
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<h3 id="63-paso-3-probar-y-recargar-apache">6.3 Paso 3: Probar y Recargar Apache<a class="headerlink" href="#63-paso-3-probar-y-recargar-apache" title="Permanent link">&para;</a></h3>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># Verificar la sintaxis de nuevo</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c1"># Recargar Apache para aplicar los cambios</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 9: Configuración de VHost con Auth</p>
+<ul>
+<li>Captura del contenido completo de <code>cat /etc/apache2/sites-available/tu_nombre.local.conf</code> mostrando el nuevo bloque <code>&lt;Directory&gt;</code>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="7-configuracion-de-https-ssltls">7 Configuración de HTTPS (SSL/TLS)<a class="headerlink" href="#7-configuracion-de-https-ssltls" title="Permanent link">&para;</a></h2>
+<p>Ahora, aseguraremos <code>tu_apellido.local</code> con HTTPS. Crearemos un certificado "autofirmado", que es funcional para pruebas locales pero no es confiable para sitios públicos (los navegadores mostrarán una advertencia).</p>
+<h3 id="71-paso-1-habilitar-el-modulo-ssl">7.1 Paso 1: Habilitar el módulo SSL<a class="headerlink" href="#71-paso-1-habilitar-el-modulo-ssl" title="Permanent link">&para;</a></h3>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Habilitar el módulo SSL de Apache</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>a2enmod<span class="w"> </span>ssl
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># Reiniciar Apache para cargar el nuevo módulo</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c1"># Un &#39;reload&#39; no es suficiente al añadir módulos</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</span></code></pre></div>
+<h3 id="72-paso-2-generar-un-certificado-autofirmado">7.2 Paso 2: Generar un Certificado Autofirmado<a class="headerlink" href="#72-paso-2-generar-un-certificado-autofirmado" title="Permanent link">&para;</a></h3>
+<p>Usaremos OpenSSL para crear nuestro certificado y clave privada.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># Creamos un directorio para nuestros certificados</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>/etc/apache2/ssl
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># Generamos la clave y el certificado</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w"> </span>-keyout<span class="w"> </span>/etc/apache2/ssl/tu_apellido.local.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w"> </span>-out<span class="w"> </span>/etc/apache2/ssl/tu_apellido.local.crt
+</span></code></pre></div>
+<p>Durante el proceso, se le harán varias preguntas. La más importante es:</p>
+<blockquote>
+<p><strong>Common Name (e.g. server FQDN or YOUR name) []:</strong></p>
+<p>Aquí debe escribir exactamente el dominio que está asegurando: <strong><code>tu_apellido.local</code></strong></p>
+</blockquote>
+<p>Para las demás preguntas (País, Estado, etc.), puede presionar Enter para dejar los valores por defecto o rellenarlos.</p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 10: Certificados SSL Creados</p>
+<ul>
+<li>Captura de la salida del comando <code>ls -l /etc/apache2/ssl/</code>. (Deberían verse los archivos <code>.key</code> y <code>.crt</code>).</li>
+</ul>
+</div>
+<h3 id="73-paso-3-crear-el-virtual-host-ssl-puerto-443">7.3 Paso 3: Crear el Virtual Host SSL (Puerto 443)<a class="headerlink" href="#73-paso-3-crear-el-virtual-host-ssl-puerto-443" title="Permanent link">&para;</a></h3>
+<p>Crearemos un <em>nuevo</em> archivo de configuración para el puerto 443, basándonos en la plantilla SSL por defecto.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Copiamos la plantilla SSL</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/apache2/sites-available/default-ssl.conf<span class="w"> </span>/etc/apache2/sites-available/tu_apellido.local-ssl.conf
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="c1"># Editamos el nuevo archivo de configuración SSL</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/tu_apellido.local-ssl.conf
+</span></code></pre></div>
+<p>Modifique el archivo para que se vea así (preste atención a <code>ServerName</code>, <code>DocumentRoot</code> y las directivas <code>SSLCertificate</code>):</p>
+<div class="language-Apache highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nt">&lt;IfModule</span><span class="w"> </span><span class="s">mod_ssl.c</span><span class="nt">&gt;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:443</span><span class="nt">&gt;</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">        </span><span class="nb">ServerName</span><span class="w"> </span>tu_apellido.local
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">        </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/tu_apellido.local/public_html</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">        </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_apellido.local_ssl_error.log
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">        </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/tu_apellido.local_ssl_access.log<span class="w"> </span>combined
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">        </span><span class="c"># Habilitar el motor SSL</span>
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">        </span><span class="nb">SSLEngine</span><span class="w"> </span><span class="k">on</span>
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>
+</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">        </span><span class="c"># Rutas a nuestro certificado y clave generados</span>
+</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">        </span><span class="nb">SSLCertificateFile</span><span class="w">    </span><span class="sx">/etc/apache2/ssl/tu_apellido.local.crt</span>
+</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">        </span><span class="nb">SSLCertificateKeyFile</span><span class="w"> </span><span class="sx">/etc/apache2/ssl/tu_apellido.local.key</span>
+</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>
+</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">        </span><span class="c"># Opciones de SSL (pueden dejarse las de la plantilla)</span>
+</span><span id="__span-23-17"><a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">        </span><span class="nt">&lt;FilesMatch</span><span class="w"> </span><span class="s">&quot;\.(cgi|shtml|phtml|php)$&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-23-18"><a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">            </span><span class="nb">SSLOptions</span><span class="w"> </span>+StdEnvVars
+</span><span id="__span-23-19"><a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">        </span><span class="nt">&lt;/FilesMatch&gt;</span>
+</span><span id="__span-23-20"><a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">        </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/usr/lib/cgi-bin</span><span class="nt">&gt;</span>
+</span><span id="__span-23-21"><a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">            </span><span class="nb">SSLOptions</span><span class="w"> </span>+StdEnvVars
+</span><span id="__span-23-22"><a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a><span class="w">        </span><span class="nt">&lt;/Directory&gt;</span>
+</span><span id="__span-23-23"><a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a>
+</span><span id="__span-23-24"><a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a><span class="w">    </span><span class="nt">&lt;/VirtualHost&gt;</span>
+</span><span id="__span-23-25"><a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a><span class="nt">&lt;/IfModule&gt;</span>
+</span></code></pre></div>
+<h3 id="74-paso-4-redirigir-http-a-https">7.4 Paso 4: Redirigir HTTP a HTTPS<a class="headerlink" href="#74-paso-4-redirigir-http-a-https" title="Permanent link">&para;</a></h3>
+<p>Ahora que tenemos un sitio seguro en el puerto 443, modificaremos nuestro archivo de configuración original del puerto 80 (<code>tu_apellido.local.conf</code>) para que <strong>redirija</strong> automáticamente todo el tráfico a la versión HTTPS.</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># Editamos el archivo de configuración original (puerto 80)</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/tu_apellido.local.conf
+</span></code></pre></div>
+<p>Reemplace <strong>todo</strong> el contenido de este archivo con lo siguiente:</p>
+<div class="language-Apache highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>tu_apellido.local
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.tu_apellido.local
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">    </span><span class="c"># Redirigir permanentemente todo el tráfico a HTTPS</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">    </span><span class="nb">Redirect</span><span class="w"> </span>permanent<span class="w"> </span>/<span class="w"> </span>https://tu_apellido.local/
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<h3 id="75-paso-5-habilitar-y-recargar">7.5 Paso 5: Habilitar y Recargar<a class="headerlink" href="#75-paso-5-habilitar-y-recargar" title="Permanent link">&para;</a></h3>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># Habilitamos el nuevo sitio SSL</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>tu_apellido.local-ssl.conf
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="c1"># Verificamos la sintaxis</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="c1"># Recargamos Apache</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 11: Configuraciones de VHost SSL</p>
+<ul>
+<li>Captura de <code>cat /etc/apache2/sites-available/tu_apellido.local-ssl.conf</code> (la configuración del puerto 443).</li>
+<li>Captura de <code>cat /etc/apache2/sites-available/tu_apellido.local.conf</code> (mostrando la redirección del puerto 80).</li>
+</ul>
+</div>
+<h2 id="8-pruebas-de-funcionamiento-auth-y-https">8 Pruebas de funcionamiento (Auth y HTTPS)<a class="headerlink" href="#8-pruebas-de-funcionamiento-auth-y-https" title="Permanent link">&para;</a></h2>
+<p>Ha llegado el momento de la verificación final de las nuevas configuraciones.</p>
+<h3 id="81-prueba-de-autenticacion">8.1 Prueba de Autenticación<a class="headerlink" href="#81-prueba-de-autenticacion" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Visite:</strong> <code>http://tu_nombre.local</code></p>
+<ul>
+<li>
+<p><strong>Resultado esperado:</strong> El navegador debe detener la carga y mostrar una ventana emergente (un <em>prompt</em>) solicitando un <strong>usuario y contraseña</strong>.</p>
+</li>
+<li>
+<p>Introduzca el usuario y la contraseña que creó en el Paso 6.1.</p>
+</li>
+<li>
+<p><strong>Resultado esperado 2:</strong> Tras una autenticación exitosa, debería ver el mensaje "Bienvenido a tu_nombre.local (PRIVADO)".</p>
+</li>
+</ul>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 12: Verificación de Autenticación</p>
+<ul>
+<li>Captura de pantalla del navegador mostrando el <strong>prompt de autenticación</strong> para <code>http://tu_nombre.local</code>.</li>
+<li>Captura de pantalla del sitio <code>http://tu_nombre.local</code> <strong>después</strong> de iniciar sesión correctamente.</li>
+</ul>
+</div>
+<h3 id="82-prueba-de-https-y-redireccion">8.2 Prueba de HTTPS y Redirección<a class="headerlink" href="#82-prueba-de-https-y-redireccion" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Visite (HTTP):</strong> <code>http://tu_apellido.local</code></p>
+<ul>
+<li><strong>Resultado esperado:</strong> El navegador debería <strong>redirigirse automáticamente</strong> a <code>https://tu_apellido.local</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Visite (HTTPS):</strong> <code>https://tu_apellido.local</code></p>
+<ul>
+<li>
+<p><strong>Resultado esperado:</strong> El navegador mostrará una <strong>advertencia de seguridad</strong> ("Su conexión no es privada", "Riesgo de seguridad potencial", etc.) Esto es <strong>NORMAL</strong> y esperado, ya que nuestro certificado es autofirmado y el navegador no confía en él.</p>
+</li>
+<li>
+<p>Haga clic en "Avanzado" o "Aceptar el riesgo y continuar" para proceder.</p>
+</li>
+<li>
+<p><strong>Resultado esperado 2:</strong> Debería ver el mensaje "Bienvenido a mi sitio: TU_APELLIDO.LOCAL (SEGURO)" y un icono de candado (posiblemente tachado o con una advertencia) en la barra de direcciones.</p>
+</li>
+</ul>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 13: Verificación de HTTPS</p>
+<ul>
+<li>Captura de pantalla de la <strong>advertencia de seguridad</strong> del navegador al visitar <code>https://tu_apellido.local</code>.</li>
+<li>Captura de pantalla del sitio <code>https://tu_apellido.local</code> funcionando (después de aceptar la advertencia), mostrando el contenido y la URL <code>https://</code>.</li>
+</ul>
+</div>
+<h2 id="9-cuestiones">9 Cuestiones<a class="headerlink" href="#9-cuestiones" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>¿Qué directiva en el archivo de configuración .conf es la más importante para que funcione un Virtual Host basado en nombre?</p>
+</li>
+<li>
+<p>Explica con tus palabras por qué es necesario modificar el archivo /etc/hosts. ¿Qué problema resuelve este paso?</p>
+</li>
+<li>
+<p>¿Cuál es la diferencia entre los directorios /etc/apache2/sites-available y /etc/apache2/sites-enabled?</p>
+</li>
+<li>
+<p>Si un usuario accede a la IP del servidor directamente (ej. http://127.0.0.1) después de deshabilitar 000-default.conf, ¿qué sitio web vería? (Pista: Apache sirve el primer sitio habilitado que encuentra alfabéticamente).</p>
+</li>
+<li>
+<p>¿Qué comando se utiliza para crear el archivo de contraseñas .htpasswd y por qué es importante la opción -c la primera vez que se usa?</p>
+</li>
+<li>
+<p>¿Qué 5 directivas (Auth..., Require...) ha añadido al archivo .conf de tu_nombre.local para activar la autenticación básica?</p>
+</li>
+<li>
+<p>¿Por qué el navegador muestra una "Advertencia de Seguridad" al visitar https://tu_apellido.local? ¿Significa esto que la conexión no está cifrada?</p>
+</li>
+<li>
+<p>¿Cuál es la diferencia entre la configuración que hicimos para <code>tu_apellido.local.conf</code> (puerto 80) y <code>tu_apellido.local-ssl.conf</code> (puerto 443)? ¿Por qué necesitamos dos archivos?</p>
+</li>
+</ol>
+<hr />
+<h2 id="10-entrega">10 Entrega<a class="headerlink" href="#10-entrega" title="Permanent link">&para;</a></h2>
+<p>El informe en formato 'PDF' debe incluir:</p>
+<ul>
+<li>
+<p>Capturas de pantalla de <strong>todos los checkpoints (1-13)</strong>.</p>
+</li>
+<li>
+<p>Respuestas claras y concisas a las <strong>ocho cuestiones</strong> planteadas.</p>
+</li>
+</ul>
+<hr />
+<h2 id="11-bibliografia-y-referencias">11 Bibliografía y Referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h5 id="documentacion-oficial-de-apache-http-server">Documentación Oficial de Apache HTTP Server<a class="headerlink" href="#documentacion-oficial-de-apache-http-server" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>Documentación de Virtual Hosts de Apache 2.4:</strong> Explicación detallada de la directiva <code>&lt;VirtualHost&gt;</code>.</p>
+<ul>
+<li><a href="https://httpd.apache.org/docs/2.4/vhosts/">https://httpd.apache.org/docs/2.4/vhosts/</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Ejemplos de Virtual Hosts Basados en Nombre:</strong> Documentación específica sobre la configuración basada en nombre.</p>
+<ul>
+<li><a href="https://httpd.apache.org/docs/2.4/vhosts/name-based.html">https://httpd.apache.org/docs/2.4/vhosts/name-based.html</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Módulo <code>mod_auth_basic</code>:</strong> Documentación oficial sobre autenticación básica.</p>
+<ul>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_auth_basic.html">https://httpd.apache.org/docs/2.4/mod/mod_auth_basic.html</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Módulo <code>mod_ssl</code>:</strong> Documentación oficial para la configuración de SSL/TLS.</p>
+<ul>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_ssl.html">https://httpd.apache.org/docs/2.4/mod/mod_ssl.html</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="documentacion-especifica-de-ubuntudebian">Documentación Específica de Ubuntu/Debian<a class="headerlink" href="#documentacion-especifica-de-ubuntudebian" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>Comandos <code>a2ensite</code> / <code>a2dissite</code>:</strong> Página del manual (man) que explica el funcionamiento de las herramientas de gestión de sitios.</p>
+<ul>
+<li><a href="https://manpages.ubuntu.com/manpages/latest/man8/a2ensite.8.html">https://manpages.ubuntu.com/manpages/latest/man8/a2ensite.8.html</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="sistema-de-ficheros-de-linux">Sistema de Ficheros de Linux<a class="headerlink" href="#sistema-de-ficheros-de-linux" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>Explicación del fichero <code>/etc/hosts</code>:</strong> Página del manual (man) de Linux que describe el propósito del fichero <code>hosts</code>.</p>
+<ul>
+<li><a href="https://man7.org/linux/man-pages/man5/hosts.5.html">https://man7.org/linux/man-pages/man5/hosts.5.html</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="openssl">OpenSSL<a class="headerlink" href="#openssl" title="Permanent link">&para;</a></h5>
+<ul>
+<li>
+<p><strong>Documentación del comando <code>openssl req</code>:</strong> Página del manual para la creación de peticiones de certificados.</p>
+<ul>
+<li><a href="https://www.openssl.org/docs/man1.1.1/man1/req.html">https://www.openssl.org/docs/man1.1.1/man1/req.html</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="resolucion-de-problemas">Resolución de problemas<a class="headerlink" href="#resolucion-de-problemas" title="Permanent link">&para;</a></h5>
+<p>DigitalOcean Apache debug: <a href="https://www.digitalocean.com/community/tutorials/apache-configuration-error-ah00526-syntax-error">https://www.digitalocean.com/community/tutorials/apache-configuration-error-ah00526-syntax-error</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+    
+  </body>
+</html>
