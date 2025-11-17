@@ -2134,7 +2134,9 @@
 <p>Reiniciamos Apache por última vez para aplicar todos los cambios:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
 </span></code></pre></div>
-<p><strong>Checkpoint 4 (¡El más importante!):</strong> Antes de probar la conexión, verifica dos cosas:</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>Checkpoint 4 (¡El más importante!):</strong> </p>
+<p>Antes de probar la conexión, verifica dos cosas:</p>
 <ol>
 <li>
 <p><strong>Sintaxis de Apache:</strong> Ejecuta <code>sudo apache2ctl -t</code>. La salida debe ser <code>Syntax OK</code>. Si no lo es, tienes un error en el fichero <code>/etc/apache2/conf-available/webdav.conf</code> que debes corregir.</p>
@@ -2143,6 +2145,7 @@
 <p><strong>Estado del servicio:</strong> Ejecuta <code>sudo systemctl status apache2</code>. Debe estar "active (running)".</p>
 </li>
 </ol>
+</div>
 <p>Si ambos son correctos, tu servidor WebDAV está listo para recibir conexiones.</p>
 </li>
 </ol>
