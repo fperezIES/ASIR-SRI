@@ -1838,6 +1838,25 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introducción
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caracteristicas-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      Características Principales
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#objetivo" class="md-nav__link">
     <span class="md-ellipsis">
       Objetivo
@@ -1845,8 +1864,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#escenario-y-requisitos" class="md-nav__link">
     <span class="md-ellipsis">
       Escenario y Requisitos
@@ -1854,8 +1873,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fase-1-instalacion-en-nodo-a-y-nodo-b" class="md-nav__link">
     <span class="md-ellipsis">
       Fase 1: Instalación (En nodo-a y nodo-b)
@@ -1863,8 +1882,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#configuracion-de-firewall-ufw" class="md-nav__link">
     <span class="md-ellipsis">
       Configuración de Firewall (UFW)
@@ -1872,8 +1891,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fase-2-configuracion-inicial-en-nodo-a-y-nodo-b" class="md-nav__link">
     <span class="md-ellipsis">
       Fase 2: Configuración Inicial (En nodo-a y nodo-b)
@@ -1881,8 +1900,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fase-3-conectar-los-nodos-el-apreton-de-manos-p2p" class="md-nav__link">
     <span class="md-ellipsis">
       Fase 3: Conectar los Nodos (El "Apretón de Manos" P2P)
@@ -1890,8 +1909,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fase-4-compartir-una-carpeta" class="md-nav__link">
     <span class="md-ellipsis">
       Fase 4: Compartir una Carpeta
@@ -1899,13 +1918,18 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fase-5-prueba-de-fuego-verificacion-en-tiempo-real" class="md-nav__link">
     <span class="md-ellipsis">
       Fase 5: Prueba de Fuego (Verificación en Tiempo Real)
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1974,14 +1998,38 @@
 
 
 <h1 id="sincronizacion-p2p-con-syncthing-en-ubuntu"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span>Sincronización P2P con Syncthing en Ubuntu<a class="headerlink" href="#sincronizacion-p2p-con-syncthing-en-ubuntu" title="Permanent link">&para;</a></h1>
-<h3 id="objetivo">Objetivo<a class="headerlink" href="#objetivo" title="Permanent link">&para;</a></h3>
-<p>Configurar un servicio de sincronización de ficheros P2P (Peer-to-Peer) entre dos máquinas Ubuntu usando Syncthing, verificar su funcionamiento en tiempo real y configurar las reglas de cortafuegos (firewall) necesarias.</p>
+<h2 id="introduccion">Introducción<a class="headerlink" href="#introduccion" title="Permanent link">&para;</a></h2>
+<p>Syncthing es una aplicación de <strong>sincronización de archivos continua</strong> y de <strong>código abierto</strong> (open source). A diferencia de servicios populares como Google Drive o Dropbox, Syncthing funciona de manera <strong>descentralizada (peer-to-peer)</strong>.</p>
+<p>Esto significa que tus archivos se transfieren <strong>directamente entre tus dispositivos</strong> (por ejemplo, entre tu ordenador, tu portátil y tu móvil) sin necesidad de subirlos primero a un servidor central en la nube. Tú tienes el control total sobre dónde se almacenan tus datos.</p>
 <figure>
-<p><img alt="" src="img/Syncthing_Logo.svg" /></p>
+<p><img alt="" src="img/Syncthing_Logo.svg" width="50%" /></p>
 <figcaption>
 <p>Logo Syncthing</p>
 </figcaption>
 </figure>
+<h3 id="caracteristicas-principales">Características Principales<a class="headerlink" href="#caracteristicas-principales" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>Privado y Seguro:</strong> Todos los datos se cifran de extremo a extremo (E2EE) utilizando protocolos robustos. Solo tus dispositivos, que comparten una clave única, pueden descifrar la información.</p>
+</li>
+<li>
+<p><strong>Descentralizado:</strong> No depende de ningún servidor central. Tus datos nunca se almacenan en el ordenador de un tercero. Si tus dispositivos están en la misma red (WiFi), la sincronización es local y muy rápida.</p>
+</li>
+<li>
+<p><strong>Multiplataforma:</strong> Funciona en la mayoría de sistemas operativos, incluyendo Windows, macOS, Linux, Android y BSD.</p>
+</li>
+<li>
+<p><strong>Sincronización Automática:</strong> Una vez configurado, Syncthing monitoriza las carpetas seleccionadas y sincroniza los cambios (archivos añadidos, modificados o eliminados) automáticamente en segundo plano.</p>
+</li>
+<li>
+<p><strong>Código Abierto y Gratuito:</strong> Es completamente gratuito (FOSS) y su código fuente está disponible para que cualquiera lo audite, lo que garantiza transparencia.</p>
+</li>
+<li>
+<p><strong>Control Total:</strong> El usuario decide qué carpetas sincronizar, con qué dispositivos compartirlas y cómo gestionar las versiones de los archivos o los conflictos.</p>
+</li>
+</ul>
+<h3 id="objetivo">Objetivo<a class="headerlink" href="#objetivo" title="Permanent link">&para;</a></h3>
+<p>Configurar un servicio de sincronización de ficheros P2P (Peer-to-Peer) entre dos máquinas Ubuntu usando Syncthing, verificar su funcionamiento en tiempo real y configurar las reglas de cortafuegos (firewall) necesarias.</p>
 <h3 id="escenario-y-requisitos">Escenario y Requisitos<a class="headerlink" href="#escenario-y-requisitos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
