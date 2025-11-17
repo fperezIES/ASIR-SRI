@@ -1813,7 +1813,7 @@
         <li class="md-nav__item">
   <a href="#1-que-es-webdav" class="md-nav__link">
     <span class="md-ellipsis">
-      1. ¿Qué es WebDAV?
+      1 ¿Qué es WebDAV?
     </span>
   </a>
   
@@ -1822,7 +1822,7 @@
         <li class="md-nav__item">
   <a href="#2-paso-1-habilitar-modulos-de-apache" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Paso 1: Habilitar Módulos de Apache
+      2 Paso 1: Habilitar Módulos de Apache
     </span>
   </a>
   
@@ -1831,7 +1831,7 @@
         <li class="md-nav__item">
   <a href="#3-paso-2-crear-el-directorio-y-configurar-permisos" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Paso 2: Crear el Directorio y Configurar Permisos
+      3 Paso 2: Crear el Directorio y Configurar Permisos
     </span>
   </a>
   
@@ -1840,7 +1840,7 @@
         <li class="md-nav__item">
   <a href="#4-paso-3-crear-el-fichero-de-contrasenas" class="md-nav__link">
     <span class="md-ellipsis">
-      4. Paso 3: Crear el Fichero de Contraseñas
+      4 Paso 3: Crear el Fichero de Contraseñas
     </span>
   </a>
   
@@ -1849,7 +1849,7 @@
         <li class="md-nav__item">
   <a href="#5-paso-4-configurar-el-sitio-en-apache" class="md-nav__link">
     <span class="md-ellipsis">
-      5. Paso 4: Configurar el Sitio en Apache
+      5 Paso 4: Configurar el Sitio en Apache
     </span>
   </a>
   
@@ -1858,7 +1858,7 @@
         <li class="md-nav__item">
   <a href="#6-paso-5-activar-configuracion-y-reiniciar" class="md-nav__link">
     <span class="md-ellipsis">
-      6. Paso 5: Activar Configuración y Reiniciar
+      6 Paso 5: Activar Configuración y Reiniciar
     </span>
   </a>
   
@@ -1867,17 +1867,17 @@
         <li class="md-nav__item">
   <a href="#7-paso-6-pruebas-de-conexion-uso" class="md-nav__link">
     <span class="md-ellipsis">
-      7. Paso 6: Pruebas de Conexión (Uso)
+      7 Paso 6: Pruebas de Conexión (Uso)
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="7. Paso 6: Pruebas de Conexión (Uso)">
+    <nav class="md-nav" aria-label="7 Paso 6: Pruebas de Conexión (Uso)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#71-conexion-desde-un-navegador-web-solo-lectura" class="md-nav__link">
     <span class="md-ellipsis">
-      7.1. Conexión desde un Navegador Web (Solo Lectura)
+      7.1 Conexión desde un Navegador Web (Solo Lectura)
     </span>
   </a>
   
@@ -1886,7 +1886,7 @@
           <li class="md-nav__item">
   <a href="#72-conexion-desde-un-cliente-grafico-gui-lecturaescritura" class="md-nav__link">
     <span class="md-ellipsis">
-      7.2. Conexión desde un Cliente Gráfico (GUI) (Lectura/Escritura)
+      7.2 Conexión desde un Cliente Gráfico (GUI) (Lectura/Escritura)
     </span>
   </a>
   
@@ -1895,7 +1895,7 @@
           <li class="md-nav__item">
   <a href="#73-conexion-desde-un-cliente-de-terminal-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      7.3. Conexión desde un Cliente de Terminal (CLI)
+      7.3 Conexión desde un Cliente de Terminal (CLI)
     </span>
   </a>
   
@@ -1907,9 +1907,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-referencias-y-documentacion-adicional" class="md-nav__link">
+  <a href="#8-depuracion-de-problemas" class="md-nav__link">
     <span class="md-ellipsis">
-      8. Referencias y Documentación Adicional
+      8 Depuración de problemas
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-referencias-y-documentacion-adicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      9 Referencias y Documentación Adicional
     </span>
   </a>
   
@@ -1972,14 +1981,14 @@
 <p>Servidor web Apache2 instalado y en funcionamiento (<code>sudo apt install apache2</code>).</p>
 </li>
 </ul>
-<h2 id="1-que-es-webdav">1. ¿Qué es WebDAV?<a class="headerlink" href="#1-que-es-webdav" title="Permanent link">&para;</a></h2>
+<h2 id="1-que-es-webdav">1 ¿Qué es WebDAV?<a class="headerlink" href="#1-que-es-webdav" title="Permanent link">&para;</a></h2>
 <p>WebDAV (Web-based Distributed Authoring and Versioning) es una extensión del protocolo HTTP/S. Permite a los clientes (como el explorador de archivos de tu sistema operativo) ver, editar y gestionar archivos directamente en un servidor web.</p>
 <p><strong>Ventaja principal:</strong> Funciona sobre los puertos estándar 80 (HTTP) y 443 (HTTPS), lo que lo hace extremadamente compatible con <em>firewalls</em>, a diferencia de FTP/FTPS.</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso sobre seguridad</p>
 <p><strong>Aviso de Seguridad:</strong> Esta guía usa autenticación <em>Digest</em> (que es más segura que <em>Basic</em>). Sin embargo, en un entorno de producción, <strong>siempre</strong> se debe configurar WebDAV sobre <strong>HTTPS (con SSL/TLS)</strong> para cifrar tanto las credenciales como los datos transferidos.</p>
 </div>
-<h2 id="2-paso-1-habilitar-modulos-de-apache">2. Paso 1: Habilitar Módulos de Apache<a class="headerlink" href="#2-paso-1-habilitar-modulos-de-apache" title="Permanent link">&para;</a></h2>
+<h2 id="2-paso-1-habilitar-modulos-de-apache">2 Paso 1: Habilitar Módulos de Apache<a class="headerlink" href="#2-paso-1-habilitar-modulos-de-apache" title="Permanent link">&para;</a></h2>
 <p>WebDAV requiere varios módulos de Apache que (generalmente) no vienen activados por defecto.</p>
 <ol>
 <li>
@@ -2015,7 +2024,7 @@
 </div>
 </li>
 </ol>
-<h2 id="3-paso-2-crear-el-directorio-y-configurar-permisos">3. Paso 2: Crear el Directorio y Configurar Permisos<a class="headerlink" href="#3-paso-2-crear-el-directorio-y-configurar-permisos" title="Permanent link">&para;</a></h2>
+<h2 id="3-paso-2-crear-el-directorio-y-configurar-permisos">3 Paso 2: Crear el Directorio y Configurar Permisos<a class="headerlink" href="#3-paso-2-crear-el-directorio-y-configurar-permisos" title="Permanent link">&para;</a></h2>
 <p>Vamos a crear el directorio donde se almacenarán los archivos subidos por WebDAV.</p>
 <ol>
 <li>
@@ -2025,12 +2034,12 @@
 </li>
 <li>
 <p>Damos la propiedad de este directorio al usuario de Apache (<code>www-data</code> en Debian/Ubuntu). Esto es <strong>crucial</strong> para que Apache pueda escribir en él.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo chown www-data:www-data /var/www/webdav
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo chown -R www-data:www-data /var/www/webdav
 </span></code></pre></div>
 </li>
 <li>
 <p>También puedes ajustar permisos si es necesario, pero la propiedad es la clave:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo chmod 755 /var/www/webdav
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo chmod -R 755 /var/www/webdav
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>Checkpoint 2:</strong></p>
@@ -2043,7 +2052,7 @@
 </div>
 </li>
 </ol>
-<h2 id="4-paso-3-crear-el-fichero-de-contrasenas">4. Paso 3: Crear el Fichero de Contraseñas<a class="headerlink" href="#4-paso-3-crear-el-fichero-de-contrasenas" title="Permanent link">&para;</a></h2>
+<h2 id="4-paso-3-crear-el-fichero-de-contrasenas">4 Paso 3: Crear el Fichero de Contraseñas<a class="headerlink" href="#4-paso-3-crear-el-fichero-de-contrasenas" title="Permanent link">&para;</a></h2>
 <p>WebDAV usará un fichero de "digest" para autenticar a los usuarios.</p>
 <ol>
 <li>
@@ -2082,7 +2091,7 @@
 </div>
 </li>
 </ol>
-<h2 id="5-paso-4-configurar-el-sitio-en-apache">5. Paso 4: Configurar el Sitio en Apache<a class="headerlink" href="#5-paso-4-configurar-el-sitio-en-apache" title="Permanent link">&para;</a></h2>
+<h2 id="5-paso-4-configurar-el-sitio-en-apache">5 Paso 4: Configurar el Sitio en Apache<a class="headerlink" href="#5-paso-4-configurar-el-sitio-en-apache" title="Permanent link">&para;</a></h2>
 <p>Crearemos un fichero de configuración específico para WebDAV.</p>
 <ol>
 <li>
@@ -2123,7 +2132,11 @@
 <p>Guarda y cierra el fichero (Ctrl+O, Enter, Ctrl+X en Nano).</p>
 </li>
 </ol>
-<h2 id="6-paso-5-activar-configuracion-y-reiniciar">6. Paso 5: Activar Configuración y Reiniciar<a class="headerlink" href="#6-paso-5-activar-configuracion-y-reiniciar" title="Permanent link">&para;</a></h2>
+<p>Necesitaremos dar permisos para acceder a la base de datos de bloqueos de archivos especificada:</p>
+<ul>
+<li><code>sudo chown -R www-data:www-data /var/lib/apache2</code></li>
+</ul>
+<h2 id="6-paso-5-activar-configuracion-y-reiniciar">6 Paso 5: Activar Configuración y Reiniciar<a class="headerlink" href="#6-paso-5-activar-configuracion-y-reiniciar" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Habilitamos nuestra nueva configuración:</p>
@@ -2139,10 +2152,16 @@
 <p>Antes de probar la conexión, verifica dos cosas:</p>
 <ol>
 <li>
-<p><strong>Sintaxis de Apache:</strong> Ejecuta <code>sudo apache2ctl -t</code>. La salida debe ser <code>Syntax OK</code>. Si no lo es, tienes un error en el fichero <code>/etc/apache2/conf-available/webdav.conf</code> que debes corregir.</p>
+<p><strong>Sintaxis de Apache:</strong> Ejecuta <code>sudo apache2ctl -t</code>. </p>
+<ul>
+<li>La salida debe ser <code>Syntax OK</code>. Si no lo es, tienes un error en el fichero <code>/etc/apache2/conf-available/webdav.conf</code> que debes corregir.</li>
+</ul>
 </li>
 <li>
-<p><strong>Estado del servicio:</strong> Ejecuta <code>sudo systemctl status apache2</code>. Debe estar "active (running)".</p>
+<p><strong>Estado del servicio:</strong> Ejecuta <code>sudo systemctl status apache2</code>. </p>
+<ul>
+<li>Debe estar "active (running)".</li>
+</ul>
 </li>
 </ol>
 </div>
@@ -2150,9 +2169,13 @@
 </li>
 </ol>
 <p>¡Tu servidor WebDAV ya está funcionando!</p>
-<h2 id="7-paso-6-pruebas-de-conexion-uso">7. Paso 6: Pruebas de Conexión (Uso)<a class="headerlink" href="#7-paso-6-pruebas-de-conexion-uso" title="Permanent link">&para;</a></h2>
+<p>Asegúrate de permitir el tráfico en el firewall por el puerto 80:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo ufw enable
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo ufw allow http
+</span></code></pre></div>
+<h2 id="7-paso-6-pruebas-de-conexion-uso">7 Paso 6: Pruebas de Conexión (Uso)<a class="headerlink" href="#7-paso-6-pruebas-de-conexion-uso" title="Permanent link">&para;</a></h2>
 <p>La URL de acceso será <code>http://&lt;IP_DEL_SERVIDOR&gt;/webdav</code></p>
-<h3 id="71-conexion-desde-un-navegador-web-solo-lectura">7.1. Conexión desde un Navegador Web (Solo Lectura)<a class="headerlink" href="#71-conexion-desde-un-navegador-web-solo-lectura" title="Permanent link">&para;</a></h3>
+<h3 id="71-conexion-desde-un-navegador-web-solo-lectura">7.1 Conexión desde un Navegador Web (Solo Lectura)<a class="headerlink" href="#71-conexion-desde-un-navegador-web-solo-lectura" title="Permanent link">&para;</a></h3>
 <p>Puedes acceder a la URL <code>http://&lt;IP_DEL_SERVIDOR&gt;/webdav</code> directamente desde tu navegador web (Chrome, Firefox, etc.).</p>
 <p>Gracias a la opción <code>Options +Indexes</code> que añadimos en la configuración, verás un listado de los archivos y carpetas. Sin embargo, esta conexión es (generalmente) <strong>solo de lectura</strong>. No podrás subir, editar o borrar archivos, ya que el navegador actúa como un cliente HTTP estándar, no como un cliente WebDAV completo de lectura/escritura.</p>
 <div class="admonition question">
@@ -2171,7 +2194,7 @@
 </li>
 </ul>
 </div>
-<h3 id="72-conexion-desde-un-cliente-grafico-gui-lecturaescritura">7.2. Conexión desde un Cliente Gráfico (GUI) (Lectura/Escritura)<a class="headerlink" href="#72-conexion-desde-un-cliente-grafico-gui-lecturaescritura" title="Permanent link">&para;</a></h3>
+<h3 id="72-conexion-desde-un-cliente-grafico-gui-lecturaescritura">7.2 Conexión desde un Cliente Gráfico (GUI) (Lectura/Escritura)<a class="headerlink" href="#72-conexion-desde-un-cliente-grafico-gui-lecturaescritura" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p><strong>En Windows (Explorador de Archivos):</strong></p>
@@ -2242,17 +2265,17 @@
 <li>Muestra captura de carpeta webdav conectada desde un equipo con GUI.</li>
 </ul>
 </div>
-<h3 id="73-conexion-desde-un-cliente-de-terminal-cli">7.3. Conexión desde un Cliente de Terminal (CLI)<a class="headerlink" href="#73-conexion-desde-un-cliente-de-terminal-cli" title="Permanent link">&para;</a></h3>
+<h3 id="73-conexion-desde-un-cliente-de-terminal-cli">7.3 Conexión desde un Cliente de Terminal (CLI)<a class="headerlink" href="#73-conexion-desde-un-cliente-de-terminal-cli" title="Permanent link">&para;</a></h3>
 <p>Un cliente excelente para probar WebDAV en la terminal es <code>cadaver</code>.</p>
 <ol>
 <li>
 <p>Instálalo (si no lo tienes):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo apt install cadaver
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo apt install cadaver
 </span></code></pre></div>
 </li>
 <li>
 <p>Conéctate (es como un cliente <code>ftp</code>):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cadaver http://&lt;IP_DEL_SERVIDOR&gt;/webdav
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cadaver http://&lt;IP_DEL_SERVIDOR&gt;/webdav
 </span></code></pre></div>
 <p>Te pedirá el usuario (<code>usuario1</code>) y la contraseña.</p>
 </li>
@@ -2280,7 +2303,12 @@
 </ul>
 </li>
 </ol>
-<h2 id="8-referencias-y-documentacion-adicional">8. Referencias y Documentación Adicional<a class="headerlink" href="#8-referencias-y-documentacion-adicional" title="Permanent link">&para;</a></h2>
+<h2 id="8-depuracion-de-problemas">8 Depuración de problemas<a class="headerlink" href="#8-depuracion-de-problemas" title="Permanent link">&para;</a></h2>
+<p>Revisa los logs de apache:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo tail -f /var/log/apache2/error.log
+</span></code></pre></div>
+<p>Los problemas en esta práctica suelen estar derivados de mala configuración de permisos en las carpetas o en en la base de datos de bloqueos.</p>
+<h2 id="9-referencias-y-documentacion-adicional">9 Referencias y Documentación Adicional<a class="headerlink" href="#9-referencias-y-documentacion-adicional" title="Permanent link">&para;</a></h2>
 <p>Para profundizar más en la configuración y seguridad de WebDAV con Apache, consulta los siguientes recursos:</p>
 <ul>
 <li>
