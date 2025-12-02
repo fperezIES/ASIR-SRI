@@ -2623,6 +2623,12 @@
 <li>
 <p>UFW: abrir 53/udp, 53/tcp (DNS); 80/tcp (web); 25/tcp (SMTP).</p>
 </li>
+<li>
+<p><code>rndc: get key not found</code></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo rndc-confgen -a
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>sudo systemctl restart named
+</span></code></pre></div>
+</li>
 </ul>
 <h3 id="103-buenas-practicas">10.3 Buenas prácticas<a class="headerlink" href="#103-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2640,7 +2646,7 @@
 </ul>
 </li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo tsig-keygen -a hmac-sha256 ns1-ns2 &gt; /etc/bind/keys/ns1-ns2.key
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>sudo tsig-keygen -a hmac-sha256 ns1-ns2 &gt; /etc/bind/keys/ns1-ns2.key
 </span></code></pre></div>
 <ul>
 <li>
@@ -2649,9 +2655,9 @@
 </ul>
 </li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>key &quot;ns1-ns2&quot; { algorithm hmac-sha256; secret &quot;BASE64...&quot;; };
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>server 10.0.0.11 { keys { &quot;ns1-ns2&quot;; }; };   // en ns1
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>server 10.0.0.10 { keys { &quot;ns1-ns2&quot;; }; };   // en ns2
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>key &quot;ns1-ns2&quot; { algorithm hmac-sha256; secret &quot;BASE64...&quot;; };
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>server 10.0.0.11 { keys { &quot;ns1-ns2&quot;; }; };   // en ns1
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>server 10.0.0.10 { keys { &quot;ns1-ns2&quot;; }; };   // en ns2
 </span></code></pre></div>
 <ul>
 <li>
@@ -2660,8 +2666,8 @@
 </ul>
 </li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>allow-transfer { key &quot;ns1-ns2&quot;; 10.0.0.11; };
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>also-notify    { 10.0.0.11 key &quot;ns1-ns2&quot;; };
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>allow-transfer { key &quot;ns1-ns2&quot;; 10.0.0.11; };
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>also-notify    { 10.0.0.11 key &quot;ns1-ns2&quot;; };
 </span></code></pre></div>
 <ul>
 <li>
