@@ -2182,9 +2182,27 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41-conexion-postfix-dovecot-sasl" class="md-nav__link">
+  <a href="#41-postfix" class="md-nav__link">
     <span class="md-ellipsis">
-      4.1. Conexión Postfix-Dovecot (SASL)
+      4.1. Postfix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activar-el-puerto-587-submission-en-mastercf" class="md-nav__link">
+    <span class="md-ellipsis">
+      Activar el puerto 587 (Submission) en master.cf
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-conexion-postfix-dovecot-sasl" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2. Conexión Postfix-Dovecot (SASL)
     </span>
   </a>
   
@@ -2314,9 +2332,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-certificados-self-signed-vs-lets-encrypt" class="md-nav__link">
+  <a href="#82-certificados-autofirmados-vs-autoridades-de-certificacion-ca" class="md-nav__link">
     <span class="md-ellipsis">
-      8.2. Certificados: Self-signed vs Let's Encrypt
+      8.2. Certificados: Autofirmados vs. Autoridades de Certificación (CA)
     </span>
   </a>
   
@@ -2405,7 +2423,11 @@
 </figure>
 <div class="admonition info">
 <p class="admonition-title">Permisos de Archivo</p>
-<p>La clave privada (mail.pem en private) es el secreto más valioso del servidor. Asegúrate de que solo root puede leerla.</p>
+<p>La clave privada (mail.key en la carpeta private) es el secreto más valioso del servidor. Asegúrate de que solo root puede leerla.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a># Ajustar permisos
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo chmod 600 /etc/dovecot/private/mail.key
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo chown root:root /etc/dovecot/private/mail.key
+</span></code></pre></div>
 </div>
 <h2 id="3-fase-2-blindando-la-recepcion-dovecot-seguro">3. Fase 2: Blindando la Recepción (Dovecot Seguro)<a class="headerlink" href="#3-fase-2-blindando-la-recepcion-dovecot-seguro" title="Permanent link">&para;</a></h2>
 <p>Vamos a forzar a Dovecot a usar los certificados que acabamos de crear para los protocolos IMAP y POP3.</p>
@@ -2413,15 +2435,17 @@
 <p>Edita el fichero de configuración de seguridad:</p>
 <p><code>sudo nano /etc/dovecot/conf.d/10-ssl.conf</code></p>
 <p>Modifica (o descomenta) las siguientes líneas para activar SSL y apuntar a tus nuevos ficheros:</p>
-<div class="language-TOML highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">yes</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ssl_cert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&lt;/etc/dovecot/mail.pem</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">ssl_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&lt;/etc/dovecot/private/mail.key</span>
+<div class="language-TOML highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">required</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">ssl_cert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&lt;/etc/dovecot/mail.pem</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">ssl_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&lt;/etc/dovecot/private/mail.key</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">ssl_min_protocol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">TLSv</span><span class="mf">1.2</span>
 </span></code></pre></div>
 <h3 id="32-habilitar-puertos-seguros">3.2. Habilitar Puertos Seguros<a class="headerlink" href="#32-habilitar-puertos-seguros" title="Permanent link">&para;</a></h3>
-<p>Por defecto, los clientes seguros buscan puertos distintos. Asegúrate de que tu Firewall (UFW) permite el tráfico cifrado:</p>
-<div class="language-Bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">993</span>/tcp<span class="w">  </span><span class="c1"># IMAP Seguro (IMAPS)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">995</span>/tcp<span class="w">  </span><span class="c1"># POP3 Seguro (POP3S)</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>dovecot
+<p>Por defecto, los clientes seguros usan puertos distintos. Asegúrate de que tu Firewall (UFW) permite el tráfico cifrado:</p>
+<div class="language-Bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">993</span>/tcp<span class="w">  </span><span class="c1"># IMAP Seguro (IMAPS)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">995</span>/tcp<span class="w">  </span><span class="c1"># POP3 Seguro (POP3S)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">587</span>/tcp<span class="w"> </span><span class="c1"># SMTP (STARTTLS)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>dovecot
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 1: Verificación de Puertos</p>
@@ -2436,33 +2460,68 @@
 </div>
 <h2 id="4-fase-3-blindando-el-envio-postfix-sasl">4. Fase 3: Blindando el Envío (Postfix + SASL)<a class="headerlink" href="#4-fase-3-blindando-el-envio-postfix-sasl" title="Permanent link">&para;</a></h2>
 <p>Aquí configuraremos dos cosas vitales: que el envío sea cifrado y que <strong>nadie pueda enviar correos sin contraseña</strong>.</p>
-<h3 id="41-conexion-postfix-dovecot-sasl">4.1. Conexión Postfix-Dovecot (SASL)<a class="headerlink" href="#41-conexion-postfix-dovecot-sasl" title="Permanent link">&para;</a></h3>
+<h3 id="41-postfix">4.1. Postfix<a class="headerlink" href="#41-postfix" title="Permanent link">&para;</a></h3>
+<h3 id="activar-el-puerto-587-submission-en-mastercf">Activar el puerto 587 (Submission) en <code>master.cf</code><a class="headerlink" href="#activar-el-puerto-587-submission-en-mastercf" title="Permanent link">&para;</a></h3>
+<p>Para que Thunderbird pueda conectar por el puerto seguro, debemos modificar la configuración de de Postfix: <code>sudo nano /etc/postfix/master.cf</code></p>
+<p>Busca las siguientes líneas (están casi al principio). Verás que tienen un símbolo <code>#</code> delante. <strong>Quita el <code>#</code></strong> de la línea <code>submission</code> y de las opciones que cuelgan de ella para que quede exactamente así:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>submission inet n       -       y       -       -       smtpd
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  -o syslog_name=postfix/submission
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  -o smtpd_tls_security_level=encrypt
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  -o smtpd_sasl_auth_enable=yes
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+</span></code></pre></div>
+<blockquote>
+<p><strong>Nota importante:</strong> Asegúrate de que las líneas que empiezan por <code>-o</code> mantengan el espacio en blanco al principio (sangría), de lo contrario Postfix dará error.</p>
+</blockquote>
+<p><strong>Reinicia Postfix</strong> para aplicar los cambios: <code>sudo systemctl restart postfix</code></p>
+<p>Ahora comprobamos que el servidor SMTP escucha en los dos puertos:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo ss -lnpt | grep -E &quot;:25|:587&quot;
+</span></code></pre></div>
+<p>Si todo ha ido bien, ahora deberías ver <strong>ambas líneas</strong>: la del puerto 25 y la del puerto 587.</p>
+<div class="admonition info">
+<p class="admonition-title">¿Por qué es importante esto?</p>
+<ul>
+<li>
+<p><strong>Puerto 25:</strong> Se usa para que otros servidores te envíen correos a ti. No suele pedir contraseña.</p>
+</li>
+<li>
+<p><strong>Puerto 587:</strong> Es el que usan tus usuarios (Thunderbird) para enviar. <strong>Obliga</strong> a usar TLS y contraseña (gracias a la configuración que acabamos de tocar).</p>
+</li>
+</ul>
+</div>
+<h3 id="42-conexion-postfix-dovecot-sasl">4.2. Conexión Postfix-Dovecot (SASL)<a class="headerlink" href="#42-conexion-postfix-dovecot-sasl" title="Permanent link">&para;</a></h3>
 <p>Postfix (el cartero) no tiene base de datos de usuarios. Le pediremos que use a Dovecot para verificar las contraseñas.</p>
 <ol>
 <li><strong>En Dovecot:</strong> Edita <code>/etc/dovecot/conf.d/10-master.conf</code>. Busca el bloque <code>service auth</code> y descomenta/añade esto:</li>
 </ol>
-<div class="language-TOML highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">   </span><span class="n">service</span><span class="w"> </span><span class="n">auth</span><span class="w"> </span><span class="err">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">     </span><span class="n">unix_listener</span><span class="w"> </span><span class="err">/</span><span class="n">var</span><span class="err">/</span><span class="n">spool</span><span class="err">/</span><span class="n">postfix</span><span class="err">/</span><span class="n">private</span><span class="err">/</span><span class="n">auth</span><span class="w"> </span><span class="err">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">       </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0666</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">       </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">postfix</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">       </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">postfix</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="err">}</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">   </span><span class="err">}</span>
+<div class="language-TOML highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">   </span><span class="n">service</span><span class="w"> </span><span class="n">auth</span><span class="w"> </span><span class="err">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">     </span><span class="n">unix_listener</span><span class="w"> </span><span class="err">/</span><span class="n">var</span><span class="err">/</span><span class="n">spool</span><span class="err">/</span><span class="n">postfix</span><span class="err">/</span><span class="n">private</span><span class="err">/</span><span class="n">auth</span><span class="w"> </span><span class="err">{</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">       </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0660</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">       </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">postfix</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">       </span><span class="n">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">postfix</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">      </span><span class="err">}</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">   </span><span class="err">}</span>
 </span></code></pre></div>
 <p><em>Reinicia Dovecot tras este cambio.</em></p>
 <ol>
 <li><strong>En Postfix:</strong> Edita <code>/etc/postfix/main.cf</code> y añade al final:</li>
 </ol>
-<div class="language-TOML highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">    </span><span class="c1"># Cifrado TLS</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">smtpd_tls_cert_file</span><span class="o">=</span><span class="err">/etc/dovecot/mail.pem</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">smtpd_tls_key_file</span><span class="o">=</span><span class="err">/etc/dovecot/private/mail.key</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">smtpd_use_tls</span><span class="o">=</span><span class="err">yes</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="c1"># Autenticación SASL (Evitar Open Relay)</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">smtpd_sasl_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">dovecot</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">smtpd_sasl_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">private/auth</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">smtpd_sasl_auth_enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">yes</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">smtpd_recipient_restrictions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">permit</span><span class="mi">_</span><span class="n">sasl_authenticated</span><span class="err">,</span><span class="w"> </span><span class="n">permit_mynetworks</span><span class="err">,</span><span class="w"> </span><span class="n">reject_unauth_destination</span>
+<div class="language-TOML highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Cifrado TLS (Modernizado)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">smtpd_tls_cert_file</span><span class="o">=</span><span class="err">/etc/dovecot/mail.pem</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">smtpd_tls_key_file</span><span class="o">=</span><span class="err">/etc/dovecot/private/mail.key</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">smtpd_tls_security_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">may</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">smtpd_tls_auth_only</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">yes</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Autenticación SASL</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">smtpd_sasl_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">dovecot</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">smtpd_sasl_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">private/auth</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">smtpd_sasl_auth_enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">yes</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="c1"># Restricciones (El orden importa)</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="n">smtpd_recipient_restrictions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">    </span><span class="err">permit</span><span class="mi">_</span><span class="n">mynetworks</span><span class="err">,</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">    </span><span class="n">permit_sasl_authenticated</span><span class="err">,</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="n">reject_unauth_destination</span>
 </span></code></pre></div>
 <p><em>Reinicia Postfix.</em></p>
 <h2 id="5-fase-4-la-prueba-de-fuego-cliente-y-wireshark">5. Fase 4: La Prueba de Fuego (Cliente y Wireshark)<a class="headerlink" href="#5-fase-4-la-prueba-de-fuego-cliente-y-wireshark" title="Permanent link">&para;</a></h2>
@@ -2490,7 +2549,7 @@
 <p>Al guardar/conectar, te saltará una <strong>Alerta de Seguridad</strong> (porque el certificado es autofirmado y Thunderbird no lo conoce).</p>
 </li>
 <li>
-<p><strong>Añade la Excepción de Seguridad</strong> permanentemente5.</p>
+<p><strong>Añade la Excepción de Seguridad</strong> permanentemente.</p>
 </li>
 </ol>
 <h3 id="52-captura-de-trafico-cifrado">5.2. Captura de Tráfico Cifrado<a class="headerlink" href="#52-captura-de-trafico-cifrado" title="Permanent link">&para;</a></h3>
@@ -2515,7 +2574,7 @@
 <p>Adjunta una captura del TCP Stream en Wireshark. ¿Puedes leer el contenido del correo o la contraseña como en la práctica anterior? ¿Qué ves en su lugar?</p>
 </li>
 <li>
-<p>En el correo recibido por ucorreo2, mira el código fuente (Ctrl+U). Busca la cabecera Received. ¿Aparece alguna mención a TLS o ESMTPS? Copia esa línea.</p>
+<p>En el correo recibido por ucorreo2, mira el código fuente del correo en Thunderbird (Ctrl+U). Busca la cabecera Received. ¿Aparece alguna mención a TLS o ESMTPS? Copia esa línea.</p>
 </li>
 </ol>
 </div>
@@ -2525,11 +2584,23 @@
 <p>Para ver lo que ocurre "bajo el capó", usaremos <code>tail</code>. Intenta loguearte por Telnet al puerto seguro o introduce mal la contraseña en tu cliente de correo (Thunderbird/Outlook) a propósito.</p>
 <p>Mientras haces eso, mantén abierta una terminal en el servidor con este comando:</p>
 <p>Bash</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo tail -f /var/log/mail.log
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo tail -f /var/log/mail.log
 </span></code></pre></div>
 <blockquote>
 <p><strong>Nota:</strong> En algunos sistemas modernos o derivados de RedHat, el log puede estar en <code>/var/log/maillog</code>.</p>
 </blockquote>
+<p>Revisa el contenido en busca de alguna de estas claves:</p>
+<ul>
+<li>
+<p><code>SASL login authentication failed</code>: Contraseña o usuario mal puesto.</p>
+</li>
+<li>
+<p><code>TLS established</code>: El cifrado funciona.</p>
+</li>
+<li>
+<p><code>NOQUEUE: reject</code>: Tu regla de seguridad bloqueó un envío no autorizado.</p>
+</li>
+</ul>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 3: Forense</p>
 <ol>
@@ -2548,7 +2619,7 @@
 <p><strong>Registro A:</strong> Vincula el nombre <code>mail.dominio.com</code> a tu IP pública <code>1.2.3.4</code>.</p>
 </li>
 <li>
-<p><strong>Registro MX (Mail Exchange):</strong> Es el cartero. Le dice al mundo: <em>"Si quieres escribir a <code>@dominio.com</code>, entrega el paquete al servidor listado aquí"</em>.</p>
+<p><strong>Registro MX (Mail Exchange):</strong> Le dice al mundo: <em>"Si quieres escribir a <code>@dominio.com</code>, entrega el paquete al servidor listado aquí"</em>.</p>
 </li>
 <li>
 <p><strong>Registro PTR (Reverse DNS):</strong></p>
@@ -2598,38 +2669,38 @@
 <p>Aunque en este laboratorio quizás no tengamos un DNS público, así es como se vería el archivo de zona (<code>/etc/bind/db.midominio.com</code>) si estuviéramos configurando un servidor DNS <strong>Bind</strong> real.</p>
 <p>Observa cómo se integran los registros A, MX y el TXT para el SPF:</p>
 <p>DNS Zone file</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>; Configuración de Zona para midominio.com
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>$TTL    604800
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>@       IN      SOA     ns1.midominio.com. admin.midominio.com. (
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>                              2023102501 ; Serial
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>                              604800     ; Refresh
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>                              86400      ; Retry
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>                              2419200    ; Expire
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>                              604800 )   ; Negative Cache TTL
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>; --- Servidores de Nombres (NS) ---
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>@       IN      NS      ns1.midominio.com.
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>@       IN      NS      ns2.midominio.com.
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>; --- Registros A (Direcciones IP) ---
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>@       IN      A       192.168.1.10      ; La web (midominio.com)
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>ns1     IN      A       192.168.1.10
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>mail    IN      A       192.168.1.10      ; El servidor de correo
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>; --- Registro MX (Correo) ---
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>; Prioridad 10, apunta al subdominio &#39;mail&#39; definido arriba
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>@       IN      MX      10 mail.midominio.com.
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>; --- Registro SPF (TXT) ---
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>; v=spf1     -&gt; Versión del protocolo
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>; mx         -&gt; Permite enviar a las IPs listadas en el registro MX
-</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>; a          -&gt; Permite enviar a la IP del dominio principal
-</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>; ip4:...    -&gt; (Opcional) Autoriza explícitamente una IP extra
-</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a>; -all       -&gt; Deniega todo lo demás (Hard Fail)
-</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a>@       IN      TXT     &quot;v=spf1 mx a ip4:192.168.1.10 -all&quot;
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>; Configuración de Zona para midominio.com
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>$TTL    604800
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>@       IN      SOA     ns1.midominio.com. admin.midominio.com. (
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>                              2023102501 ; Serial
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>                              604800     ; Refresh
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>                              86400      ; Retry
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>                              2419200    ; Expire
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>                              604800 )   ; Negative Cache TTL
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>; --- Servidores de Nombres (NS) ---
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>@       IN      NS      ns1.midominio.com.
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>@       IN      NS      ns2.midominio.com.
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>; --- Registros A (Direcciones IP) ---
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>@       IN      A       192.168.1.10      ; La web (midominio.com)
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>ns1     IN      A       192.168.1.10
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>mail    IN      A       192.168.1.10      ; El servidor de correo
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>; --- Registro MX (Correo) ---
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>; Prioridad 10, apunta al subdominio &#39;mail&#39; definido arriba
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>@       IN      MX      10 mail.midominio.com.
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>; --- Registro SPF (TXT) ---
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>; v=spf1     -&gt; Versión del protocolo
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>; mx         -&gt; Permite enviar a las IPs listadas en el registro MX
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>; a          -&gt; Permite enviar a la IP del dominio principal
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>; ip4:...    -&gt; (Opcional) Autoriza explícitamente una IP extra
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>; -all       -&gt; Deniega todo lo demás (Hard Fail)
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>@       IN      TXT     &quot;v=spf1 mx a ip4:192.168.1.10 -all&quot;
 </span></code></pre></div>
 <div class="admonition question">
-<p class="admonition-title">Cuestión Final sobre DNS</p>
+<p class="admonition-title">CheckPoint 4: Cuestión Final sobre DNS</p>
 <p>Investiga brevemente: Si configuramos el registro SPF anterior (<code>-all</code>):</p>
 <ul>
 <li>¿Qué pasaría si alguien intenta enviar un correo simulando ser <code>@midominio.com</code> desde una IP de China o Rusia que no está en nuestra lista? </li>
@@ -2649,29 +2720,109 @@
 <p>Busca <code>smtpd_recipient_restrictions</code> y añade <code>reject_rbl_client</code> al final de las reglas <em>permit</em>, pero antes de cerrar la directiva:</p>
 </li>
 </ol>
-<div class="language-TOML highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">smtpd_recipient_restrictions</span><span class="w"> </span><span class="o">=</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="err">permit</span><span class="mi">_</span><span class="n">sasl_authenticated</span><span class="err">,</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">permit_mynetworks</span><span class="err">,</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">reject_unauth_destination</span><span class="err">,</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">reject_rbl_client</span><span class="w"> </span><span class="n">zen</span><span class="p">.</span><span class="n">spamhaus</span><span class="p">.</span><span class="n">org</span>
+<div class="language-TOML highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">smtpd_recipient_restrictions</span><span class="w"> </span><span class="o">=</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="err">permit</span><span class="mi">_</span><span class="n">sasl_authenticated</span><span class="err">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">permit_mynetworks</span><span class="err">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">reject_unauth_destination</span><span class="err">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">reject_rbl_client</span><span class="w"> </span><span class="n">zen</span><span class="p">.</span><span class="n">spamhaus</span><span class="p">.</span><span class="n">org</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Cuidado con las RBLs</p>
 <p>En un entorno de laboratorio sin IP pública real, esto podría dar falsos positivos o no funcionar si el servidor no tiene salida a internet. En producción es una medida obligatoria.</p>
 </div>
-<h3 id="82-certificados-self-signed-vs-lets-encrypt">8.2. Certificados: Self-signed vs Let's Encrypt<a class="headerlink" href="#82-certificados-self-signed-vs-lets-encrypt" title="Permanent link">&para;</a></h3>
-<p>En la Fase 2 creamos un certificado autofirmado. Veamos la diferencia:</p>
+<h3 id="82-certificados-autofirmados-vs-autoridades-de-certificacion-ca">8.2. Certificados: Autofirmados vs. Autoridades de Certificación (CA)<a class="headerlink" href="#82-certificados-autofirmados-vs-autoridades-de-certificacion-ca" title="Permanent link">&para;</a></h3>
+<p>En la Fase 2 generamos un certificado <strong>autofirmado</strong>, pero en entornos profesionales la elección del tipo de certificado depende del propósito del servidor y del nivel de confianza requerido.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Certificado Autofirmado (Self-signed)</strong></th>
+<th><strong>Certificado firmado por una CA (Trusted CA)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Emisor</strong></td>
+<td>El propio servidor genera y firma su identidad.</td>
+<td>Una tercera parte de confianza (Entidad de Certificación) valida la identidad.</td>
+</tr>
+<tr>
+<td><strong>Confianza</strong></td>
+<td><strong>Nula para terceros.</strong> Los clientes mostrarán avisos de "Sitio no seguro" o "Certificado no confiable".</td>
+<td><strong>Universal.</strong> Los sistemas operativos y navegadores confían en ella por defecto.</td>
+</tr>
+<tr>
+<td><strong>Coste</strong></td>
+<td>Gratuito.</td>
+<td>Varía (Gratuitos como Let's Encrypt o comerciales como DigiCert, Sectigo, etc.).</td>
+</tr>
+<tr>
+<td><strong>Uso ideal</strong></td>
+<td>Laboratorios, pruebas internas o comunicaciones entre servidores propios.</td>
+<td>Servidores en producción, entornos web y servicios de correo públicos.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="la-autoridad-de-certificacion-ca">La Autoridad de Certificación (CA)<a class="headerlink" href="#la-autoridad-de-certificacion-ca" title="Permanent link">&para;</a></h4>
+<p>Una <strong>CA</strong> es una entidad de confianza encargada de verificar que el solicitante de un certificado es realmente el dueño del dominio que intenta proteger.</p>
 <ul>
 <li>
-<p><strong>Self-signed (Autofirmado):</strong> Gratis y rápido. Sin embargo, los navegadores y clientes de correo mostrarán alertas rojas de "Sitio no seguro". Útil solo para pruebas internas.</p>
+<p><strong>Entidades Públicas:</strong> Son organizaciones (como Let's Encrypt, DigiCert o GlobalSign) cuyos certificados "Raíz" ya vienen preinstalados en todos los dispositivos del mundo. Esto permite que cualquier usuario conecte a tu servidor sin ver alertas de seguridad.</p>
 </li>
 <li>
-<p><strong>Let's Encrypt (CA Real):</strong> Una autoridad certificadora gratuita y automatizada. Valida que eres dueño del dominio y emite un certificado en el que confían todos los dispositivos.</p>
-<ul>
-<li><em>Comando típico de generación:</em> <code>certbot certonly --standalone -d mail.tudominio.com</code>.</li>
-</ul>
+<p><strong>Entidades Privadas/Internas:</strong> Muchas empresas crean su propia CA interna para firmar certificados de sus servidores corporativos. En este caso, la empresa debe instalar manualmente su certificado raíz en todos los ordenadores de sus empleados para que estos confíen en el servidor.</p>
 </li>
 </ul>
+<blockquote>
+<p><strong>Regla de oro:</strong> Si tu servicio va a ser usado por personas externas o clientes de correo comerciales (como Outlook, Gmail o Apple Mail), <strong>necesitas un certificado firmado por una CA pública</strong>. Si solo tú vas a entrar en el servidor para realizar pruebas de clase, un <strong>autofirmado</strong> es suficiente, siempre que aceptes manualmente la excepción de seguridad.</p>
+</blockquote>
+<h4 id="821-el-proceso-de-solicitud-como-se-obtiene-un-certificado-de-una-ca">8.2.1 El Proceso de Solicitud: ¿Cómo se obtiene un Certificado de una CA?<a class="headerlink" href="#821-el-proceso-de-solicitud-como-se-obtiene-un-certificado-de-una-ca" title="Permanent link">&para;</a></h4>
+<p>Para que una Autoridad de Certificación (CA) te entregue un certificado firmado, no basta con pedirlo; debes demostrar quién eres y qué clave pública quieres usar. Este proceso se realiza mediante un archivo llamado <strong>CSR</strong>.</p>
+<h4 id="que-es-un-csr">¿Qué es un CSR?<a class="headerlink" href="#que-es-un-csr" title="Permanent link">&para;</a></h4>
+<p>Es un "formulario de solicitud digital" que contiene:</p>
+<ol>
+<li>
+<p><strong>Tu Clave Pública:</strong> (Extraída de la clave privada que generaste).</p>
+</li>
+<li>
+<p><strong>Información de Identidad:</strong> Tu dominio (<code>mail.tu_apellido.com</code>), organización, país, etc.</p>
+</li>
+<li>
+<p><strong>Firma Digital:</strong> Una prueba de que posees la clave privada asociada a esa solicitud.</p>
+</li>
+</ol>
+<h4 id="el-flujo-de-trabajo-estandar">El Flujo de Trabajo Estándar:<a class="headerlink" href="#el-flujo-de-trabajo-estandar" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p><strong>Generación Local:</strong> En tu servidor, generas la <strong>Clave Privada</strong> y, a partir de ella, el <strong>CSR</strong>.</p>
+<ul>
+<li><em>Nota Crítica:</em> La clave privada <strong>nunca</strong> debe salir de tu servidor. Solo envías el CSR.</li>
+</ul>
+</li>
+<li>
+<p><strong>Envío a la CA:</strong> Subes el archivo CSR a la plataforma de la entidad certificadora (ya sea una gratuita como Let's Encrypt o una de pago).</p>
+</li>
+<li>
+<p><strong>Validación:</strong> La CA verifica que realmente controlas el dominio (por ejemplo, pidiéndote que crees un registro DNS específico o que coloques un archivo en tu servidor web).</p>
+</li>
+<li>
+<p><strong>Emisión:</strong> Una vez validado, la CA firma tu clave pública con su propia clave privada y te devuelve el <strong>Certificado Público</strong> (<code>.crt</code> o <code>.pem</code>).</p>
+</li>
+<li>
+<p><strong>Instalación:</strong> Configuras Postfix y Dovecot para que usen ese nuevo archivo firmado junto a tu clave privada original.</p>
+</li>
+</ol>
+<h4 id="el-comando-para-generar-un-csr">El comando para generar un CSR:<a class="headerlink" href="#el-comando-para-generar-un-csr" title="Permanent link">&para;</a></h4>
+<p>Si en el futuro necesitas pedir un certificado real, usarías un comando como este (en lugar del que usamos en la Fase 1):</p>
+<p>Bash</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a># Generar la clave privada y el CSR simultáneamente
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>openssl req -new -newkey rsa:2048 -nodes \
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  -keyout mail.key \
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  -out mail.csr
+</span></code></pre></div>
+<blockquote>
+<p><strong>Dato curioso:</strong> Si abres un archivo <code>.csr</code> con un editor de texto, verás un bloque de código similar al de un certificado, pero que empieza con <code>-----BEGIN CERTIFICATE REQUEST-----</code>.</p>
+</blockquote>
 
 
 
