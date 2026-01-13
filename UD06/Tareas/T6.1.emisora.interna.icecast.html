@@ -2769,17 +2769,27 @@
 </ul>
 </li>
 <li>
-<p><strong>Punto de montaje (Mount Point):</strong> Define un punto de montaje específico añadiendo o editando una sección <code>&lt;mount&gt;</code>. Esto permite, por ejemplo, definir una descripción pública para tu radio.</p>
+<p><strong>Punto de montaje (Mount Point):</strong> Define un punto de montaje específico añadiendo o editando una sección <code>&lt;mount&gt;</code>. Esto permite, por ejemplo, definir una descripción pública para tu radio. A continuación tienes un ejemplo:</p>
 </li>
-<li>
-<p><strong>Seguridad:</strong> Asegúrate de que las contraseñas en la sección <code>&lt;authentication&gt;</code> sean seguras. La contraseña de <code>admin</code> da acceso al panel web de estadísticas, mientras que la de <code>source</code> permite a cualquier usuario emitir en tu servidor.</p>
-</li>
+</ol>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;mount&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">&lt;mount-name&gt;</span>/directo_tu_apellido.mp3<span class="nt">&lt;/mount-name&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">&lt;public&gt;</span>1<span class="nt">&lt;/public&gt;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">&lt;stream-name&gt;</span>Mi<span class="w"> </span>Radio<span class="nt">&lt;/stream-name&gt;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">&lt;stream-description&gt;</span>Pruebas<span class="w"> </span>en<span class="w"> </span>el<span class="w"> </span>laboratorio<span class="nt">&lt;/stream-description&gt;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nt">&lt;/mount&gt;</span><span class="w">     </span>
+</span></code></pre></div>
+<ol>
+<li><strong>Seguridad:</strong> Asegúrate de que las contraseñas en la sección <code>&lt;authentication&gt;</code> sean seguras. La contraseña de <code>admin</code> da acceso al panel web de estadísticas, mientras que la de <code>source</code> permite a cualquier usuario emitir en tu servidor.</li>
+<li>Reincia el servicio para aplicar los cambios
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>
+</span></code></pre></div></li>
 </ol>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 2</p>
 <ul>
 <li>
-<p>Captura de pantalla de las secciones editadas de tu icecast.xml. Deben verse claramente los valores de <clients>, el nombre del <mount-name> y la sección de contraseñas.</p>
+<p>Captura de pantalla de las secciones editadas de tu icecast.xml. Deben verse claramente los valores de <code>&lt;clients&gt;</code>, el nombre del <code>&lt;mount-name&gt;</code> y la sección de contraseñas.</p>
 </li>
 <li>
 <p>Cálculo: Justifica el límite de clientes que has puesto basándote en la velocidad de tu interfaz de red y un bitrate de audio de <span class="arithmatex">\(128 \text{ kbps}\)</span>.</p>
@@ -2805,15 +2815,23 @@
 <p><strong>Password:</strong> La contraseña de "source" definida en la instalación.</p>
 </li>
 <li>
-<p><strong>Icecast mountpoint:</strong> El nombre que elegiste (ej. <code>/directo_tu_apellido</code>).</p>
+<p><strong>Icecast mountpoint:</strong> El nombre que elegiste (ej. <code>/directo_tu_apellido.mp3</code>).</p>
 </li>
 </ul>
 </li>
+</ol>
+<figure>
+<p><img alt="" src="img/butt-config.png" width="40%" /></p>
+<figcaption>
+<p>Ejemplo de configuración de butt</p>
+</figcaption>
+</figure>
+<ol>
 <li>
 <p>En la pestaña <strong>Audio</strong>, selecciona el dispositivo de entrada (micrófono o "mezcla estéreo" si quieres emitir música del sistema).</p>
 </li>
 <li>
-<p>Pulsa el botón circular de <strong>Play</strong> en la pantalla principal. Si la configuración es correcta, verás que el contador de tiempo empieza a correr y los vúmetros de audio se mueven.</p>
+<p>Pulsa el botón circular de <strong>Play</strong> en la pantalla principal. Si la configuración es correcta, verás que el contador de tiempo empieza a correr y los vúmetros de audio se mueven cuando se produce sonido.</p>
 </li>
 </ol>
 <div class="admonition question">
@@ -2822,12 +2840,18 @@
 <li>Captura de la ventana principal de butt en pleno funcionamiento, donde se aprecie el estado "Streaming" y la IP del servidor al que está conectado.</li>
 </ul>
 </div>
+<figure>
+<p><img alt="" src="img/Icecast-funcionando.png" width="40%" /></p>
+<figcaption>
+<p>Icecast funcionando.</p>
+</figcaption>
+</figure>
 <h2 id="6-pruebas-de-acceso-compatibilidad-y-analisis-de-latencia">6 Pruebas de Acceso, Compatibilidad y Análisis de Latencia<a class="headerlink" href="#6-pruebas-de-acceso-compatibilidad-y-analisis-de-latencia" title="Permanent link">&para;</a></h2>
 <p>Un buen administrador no solo instala el servicio, sino que comprueba su correcta difusión en diferentes plataformas.</p>
 <h3 id="61-acceso-multicanal-web-y-vlc">6.1 Acceso Multicanal (Web y VLC)<a class="headerlink" href="#61-acceso-multicanal-web-y-vlc" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p><strong>Desde Navegador:</strong> Accede a <code>http://10.0.0.100:8000/directo_tu_apellido</code>. Verás una interfaz HTML5 sencilla con un reproductor. Esto confirma que el servidor está entregando los fragmentos de audio vía HTTP.</p>
+<p><strong>Desde Navegador:</strong> Accede a <code>http://10.0.0.100:8000/directo_tu_apellido.mp3</code>. Verás una interfaz HTML5 sencilla con un reproductor. Esto confirma que el servidor está entregando los fragmentos de audio vía HTTP.</p>
 </li>
 <li>
 <p><strong>Desde VLC:</strong> Ve a <strong>Medio -&gt; Abrir ubicación de red</strong> e introduce la misma URL. VLC es más robusto ante micro-cortes de red gracias a su gestión avanzada de paquetes.</p>
