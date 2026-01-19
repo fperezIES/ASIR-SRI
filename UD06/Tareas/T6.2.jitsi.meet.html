@@ -2795,13 +2795,13 @@
 <p><em>Nota: La versión V2 de Docker Compose se integra directamente como un comando de docker (<code>docker compose</code> en lugar de <code>docker-compose</code>).</em></p>
 <h3 id="42-obtencion-de-la-infraestructura-jitsi">4.2 Obtención de la infraestructura Jitsi<a class="headerlink" href="#42-obtencion-de-la-infraestructura-jitsi" title="Permanent link">&para;</a></h3>
 <p>Clonamos el repositorio que contiene la arquitectura oficial diseñada por el equipo de Jitsi para entornos Docker:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git clone [https://github.com/jitsi/docker-jitsi-meet](https://github.com/jitsi/docker-jitsi-meet)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git clone https://github.com/jitsi/docker-jitsi-meet
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cd docker-jitsi-meet
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 1</p>
 <ul>
-<li>Ejecuta docker compose version y ls -la. Realiza una captura donde se vea la versión instalada y el contenido del directorio clonado, identificando la presencia de los ficheros docker-compose.yml y env.example.</li>
+<li>Ejecuta <code>docker compose version</code> y <code>ls -la</code>. Realiza una captura donde se vea la versión instalada y el contenido del directorio clonado, identificando la presencia de los ficheros docker-compose.yml y env.example.</li>
 </ul>
 </div>
 <h2 id="5-configuracion-critica-del-servicio">5 Configuración Crítica del Servicio<a class="headerlink" href="#5-configuracion-critica-del-servicio" title="Permanent link">&para;</a></h2>
@@ -2824,7 +2824,7 @@
 <p><code>PUBLIC_URL</code>: Debe apuntar a tu IP con el prefijo https (ej. <code>https://10.0.0.100</code>).</p>
 </li>
 <li>
-<p><code>DOCKER_HOST_ADDRESS</code>: La IP de tu servidor Ubuntu. Esto es crucial para que el Videobridge sepa a qué IP responder a los clientes externos.</p>
+<p><code>JVB_ADVERTISE_IPS</code>: La IP de tu servidor Ubuntu. Esto es crucial para que el Videobridge sepa a qué IP responder a los clientes externos.</p>
 </li>
 </ul>
 </li>
@@ -2852,19 +2852,19 @@
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 3</p>
 <ul>
-<li>Captura de la salida del comando docker compose ps. Identifica qué contenedores se han creado y confirma que todos están en estado Up o Running. Si alguno falla, revisa los logs con docker compose logs [nombre_servicio].</li>
+<li>Captura de la salida del comando docker compose ps. Identifica qué contenedores se han creado y confirma que todos están en estado Up o Running. Si alguno falla, revisa los logs con <code>docker compose logs [nombre_servicio]</code>.</li>
 </ul>
 </div>
 <h2 id="7-pruebas-de-funcionamiento-y-colaboracion">7 Pruebas de Funcionamiento y Colaboración<a class="headerlink" href="#7-pruebas-de-funcionamiento-y-colaboracion" title="Permanent link">&para;</a></h2>
 <h3 id="71-acceso-al-servicio-y-gestion-de-certificados">7.1 Acceso al Servicio y Gestión de Certificados<a class="headerlink" href="#71-acceso-al-servicio-y-gestion-de-certificados" title="Permanent link">&para;</a></h3>
-<p>Accede desde un navegador a https://tu_ip.</p>
+<p>Accede desde un navegador a <code>https://tu_ip:8443</code>.</p>
 <p>Nota Importante: Como estamos usando un certificado generado localmente (auto-firmado), verás un aviso de "Conexión no privada". Esto es normal en laboratorios; deberás aceptar el riesgo para continuar.</p>
 <ol>
 <li>
 <p>Inicia una nueva reunión con un nombre identificativo (ej. <code>ASIR_Networking_Lab</code>).</p>
 </li>
 <li>
-<p>Desde un segundo dispositivo, únete a la misma sala usando la URL generada.</p>
+<p>Desde un segundo dispositivo, únete a la misma sala.</p>
 </li>
 </ol>
 <h3 id="72-validacion-de-funciones-multimedia">7.2 Validación de Funciones Multimedia<a class="headerlink" href="#72-validacion-de-funciones-multimedia" title="Permanent link">&para;</a></h3>
