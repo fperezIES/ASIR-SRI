@@ -545,7 +545,7 @@
         <li class="md-nav__item">
   <a href="#1-introduccion-teorica" class="md-nav__link">
     <span class="md-ellipsis">
-      1 Introducción teórica
+      ⁠1. Introducción teórica
     </span>
   </a>
   
@@ -554,7 +554,7 @@
         <li class="md-nav__item">
   <a href="#2-objetivos" class="md-nav__link">
     <span class="md-ellipsis">
-      2 Objetivos
+      ⁠2. Objetivos
     </span>
   </a>
   
@@ -563,7 +563,7 @@
         <li class="md-nav__item">
   <a href="#3-escenario-de-red" class="md-nav__link">
     <span class="md-ellipsis">
-      3 Escenario de red
+      ⁠3. Escenario de red
     </span>
   </a>
   
@@ -572,7 +572,7 @@
         <li class="md-nav__item">
   <a href="#4-configuracion-de-virtualbox" class="md-nav__link">
     <span class="md-ellipsis">
-      4 Configuración de VirtualBox
+      ⁠4. Configuración de VirtualBox
     </span>
   </a>
   
@@ -581,7 +581,7 @@
         <li class="md-nav__item">
   <a href="#5-configuracion-del-router-ubuntu" class="md-nav__link">
     <span class="md-ellipsis">
-      5 Configuración del router Ubuntu
+      ⁠5. Configuración del router Ubuntu
     </span>
   </a>
   
@@ -590,7 +590,7 @@
         <li class="md-nav__item">
   <a href="#6-configuracion-de-servidores" class="md-nav__link">
     <span class="md-ellipsis">
-      6 Configuración de servidores
+      ⁠6. Configuración de servidores
     </span>
   </a>
   
@@ -599,7 +599,7 @@
         <li class="md-nav__item">
   <a href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" class="md-nav__link">
     <span class="md-ellipsis">
-      7 Actualización e instalación de servicios en AlmaLinux
+      ⁠7. Actualización e instalación de servicios en AlmaLinux
     </span>
   </a>
   
@@ -608,7 +608,7 @@
         <li class="md-nav__item">
   <a href="#8-pruebas-de-funcionamiento" class="md-nav__link">
     <span class="md-ellipsis">
-      8 Pruebas de funcionamiento
+      ⁠8. Pruebas de funcionamiento
     </span>
   </a>
   
@@ -617,7 +617,7 @@
         <li class="md-nav__item">
   <a href="#9-cuestiones" class="md-nav__link">
     <span class="md-ellipsis">
-      9 Cuestiones
+      ⁠9. Cuestiones
     </span>
   </a>
   
@@ -626,16 +626,16 @@
         <li class="md-nav__item">
   <a href="#10-entrega" class="md-nav__link">
     <span class="md-ellipsis">
-      10 Entrega
+      ⁠10. Entrega
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-bibliografia-y-referencias" class="md-nav__link">
+  <a href="#bibliografia-y-referencias" class="md-nav__link">
     <span class="md-ellipsis">
-      11 Bibliografía y Referencias
+      Bibliografía y Referencias
     </span>
   </a>
   
@@ -732,8 +732,8 @@
 
 
 <h1 id="acceso-a-redes-publicas-usando-nat"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Acceso a redes públicas usando NAT<a class="headerlink" href="#acceso-a-redes-publicas-usando-nat" title="Permanent link">&para;</a></h1>
-<h2 id="1-introduccion-teorica">1 Introducción teórica<a class="headerlink" href="#1-introduccion-teorica" title="Permanent link">&para;</a></h2>
-<h3 id="11-que-es-nat">1.1 ¿Qué es NAT?<a class="headerlink" href="#11-que-es-nat" title="Permanent link">&para;</a></h3>
+<h2 id="1-introduccion-teorica">⁠1. Introducción teórica<a class="headerlink" href="#1-introduccion-teorica" title="Permanent link">&para;</a></h2>
+<h3 id="11-que-es-nat">⁠1.1. ¿Qué es NAT?<a class="headerlink" href="#11-que-es-nat" title="Permanent link">&para;</a></h3>
 <p><strong>NAT</strong> (Network Address Translation) es una técnica que permite a un dispositivo, normalmente un router o cortafuegos, modificar las direcciones IP en los paquetes que atraviesan sus interfaces. Su función principal es posibilitar que <strong>múltiples equipos de una red privada accedan a redes externas (como Internet) utilizando una única dirección pública</strong>.</p>
 <p>Tipos principales de NAT:</p>
 <ul>
@@ -746,7 +746,7 @@
 <li>SNAT/MASQUERADE para que los servidores internos accedan a Internet.</li>
 <li>DNAT para acceder desde el exterior a servicios internos (por ejemplo SSH o HTTP).</li>
 </ul>
-<h3 id="12-configuracion-de-red-en-ubuntu-y-almalinux">1.2 Configuración de red en Ubuntu y AlmaLinux<a class="headerlink" href="#12-configuracion-de-red-en-ubuntu-y-almalinux" title="Permanent link">&para;</a></h3>
+<h3 id="12-configuracion-de-red-en-ubuntu-y-almalinux">⁠1.2. Configuración de red en Ubuntu y AlmaLinux<a class="headerlink" href="#12-configuracion-de-red-en-ubuntu-y-almalinux" title="Permanent link">&para;</a></h3>
 <p>Ambos sistemas operativos utilizan herramientas distintas para la gestión de red:</p>
 <ul>
 <li><strong>Ubuntu</strong> (desde 18.04 en adelante):<ul>
@@ -789,7 +789,7 @@
 <li>En AlmaLinux, la configuración es más interactiva y se gestiona con comandos en tiempo real o modificando scripts de red.</li>
 <li>En ambos casos, la comprobación puede realizarse con <code>ip a</code> o <code>nmcli con show &lt;nombre&gt;</code>.</li>
 </ul>
-<h2 id="2-objetivos">2 Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Configurar un escenario de red virtual en VirtualBox con tres máquinas:<ul>
 <li>Router NAT (Ubuntu Server).</li>
@@ -807,7 +807,7 @@
 <p>Ahorrarás tiempo y espacio en disco si utilizas el clonado enlazado para crear máquinas de un mismo sistema operativo. Recuerda que esto se trabajó en prácticas anteriores.
 Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los nombres de las máquinas y asegurarte de que las MACs de las interfaces de red son distitnas.</p>
 </div>
-<h2 id="3-escenario-de-red">3 Escenario de red<a class="headerlink" href="#3-escenario-de-red" title="Permanent link">&para;</a></h2>
+<h2 id="3-escenario-de-red">⁠3. Escenario de red<a class="headerlink" href="#3-escenario-de-red" title="Permanent link">&para;</a></h2>
 <figure>
 <p><img alt="" src="img/nat.drawio.svg" /></p>
 <figcaption>
@@ -844,7 +844,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <p class="admonition-title">Almalinux en hardware antiguo</p>
 <p>Si tu ordenador tiene algunos años, es probable que durante la instalación de Almalinux te aparezca un <strong>kernel panic</strong>. Es debido a que la versión descargada por defecto es para hardware más moderno. Existe una versión compilada para hardware más antiguo: <a href="https://mirrors.almalinux.org/isos/x86_64_v2/10.2.html">Intel/AMD (x86-64-v2)</a></p>
 </div>
-<h2 id="4-configuracion-de-virtualbox">4 Configuración de VirtualBox<a class="headerlink" href="#4-configuracion-de-virtualbox" title="Permanent link">&para;</a></h2>
+<h2 id="4-configuracion-de-virtualbox">⁠4. Configuración de VirtualBox<a class="headerlink" href="#4-configuracion-de-virtualbox" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Crear una red interna llamada <code>red_interna</code>.</li>
 <li>Asignar adaptadores de red:<ul>
@@ -859,8 +859,8 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <li>Captura de la configuración de red de cada máquina en VirtualBox (pantalla de adaptadores).</li>
 </ul>
 </div>
-<h2 id="5-configuracion-del-router-ubuntu">5 Configuración del router Ubuntu<a class="headerlink" href="#5-configuracion-del-router-ubuntu" title="Permanent link">&para;</a></h2>
-<h3 id="51-interfaces-de-red">5.1 Interfaces de red<a class="headerlink" href="#51-interfaces-de-red" title="Permanent link">&para;</a></h3>
+<h2 id="5-configuracion-del-router-ubuntu">⁠5. Configuración del router Ubuntu<a class="headerlink" href="#5-configuracion-del-router-ubuntu" title="Permanent link">&para;</a></h2>
+<h3 id="51-interfaces-de-red">⁠5.1. Interfaces de red<a class="headerlink" href="#51-interfaces-de-red" title="Permanent link">&para;</a></h3>
 <p>Fichero <code>/etc/netplan/01-netcfg.yaml</code>:
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">network</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
@@ -886,7 +886,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 </li>
 </ul>
 </div>
-<h3 id="52-reenvio-de-paquetes">5.2 Reenvío de paquetes<a class="headerlink" href="#52-reenvio-de-paquetes" title="Permanent link">&para;</a></h3>
+<h3 id="52-reenvio-de-paquetes">⁠5.2. Reenvío de paquetes<a class="headerlink" href="#52-reenvio-de-paquetes" title="Permanent link">&para;</a></h3>
 <p>Vamos a configurar el servidor para que pueda reenviar paquetes, es decir, funcionar como router.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/proc/sys/net/ipv4/ip_forward
 </span></code></pre></div>
@@ -906,7 +906,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 </li>
 </ul>
 </div>
-<h3 id="53-configurar-nat">5.3 Configurar NAT<a class="headerlink" href="#53-configurar-nat" title="Permanent link">&para;</a></h3>
+<h3 id="53-configurar-nat">⁠5.3. Configurar NAT<a class="headerlink" href="#53-configurar-nat" title="Permanent link">&para;</a></h3>
 <p><strong>Introducción a iptables</strong></p>
 <p><img alt="" src="img/netfilter-logo3.png" width="30%" /></p>
 <p>iptables es la herramienta tradicional de filtrado de paquetes en sistemas Linux. Permite definir reglas que controlan cómo se procesan, aceptan, descartan o modifican los paquetes de red que atraviesan el sistema. Funciona en el espacio de usuario, pero se apoya en el subsistema de filtrado de paquetes del kernel (netfilter).</p>
@@ -981,7 +981,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <li><strong>Responde en tu informe:</strong> Observando la cadena POSTROUTING en tu captura, fíjate en la columna <code>out</code>. ¿Por qué la regla de enmascaramiento (MASQUERADE) se aplica sobre la interfaz <code>enp0s3</code> y no sobre la interfaz de la red interna (<code>enp0s8</code>)?</li>
 </ul>
 </div>
-<h3 id="54-reenvio-de-puertos">5.4 Reenvío de puertos<a class="headerlink" href="#54-reenvio-de-puertos" title="Permanent link">&para;</a></h3>
+<h3 id="54-reenvio-de-puertos">⁠5.4. Reenvío de puertos<a class="headerlink" href="#54-reenvio-de-puertos" title="Permanent link">&para;</a></h3>
 <p>SSH hacia Ubuntu:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">2222</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.10:22
 </span></code></pre></div>
@@ -998,8 +998,8 @@ HTTP hacia AlmaLinux:
 <li><strong>Responde en tu informe:</strong> Revisa la regla que has creado para el tráfico web (puerto 8080). ¿Qué IP y puerto exactos figuran como destino final (en la última columna o tras <code>to:</code>) para garantizar que la petición llega al servidor AlmaLinux?</li>
 </ul>
 </div>
-<h2 id="6-configuracion-de-servidores">6 Configuración de servidores<a class="headerlink" href="#6-configuracion-de-servidores" title="Permanent link">&para;</a></h2>
-<h3 id="61-ubuntu-server-100010">6.1 Ubuntu Server (10.0.0.10)<a class="headerlink" href="#61-ubuntu-server-100010" title="Permanent link">&para;</a></h3>
+<h2 id="6-configuracion-de-servidores">⁠6. Configuración de servidores<a class="headerlink" href="#6-configuracion-de-servidores" title="Permanent link">&para;</a></h2>
+<h3 id="61-ubuntu-server-100010">⁠6.1. Ubuntu Server (10.0.0.10)<a class="headerlink" href="#61-ubuntu-server-100010" title="Permanent link">&para;</a></h3>
 <p>Fichero <code>/etc/netplan/01-netcfg.yaml</code>:
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">network</span><span class="p">:</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">  </span>
@@ -1016,7 +1016,7 @@ HTTP hacia AlmaLinux:
 Aplicar:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
 </span></code></pre></div></p>
-<h3 id="611-configuracion-del-firewall-ufw-en-ubuntu">6.1.1 Configuración del firewall (UFW) en Ubuntu<a class="headerlink" href="#611-configuracion-del-firewall-ufw-en-ubuntu" title="Permanent link">&para;</a></h3>
+<h3 id="62-configuracion-del-firewall-ufw-en-ubuntu">⁠6.2. Configuración del firewall (UFW) en Ubuntu<a class="headerlink" href="#62-configuracion-del-firewall-ufw-en-ubuntu" title="Permanent link">&para;</a></h3>
 <p>Es una buena práctica (y necesario en entornos reales) asegurar que el cortafuegos local del servidor permite el tráfico del servicio que queremos publicar. En Ubuntu se utiliza <strong>UFW</strong> (Uncomplicated Firewall).</p>
 <p>1) Comprobar el estado actual:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
@@ -1042,7 +1042,7 @@ Aplicar:
 <li>Captura del fichero netplan y salida de <code>ip a</code>.</li>
 </ul>
 </div>
-<h3 id="62-almalinux-100020">6.2 AlmaLinux (10.0.0.20)<a class="headerlink" href="#62-almalinux-100020" title="Permanent link">&para;</a></h3>
+<h3 id="63-almalinux-100020">⁠6.3. AlmaLinux (10.0.0.20)<a class="headerlink" href="#63-almalinux-100020" title="Permanent link">&para;</a></h3>
 <p>Para ver las conexiones:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>nmcli con show
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>ip a
@@ -1072,9 +1072,9 @@ Aplicar:
 <li><strong>Responde en tu informe:</strong> Observando la captura de <code>ip route</code>, ¿qué línea exacta de la salida te confirma que todo el tráfico dirigido hacia el exterior (Internet) se va a enviar a través del router Ubuntu (10.0.0.1)?</li>
 </ul>
 </div>
-<h2 id="7-actualizacion-e-instalacion-de-servicios-en-almalinux">7 <strong>Actualización e instalación de servicios en AlmaLinux</strong><a class="headerlink" href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" title="Permanent link">&para;</a></h2>
+<h2 id="7-actualizacion-e-instalacion-de-servicios-en-almalinux">⁠7. <strong>Actualización e instalación de servicios en AlmaLinux</strong><a class="headerlink" href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" title="Permanent link">&para;</a></h2>
 <p>En <strong>AlmaLinux</strong>, la gestión de paquetes se realiza con <strong>dnf</strong> (sucesor de yum en RHEL/CentOS).</p>
-<h3 id="71-actualizar-el-sistema">7.1 <strong>Actualizar el sistema</strong><a class="headerlink" href="#71-actualizar-el-sistema" title="Permanent link">&para;</a></h3>
+<h3 id="71-actualizar-el-sistema">⁠7.1. <strong>Actualizar el sistema</strong><a class="headerlink" href="#71-actualizar-el-sistema" title="Permanent link">&para;</a></h3>
 <p>Para asegurarse de que todos los paquetes estén actualizados:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo dnf update -y
 </span></code></pre></div>
@@ -1082,7 +1082,7 @@ Aplicar:
 <p class="admonition-title">Consejo</p>
 <p>Recuerda tomar una instantánea del servidor Almalinux recién instalado y actualizado para poder volver al principio si fuera necesario. También puede ser buena idea dejar esta máquina como plantilla y crear clones enlazados, así trabajarás más rápido y ocuparás menos espacio en disco en futuras prácticas.</p>
 </div>
-<h3 id="72-instalar-el-servidor-web-nginx">7.2 <strong>Instalar el servidor web nginx</strong><a class="headerlink" href="#72-instalar-el-servidor-web-nginx" title="Permanent link">&para;</a></h3>
+<h3 id="72-instalar-el-servidor-web-nginx">⁠7.2. <strong>Instalar el servidor web nginx</strong><a class="headerlink" href="#72-instalar-el-servidor-web-nginx" title="Permanent link">&para;</a></h3>
 <p>Para instalar y habilitar el servicio:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo dnf install -y nginx
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>sudo systemctl enable nginx
@@ -1095,7 +1095,7 @@ Aplicar:
 <div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>http://IP_DEL_ROUTER:8080
 </span></code></pre></div>
 <p><strong>Si no funciona, es porque no hemos abierto los puertos en el firewall</strong></p>
-<h3 id="73-configurar-firewalld-en-almalinux">7.3 Configurar firewalld en Almalinux<a class="headerlink" href="#73-configurar-firewalld-en-almalinux" title="Permanent link">&para;</a></h3>
+<h3 id="73-configurar-firewalld-en-almalinux">⁠7.3. Configurar firewalld en Almalinux<a class="headerlink" href="#73-configurar-firewalld-en-almalinux" title="Permanent link">&para;</a></h3>
 <p>1) Comprobar el estado de firewalld</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo systemctl status firewalld
 </span></code></pre></div>
@@ -1115,7 +1115,7 @@ Aplicar:
 <div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo firewall-cmd --list-all
 </span></code></pre></div>
 <p>En la lista debe aparecer services: http o ports: 80/tcp.</p>
-<h2 id="8-pruebas-de-funcionamiento">8 Pruebas de funcionamiento<a class="headerlink" href="#8-pruebas-de-funcionamiento" title="Permanent link">&para;</a></h2>
+<h2 id="8-pruebas-de-funcionamiento">⁠8. Pruebas de funcionamiento<a class="headerlink" href="#8-pruebas-de-funcionamiento" title="Permanent link">&para;</a></h2>
 <p>1)  Desde el router:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
 </span></code></pre></div></p>
@@ -1154,20 +1154,20 @@ Aplicar:
 </li>
 </ul>
 </div>
-<h2 id="9-cuestiones">9 Cuestiones<a class="headerlink" href="#9-cuestiones" title="Permanent link">&para;</a></h2>
+<h2 id="9-cuestiones">⁠9. Cuestiones<a class="headerlink" href="#9-cuestiones" title="Permanent link">&para;</a></h2>
 <p>1) ¿Por qué es necesario activar el reenvío de paquetes (ip_forward) en el router Ubuntu para que funcione como puerta de enlace?</p>
 <p>2) Explica la diferencia entre <strong>SNAT (o MASQUERADE)</strong> y <strong>DNAT</strong>. ¿En qué parte de la práctica se ha aplicado cada uno y con qué finalidad?</p>
 <p>3) En Ubuntu la configuración de red se gestiona con <strong>Netplan</strong>, mientras que en AlmaLinux se utiliza <strong>NetworkManager</strong>. ¿Qué ventajas e inconvenientes encuentras en cada sistema?</p>
 <p>4) ¿Por qué no es posible realizar las pruebas de conectividad con ping en la red del aula y qué alternativa se ha utilizado en esta práctica?</p>
 <p>5) Si quisieras publicar un servicio adicional (por ejemplo, un servidor FTP en el Ubuntu interno en el puerto 21), ¿qué regla de iptables deberías añadir en el router? Explica los parámetros principales.</p>
 <p>6) Imagina que un compañero ha configurado correctamente la regla de reenvío de puertos (DNAT) en el router (puerto 8080 hacia el 80 interno), pero al probar desde el equipo anfitrión el navegador no logra acceder a la web. Sin embargo, el servidor interno sí tiene Internet. ¿Cuál es el error más probable en el servidor AlmaLinux (Apartado 7) y con qué comando lo comprobarías?</p>
-<h2 id="10-entrega">10 Entrega<a class="headerlink" href="#10-entrega" title="Permanent link">&para;</a></h2>
+<h2 id="10-entrega">⁠10. Entrega<a class="headerlink" href="#10-entrega" title="Permanent link">&para;</a></h2>
 <p>El informe en formato 'PDF' que debe incluir:</p>
 <ul>
 <li>Capturas de pantalla de todos los checkpoints.</li>
 <li>Respuestas a las cuestiones.</li>
 </ul>
-<h2 id="11-bibliografia-y-referencias">11 Bibliografía y Referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="bibliografia-y-referencias">Bibliografía y Referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Configuraicón de red</p>
