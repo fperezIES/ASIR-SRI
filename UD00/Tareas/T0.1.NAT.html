@@ -861,7 +861,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 </li>
 <li>Servidor AlmaLinux 10<ul>
 <li>Nombre de equipo: <code>almalinux-tu_apellido</code></li>
-<li>Una interfaz <code>ens33</code> en la red interna (<code>red_interna</code>).</li>
+<li>Una interfaz <code>enp0s3</code> en la red interna (<code>red_interna</code>).</li>
 <li>Dirección IP estática: <code>10.0.0.20/24</code>.</li>
 <li>Puerta de enlace: <code>10.0.0.1</code>.</li>
 </ul>
@@ -869,7 +869,7 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Almalinux en hardware antiguo</p>
-<p>Si tu ordenador tiene algunos años, es probable que durante la instalación de Almalinux te aparezca un <strong>kernel panic</strong>. Es debido a que la versión descargada por defecto es para hardware más moderno. Existe una versión compilada para hardware más antiguo: <a href="https://mirrors.almalinux.org/isos/x86_64_v2/10.0.html">Intel/AMD (x86-64-v2)</a></p>
+<p>Si tu ordenador tiene algunos años, es probable que durante la instalación de Almalinux te aparezca un <strong>kernel panic</strong>. Es debido a que la versión descargada por defecto es para hardware más moderno. Existe una versión compilada para hardware más antiguo: <a href="https://mirrors.almalinux.org/isos/x86_64_v2/10.2.html">Intel/AMD (x86-64-v2)</a></p>
 </div>
 <h2 id="4-configuracion-de-virtualbox">4 Configuración de VirtualBox<a class="headerlink" href="#4-configuracion-de-virtualbox" title="Permanent link">&para;</a></h2>
 <ul>
@@ -966,6 +966,11 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <li>Se evalúan las reglas en orden. La primera que coincida determina la acción.</li>
 <li>Si ninguna regla coincide, se aplica la política por defecto de la cadena (por ejemplo, ACCEPT o DROP).</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">Nota técnica: iptables vs nftables</p>
+<p>Aunque en esta práctica utilizamos iptables por su enorme valor didáctico y la gran cantidad de documentación existente, el estándar nativo actual en el núcleo de Linux es nftables.  </p>
+<p>Distribuciones modernas como Ubuntu y AlmaLinux ya utilizan <code>nftables</code> como motor por defecto. Sin embargo, los comandos que vas a ejecutar funcionarán perfectamente porque estos sistemas incluyen una capa de compatibilidad (<code>iptables-nft</code>) que traduce las reglas de <code>iptables</code> al nuevo formato de forma transparente en segundo plano. Aprender esta sintaxis sigue siendo imprescindible hoy en día para administrar sistemas y entender el flujo de red.</p>
+</div>
 <p><strong>Configuración del router NAT</strong>;</p>
 <p>Instalamos el paquete que nos permitirá hacer persistentes las configuraicones:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>iptables-persistent<span class="w"> </span>-y
@@ -974,9 +979,13 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <p>Primero limpiamos las tablas de iptables:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-F
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-X
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>–Z
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-Z
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-F
 </span></code></pre></div></p>
+<div class="admonition warning">
+<p class="admonition-title">¡Atención en entornos reales!</p>
+<p><em>En esta práctica vaciamos las reglas (<code>-F</code>) porque partimos de cero. En una empresa, nunca ejecutes este comando a la ligera, ya que borrará las reglas de seguridad de producción y podrías desconectar servicios críticos o dejar el servidor desprotegido."</em></p>
+</div>
 <p>A continuación:</p>
 <ul>
 <li>
@@ -995,7 +1004,8 @@ Recuerda que tras el clonado debes seguir una serie de pasos para cambiar los no
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 4</p>
 <ul>
-<li>Captura de <code>sudo iptables -t nat -L -n -v</code>.</li>
+<li>Captura de la salida del comando <code>sudo iptables -t nat -L -n -v</code>.</li>
+<li><strong>Responde en tu informe:</strong> Observando la cadena POSTROUTING en tu captura, fíjate en la columna <code>out</code>. ¿Por qué la regla de enmascaramiento (MASQUERADE) se aplica sobre la interfaz <code>enp0s3</code> y no sobre la interfaz de la red interna (<code>enp0s8</code>)?</li>
 </ul>
 </div>
 <h3 id="54-reenvio-de-puertos">5.4 Reenvío de puertos<a class="headerlink" href="#54-reenvio-de-puertos" title="Permanent link">&para;</a></h3>
@@ -1011,7 +1021,8 @@ HTTP hacia AlmaLinux:
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 5</p>
 <ul>
-<li>Captura de las reglas PREROUTING con <code>iptables -t nat -L -n -v</code>.</li>
+<li>Captura de las reglas PREROUTING ejecutando <code>sudo iptables -t nat -L -n -v</code>.</li>
+<li><strong>Responde en tu informe:</strong> Revisa la regla que has creado para el tráfico web (puerto 8080). ¿Qué IP y puerto exactos figuran como destino final (en la última columna o tras <code>to:</code>) para garantizar que la petición llega al servidor AlmaLinux?</li>
 </ul>
 </div>
 <h2 id="6-configuracion-de-servidores">6 Configuración de servidores<a class="headerlink" href="#6-configuracion-de-servidores" title="Permanent link">&para;</a></h2>
@@ -1032,6 +1043,26 @@ HTTP hacia AlmaLinux:
 Aplicar:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
 </span></code></pre></div></p>
+<h3 id="611-configuracion-del-firewall-ufw-en-ubuntu">6.1.1 Configuración del firewall (UFW) en Ubuntu<a class="headerlink" href="#611-configuracion-del-firewall-ufw-en-ubuntu" title="Permanent link">&para;</a></h3>
+<p>Es una buena práctica (y necesario en entornos reales) asegurar que el cortafuegos local del servidor permite el tráfico del servicio que queremos publicar. En Ubuntu se utiliza <strong>UFW</strong> (Uncomplicated Firewall).</p>
+<p>1) Comprobar el estado actual:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div></p>
+<p>Si indica "inactivo", vamos a configurarlo y activarlo.</p>
+<p>2) Permitir el tráfico SSH (puerto 22/TCP) para que la redirección del router funcione:
+   Hay dos formas equivalentes:</p>
+<p>⚬ Por puerto: sudo ufw allow 22/tcp
+⚬ Por nombre de servicio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>ssh
+</span></code></pre></div>
+<p>3) Habilitar el cortafuegos (si estaba inactivo):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo ufw enable
+</span></code></pre></div>
+<p>(Si te aparece un aviso indicando que las conexiones SSH existentes podrían interrumpirse, pulsa 'y' para continuar).</p>
+<p>4) Verificar que la regla se ha aplicado correctamente:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo ufw status verbose
+</span></code></pre></div></p>
+<p>En la lista de acción debe aparecer el puerto 22 (o el servicio SSH) marcado como "ALLOW IN" (Permitir entrada).</p>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 6</p>
 <ul>
@@ -1040,31 +1071,39 @@ Aplicar:
 </div>
 <h3 id="62-almalinux-100020">6.2 AlmaLinux (10.0.0.20)<a class="headerlink" href="#62-almalinux-100020" title="Permanent link">&para;</a></h3>
 <p>Para ver las conexiones:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>nmcli con show
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ip a
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>nmcli con show
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>ip a
 </span></code></pre></div>
 <p>Para configurar el adaptador de red:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>ipv4.addresses<span class="w"> </span><span class="m">10</span>.0.0.20/24
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.gateway<span class="w"> </span><span class="m">10</span>.0.0.1
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.dns<span class="w"> </span><span class="s2">&quot;8.8.8.8 1.1.1.1&quot;</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.method<span class="w"> </span>manual
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>ipv4.addresses<span class="w"> </span><span class="m">10</span>.0.0.20/24
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.gateway<span class="w"> </span><span class="m">10</span>.0.0.1
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.dns<span class="w"> </span><span class="s2">&quot;8.8.8.8 1.1.1.1&quot;</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>mod<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w">  </span>ipv4.method<span class="w"> </span>manual
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>con<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;enp0s3&quot;</span><span class="w"> </span>
 </span></code></pre></div>
+<!--
+!!! question "Checkpoint 7"
+     - Una vez configurado, captura de la salida de los comandos:
+         - `nmcli con show "enp0s3" ` 
+         - `ip a`
+-->
+
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 7</p>
 <ul>
 <li>Una vez configurado, captura de la salida de los comandos:<ul>
-<li><code>nmcli con show "enp0s3"</code> </li>
-<li><code>ip a</code></li>
+<li><code>ip a</code> (para comprobar que la IP y la máscara se han aplicado).</li>
+<li><code>ip route</code> (para comprobar la tabla de enrutamiento).</li>
 </ul>
 </li>
+<li><strong>Responde en tu informe:</strong> Observando la captura de <code>ip route</code>, ¿qué línea exacta de la salida te confirma que todo el tráfico dirigido hacia el exterior (Internet) se va a enviar a través del router Ubuntu (10.0.0.1)?</li>
 </ul>
 </div>
 <h2 id="7-actualizacion-e-instalacion-de-servicios-en-almalinux">7 <strong>Actualización e instalación de servicios en AlmaLinux</strong><a class="headerlink" href="#7-actualizacion-e-instalacion-de-servicios-en-almalinux" title="Permanent link">&para;</a></h2>
 <p>En <strong>AlmaLinux</strong>, la gestión de paquetes se realiza con <strong>dnf</strong> (sucesor de yum en RHEL/CentOS).</p>
 <h3 id="71-actualizar-el-sistema">7.1 <strong>Actualizar el sistema</strong><a class="headerlink" href="#71-actualizar-el-sistema" title="Permanent link">&para;</a></h3>
 <p>Para asegurarse de que todos los paquetes estén actualizados:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo dnf update -y
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo dnf update -y
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Consejo</p>
@@ -1072,40 +1111,40 @@ Aplicar:
 </div>
 <h3 id="72-instalar-el-servidor-web-nginx">7.2 <strong>Instalar el servidor web nginx</strong><a class="headerlink" href="#72-instalar-el-servidor-web-nginx" title="Permanent link">&para;</a></h3>
 <p>Para instalar y habilitar el servicio:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo dnf install -y nginx
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sudo systemctl enable nginx
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>sudo systemctl start nginx
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo dnf install -y nginx
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>sudo systemctl enable nginx
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>sudo systemctl start nginx
 </span></code></pre></div>
 <p>Comprobar el estado del servicio:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>systemctl status nginx
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>systemctl status nginx
 </span></code></pre></div>
 <p>La página de prueba de nginx quedará accesible desde la dirección IP del servidor (10.0.0.20 en este escenario) y, gracias al reenvío de puertos configurado en el router, también desde el exterior usando:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>http://IP_DEL_ROUTER:8080
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>http://IP_DEL_ROUTER:8080
 </span></code></pre></div>
 <p><strong>Si no funciona, es porque no hemos abierto los puertos en el firewall</strong></p>
 <h3 id="73-configurar-firewalld-en-almalinux">7.3 Configurar firewalld en Almalinux<a class="headerlink" href="#73-configurar-firewalld-en-almalinux" title="Permanent link">&para;</a></h3>
 <p>1) Comprobar el estado de firewalld</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo systemctl status firewalld
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo systemctl status firewalld
 </span></code></pre></div>
 <p>Debe estar active (running).</p>
 <p>2) Abrir el puerto 80/TCP</p>
 <p>Hay dos formas equivalentes:</p>
 <p>•   Específicamente por puerto:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo firewall-cmd --permanent --add-port=80/tcp
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>sudo firewall-cmd --permanent --add-port=80/tcp
 </span></code></pre></div>
 <p>•   O bien habilitando directamente el servicio http:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo firewall-cmd --permanent --add-service=http
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo firewall-cmd --permanent --add-service=http
 </span></code></pre></div>
 <p>3) Recargar reglas (necesario para que se apliquen)</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo firewall-cmd --reload
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>sudo firewall-cmd --reload
 </span></code></pre></div>
 <p>4) Verificar que el puerto está permitido</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo firewall-cmd --list-all
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo firewall-cmd --list-all
 </span></code></pre></div>
 <p>En la lista debe aparecer services: http o ports: 80/tcp.</p>
 <h2 id="8-pruebas-de-funcionamiento">8 Pruebas de funcionamiento<a class="headerlink" href="#8-pruebas-de-funcionamiento" title="Permanent link">&para;</a></h2>
 <p>1)  Desde el router:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
 </span></code></pre></div></p>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 8</p>
@@ -1114,7 +1153,7 @@ Aplicar:
 </ul>
 </div>
 <p>2) Desde los servidores:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://example.com
 </span></code></pre></div></p>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 9</p>
@@ -1125,8 +1164,11 @@ Aplicar:
 <p>3) Desde el host físico:</p>
 <ul>
 <li>Acceso SSH:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>usuario@IP_DEL_ROUTER
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>usuario@IP_DEL_ROUTER
 </span></code></pre></div></li>
+</ul>
+<p>El usuario debe ser el de la máquina con el servidor SSH, ya que aunque pongamos la IP del router, estamos redirigiendo el tráfico a la máquina con el servidor SSH.</p>
+<ul>
 <li>Acceso HTTP: <code>http://IP_DEL_ROUTER:8080</code></li>
 </ul>
 <div class="admonition question">
@@ -1145,11 +1187,11 @@ Aplicar:
 <p>3) En Ubuntu la configuración de red se gestiona con <strong>Netplan</strong>, mientras que en AlmaLinux se utiliza <strong>NetworkManager</strong>. ¿Qué ventajas e inconvenientes encuentras en cada sistema?</p>
 <p>4) ¿Por qué no es posible realizar las pruebas de conectividad con ping en la red del aula y qué alternativa se ha utilizado en esta práctica?</p>
 <p>5) Si quisieras publicar un servicio adicional (por ejemplo, un servidor FTP en el Ubuntu interno en el puerto 21), ¿qué regla de iptables deberías añadir en el router? Explica los parámetros principales.</p>
-<p>6) Imagina que un compañero configuró mal la máscara de red en su servidor interno (por ejemplo 255.255.255.0 en lugar de 255.255.255.0/24). ¿Qué problemas de conectividad podrían aparecer y cómo lo comprobarías?</p>
+<p>6) Imagina que un compañero ha configurado correctamente la regla de reenvío de puertos (DNAT) en el router (puerto 8080 hacia el 80 interno), pero al probar desde el equipo anfitrión el navegador no logra acceder a la web. Sin embargo, el servidor interno sí tiene Internet. ¿Cuál es el error más probable en el servidor AlmaLinux (Apartado 7) y con qué comando lo comprobarías?</p>
 <h2 id="10-entrega">10 Entrega<a class="headerlink" href="#10-entrega" title="Permanent link">&para;</a></h2>
 <p>El informe en formato 'PDF' que debe incluir:</p>
 <ul>
-<li>Capturas de todos los checkpoints.</li>
+<li>Capturas de pantalla de todos los checkpoints.</li>
 <li>Respuestas a las cuestiones.</li>
 </ul>
 <h2 id="11-bibliografia-y-referencias">11 Bibliografía y Referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
@@ -1157,8 +1199,11 @@ Aplicar:
 <li>
 <p>Configuraicón de red</p>
 <ul>
-<li><a href="https://netplan.io/examples">Netplan en Ubuntu</a></li>
-<li><a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/managing_network-connections_configuring-and-managing-networking">nmcli en Red Hat/AlmaLinux</a></li>
+<li><a href="https://ubuntu.com/server/docs/explanation/networking/configuring-networks/#">Ubuntu network config with Netplan</a><ul>
+<li><a href="https://netplan.io/examples">Netplan examples en Ubuntu</a></li>
+</ul>
+</li>
+<li><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_networking/configuring-an-ethernet-connection">nmcli en Red Hat/AlmaLinux</a></li>
 </ul>
 </li>
 <li>
