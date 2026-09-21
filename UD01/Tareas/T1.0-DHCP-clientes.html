@@ -581,7 +581,7 @@
 
 
 <h1 id="clientes-dhcp-windows-gnulinux-y-macos"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Clientes DHCP (Windows, GNU/Linux y macOS)<a class="headerlink" href="#clientes-dhcp-windows-gnulinux-y-macos" title="Permanent link">&para;</a></h1>
-<h2 id="1-objetivos">1 Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="1-objetivos">⁠1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Ejecutar y explicar los comandos de cliente DHCP en Windows, GNU/Linux y macOS.</p>
@@ -590,7 +590,7 @@
 <p>Forzar liberación/renovación de concesiones y verificar opciones recibidas (DNS, gateway, máscara).</p>
 </li>
 </ul>
-<h2 id="2-requisitos-previos">2 Requisitos previos<a class="headerlink" href="#2-requisitos-previos" title="Permanent link">&para;</a></h2>
+<h2 id="2-requisitos-previos">⁠2. Requisitos previos<a class="headerlink" href="#2-requisitos-previos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Acceso a una red con servidor DHCP funcional (IPv4; opcionalmente IPv6).</p>
@@ -606,8 +606,8 @@
 </li>
 </ul>
 <hr />
-<h2 id="3-procedimiento-en-windows-1011-simbolo-del-sistema-y-powershell">3 Procedimiento en Windows 10/11 (símbolo del sistema y PowerShell)<a class="headerlink" href="#3-procedimiento-en-windows-1011-simbolo-del-sistema-y-powershell" title="Permanent link">&para;</a></h2>
-<h3 id="31-consultar-configuracion-y-adaptadores">3.1 Consultar configuración y adaptadores<a class="headerlink" href="#31-consultar-configuracion-y-adaptadores" title="Permanent link">&para;</a></h3>
+<h2 id="3-procedimiento-en-windows-1011-simbolo-del-sistema-y-powershell">⁠3. Procedimiento en Windows 10/11 (símbolo del sistema y PowerShell)<a class="headerlink" href="#3-procedimiento-en-windows-1011-simbolo-del-sistema-y-powershell" title="Permanent link">&para;</a></h2>
+<h3 id="31-consultar-configuracion-y-adaptadores">⁠3.1. Consultar configuración y adaptadores<a class="headerlink" href="#31-consultar-configuracion-y-adaptadores" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ipconfig /all
 </span></code></pre></div>
 <ul>
@@ -625,7 +625,7 @@
 <ul>
 <li>Permite listar adaptadores, ver configuración IP y servidores DNS por interfaz.</li>
 </ul>
-<h3 id="32-liberar-y-renovar-concesion-dhcp-ipv4">3.2 Liberar y renovar concesión DHCP (IPv4)<a class="headerlink" href="#32-liberar-y-renovar-concesion-dhcp-ipv4" title="Permanent link">&para;</a></h3>
+<h3 id="32-liberar-y-renovar-concesion-dhcp-ipv4">⁠3.2. Liberar y renovar concesión DHCP (IPv4)<a class="headerlink" href="#32-liberar-y-renovar-concesion-dhcp-ipv4" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ipconfig /release
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ipconfig /renew
@@ -637,7 +637,7 @@
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ipconfig /renew &quot;Ethernet&quot;
 </span></code></pre></div>
-<h3 id="33-pruebas-de-conectividad-y-resolucion">3.3 Pruebas de conectividad y resolución<a class="headerlink" href="#33-pruebas-de-conectividad-y-resolucion" title="Permanent link">&para;</a></h3>
+<h3 id="33-pruebas-de-conectividad-y-resolucion">⁠3.3. Pruebas de conectividad y resolución<a class="headerlink" href="#33-pruebas-de-conectividad-y-resolucion" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>#PowerShell: 
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Test-Connection google.com -Count 4
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
@@ -650,7 +650,7 @@
 <ul>
 <li>Verifica conectividad IP, resolución DNS y limpia la caché DNS si se requiere.</li>
 </ul>
-<h3 id="34-registro-de-eventos-cliente-dhcp">3.4 Registro de eventos (cliente DHCP)<a class="headerlink" href="#34-registro-de-eventos-cliente-dhcp" title="Permanent link">&para;</a></h3>
+<h3 id="34-registro-de-eventos-cliente-dhcp">⁠3.4. Registro de eventos (cliente DHCP)<a class="headerlink" href="#34-registro-de-eventos-cliente-dhcp" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>#PowerShell: 
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Get-WinEvent -LogName System | Where-Object {$_.ProviderName -match &quot;Dhcp-Client&quot;} | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message
 </span></code></pre></div>
@@ -675,8 +675,8 @@
 </ul>
 </div>
 <hr />
-<h2 id="4-procedimiento-en-gnulinux">4 Procedimiento en GNU/Linux<a class="headerlink" href="#4-procedimiento-en-gnulinux" title="Permanent link">&para;</a></h2>
-<h3 id="41-identificar-gestor-de-red-activo">4.1 Identificar gestor de red activo<a class="headerlink" href="#41-identificar-gestor-de-red-activo" title="Permanent link">&para;</a></h3>
+<h2 id="4-procedimiento-en-gnulinux">⁠4. Procedimiento en GNU/Linux<a class="headerlink" href="#4-procedimiento-en-gnulinux" title="Permanent link">&para;</a></h2>
+<h3 id="41-identificar-gestor-de-red-activo">⁠4.1. Identificar gestor de red activo<a class="headerlink" href="#41-identificar-gestor-de-red-activo" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Si el sistema usa NetworkManager:</li>
 </ul>
@@ -694,7 +694,7 @@
 <ul>
 <li>Si usa dhclient directamente, se verá el proceso <code>dhclient</code> y/o leases en <code>/var/lib/dhcp/</code> o <code>/var/lib/dhclient/</code>.</li>
 </ul>
-<h3 id="42-networkmanager-distribuciones-de-escritorio-mas-comunes">4.2 NetworkManager (distribuciones de escritorio más comunes)<a class="headerlink" href="#42-networkmanager-distribuciones-de-escritorio-mas-comunes" title="Permanent link">&para;</a></h3>
+<h3 id="42-networkmanager-distribuciones-de-escritorio-mas-comunes">⁠4.2. NetworkManager (distribuciones de escritorio más comunes)<a class="headerlink" href="#42-networkmanager-distribuciones-de-escritorio-mas-comunes" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nmcli device show &lt;interfaz&gt;
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>nmcli connection show --active
@@ -723,7 +723,7 @@
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>journalctl -u NetworkManager -f
 </span></code></pre></div>
-<h3 id="43-systemd-networkd">4.3 systemd-networkd<a class="headerlink" href="#43-systemd-networkd" title="Permanent link">&para;</a></h3>
+<h3 id="43-systemd-networkd">⁠4.3. systemd-networkd<a class="headerlink" href="#43-systemd-networkd" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>networkctl status &lt;interfaz&gt;
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>sudo networkctl renew &lt;interfaz&gt;
@@ -736,7 +736,7 @@
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>journalctl -u systemd-networkd -f
 </span></code></pre></div>
-<h3 id="44-dhclient-cuando-proceda">4.4 dhclient (cuando proceda)<a class="headerlink" href="#44-dhclient-cuando-proceda" title="Permanent link">&para;</a></h3>
+<h3 id="44-dhclient-cuando-proceda">⁠4.4. dhclient (cuando proceda)<a class="headerlink" href="#44-dhclient-cuando-proceda" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo dhclient -v -r &lt;interfaz&gt;
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>sudo dhclient -v &lt;interfaz&gt;
@@ -752,7 +752,7 @@
 <p><code>/var/lib/dhclient/dhclient-&lt;interfaz&gt;.lease</code></p>
 </li>
 </ul>
-<h3 id="45-verificacion-adicional-dns-y-rutas">4.5 Verificación adicional (DNS y rutas)<a class="headerlink" href="#45-verificacion-adicional-dns-y-rutas" title="Permanent link">&para;</a></h3>
+<h3 id="45-verificacion-adicional-dns-y-rutas">⁠4.5. Verificación adicional (DNS y rutas)<a class="headerlink" href="#45-verificacion-adicional-dns-y-rutas" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ip addr show dev &lt;interfaz&gt;
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>ip route
@@ -780,10 +780,10 @@
 </ul>
 </div>
 <hr />
-<h2 id="5-renovacion-de-concesion-dhcp-en-almalinux">5 Renovación de concesión DHCP en AlmaLinux<a class="headerlink" href="#5-renovacion-de-concesion-dhcp-en-almalinux" title="Permanent link">&para;</a></h2>
+<h2 id="5-renovacion-de-concesion-dhcp-en-almalinux">⁠5. Renovación de concesión DHCP en AlmaLinux<a class="headerlink" href="#5-renovacion-de-concesion-dhcp-en-almalinux" title="Permanent link">&para;</a></h2>
 <p>En <strong>AlmaLinux</strong>, al estar basada en RHEL, la gestión de red se realiza normalmente con <strong>NetworkManager</strong> (activo por defecto). El servicio <code>network-scripts</code> ya no se utiliza.</p>
 <p>La forma de renovar una concesión DHCP depende de si se quiere actuar sobre un perfil/conexión o directamente sobre la interfaz.</p>
-<h3 id="51-ver-el-estado-de-la-interfaz-y-la-concesion-dhcp">5.1 Ver el estado de la interfaz y la concesión DHCP<a class="headerlink" href="#51-ver-el-estado-de-la-interfaz-y-la-concesion-dhcp" title="Permanent link">&para;</a></h3>
+<h3 id="51-ver-el-estado-de-la-interfaz-y-la-concesion-dhcp">⁠5.1. Ver el estado de la interfaz y la concesión DHCP<a class="headerlink" href="#51-ver-el-estado-de-la-interfaz-y-la-concesion-dhcp" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>nmcli<span class="w"> </span>device<span class="w"> </span>status
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>nmcli<span class="w"> </span>device<span class="w"> </span>show<span class="w"> </span>&lt;INTERFAZ&gt;
@@ -792,7 +792,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>nmcli<span class="w"> </span>device<span class="w"> </span>show<span class="w"> </span>ens33
 </span></code></pre></div>
 <p>Mostrará la IP actual, gateway, servidores DNS, concesión, etc.</p>
-<h3 id="52-renovar-la-concesion-dhcp-con-networkmanager">5.2 Renovar la concesión DHCP con NetworkManager<a class="headerlink" href="#52-renovar-la-concesion-dhcp-con-networkmanager" title="Permanent link">&para;</a></h3>
+<h3 id="52-renovar-la-concesion-dhcp-con-networkmanager">⁠5.2. Renovar la concesión DHCP con NetworkManager<a class="headerlink" href="#52-renovar-la-concesion-dhcp-con-networkmanager" title="Permanent link">&para;</a></h3>
 <p>La opción directa para forzar renovación:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>device<span class="w"> </span>reapply<span class="w"> </span>&lt;INTERFAZ&gt;
 </span></code></pre></div>
@@ -812,7 +812,7 @@
 </span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
 </span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>connection<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;&lt;nombre_conexion&gt;&quot;</span>
 </span></code></pre></div>
-<h3 id="53-metodo-alternativo-con-dhclient">5.3 Método alternativo con dhclient<a class="headerlink" href="#53-metodo-alternativo-con-dhclient" title="Permanent link">&para;</a></h3>
+<h3 id="53-metodo-alternativo-con-dhclient">⁠5.3. Método alternativo con dhclient<a class="headerlink" href="#53-metodo-alternativo-con-dhclient" title="Permanent link">&para;</a></h3>
 <p>En AlmaLinux, <code>dhclient</code> suele estar disponible. Se puede usar manualmente:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo<span class="w"> </span>dhclient<span class="w"> </span>-v<span class="w"> </span>-r<span class="w"> </span>&lt;INTERFAZ&gt;
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
@@ -826,7 +826,7 @@
 <p>sin <code>-r</code> solicita una nueva.</p>
 </li>
 </ul>
-<h3 id="54-verificar-despues-de-renovar">5.4 Verificar después de renovar<a class="headerlink" href="#54-verificar-despues-de-renovar" title="Permanent link">&para;</a></h3>
+<h3 id="54-verificar-despues-de-renovar">⁠5.4. Verificar después de renovar<a class="headerlink" href="#54-verificar-despues-de-renovar" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>&lt;INTERFAZ&gt;
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>ip<span class="w"> </span>route
@@ -839,9 +839,9 @@
 </span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>getent<span class="w"> </span>hosts<span class="w"> </span>www.example.com
 </span></code></pre></div>
 <hr />
-<h2 id="6-renovacion-de-concesion-dhcp-en-ubuntu">6 Renovación de concesión DHCP en Ubuntu<a class="headerlink" href="#6-renovacion-de-concesion-dhcp-en-ubuntu" title="Permanent link">&para;</a></h2>
+<h2 id="6-renovacion-de-concesion-dhcp-en-ubuntu">⁠6. Renovación de concesión DHCP en Ubuntu<a class="headerlink" href="#6-renovacion-de-concesion-dhcp-en-ubuntu" title="Permanent link">&para;</a></h2>
 <p>En <strong>Ubuntu</strong>, la gestión de red depende de la versión y del servicio activo (NetworkManager en escritorios, <code>systemd-networkd</code> o <code>netplan</code> en servidores). Aun así, los métodos para <strong>renovar la concesión DHCP</strong> son los siguientes:</p>
-<h3 id="61-ver-el-estado-de-la-interfaz-y-concesion-dhcp">6.1 Ver el estado de la interfaz y concesión DHCP<a class="headerlink" href="#61-ver-el-estado-de-la-interfaz-y-concesion-dhcp" title="Permanent link">&para;</a></h3>
+<h3 id="61-ver-el-estado-de-la-interfaz-y-concesion-dhcp">⁠6.1. Ver el estado de la interfaz y concesión DHCP<a class="headerlink" href="#61-ver-el-estado-de-la-interfaz-y-concesion-dhcp" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>ip<span class="w"> </span>addr<span class="w"> </span>show
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>ip<span class="w"> </span>route
@@ -852,7 +852,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>ens33
 </span></code></pre></div>
 <p>Muestra la IP actual, máscara, gateway y servidores DNS.</p>
-<h3 id="62-renovar-concesion-con-networkmanager-ubuntu-desktop">6.2 Renovar concesión con NetworkManager (Ubuntu Desktop)<a class="headerlink" href="#62-renovar-concesion-con-networkmanager-ubuntu-desktop" title="Permanent link">&para;</a></h3>
+<h3 id="62-renovar-concesion-con-networkmanager-ubuntu-desktop">⁠6.2. Renovar concesión con NetworkManager (Ubuntu Desktop)<a class="headerlink" href="#62-renovar-concesion-con-networkmanager-ubuntu-desktop" title="Permanent link">&para;</a></h3>
 <p>Listar dispositivos:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>nmcli<span class="w"> </span>device<span class="w"> </span>status
 </span></code></pre></div>
@@ -874,7 +874,7 @@
 </span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
 </span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>sudo<span class="w"> </span>nmcli<span class="w"> </span>connection<span class="w"> </span>up<span class="w"> </span><span class="s2">&quot;&lt;nombre_conexion&gt;&quot;</span>
 </span></code></pre></div>
-<h3 id="63-renovar-concesion-con-systemd-networkd-ubuntu-server-tipico">6.3 Renovar concesión con systemd-networkd (Ubuntu Server típico)<a class="headerlink" href="#63-renovar-concesion-con-systemd-networkd-ubuntu-server-tipico" title="Permanent link">&para;</a></h3>
+<h3 id="63-renovar-concesion-con-systemd-networkd-ubuntu-server-tipico">⁠6.3. Renovar concesión con systemd-networkd (Ubuntu Server típico)<a class="headerlink" href="#63-renovar-concesion-con-systemd-networkd-ubuntu-server-tipico" title="Permanent link">&para;</a></h3>
 <p>Comprobar si está en uso:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>networkctl
 </span></code></pre></div>
@@ -884,7 +884,7 @@
 <p>Ver estado detallado:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>networkctl<span class="w"> </span>status<span class="w"> </span>&lt;INTERFAZ&gt;
 </span></code></pre></div>
-<h3 id="64-metodo-alternativo-con-dhclient">6.4 Método alternativo con dhclient<a class="headerlink" href="#64-metodo-alternativo-con-dhclient" title="Permanent link">&para;</a></h3>
+<h3 id="64-metodo-alternativo-con-dhclient">⁠6.4. Método alternativo con dhclient<a class="headerlink" href="#64-metodo-alternativo-con-dhclient" title="Permanent link">&para;</a></h3>
 <p>Para instalar dhclient:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>sudo apt install isc-dhcp-client -y
 </span></code></pre></div>
@@ -901,7 +901,7 @@
 <p>sin <code>-r</code> solicita una nueva.</p>
 </li>
 </ul>
-<h3 id="65-verificar-tras-la-renovacion">6.5 Verificar tras la renovación<a class="headerlink" href="#65-verificar-tras-la-renovacion" title="Permanent link">&para;</a></h3>
+<h3 id="65-verificar-tras-la-renovacion">⁠6.5. Verificar tras la renovación<a class="headerlink" href="#65-verificar-tras-la-renovacion" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>&lt;INTERFAZ&gt;
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>
 </span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>ip<span class="w"> </span>route
@@ -914,8 +914,8 @@
 </span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>getent<span class="w"> </span>hosts<span class="w"> </span>www.example.com
 </span></code></pre></div>
 <hr />
-<h2 id="7-procedimiento-en-macos">7 Procedimiento en macOS<a class="headerlink" href="#7-procedimiento-en-macos" title="Permanent link">&para;</a></h2>
-<h3 id="71-consultar-ip-y-opciones-dhcp">7.1 Consultar IP y opciones DHCP<a class="headerlink" href="#71-consultar-ip-y-opciones-dhcp" title="Permanent link">&para;</a></h3>
+<h2 id="7-procedimiento-en-macos">⁠7. Procedimiento en macOS<a class="headerlink" href="#7-procedimiento-en-macos" title="Permanent link">&para;</a></h2>
+<h3 id="71-consultar-ip-y-opciones-dhcp">⁠7.1. Consultar IP y opciones DHCP<a class="headerlink" href="#71-consultar-ip-y-opciones-dhcp" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>ifconfig
 </span></code></pre></div>
 <ul>
@@ -935,7 +935,7 @@
 </ul>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>networksetup -listallnetworkservices
 </span></code></pre></div>
-<h3 id="72-renovar-concesion-dhcp">7.2 Renovar concesión DHCP<a class="headerlink" href="#72-renovar-concesion-dhcp" title="Permanent link">&para;</a></h3>
+<h3 id="72-renovar-concesion-dhcp">⁠7.2. Renovar concesión DHCP<a class="headerlink" href="#72-renovar-concesion-dhcp" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Método rápido por interfaz:</li>
 </ul>
@@ -948,12 +948,12 @@
 </ul>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>sudo networksetup -setdhcp &quot;Wi-Fi&quot;
 </span></code></pre></div>
-<h3 id="73-pruebas-de-conectividad-y-dns">7.3 Pruebas de conectividad y DNS<a class="headerlink" href="#73-pruebas-de-conectividad-y-dns" title="Permanent link">&para;</a></h3>
+<h3 id="73-pruebas-de-conectividad-y-dns">⁠7.3. Pruebas de conectividad y DNS<a class="headerlink" href="#73-pruebas-de-conectividad-y-dns" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>ping -c 4 google.com
 </span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>
 </span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>dscacheutil -q host -a name www.example.com
 </span></code></pre></div>
-<h3 id="74-logs-consolidados">7.4 Logs (consolidados)<a class="headerlink" href="#74-logs-consolidados" title="Permanent link">&para;</a></h3>
+<h3 id="74-logs-consolidados">⁠7.4. Logs (consolidados)<a class="headerlink" href="#74-logs-consolidados" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>log show --last 30m --predicate &#39;process == &quot;configd&quot; OR process CONTAINS &quot;bootp&quot;&#39;
 </span></code></pre></div>
 <div class="admonition question">
@@ -968,8 +968,8 @@
 </ul>
 </div>
 <hr />
-<h2 id="8-guia-de-diagnostico-rapido">8 Guía de diagnóstico rápido<a class="headerlink" href="#8-guia-de-diagnostico-rapido" title="Permanent link">&para;</a></h2>
-<h3 id="81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos">8.1 Fallo al obtener IP (APIPA 169.254.x.x en Windows o sin IP en Linux/macOS)<a class="headerlink" href="#81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos" title="Permanent link">&para;</a></h3>
+<h2 id="8-guia-de-diagnostico-rapido">⁠8. Guía de diagnóstico rápido<a class="headerlink" href="#8-guia-de-diagnostico-rapido" title="Permanent link">&para;</a></h2>
+<h3 id="81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos">⁠8.1. Fallo al obtener IP (APIPA 169.254.x.x en Windows o sin IP en Linux/macOS)<a class="headerlink" href="#81-fallo-al-obtener-ip-apipa-169254xx-en-windows-o-sin-ip-en-linuxmacos" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>Revisar cableado/enlace, VLAN y que no haya IP estática configurada.</p>
@@ -988,7 +988,7 @@
 </span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>
 </span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>sudo ip link set &lt;interfaz&gt; up
 </span></code></pre></div>
-<h3 id="82-sin-conectividad-aunque-hay-ip">8.2 Sin conectividad aunque hay IP<a class="headerlink" href="#82-sin-conectividad-aunque-hay-ip" title="Permanent link">&para;</a></h3>
+<h3 id="82-sin-conectividad-aunque-hay-ip">⁠8.2. Sin conectividad aunque hay IP<a class="headerlink" href="#82-sin-conectividad-aunque-hay-ip" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Verificar gateway por defecto y rutas:</li>
 </ul>
@@ -1001,7 +1001,7 @@
 <ul>
 <li>Probar ping al gateway; si falla, revisar switching/routing en la red.</li>
 </ul>
-<h3 id="83-problemas-de-dns">8.3 Problemas de DNS<a class="headerlink" href="#83-problemas-de-dns" title="Permanent link">&para;</a></h3>
+<h3 id="83-problemas-de-dns">⁠8.3. Problemas de DNS<a class="headerlink" href="#83-problemas-de-dns" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Confirmar servidores DNS del DHCP y prueba de resolución:</li>
 </ul>
@@ -1018,8 +1018,8 @@
 <li>Si falla, probar DNS público temporal (8.8.8.8) para aislar la causa.</li>
 </ul>
 <hr />
-<h2 id="9-apendice-plantillas-de-comandos-por-sistema">9 Apéndice: plantillas de comandos por sistema<a class="headerlink" href="#9-apendice-plantillas-de-comandos-por-sistema" title="Permanent link">&para;</a></h2>
-<h3 id="91-windows-cmdpowershell">9.1 Windows (CMD/PowerShell)<a class="headerlink" href="#91-windows-cmdpowershell" title="Permanent link">&para;</a></h3>
+<h2 id="9-apendice-plantillas-de-comandos-por-sistema">⁠9. Apéndice: plantillas de comandos por sistema<a class="headerlink" href="#9-apendice-plantillas-de-comandos-por-sistema" title="Permanent link">&para;</a></h2>
+<h3 id="91-windows-cmdpowershell">⁠9.1. Windows (CMD/PowerShell)<a class="headerlink" href="#91-windows-cmdpowershell" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>ipconfig /all
 </span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>
 </span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>ipconfig /release
@@ -1034,7 +1034,7 @@
 </span><span id="__span-49-12"><a id="__codelineno-49-12" name="__codelineno-49-12" href="#__codelineno-49-12"></a>
 </span><span id="__span-49-13"><a id="__codelineno-49-13" name="__codelineno-49-13" href="#__codelineno-49-13"></a>PowerShell: Get-WinEvent -LogName System | ? {$_.ProviderName -match &quot;Dhcp-Client&quot;} | select -First 20 TimeCreated, Id, LevelDisplayName, Message
 </span></code></pre></div>
-<h3 id="92-gnulinux">9.2 GNU/Linux<a class="headerlink" href="#92-gnulinux" title="Permanent link">&para;</a></h3>
+<h3 id="92-gnulinux">⁠9.2. GNU/Linux<a class="headerlink" href="#92-gnulinux" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>nmcli general status
 </span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>
 </span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>nmcli device status
@@ -1073,7 +1073,7 @@
 </span><span id="__span-50-36"><a id="__codelineno-50-36" name="__codelineno-50-36" href="#__codelineno-50-36"></a>
 </span><span id="__span-50-37"><a id="__codelineno-50-37" name="__codelineno-50-37" href="#__codelineno-50-37"></a>journalctl -u systemd-networkd -b -n 200
 </span></code></pre></div>
-<h3 id="93-macos">9.3 macOS<a class="headerlink" href="#93-macos" title="Permanent link">&para;</a></h3>
+<h3 id="93-macos">⁠9.3. macOS<a class="headerlink" href="#93-macos" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>networksetup -listallnetworkservices
 </span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>
 </span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>ipconfig getifaddr en0

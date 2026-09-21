@@ -581,7 +581,7 @@
 
 
 <h1 id="fichero-hosts-desarrollo-local-y-bloqueo-de-sitios"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Fichero hosts: desarrollo local y bloqueo de sitios<a class="headerlink" href="#fichero-hosts-desarrollo-local-y-bloqueo-de-sitios" title="Permanent link">&para;</a></h1>
-<h2 id="1-objetivos">1 <strong>Objetivos</strong><a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="1-objetivos">⁠1. <strong>Objetivos</strong><a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Entender qué es y cómo funciona el fichero hosts y su <strong>precedencia</strong> frente a otros mecanismos de resolución.</p>
@@ -603,7 +603,7 @@
 <p><strong>Importante</strong>: Evita usar el TLD <code>.local</code> en desarrollo: está reservado para mDNS/Bonjour y puede colisionar. Prefiere <code>.test</code>, <code>.localhost</code> o dominios bajo example.</p>
 </blockquote>
 <hr />
-<h2 id="2-requisitos-previos">2 <strong>Requisitos previos</strong><a class="headerlink" href="#2-requisitos-previos" title="Permanent link">&para;</a></h2>
+<h2 id="2-requisitos-previos">⁠2. <strong>Requisitos previos</strong><a class="headerlink" href="#2-requisitos-previos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Permisos de administrador/sudo.</p>
@@ -619,7 +619,7 @@
 <p><strong>Advertencia</strong>: Editar hosts impacta a todo el sistema. Haz copia de seguridad y documenta cambios. Algunas apps o contenedores usan resolutores propios y <strong>no</strong> leen hosts del host.</p>
 </blockquote>
 <hr />
-<h2 id="3-teoria-expres">3 <strong>Teoría exprés</strong><a class="headerlink" href="#3-teoria-expres" title="Permanent link">&para;</a></h2>
+<h2 id="3-teoria-expres">⁠3. <strong>Teoría exprés</strong><a class="headerlink" href="#3-teoria-expres" title="Permanent link">&para;</a></h2>
 <p><strong>¿Qué es hosts?</strong> Un fichero de texto que mapea <strong>nombres</strong> → <strong>IPs</strong> antes de consultar DNS. Tiene prioridad local salvo que tu pila de resolución esté configurada para hacer otra cosa.</p>
 <h5 id="formato"><strong>Formato</strong>:<a class="headerlink" href="#formato" title="Permanent link">&para;</a></h5>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>IP  nombre  [alias1 alias2 ...]
@@ -681,8 +681,8 @@ Suele ser </li>
 </ul>
 <p><strong>Sufijos de búsqueda</strong>: tu resolutor puede añadir dominios por defecto. Para forzar FQDN, termina con <strong>punto</strong>: miapp.test.</p>
 <hr />
-<h2 id="4-parte-a-linux-y-macos">4 <strong>PARTE A: Linux (y macOS)</strong><a class="headerlink" href="#4-parte-a-linux-y-macos" title="Permanent link">&para;</a></h2>
-<h3 id="41-copia-de-seguridad-y-revision">4.1 ) Copia de seguridad y revisión<a class="headerlink" href="#41-copia-de-seguridad-y-revision" title="Permanent link">&para;</a></h3>
+<h2 id="4-parte-a-linux-y-macos">⁠4. <strong>PARTE A: Linux (y macOS)</strong><a class="headerlink" href="#4-parte-a-linux-y-macos" title="Permanent link">&para;</a></h2>
+<h3 id="41-copia-de-seguridad-y-revision">⁠4.1. Copia de seguridad y revisión<a class="headerlink" href="#41-copia-de-seguridad-y-revision" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo cp /etc/hosts /etc/hosts.bak.$(date +%Y%m%d-%H%M%S)
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cat hosts
 </span></code></pre></div>
@@ -694,7 +694,7 @@ Suele ser </li>
 <p>macOS: los comandos funcionan igual. Recuerda que macOS tiene caches adicionales (ver sección 5).</p>
 </blockquote>
 <hr />
-<h3 id="42-desarrollo-local-con-dominio-test">4.2 ) Desarrollo local con dominio .test<a class="headerlink" href="#42-desarrollo-local-con-dominio-test" title="Permanent link">&para;</a></h3>
+<h3 id="42-desarrollo-local-con-dominio-test">⁠4.2. Desarrollo local con dominio .test<a class="headerlink" href="#42-desarrollo-local-con-dominio-test" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Elige un dominio</strong>: miapp.test (o api.miapp.test, static.miapp.test).</li>
 </ol>
@@ -734,7 +734,7 @@ Suele ser </li>
 -->
 
 <hr />
-<h3 id="43-explorar-1270008">4.3 ) Explorar 127.0.0.0/8<a class="headerlink" href="#43-explorar-1270008" title="Permanent link">&para;</a></h3>
+<h3 id="43-explorar-1270008">⁠4.3. Explorar 127.0.0.0/8<a class="headerlink" href="#43-explorar-1270008" title="Permanent link">&para;</a></h3>
 <p>Añade y prueba que <strong>todas</strong> hacen loopback:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>127.1.2.3   cache.miapp.test
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>127.0.1.1   db.miapp.test
@@ -748,7 +748,7 @@ Suele ser </li>
 </div>
 <p><strong>Reflexión</strong>: usar IPs distintas de 127/8 ayuda a <strong>aislar servicios</strong> locales (p. ej., vhosts por IP).</p>
 <hr />
-<h3 id="44-bloqueo-basico-de-sitios-ipv4-e-ipv6">4.4 ) Bloqueo básico de sitios (IPv4 e IPv6)<a class="headerlink" href="#44-bloqueo-basico-de-sitios-ipv4-e-ipv6" title="Permanent link">&para;</a></h3>
+<h3 id="44-bloqueo-basico-de-sitios-ipv4-e-ipv6">⁠4.4. Bloqueo básico de sitios (IPv4 e IPv6)<a class="headerlink" href="#44-bloqueo-basico-de-sitios-ipv4-e-ipv6" title="Permanent link">&para;</a></h3>
 <p>Podemos evitar que nuestro ordenador se conecte a determinados dominios, cambiando la IP d estos dominios en el fichero hosts:</p>
 <p>Dos estrategias típicas:</p>
 <ul>
@@ -778,7 +778,7 @@ Suele ser </li>
 </blockquote>
 </div>
 <hr />
-<h3 id="45-vaciar-caches-dns">4.5 ) Vaciar cachés DNS<a class="headerlink" href="#45-vaciar-caches-dns" title="Permanent link">&para;</a></h3>
+<h3 id="45-vaciar-caches-dns">⁠4.5. Vaciar cachés DNS<a class="headerlink" href="#45-vaciar-caches-dns" title="Permanent link">&para;</a></h3>
 <p>Los cambios en fichero hosts pueden parecer no aplicarse porque existen cachés de resolución de DNS a nivel de sistema y de navegadores que retrasan la propagación de los cambios. En ocasiones será necesario limpiar estas cachés para forzar la actualización de un cambio reciente en hosts.</p>
 <ul>
 <li><strong>systemd-resolved</strong>:</li>
@@ -816,7 +816,7 @@ Suele ser </li>
 </li>
 </ul>
 <hr />
-<h3 id="46-ipv6-y-coherencia">4.6 ) IPv6 y coherencia<a class="headerlink" href="#46-ipv6-y-coherencia" title="Permanent link">&para;</a></h3>
+<h3 id="46-ipv6-y-coherencia">⁠4.6. IPv6 y coherencia<a class="headerlink" href="#46-ipv6-y-coherencia" title="Permanent link">&para;</a></h3>
 <p>Asegúrate de tener entradas IPv6 si tu sistema prioriza IPv6:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>::1 miapp.test api.miapp.test static.miapp.test
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>::1 localhost
@@ -882,7 +882,7 @@ Suele ser </li>
 
 -->
 
-<h3 id="47-reversion-y-buenas-practicas">4.7 ) Reversión y buenas prácticas<a class="headerlink" href="#47-reversion-y-buenas-practicas" title="Permanent link">&para;</a></h3>
+<h3 id="47-reversion-y-buenas-practicas">⁠4.7. Reversión y buenas prácticas<a class="headerlink" href="#47-reversion-y-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p><strong>Revertir</strong>: <code>sudo mv /etc/hosts.bak.FECHA /etc/hosts</code></p>
@@ -894,7 +894,7 @@ Suele ser </li>
 <p>Agrupa por proyectos y bloqueos; evita listas gigantes en hosts (valora Pi-hole/AdGuard Home).    </p>
 </li>
 </ul>
-<h3 id="48-troubleshooting">4.8 ) Troubleshooting<a class="headerlink" href="#48-troubleshooting" title="Permanent link">&para;</a></h3>
+<h3 id="48-troubleshooting">⁠4.8. Troubleshooting<a class="headerlink" href="#48-troubleshooting" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -932,8 +932,8 @@ Suele ser </li>
 </tbody>
 </table>
 <hr />
-<h2 id="5-parte-b-windows">5 PARTE B — Windows<a class="headerlink" href="#5-parte-b-windows" title="Permanent link">&para;</a></h2>
-<h3 id="51-copia-de-seguridad-y-revision">5.1 ) Copia de seguridad y revisión<a class="headerlink" href="#51-copia-de-seguridad-y-revision" title="Permanent link">&para;</a></h3>
+<h2 id="5-parte-b-windows">⁠5. PARTE B — Windows<a class="headerlink" href="#5-parte-b-windows" title="Permanent link">&para;</a></h2>
+<h3 id="51-copia-de-seguridad-y-revision">⁠5.1. Copia de seguridad y revisión<a class="headerlink" href="#51-copia-de-seguridad-y-revision" title="Permanent link">&para;</a></h3>
 <p>Ejecuta PowerShell <strong>como Administrador</strong>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Copy-Item C:\Windows\System32\drivers\etc\hosts &quot;C:\Windows\System32\drivers\etc\hosts.bak.$((Get-Date).ToString(&#39;yyyyMMdd-HHmmss&#39;))&quot;
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Get-Content C:\Windows\System32\drivers\etc\hosts
@@ -958,7 +958,7 @@ Suena útil, pero en algunos casos es una trampa. Puede hacer que la primera lí
 En Widnows 11 guardar como con codificaicón UTF8, ya es sin BOM por defecto</p>
 </div>
 <hr />
-<h3 id="52-desarrollo-local-con-test">5.2 ) Desarrollo local con .test<a class="headerlink" href="#52-desarrollo-local-con-test" title="Permanent link">&para;</a></h3>
+<h3 id="52-desarrollo-local-con-test">⁠5.2. Desarrollo local con .test<a class="headerlink" href="#52-desarrollo-local-con-test" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p><strong>Elige dominio</strong>: miapp.test.</p>
@@ -996,7 +996,7 @@ En Widnows 11 guardar como con codificaicón UTF8, ya es sin BOM por defecto</p>
 <p><strong>ping</strong> por defecto puede preferir IPv6; usa ping -4 o ping -6.</p>
 </div>
 <hr />
-<h3 id="53-explorar-1270008">5.3 ) Explorar 127.0.0.0/8<a class="headerlink" href="#53-explorar-1270008" title="Permanent link">&para;</a></h3>
+<h3 id="53-explorar-1270008">⁠5.3. Explorar 127.0.0.0/8<a class="headerlink" href="#53-explorar-1270008" title="Permanent link">&para;</a></h3>
 <p>Añade al fichero hosts:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>127.1.2.3   cache.miapp.test
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>127.0.1.1   db.miapp.test
@@ -1008,7 +1008,7 @@ En Widnows 11 guardar como con codificaicón UTF8, ya es sin BOM por defecto</p>
 </span></code></pre></div>
 <p><strong>Reflexión</strong>: IPs distintas de 127/8 ayudan a aislar servicios locales.</p>
 <hr />
-<h3 id="54-bloqueo-de-sitios-ipv4ipv6">5.4 ) Bloqueo de sitios (IPv4/IPv6)<a class="headerlink" href="#54-bloqueo-de-sitios-ipv4ipv6" title="Permanent link">&para;</a></h3>
+<h3 id="54-bloqueo-de-sitios-ipv4ipv6">⁠5.4. Bloqueo de sitios (IPv4/IPv6)<a class="headerlink" href="#54-bloqueo-de-sitios-ipv4ipv6" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>0.0.0.0     example.com
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>0.0.0.0     www.example.com
 </span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>::          example.com
@@ -1023,7 +1023,7 @@ En Widnows 11 guardar como con codificaicón UTF8, ya es sin BOM por defecto</p>
 </span></code></pre></div>
 </div>
 <hr />
-<h3 id="55-vaciar-caches-dns">5.5 ) Vaciar cachés DNS<a class="headerlink" href="#55-vaciar-caches-dns" title="Permanent link">&para;</a></h3>
+<h3 id="55-vaciar-caches-dns">⁠5.5. Vaciar cachés DNS<a class="headerlink" href="#55-vaciar-caches-dns" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ipconfig /flushdns
 </span></code></pre></div>
 <p><strong>Navegadores</strong>:</p>
@@ -1036,7 +1036,7 @@ En Widnows 11 guardar como con codificaicón UTF8, ya es sin BOM por defecto</p>
 </li>
 </ul>
 <hr />
-<h3 id="56-ipv6-y-coherencia">5.6 ) IPv6 y coherencia<a class="headerlink" href="#56-ipv6-y-coherencia" title="Permanent link">&para;</a></h3>
+<h3 id="56-ipv6-y-coherencia">⁠5.6. IPv6 y coherencia<a class="headerlink" href="#56-ipv6-y-coherencia" title="Permanent link">&para;</a></h3>
 <p>Asegura entradas IPv6 y prueba:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>Resolve-DnsName miapp.test -Type AAAA
 </span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>ping -6 -n 1 miapp.test
@@ -1078,7 +1078,7 @@ Reinicia WSL: wsl --shutdown.
 
 --->
 
-<h3 id="57-reversion-y-buenas-practicas">5.7 ) Reversión y buenas prácticas<a class="headerlink" href="#57-reversion-y-buenas-practicas" title="Permanent link">&para;</a></h3>
+<h3 id="57-reversion-y-buenas-practicas">⁠5.7. Reversión y buenas prácticas<a class="headerlink" href="#57-reversion-y-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>Restaura la copia .bak.FECHA si algo falla.</p>
@@ -1091,7 +1091,7 @@ Reinicia WSL: wsl --shutdown.
 </li>
 </ul>
 <hr />
-<h3 id="58-troubleshooting">5.8 ) Troubleshooting<a class="headerlink" href="#58-troubleshooting" title="Permanent link">&para;</a></h3>
+<h3 id="58-troubleshooting">⁠5.8. Troubleshooting<a class="headerlink" href="#58-troubleshooting" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1129,14 +1129,14 @@ Reinicia WSL: wsl --shutdown.
 </tbody>
 </table>
 <hr />
-<h2 id="6-preguntas-de-reflexion">6 Preguntas de reflexión<a class="headerlink" href="#6-preguntas-de-reflexion" title="Permanent link">&para;</a></h2>
+<h2 id="6-preguntas-de-reflexion">⁠6. Preguntas de reflexión<a class="headerlink" href="#6-preguntas-de-reflexion" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Cuestiones</p>
 <p>1) ¿Cuándo elegirías 0.0.0.0 frente a 127.0.0.1 o :: frente a ::1? Justifica por tiempos de fallo/logs.</p>
 <p>2) ¿Podrías usar la IP 127.127.127.127 para trabajar con un servicio en un servidor remoto?</p>
 </div>
-<h2 id="7-anexos">7 Anexos<a class="headerlink" href="#7-anexos" title="Permanent link">&para;</a></h2>
-<h3 id="71-anexo-a-plantillas-comentadas">7.1 Anexo A: Plantillas comentadas<a class="headerlink" href="#71-anexo-a-plantillas-comentadas" title="Permanent link">&para;</a></h3>
+<h2 id="7-anexos">⁠7. Anexos<a class="headerlink" href="#7-anexos" title="Permanent link">&para;</a></h2>
+<h3 id="71-anexo-a-plantillas-comentadas">⁠7.1. Anexo A: Plantillas comentadas<a class="headerlink" href="#71-anexo-a-plantillas-comentadas" title="Permanent link">&para;</a></h3>
 <h5 id="linuxmacos"><strong>Linux/macOS</strong><a class="headerlink" href="#linuxmacos" title="Permanent link">&para;</a></h5>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a># ==== SISTEMA ====
 </span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>127.0.0.1   localhost
@@ -1174,7 +1174,7 @@ Reinicia WSL: wsl --shutdown.
 </span><span id="__span-35-15"><a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a>::          www.example.com
 </span></code></pre></div>
 <hr />
-<h3 id="72-anexo-b-verificacion-rapida">7.2 <strong>Anexo B: Verificación rápida</strong><a class="headerlink" href="#72-anexo-b-verificacion-rapida" title="Permanent link">&para;</a></h3>
+<h3 id="72-anexo-b-verificacion-rapida">⁠7.2. <strong>Anexo B: Verificación rápida</strong><a class="headerlink" href="#72-anexo-b-verificacion-rapida" title="Permanent link">&para;</a></h3>
 <h5 id="linuxmacos_1"><strong>Linux/macOS</strong><a class="headerlink" href="#linuxmacos_1" title="Permanent link">&para;</a></h5>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>getent hosts NOMBRE
 </span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>host NOMBRE

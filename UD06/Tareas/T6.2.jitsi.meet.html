@@ -581,12 +581,12 @@
 
 
 <h1 id="videocolaboracion-privada-con-jitsi-meet"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg></span> Videocolaboración privada con Jitsi Meet<a class="headerlink" href="#videocolaboracion-privada-con-jitsi-meet" title="Permanent link">&para;</a></h1>
-<h2 id="1-introduccion-teorica">1 Introducción teórica<a class="headerlink" href="#1-introduccion-teorica" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduccion-teorica">⁠1. Introducción teórica<a class="headerlink" href="#1-introduccion-teorica" title="Permanent link">&para;</a></h2>
 <figure>
 <p><img alt="" src="img/logo-web-2020.png" width="100%" /></p>
 <figcaption></figcaption>
 </figure>
-<h3 id="11-que-es-jitsi-meet">1.1 ¿Qué es Jitsi Meet?<a class="headerlink" href="#11-que-es-jitsi-meet" title="Permanent link">&para;</a></h3>
+<h3 id="11-que-es-jitsi-meet">⁠1.1. ¿Qué es Jitsi Meet?<a class="headerlink" href="#11-que-es-jitsi-meet" title="Permanent link">&para;</a></h3>
 <p><strong>Jitsi Meet</strong> es una de las soluciones de videoconferencia de código abierto más potentes del mercado. Se caracteriza por ser totalmente cifrada y multiplataforma, basando su funcionamiento en el estándar <strong>WebRTC</strong> (Web Real-Time Communication), lo que permite comunicaciones de audio y vídeo directamente entre navegadores sin necesidad de instalar plugins o clientes pesados.</p>
 <p>A diferencia de las soluciones comerciales en la nube (SaaS) como Zoom o Microsoft Teams, el despliegue de una instancia propia de Jitsi permite a las organizaciones:</p>
 <ul>
@@ -600,7 +600,7 @@
 <p><strong>Seguridad de Acceso:</strong> Permite integrar capas de autenticación robustas y asegurar que ninguna entidad externa tenga acceso a las grabaciones o metadatos de las reuniones.</p>
 </li>
 </ul>
-<h3 id="12-arquitectura-basada-en-microservicios">1.2 Arquitectura basada en Microservicios<a class="headerlink" href="#12-arquitectura-basada-en-microservicios" title="Permanent link">&para;</a></h3>
+<h3 id="12-arquitectura-basada-en-microservicios">⁠1.2. Arquitectura basada en Microservicios<a class="headerlink" href="#12-arquitectura-basada-en-microservicios" title="Permanent link">&para;</a></h3>
 <p>Jitsi Meet no es una aplicación monolítica, sino un ecosistema de componentes especializados que colaboran entre sí. Desplegar esta arquitectura de forma tradicional sería una tarea titánica; sin embargo, mediante <strong>Docker Compose</strong>, podemos orquestar estos microservicios de forma aislada y eficiente:</p>
 <ul>
 <li>
@@ -616,7 +616,7 @@
 <p><strong>JVB (Jitsi Videobridge):</strong> Es el componente más crítico a nivel de red. Funciona como una <strong>SFU (Selective Forwarding Unit)</strong>: en lugar de mezclar todos los vídeos en uno solo (lo que consumiría mucha CPU en el servidor), reenvía los flujos de vídeo de cada participante al resto de forma inteligente, optimizando el rendimiento.</p>
 </li>
 </ul>
-<h2 id="2-objetivos">2 Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p><strong>Gestión de Contenedores:</strong> Instalar y configurar el motor de <strong>Docker</strong> y la herramienta de orquestación <strong>Docker Compose</strong> en un entorno Linux Server.</p>
@@ -634,7 +634,7 @@
 <p><strong>Análisis de Sistemas:</strong> Monitorizar la carga de trabajo y el consumo de recursos de los diferentes microservicios una vez desplegados.</p>
 </li>
 </ul>
-<h2 id="3-escenario-de-red">3 Escenario de red<a class="headerlink" href="#3-escenario-de-red" title="Permanent link">&para;</a></h2>
+<h2 id="3-escenario-de-red">⁠3. Escenario de red<a class="headerlink" href="#3-escenario-de-red" title="Permanent link">&para;</a></h2>
 <p>Para que la videoconferencia funcione correctamente, debemos asegurar que el servidor sea accesible a través de los puertos específicos que utiliza cada protocolo:</p>
 <ol>
 <li>
@@ -666,15 +666,15 @@
 </ul>
 </li>
 </ol>
-<h2 id="4-preparacion-del-entorno-docker">4 Preparación del Entorno Docker<a class="headerlink" href="#4-preparacion-del-entorno-docker" title="Permanent link">&para;</a></h2>
+<h2 id="4-preparacion-del-entorno-docker">⁠4. Preparación del Entorno Docker<a class="headerlink" href="#4-preparacion-del-entorno-docker" title="Permanent link">&para;</a></h2>
 <p>Antes de realizar el despliegue, el sistema operativo debe estar preparado para ejecutar cargas de trabajo contenedorizadas.</p>
-<h3 id="41-instalacion-de-docker-y-compose">4.1 Instalación de Docker y Compose<a class="headerlink" href="#41-instalacion-de-docker-y-compose" title="Permanent link">&para;</a></h3>
+<h3 id="41-instalacion-de-docker-y-compose">⁠4.1. Instalación de Docker y Compose<a class="headerlink" href="#41-instalacion-de-docker-y-compose" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo apt update
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo apt install docker.io docker-compose-v2 -y
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo systemctl enable --now docker
 </span></code></pre></div>
 <p><em>Nota: La versión V2 de Docker Compose se integra directamente como un comando de docker (<code>docker compose</code> en lugar de <code>docker-compose</code>).</em></p>
-<h3 id="42-obtencion-de-la-infraestructura-jitsi">4.2 Obtención de la infraestructura Jitsi<a class="headerlink" href="#42-obtencion-de-la-infraestructura-jitsi" title="Permanent link">&para;</a></h3>
+<h3 id="42-obtencion-de-la-infraestructura-jitsi">⁠4.2. Obtención de la infraestructura Jitsi<a class="headerlink" href="#42-obtencion-de-la-infraestructura-jitsi" title="Permanent link">&para;</a></h3>
 <p>Clonamos el repositorio que contiene la arquitectura oficial diseñada por el equipo de Jitsi para entornos Docker:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git clone https://github.com/jitsi/docker-jitsi-meet
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cd docker-jitsi-meet
@@ -685,7 +685,7 @@
 <li>Ejecuta <code>docker compose version</code> y <code>ls -la</code>. Realiza una captura donde se vea la versión instalada y el contenido del directorio clonado, identificando la presencia de los ficheros docker-compose.yml y env.example.</li>
 </ul>
 </div>
-<h2 id="5-configuracion-critica-del-servicio">5 Configuración Crítica del Servicio<a class="headerlink" href="#5-configuracion-critica-del-servicio" title="Permanent link">&para;</a></h2>
+<h2 id="5-configuracion-critica-del-servicio">⁠5. Configuración Crítica del Servicio<a class="headerlink" href="#5-configuracion-critica-del-servicio" title="Permanent link">&para;</a></h2>
 <p>Jitsi depende de una correcta configuración de variables de entorno para que sus componentes puedan autenticarse entre sí.</p>
 <ol>
 <li>
@@ -721,12 +721,12 @@
 </li>
 </ul>
 </div>
-<h2 id="6-despliegue-y-supervision-de-contenedores">6 Despliegue y Supervisión de Contenedores<a class="headerlink" href="#6-despliegue-y-supervision-de-contenedores" title="Permanent link">&para;</a></h2>
-<h3 id="61-levantamiento-de-la-pila">6.1 Levantamiento de la Pila<a class="headerlink" href="#61-levantamiento-de-la-pila" title="Permanent link">&para;</a></h3>
+<h2 id="6-despliegue-y-supervision-de-contenedores">⁠6. Despliegue y Supervisión de Contenedores<a class="headerlink" href="#6-despliegue-y-supervision-de-contenedores" title="Permanent link">&para;</a></h2>
+<h3 id="61-levantamiento-de-la-pila">⁠6.1. Levantamiento de la Pila<a class="headerlink" href="#61-levantamiento-de-la-pila" title="Permanent link">&para;</a></h3>
 <p>Iniciamos el despliegue en segundo plano (<code>detached mode</code>). Docker descargará todas las imágenes necesarias de Docker Hub y creará una red virtual interna para que los contenedores hablen entre ellos:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo docker compose up -d
 </span></code></pre></div>
-<h3 id="62-verificacion-de-salud">6.2 Verificación de Salud<a class="headerlink" href="#62-verificacion-de-salud" title="Permanent link">&para;</a></h3>
+<h3 id="62-verificacion-de-salud">⁠6.2. Verificación de Salud<a class="headerlink" href="#62-verificacion-de-salud" title="Permanent link">&para;</a></h3>
 <p>Es fundamental verificar que cada microservicio ha arrancado correctamente:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo docker compose ps
 </span></code></pre></div>
@@ -736,8 +736,8 @@
 <li>Captura de la salida del comando docker compose ps. Identifica qué contenedores se han creado y confirma que todos están en estado Up o Running. Si alguno falla, revisa los logs con <code>docker compose logs [nombre_servicio]</code>.</li>
 </ul>
 </div>
-<h2 id="7-pruebas-de-funcionamiento-y-colaboracion">7 Pruebas de Funcionamiento y Colaboración<a class="headerlink" href="#7-pruebas-de-funcionamiento-y-colaboracion" title="Permanent link">&para;</a></h2>
-<h3 id="71-acceso-al-servicio-y-gestion-de-certificados">7.1 Acceso al Servicio y Gestión de Certificados<a class="headerlink" href="#71-acceso-al-servicio-y-gestion-de-certificados" title="Permanent link">&para;</a></h3>
+<h2 id="7-pruebas-de-funcionamiento-y-colaboracion">⁠7. Pruebas de Funcionamiento y Colaboración<a class="headerlink" href="#7-pruebas-de-funcionamiento-y-colaboracion" title="Permanent link">&para;</a></h2>
+<h3 id="71-acceso-al-servicio-y-gestion-de-certificados">⁠7.1. Acceso al Servicio y Gestión de Certificados<a class="headerlink" href="#71-acceso-al-servicio-y-gestion-de-certificados" title="Permanent link">&para;</a></h3>
 <p>Accede desde un navegador a <code>https://tu_ip:8443</code>.</p>
 <p>Nota Importante: Como estamos usando un certificado generado localmente (auto-firmado), verás un aviso de "Conexión no privada". Esto es normal en laboratorios; deberás aceptar el riesgo para continuar.</p>
 <ol>
@@ -748,7 +748,7 @@
 <p>Desde un segundo dispositivo, únete a la misma sala.</p>
 </li>
 </ol>
-<h3 id="72-validacion-de-funciones-multimedia">7.2 Validación de Funciones Multimedia<a class="headerlink" href="#72-validacion-de-funciones-multimedia" title="Permanent link">&para;</a></h3>
+<h3 id="72-validacion-de-funciones-multimedia">⁠7.2. Validación de Funciones Multimedia<a class="headerlink" href="#72-validacion-de-funciones-multimedia" title="Permanent link">&para;</a></h3>
 <p>Comprueba la calidad del audio y el vídeo. Prueba a utilizar el chat de texto (gestionado por Prosody) y la función de <strong>Compartir pantalla</strong> (WebRTC screen sharing).</p>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 4</p>
@@ -761,7 +761,7 @@
 </li>
 </ul>
 </div>
-<h2 id="8-cuestiones-de-evaluacion-tecnica">8 Cuestiones de Evaluación Técnica<a class="headerlink" href="#8-cuestiones-de-evaluacion-tecnica" title="Permanent link">&para;</a></h2>
+<h2 id="8-cuestiones-de-evaluacion-tecnica">⁠8. Cuestiones de Evaluación Técnica<a class="headerlink" href="#8-cuestiones-de-evaluacion-tecnica" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p><strong>Arquitectura SFU:</strong> Explica qué diferencia hay entre que el <code>jitsi-videobridge</code> actúe como una SFU frente a un modelo tradicional donde el servidor mezcla todos los vídeos. ¿Cómo afecta esto a la CPU del servidor?</p>
@@ -779,7 +779,7 @@
 <p><strong>Seguridad TLS:</strong> En un entorno de producción real, ¿qué herramienta utilizarías para obtener un certificado válido de forma gratuita y evitar el aviso de "Conexión no privada"?</p>
 </li>
 </ol>
-<h2 id="9-entrega-del-informe">9 Entrega del Informe<a class="headerlink" href="#9-entrega-del-informe" title="Permanent link">&para;</a></h2>
+<h2 id="9-entrega-del-informe">⁠9. Entrega del Informe<a class="headerlink" href="#9-entrega-del-informe" title="Permanent link">&para;</a></h2>
 <p>El informe debe entregarse en formato PDF, con una estructura profesional y limpia:</p>
 <ul>
 <li>
@@ -795,7 +795,7 @@
 <p>Conclusión técnica valorando la agilidad que aporta Docker Compose frente a una instalación manual en el host.</p>
 </li>
 </ul>
-<h2 id="10-bibliografia-y-referencias">10 Bibliografía y Referencias<a class="headerlink" href="#10-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="10-bibliografia-y-referencias">⁠10. Bibliografía y Referencias<a class="headerlink" href="#10-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p><a href="https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker" title="null">Guía oficial de Jitsi Meet sobre Docker</a></p>

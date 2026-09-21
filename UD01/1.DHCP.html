@@ -18,7 +18,7 @@
     
     
       
-        <title>Protocolo DHCP - Servicios de Red e Internet</title>
+        <title>⁠1. Protocolo DHCP - Servicios de Red e Internet</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#protocolo-dhcp" class="md-skip">
+        <a href="#1-protocolo-dhcp" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Protocolo DHCP
+              ⁠1. Protocolo DHCP
             
           </span>
         </div>
@@ -580,8 +580,8 @@
 
 
 
-<h1 id="protocolo-dhcp">Protocolo DHCP<a class="headerlink" href="#protocolo-dhcp" title="Permanent link">&para;</a></h1>
-<h2 id="1-introduccion-y-motivacion">1 Introducción y motivación<a class="headerlink" href="#1-introduccion-y-motivacion" title="Permanent link">&para;</a></h2>
+<h1 id="1-protocolo-dhcp">⁠1. Protocolo DHCP<a class="headerlink" href="#1-protocolo-dhcp" title="Permanent link">&para;</a></h1>
+<h2 id="11-introduccion-y-motivacion">⁠1.1. Introducción y motivación<a class="headerlink" href="#11-introduccion-y-motivacion" title="Permanent link">&para;</a></h2>
 <p>El Protocolo de Configuración Dinámica de Host (<strong>DHCP</strong>, Dynamic Host Configuration Protocol, RFC 2131<sup id="fnref:RFC 2131"><a class="footnote-ref" href="#fn:RFC 2131">1</a></sup>) automatiza la entrega de parámetros de red a los equipos finales. De esta forma, un host obtiene sin intervención manual su dirección IP, máscara/prefijo, puerta de enlace y servidores DNS, entre otros datos. La automatización reduce errores, acelera el alta de dispositivos y asegura homogeneidad en LAN, WLAN y redes empresariales.</p>
 <p>Ámbitos donde más aporta valor:</p>
 <ul>
@@ -625,8 +625,8 @@
 <p>Cambios de IP al cambiar de subred interrumpen sesiones en curso; se requiere soporte de capas superiores o soluciones de movilidad IP para continuidad.</p>
 </li>
 </ul>
-<h2 id="2-historia-y-fundamentos-del-arranque-ip">2 Historia y fundamentos del arranque IP<a class="headerlink" href="#2-historia-y-fundamentos-del-arranque-ip" title="Permanent link">&para;</a></h2>
-<h3 id="21-de-rarp-a-bootp-y-dhcp">2.1 De RARP a BOOTP y DHCP<a class="headerlink" href="#21-de-rarp-a-bootp-y-dhcp" title="Permanent link">&para;</a></h3>
+<h2 id="12-historia-y-fundamentos-del-arranque-ip">⁠1.2. Historia y fundamentos del arranque IP<a class="headerlink" href="#12-historia-y-fundamentos-del-arranque-ip" title="Permanent link">&para;</a></h2>
+<h3 id="121-de-rarp-a-bootp-y-dhcp">⁠1.2.1. De RARP a BOOTP y DHCP<a class="headerlink" href="#121-de-rarp-a-bootp-y-dhcp" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p><strong>RARP</strong> (Reverse Address Resolution Protocol, 1984) permitió conocer una IPv4 a partir de la dirección de hardware (la dirección MAC del adaptador de red), pero resultaba limitado porque únicamente entregaba la dirección IP y no otros parámetros esenciales (como máscara, gateway o DNS). Además, requería un servidor en la misma red física, lo que reducía su flexibilidad.</p>
@@ -638,7 +638,7 @@
 <p><strong>DHCP</strong> (Dynamic Host Configuration Protocol, 1993) se definió como extensión compatible con BOOTP para facilitar su adopción sin sustituir agentes de relay. Estos agentes siguen siendo cruciales, ya que reenvían peticiones DHCP Discover/Request hacia el servidor y devuelven las respuestas, manteniendo la misma arquitectura de reenvío que BOOTP. Gracias a esta compatibilidad, las redes pudieron migrar fácilmente a DHCP sin rediseñar la infraestructura de relays. Usa UDP sobre IP en un modelo cliente-servidor y puede suministrar, en un único intercambio, IP, máscara/prefijo, gateway, DNS y otras opciones de proveedor.</p>
 </li>
 </ul>
-<h3 id="22-uso-de-ip-antes-de-tener-ip-direcciones-especiales-y-arp">2.2 Uso de IP antes de “tener IP”: direcciones especiales y ARP<a class="headerlink" href="#22-uso-de-ip-antes-de-tener-ip-direcciones-especiales-y-arp" title="Permanent link">&para;</a></h3>
+<h3 id="122-uso-de-ip-antes-de-tener-ip-direcciones-especiales-y-arp">⁠1.2.2. Uso de IP antes de “tener IP”: direcciones especiales y ARP<a class="headerlink" href="#122-uso-de-ip-antes-de-tener-ip-direcciones-especiales-y-arp" title="Permanent link">&para;</a></h3>
 <p>Pese a que el cliente aún no conoce su IP, puede usar la pila IP gracias a direcciones especiales:</p>
 <ul>
 <li>
@@ -648,7 +648,7 @@
 <p>Respuesta del servidor: aunque conozca la IP propuesta, no debería enviar unicast hasta que el cliente la configure (pues fallaría la resolución ARP). Por ello, los servidores suelen adoptar dos estrategias principales: responder por difusión (255.255.255.255) para asegurar que el mensaje llegue al cliente, o bien utilizar la MAC de la trama recibida para generar una entrada ARP temporal y enviar directamente a nivel de enlace (dependiente de la implementación).</p>
 </li>
 </ul>
-<h2 id="3-arquitectura-y-topologias">3 Arquitectura y topologías<a class="headerlink" href="#3-arquitectura-y-topologias" title="Permanent link">&para;</a></h2>
+<h2 id="13-arquitectura-y-topologias">⁠1.3. Arquitectura y topologías<a class="headerlink" href="#13-arquitectura-y-topologias" title="Permanent link">&para;</a></h2>
 <p>Modelo básico:</p>
 <ul>
 <li>
@@ -680,8 +680,8 @@
 <p>Ejemplo de DHCP con agente de retransmisión en el router.</p>
 </figcaption>
 </figure>
-<h2 id="4-funcionamiento-y-mensajes">4 Funcionamiento y mensajes<a class="headerlink" href="#4-funcionamiento-y-mensajes" title="Permanent link">&para;</a></h2>
-<h3 id="41-proceso-en-ipv4-dora">4.1 Proceso en IPv4: DORA<a class="headerlink" href="#41-proceso-en-ipv4-dora" title="Permanent link">&para;</a></h3>
+<h2 id="14-funcionamiento-y-mensajes">⁠1.4. Funcionamiento y mensajes<a class="headerlink" href="#14-funcionamiento-y-mensajes" title="Permanent link">&para;</a></h2>
+<h3 id="141-proceso-en-ipv4-dora">⁠1.4.1. Proceso en IPv4: DORA<a class="headerlink" href="#141-proceso-en-ipv4-dora" title="Permanent link">&para;</a></h3>
 <p>Flujo estándar DORA (puertos UDP 67 servidor / 68 cliente):</p>
 <ol>
 <li>
@@ -733,7 +733,7 @@
 <p>Intercambio de mensajes DHCP entre cliente y servidor.</p>
 </figcaption>
 </figure>
-<h3 id="42-proceso-en-ipv6-dhcpv6-y-relacion-con-raslaac">4.2 Proceso en IPv6: DHCPv6 y relación con RA/SLAAC<a class="headerlink" href="#42-proceso-en-ipv6-dhcpv6-y-relacion-con-raslaac" title="Permanent link">&para;</a></h3>
+<h3 id="142-proceso-en-ipv6-dhcpv6-y-relacion-con-raslaac">⁠1.4.2. Proceso en IPv6: DHCPv6 y relación con RA/SLAAC<a class="headerlink" href="#142-proceso-en-ipv6-dhcpv6-y-relacion-con-raslaac" title="Permanent link">&para;</a></h3>
 <p>En IPv6 coexisten SLAAC y DHCPv6; los Router Advertisements (RA) marcan la estrategia con banderas. Un RA es un mensaje que envía periódicamente el router para anunciar su presencia y facilitar a los hosts información esencial: el prefijo de red, la puerta de enlace por defecto y parámetros adicionales como tiempos de validez o servidores DNS. De este modo, incluso sin configuración manual, los equipos saben a qué red pertenecen y cómo comunicarse hacia fuera. SLAAC (Stateless Address Autoconfiguration) es el mecanismo por el que un host genera automáticamente su dirección IPv6 global basándose en el prefijo anunciado en dichos RA, sin necesidad de servidor central. El host combina el prefijo recibido con un identificador de interfaz (derivado de la MAC o generado aleatoriamente) y realiza DAD (Detección de direcciones duplicadas) antes de usar la dirección.</p>
 <ul>
 <li>
@@ -747,7 +747,7 @@
 </li>
 </ul>
 <p>Flujo SARR (Solicit, Advertise, Request, Reply) con renovación y liberación análogas. Identificación por DUID (estable en el tiempo) y, por interfaz, IAID. Las direcciones tienen preferred-lifetime y valid-lifetime. Neighbor Discovery (NDP) aporta descubrimiento de vecinos, resolución y DAD (detección de duplicados).</p>
-<h2 id="5-estados-del-cliente-y-ciclo-de-vida-de-la-concesion">5 Estados del cliente y ciclo de vida de la concesión<a class="headerlink" href="#5-estados-del-cliente-y-ciclo-de-vida-de-la-concesion" title="Permanent link">&para;</a></h2>
+<h2 id="15-estados-del-cliente-y-ciclo-de-vida-de-la-concesion">⁠1.5. Estados del cliente y ciclo de vida de la concesión<a class="headerlink" href="#15-estados-del-cliente-y-ciclo-de-vida-de-la-concesion" title="Permanent link">&para;</a></h2>
 <p>Estos estados permiten gestionar de manera ordenada la asignación y renovación de direcciones, evitando conflictos y optimizando el uso de la red. Aseguran que el cliente mantenga una dirección válida mientras dure la concesión y que, al no poder renovarla, libere el recurso para otro dispositivo.</p>
 <p>Estados principales:</p>
 <ul>
@@ -789,7 +789,7 @@
 <p>Estados típicos del cliente DHCP y eventos de transición.</p>
 </figcaption>
 </figure>
-<h2 id="6-asignaciones-reservas-y-politicas">6 Asignaciones, reservas y políticas<a class="headerlink" href="#6-asignaciones-reservas-y-politicas" title="Permanent link">&para;</a></h2>
+<h2 id="16-asignaciones-reservas-y-politicas">⁠1.6. Asignaciones, reservas y políticas<a class="headerlink" href="#16-asignaciones-reservas-y-politicas" title="Permanent link">&para;</a></h2>
 <p>Tipos de asignación:</p>
 <ul>
 <li>
@@ -817,7 +817,7 @@
 <p>Tiempos de lease por red o perfil: ajustados a la necesidad. En laboratorios puede bastar con 1 h; en oficinas se usan valores de 1 día a 1 semana; para invitados conviene que sean más cortos; en ISPs dependen del plan contratado. Es posible definir leases “infinitos” (sin caducidad) para dispositivos críticos, aunque se recomienda cautela para no agotar direcciones.</p>
 </li>
 </ul>
-<h2 id="7-opciones-de-configuracion-comunes">7 Opciones de configuración comunes<a class="headerlink" href="#7-opciones-de-configuracion-comunes" title="Permanent link">&para;</a></h2>
+<h2 id="17-opciones-de-configuracion-comunes">⁠1.7. Opciones de configuración comunes<a class="headerlink" href="#17-opciones-de-configuracion-comunes" title="Permanent link">&para;</a></h2>
 <p>Las opciones DHCP son parámetros de configuración que un servidor DHCP entrega junto con la dirección IP a un cliente. Estas opciones permiten automatizar la configuración de red de los dispositivos, evitando que deban establecerse manualmente datos como la puerta de enlace o los servidores DNS. Existen muchas opciones, pero las más habituales son las siguientes:</p>
 <ul>
 <li>
@@ -846,7 +846,7 @@
 </li>
 </ul>
 <p>Nota: aunque se denominen “opciones”, el campo de opciones transporta la mayor parte de la información de arranque y configuración.</p>
-<h2 id="8-alta-disponibilidad-integracion-y-escalado">8 Alta disponibilidad, integración y escalado<a class="headerlink" href="#8-alta-disponibilidad-integracion-y-escalado" title="Permanent link">&para;</a></h2>
+<h2 id="18-alta-disponibilidad-integracion-y-escalado">⁠1.8. Alta disponibilidad, integración y escalado<a class="headerlink" href="#18-alta-disponibilidad-integracion-y-escalado" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Failover DHCPv4 (según fabricante): reparto de carga y sincronización de concesiones para tolerancia a fallos.</p>
@@ -861,7 +861,7 @@
 <p>Separación de ámbitos por VLAN, con option 82 para trazabilidad y políticas por puerto/sede.</p>
 </li>
 </ul>
-<h2 id="10-diagnostico-y-problemas-tipicos">10 Diagnóstico y problemas típicos<a class="headerlink" href="#10-diagnostico-y-problemas-tipicos" title="Permanent link">&para;</a></h2>
+<h2 id="19-diagnostico-y-problemas-tipicos">⁠1.9. Diagnóstico y problemas típicos<a class="headerlink" href="#19-diagnostico-y-problemas-tipicos" title="Permanent link">&para;</a></h2>
 <p>Síntomas y causas probables:</p>
 <ul>
 <li>
@@ -895,7 +895,7 @@
 <p>Comprobación de relojes/NTP en servidor y clientes (impacta en expiraciones).</p>
 </li>
 </ul>
-<h2 id="11-resumen-operativo">11 Resumen operativo<a class="headerlink" href="#11-resumen-operativo" title="Permanent link">&para;</a></h2>
+<h2 id="110-resumen-operativo">⁠1.10. Resumen operativo<a class="headerlink" href="#110-resumen-operativo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Planificar ámbitos por VLAN con margen (20-30 % libre) y tiempos de lease acordes al uso.</p>
@@ -913,7 +913,7 @@
 <p>Monitorizar tasas de DORA, expiraciones y agotamientos para ajustar dimensionamiento.</p>
 </li>
 </ul>
-<h2 id="12-bibliografia-y-referencias">12 Bibliografía y referencias<a class="headerlink" href="#12-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="111-bibliografia-y-referencias">⁠1.11. Bibliografía y referencias<a class="headerlink" href="#111-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <div class="footnote">
 <hr />
 <ol>
@@ -940,6 +940,9 @@
 
 
 
+
+  
+  
 
 
 

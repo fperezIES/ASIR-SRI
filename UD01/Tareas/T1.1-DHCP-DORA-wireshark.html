@@ -581,9 +581,9 @@
 
 
 <h1 id="estudio-de-dora-en-linux-con-wireshark"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Estudio de DORA en Linux con Wireshark<a class="headerlink" href="#estudio-de-dora-en-linux-con-wireshark" title="Permanent link">&para;</a></h1>
-<h2 id="1-introduccion">1 Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
 <p>En esta práctica se debe capturar, utilizando <strong>Wireshark</strong>, el  intercambio de mensajes del protocolo DHCP conocido como <strong>DORA</strong>.</p>
-<h2 id="2-objetivos">2 Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Comprender el flujo de trabajo del protocolo DHCP (DORA en IPv4)</p>
@@ -599,7 +599,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 <p>Superar distintos puntos de control (<em>checkpoints</em>) de verificación progresiva.</p>
 </li>
 </ul>
-<h2 id="3-requisitos-previos">3 Requisitos previos<a class="headerlink" href="#3-requisitos-previos" title="Permanent link">&para;</a></h2>
+<h2 id="3-requisitos-previos">⁠3. Requisitos previos<a class="headerlink" href="#3-requisitos-previos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>Acceso a una red con un servidor DHCP funcional (IPv4)</p>
@@ -615,7 +615,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 <p class="admonition-title">Recomendación</p>
 <p>Se recomienda usar el equipo <strong>Xubuntu</strong> de la prácitca anterior de <a href="../../UD00/Tareas/T0.3-WireShark-setup.html"><strong>Instalación y uso de Wireshark</strong></a></p>
 </div>
-<h2 id="4-recordatorio-teorico-minimo">4 Recordatorio teórico mínimo<a class="headerlink" href="#4-recordatorio-teorico-minimo" title="Permanent link">&para;</a></h2>
+<h2 id="4-recordatorio-teorico-minimo">⁠4. Recordatorio teórico mínimo<a class="headerlink" href="#4-recordatorio-teorico-minimo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p><strong>DHCPv4 (DORA):</strong> </p>
@@ -657,7 +657,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 <p>Intercambio de mensajes DORA</p>
 </figcaption>
 </figure>
-<h2 id="5-instalacion-de-dhclient-en-ubuntu">5 Instalación de dhclient en Ubuntu<a class="headerlink" href="#5-instalacion-de-dhclient-en-ubuntu" title="Permanent link">&para;</a></h2>
+<h2 id="5-instalacion-de-dhclient-en-ubuntu">⁠5. Instalación de dhclient en Ubuntu<a class="headerlink" href="#5-instalacion-de-dhclient-en-ubuntu" title="Permanent link">&para;</a></h2>
 <p>En la mayoría de instalaciones de Ubuntu Desktop y Server, el cliente DHCP ya viene incluido. En entornos reducidos (contenedores o imágenes mínimas), puede ser necesario instalarlo:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Actualizar el índice de paquetes</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
@@ -668,7 +668,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Verificar la instalación y versión</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>dhclient<span class="w"> </span>--version
 </span></code></pre></div>
-<h2 id="6-liberar-y-renovar-direccion-ip-en-ubuntu">6 Liberar y renovar dirección IP en Ubuntu<a class="headerlink" href="#6-liberar-y-renovar-direccion-ip-en-ubuntu" title="Permanent link">&para;</a></h2>
+<h2 id="6-liberar-y-renovar-direccion-ip-en-ubuntu">⁠6. Liberar y renovar dirección IP en Ubuntu<a class="headerlink" href="#6-liberar-y-renovar-direccion-ip-en-ubuntu" title="Permanent link">&para;</a></h2>
 <p>Para forzar la liberación y renovación de la dirección IP se utiliza <code>dhclient</code>:</p>
 <ol>
 <li>
@@ -711,8 +711,8 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 <p>En equipos con <strong>NetworkManager</strong> también puede reiniciarse directamente la conexión desconectando y conectando el interfaz:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>nmcli<span class="w"> </span>device<span class="w"> </span>disconnect<span class="w"> </span>&lt;interfaz&gt;<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>nmcli<span class="w"> </span>device<span class="w"> </span>connect<span class="w"> </span>&lt;interfaz&gt;
 </span></code></pre></div>
-<h2 id="7-captura-y-analisis-con-wireshark">7 Captura y análisis con Wireshark<a class="headerlink" href="#7-captura-y-analisis-con-wireshark" title="Permanent link">&para;</a></h2>
-<h3 id="71-captura-dhcpv4">7.1 Captura DHCPv4<a class="headerlink" href="#71-captura-dhcpv4" title="Permanent link">&para;</a></h3>
+<h2 id="7-captura-y-analisis-con-wireshark">⁠7. Captura y análisis con Wireshark<a class="headerlink" href="#7-captura-y-analisis-con-wireshark" title="Permanent link">&para;</a></h2>
+<h3 id="71-captura-dhcpv4">⁠7.1. Captura DHCPv4<a class="headerlink" href="#71-captura-dhcpv4" title="Permanent link">&para;</a></h3>
 <p>Procedimiento recomendado:</p>
 <ol>
 <li>
@@ -814,7 +814,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 </div>
 </li>
 </ol>
-<h2 id="8-preguntas">8 Preguntas<a class="headerlink" href="#8-preguntas" title="Permanent link">&para;</a></h2>
+<h2 id="8-preguntas">⁠8. Preguntas<a class="headerlink" href="#8-preguntas" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>¿Qué significan las siglas <strong>DORA</strong> en el contexto de DHCP?</p>
@@ -847,7 +847,7 @@ opciones recibidas (DNS, puerta de enlace, máscara, etc.).</p>
 <p>¿Qué dirección de destino (IP y MAC) usa el servidor en el mensaje ACK?. Teniendo en cuenta que el cliente aún no tiene configurada su IP, ¿Tiene sentido que la llegue a recibir el cliente?</p>
 </li>
 </ol>
-<h2 id="9-bibliografia-y-referencias">9 Bibliografía y referencias<a class="headerlink" href="#9-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>RFC 1534 DHCP: <a href="https://www.rfc-editor.org/info/rfc1534">https://www.rfc-editor.org/info/rfc1534</a></p>

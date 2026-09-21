@@ -18,7 +18,7 @@
     
     
       
-        <title>Seguridad en DHCP: amenazas y mitigaciones - Servicios de Red e Internet</title>
+        <title>⁠2. Seguridad en DHCP: amenazas y mitigaciones - Servicios de Red e Internet</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#seguridad-en-dhcp-amenazas-y-mitigaciones" class="md-skip">
+        <a href="#2-seguridad-en-dhcp-amenazas-y-mitigaciones" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Seguridad en DHCP: amenazas y mitigaciones
+              ⁠2. Seguridad en DHCP: amenazas y mitigaciones
             
           </span>
         </div>
@@ -580,14 +580,14 @@
 
 
 
-<h1 id="seguridad-en-dhcp-amenazas-y-mitigaciones">Seguridad en DHCP: amenazas y mitigaciones<a class="headerlink" href="#seguridad-en-dhcp-amenazas-y-mitigaciones" title="Permanent link">&para;</a></h1>
+<h1 id="2-seguridad-en-dhcp-amenazas-y-mitigaciones">⁠2. Seguridad en DHCP: amenazas y mitigaciones<a class="headerlink" href="#2-seguridad-en-dhcp-amenazas-y-mitigaciones" title="Permanent link">&para;</a></h1>
 <p>DHCP fue diseñado en una época donde la seguridad no era prioridad. Por ello, el protocolo asume un entorno de confianza: los mensajes viajan sin autenticación ni cifrado y cualquier equipo en la red puede responder o solicitar concesiones. Estas características, útiles para la simplicidad, también abren la puerta a diversas amenazas.</p>
-<h2 id="1-amenazas-frecuentes">1 Amenazas frecuentes<a class="headerlink" href="#1-amenazas-frecuentes" title="Permanent link">&para;</a></h2>
+<h2 id="21-amenazas-frecuentes">⁠2.1. Amenazas frecuentes<a class="headerlink" href="#21-amenazas-frecuentes" title="Permanent link">&para;</a></h2>
 <p>• <strong>Rogue DHCP</strong>: un servidor no autorizado responde a peticiones DHCP entregando direcciones IP, gateway o DNS falsos. Esto permite ataques de tipo Man-in-the-Middle (MITM) o redirección hacia servicios maliciosos.</p>
 <p>• <strong>Explotación de opciones</strong>: un atacante responde (o modifica respuestas) con ofertas DHCP que contienen opciones maliciosas para forzar a los clientes a usar configuraciones controladas por el atacante.</p>
 <p>• Agotamiento de pool (<strong>starvation attack</strong>): clientes maliciosos solicitan múltiples concesiones hasta agotar el rango de direcciones, dejando a usuarios legítimos sin servicio. A menudo se utiliza junto con un Rogue DHCP: tras agotar el pool legítimo, el atacante responde ofreciendo leases falsas para forzar a los clientes a usar configuraciones maliciosas (DNS, gateway), facilitando MITM o redirección de tráfico.</p>
 <p>• Suplantación de identidad (<strong>spoofing</strong>): un cliente puede intentar usar direcciones IP asignadas a otros equipos para evadir controles o interceptar tráfico.</p>
-<h3 id="11-ataque-pasos-tipicos">1.1 Ataque, pasos típicos:<a class="headerlink" href="#11-ataque-pasos-tipicos" title="Permanent link">&para;</a></h3>
+<h3 id="211-ataque-pasos-tipicos">⁠2.1.1. Ataque, pasos típicos:<a class="headerlink" href="#211-ataque-pasos-tipicos" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>El atacante se coloca en la red (por ejemplo, conectando un equipo o desplegando un Rogue DHCP).</p>
@@ -612,7 +612,7 @@
 <p>Con control del <strong>DNS/gateway/proxy</strong>, el atacante puede redirigir tráfico, realizar <strong>MITM</strong>, capturar credenciales o inyectar contenido malicioso.</p>
 </li>
 </ol>
-<h2 id="2-contramedidas-habituales-en-la-infraestructura">2 Contramedidas habituales en la infraestructura<a class="headerlink" href="#2-contramedidas-habituales-en-la-infraestructura" title="Permanent link">&para;</a></h2>
+<h2 id="22-contramedidas-habituales-en-la-infraestructura">⁠2.2. Contramedidas habituales en la infraestructura<a class="headerlink" href="#22-contramedidas-habituales-en-la-infraestructura" title="Permanent link">&para;</a></h2>
 <p>• <strong>DHCP Snooping</strong> (en switches gestionables):
 Define puertos confiables (<strong>trust</strong>, normalmente hacia los servidores DHCP) y no confiables (<strong>untrust</strong>, hacia los usuarios).
 Bloquea respuestas desde puertos no confiables y genera una tabla de bindings (IP–MAC–VLAN–puerto).</p>
@@ -622,7 +622,7 @@ Usan la tabla de bindings de DHCP Snooping para detectar y bloquear intentos de 
 Filtran anuncios de router (RA) y respuestas DHCPv6 no autorizadas.</p>
 <p>• <strong>Segmentación y control de acceso</strong> (VLAN + 802.1X o MAB):
 Los dispositivos se autentican antes de recibir acceso a la red, reduciendo el riesgo de clientes no autorizados.</p>
-<h2 id="3-buenas-practicas-en-el-servidor">3 Buenas prácticas en el servidor<a class="headerlink" href="#3-buenas-practicas-en-el-servidor" title="Permanent link">&para;</a></h2>
+<h2 id="23-buenas-practicas-en-el-servidor">⁠2.3. Buenas prácticas en el servidor<a class="headerlink" href="#23-buenas-practicas-en-el-servidor" title="Permanent link">&para;</a></h2>
 <p>• <strong>Auditoría y alertas</strong>:</p>
 <ul>
 <li>
@@ -680,20 +680,20 @@ Los dispositivos se autentican antes de recibir acceso a la red, reduciendo el r
 <p>Restauración: probar el proceso de restauración regularmente para garantizar recuperación rápida tras fallo o corrupción.</p>
 </li>
 </ul>
-<h2 id="4-seguridad-y-buenas-practicas-corporativas">4 Seguridad y buenas prácticas corporativas<a class="headerlink" href="#4-seguridad-y-buenas-practicas-corporativas" title="Permanent link">&para;</a></h2>
+<h2 id="24-seguridad-y-buenas-practicas-corporativas">⁠2.4. Seguridad y buenas prácticas corporativas<a class="headerlink" href="#24-seguridad-y-buenas-practicas-corporativas" title="Permanent link">&para;</a></h2>
 <p>• Limitar interfaces de Kea a la LAN (parámetro interfaces-config): asegura que el servidor DHCP solo escuche en las interfaces internas necesarias, evitando que responda en redes externas o de administración.</p>
 <p>• Configurar <strong>firewall</strong> mínimo: permitir únicamente el tráfico esencial (UDP 67/68 para DHCP y TCP 8000 para la comunicación entre servidores en modo failover). Esto reduce la superficie de ataque y bloquea accesos no autorizados.</p>
 <p>• Aplicar <strong>DHCP Snooping</strong> en switches: marcar como trust únicamente los puertos conectados a los servidores DHCP autorizados. De este modo se filtran respuestas ilegítimas desde clientes o dispositivos maliciosos.</p>
 <p>• <strong>Centralizar logs</strong> en sistemas como rsyslog o Graylog: concentrar el registro de concesiones y eventos permite detectar patrones anómalos, correlacionar incidentes y facilitar auditorías.</p>
 <p>• <strong>Realizar backups</strong> periódicos de /etc/kea/ y de la base de datos de leases: las copias de seguridad automáticas garantizan que la infraestructura pueda recuperarse con rapidez tras fallos o ataques.</p>
 <p>• <strong>Documentar</strong> reservas críticas en la CMDB (MAC → IP): mantener actualizado el inventario de dispositivos con direcciones reservadas facilita la gestión, la resolución de incidencias y la continuidad del servicio.</p>
-<h2 id="5-buenas-practicas-de-diseno">5 Buenas prácticas de diseño<a class="headerlink" href="#5-buenas-practicas-de-diseno" title="Permanent link">&para;</a></h2>
+<h2 id="25-buenas-practicas-de-diseno">⁠2.5. Buenas prácticas de diseño<a class="headerlink" href="#25-buenas-practicas-de-diseno" title="Permanent link">&para;</a></h2>
 <p>• Dimensionar los ámbitos con <strong>margen suficiente y monitorizar su consumo</strong>: prever crecimiento de usuarios y dispositivos, definiendo scopes más amplios de lo inmediato y utilizando herramientas de monitorización para anticipar saturaciones.</p>
 <p>• Separar ámbitos de infraestructura (servidores, impresoras) de los de usuarios: mantener pools diferenciados facilita aplicar políticas de seguridad distintas, localizar incidencias más rápido y evitar que el agotamiento de direcciones de usuarios afecte a servicios críticos.</p>
 <p>• Usar exclusiones temporales durante migraciones de IPs estáticas heredadas: bloquear rangos específicos en los nuevos scopes evita conflictos mientras se realiza la transición, garantizando continuidad sin interrupciones.</p>
 <p>• Automatizar copias de seguridad y exportaciones de concesiones: programar tareas que respalden la configuración y la base de datos de leases asegura recuperación rápida ante fallos o errores de administración.</p>
 <p>• Planificar el modelo de direccionamiento IPv6 (SLAAC, DHCPv6 o híbrido) y <strong>documentarlo</strong>: decidir con antelación qué método se ajusta mejor a la organización y dejar constancia clara en la documentación reduce inconsistencias y problemas en despliegues futuros.</p>
-<h2 id="6-glosario">6 Glosario<a class="headerlink" href="#6-glosario" title="Permanent link">&para;</a></h2>
+<h2 id="26-glosario">⁠2.6. Glosario<a class="headerlink" href="#26-glosario" title="Permanent link">&para;</a></h2>
 <p>• <strong>Ámbito (scope)</strong>: rango de direcciones IP que un servidor DHCP puede asignar dentro de una subred, incluyendo sus opciones de configuración.</p>
 <p>• <strong>Concesión (lease)</strong>: asignación temporal de una dirección IP a un cliente, acompañada de un tiempo de validez.</p>
 <p>• Reserva: dirección IP fija configurada en el servidor DHCP para ser entregada siempre al mismo cliente, identificado por su MAC u otro parámetro único.</p>
@@ -706,6 +706,9 @@ Los dispositivos se autentican antes de recibir acceso a la red, reduciendo el r
 
 
 
+
+  
+  
 
 
 

@@ -581,7 +581,7 @@
 
 
 <h1 id="optimizacion-de-wordpress-con-proxy-cache-nginx-apache"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Optimización de WordPress con Proxy Caché (Nginx + Apache)<a class="headerlink" href="#optimizacion-de-wordpress-con-proxy-cache-nginx-apache" title="Permanent link">&para;</a></h1>
-<h2 id="1-objetivos-de-la-practica">1. Objetivos de la Práctica<a class="headerlink" href="#1-objetivos-de-la-practica" title="Permanent link">&para;</a></h2>
+<h2 id="1-objetivos-de-la-practica">⁠1. Objetivos de la Práctica<a class="headerlink" href="#1-objetivos-de-la-practica" title="Permanent link">&para;</a></h2>
 <p>En esta práctica, se desplegará una aplicación web completa basada en contenido dinámico (WordPress) y se implementará una arquitectura de optimización avanzada. El objetivo es simular un entorno de producción donde el rendimiento y la escalabilidad son cruciales.</p>
 <p>Al finalizar, el alumno será capaz de:</p>
 <ul>
@@ -607,7 +607,7 @@
 <p>Verificar la drástica mejora de rendimiento gracias al sistema de caché.</p>
 </li>
 </ul>
-<h2 id="2-escenario-de-la-practica">2. Escenario de la Práctica<a class="headerlink" href="#2-escenario-de-la-practica" title="Permanent link">&para;</a></h2>
+<h2 id="2-escenario-de-la-practica">⁠2. Escenario de la Práctica<a class="headerlink" href="#2-escenario-de-la-practica" title="Permanent link">&para;</a></h2>
 <p>Crearemos una arquitectura de dos capas en un único servidor (para simplificar el escenario se recomienda usar xubuntu, así las pruebas de cliente se podrán realizar desde el propio servidor):</p>
 <figure>
 <p><img alt="" src="img/nginx-apache.drawio.svg" width="70%" /></p>
@@ -646,9 +646,9 @@
 </li>
 </ol>
 <p><strong>Flujo de Datos:</strong> <code>Cliente</code> -&gt; <code>Nginx (Puerto 80)</code> -&gt; <code>Apache (Puerto 8080)</code> -&gt; <code>PHP-FPM</code> -&gt; <code>MariaDB</code></p>
-<h2 id="3-parte-a-instalacion-del-backend-el-motor-lento">3. Parte A: Instalación del Backend (El "Motor Lento")<a class="headerlink" href="#3-parte-a-instalacion-del-backend-el-motor-lento" title="Permanent link">&para;</a></h2>
+<h2 id="3-parte-a-instalacion-del-backend-el-motor-lento">⁠3. Parte A: Instalación del Backend (El "Motor Lento")<a class="headerlink" href="#3-parte-a-instalacion-del-backend-el-motor-lento" title="Permanent link">&para;</a></h2>
 <p>Primero, construiremos el sitio WordPress funcional pero "lento", basado únicamente en Apache.</p>
-<h3 id="31-paso-1-instalar-la-pila-lamp">3.1. Paso 1: Instalar la Pila LAMP<a class="headerlink" href="#31-paso-1-instalar-la-pila-lamp" title="Permanent link">&para;</a></h3>
+<h3 id="31-paso-1-instalar-la-pila-lamp">⁠3.1. Paso 1: Instalar la Pila LAMP<a class="headerlink" href="#31-paso-1-instalar-la-pila-lamp" title="Permanent link">&para;</a></h3>
 <p>Instalamos <code>apache2</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># Actualizamos los repositorios
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo apt update
@@ -663,7 +663,7 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a># Instalamos PHP-FPM y los módulos necesarios para WordPress
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo apt install php-fpm php-mysql php-gd php-xml php-mbstring php-curl -y
 </span></code></pre></div>
-<h3 id="32-paso-2-configurar-la-base-de-datos">3.2. Paso 2: Configurar la Base de Datos<a class="headerlink" href="#32-paso-2-configurar-la-base-de-datos" title="Permanent link">&para;</a></h3>
+<h3 id="32-paso-2-configurar-la-base-de-datos">⁠3.2. Paso 2: Configurar la Base de Datos<a class="headerlink" href="#32-paso-2-configurar-la-base-de-datos" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>(Opcional pero recomendado) Asegure la instalación de MariaDB:</p>
@@ -691,7 +691,7 @@
 <li>Capture una pantalla de la terminal de <code>mysql</code> donde se muestren los comandos <code>CREATE DATABASE...</code>, <code>CREATE USER...</code> y <code>GRANT...</code> ejecutándose correctamente.</li>
 </ul>
 </div>
-<h3 id="33-paso-3-configurar-apache-para-php-fpm">3.3. Paso 3: Configurar Apache para PHP-FPM<a class="headerlink" href="#33-paso-3-configurar-apache-para-php-fpm" title="Permanent link">&para;</a></h3>
+<h3 id="33-paso-3-configurar-apache-para-php-fpm">⁠3.3. Paso 3: Configurar Apache para PHP-FPM<a class="headerlink" href="#33-paso-3-configurar-apache-para-php-fpm" title="Permanent link">&para;</a></h3>
 <p>Por defecto, Apache no sabe cómo comunicarse con PHP-FPM. Debemos habilitar los módulos necesarios.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a># Habilitamos los módulos para actuar como proxy y pasar peticiones a PHP-FPM
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo a2enmod proxy_fcgi setenvif
@@ -702,7 +702,7 @@
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a># Reiniciamos Apache para aplicar los cambios
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>sudo systemctl reload apache2
 </span></code></pre></div>
-<h3 id="34-paso-4-descargar-y-configurar-wordpress">3.4. Paso 4: Descargar y Configurar WordPress<a class="headerlink" href="#34-paso-4-descargar-y-configurar-wordpress" title="Permanent link">&para;</a></h3>
+<h3 id="34-paso-4-descargar-y-configurar-wordpress">⁠3.4. Paso 4: Descargar y Configurar WordPress<a class="headerlink" href="#34-paso-4-descargar-y-configurar-wordpress" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Descargue la última versión de WordPress y colóquela en su directorio web.</p>
@@ -745,7 +745,7 @@
 <li>Capture el contenido de <code>sudo cat /var/www/wordpress.local/wp-config.php | grep DB_</code> (para verificar la configuración de la BD).</li>
 </ul>
 </div>
-<h3 id="35-paso-5-crear-el-virtual-host-de-apache">3.5. Paso 5: Crear el Virtual Host de Apache<a class="headerlink" href="#35-paso-5-crear-el-virtual-host-de-apache" title="Permanent link">&para;</a></h3>
+<h3 id="35-paso-5-crear-el-virtual-host-de-apache">⁠3.5. Paso 5: Crear el Virtual Host de Apache<a class="headerlink" href="#35-paso-5-crear-el-virtual-host-de-apache" title="Permanent link">&para;</a></h3>
 <p>Crearemos un sitio virtual para <code>wordpress.local</code>. Por ahora, escuchará en el puerto 80.</p>
 <ol>
 <li>
@@ -778,7 +778,7 @@
 </span></code></pre></div>
 </li>
 </ol>
-<h3 id="36-paso-6-finalizar-la-instalacion">3.6. Paso 6: Finalizar la Instalación<a class="headerlink" href="#36-paso-6-finalizar-la-instalacion" title="Permanent link">&para;</a></h3>
+<h3 id="36-paso-6-finalizar-la-instalacion">⁠3.6. Paso 6: Finalizar la Instalación<a class="headerlink" href="#36-paso-6-finalizar-la-instalacion" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Simule la resolución DNS localmente editando su archivo <code>hosts</code>.</p>
@@ -801,13 +801,13 @@
 <li>Capture una pantalla completa del navegador mostrando su sitio WordPress recién instalado en <code>http://wordpress.local</code>.</li>
 </ul>
 </div>
-<h2 id="4-parte-b-monitorizacion-y-analisis-el-antes">4. Parte B: Monitorización y Análisis (El "Antes")<a class="headerlink" href="#4-parte-b-monitorizacion-y-analisis-el-antes" title="Permanent link">&para;</a></h2>
+<h2 id="4-parte-b-monitorizacion-y-analisis-el-antes">⁠4. Parte B: Monitorización y Análisis (El "Antes")<a class="headerlink" href="#4-parte-b-monitorizacion-y-analisis-el-antes" title="Permanent link">&para;</a></h2>
 <p>Ahora que el sitio funciona, mediremos su rendimiento y analizaremos sus logs.</p>
-<h3 id="41-paso-1-instalar-herramientas-de-analisis">4.1. Paso 1: Instalar Herramientas de Análisis<a class="headerlink" href="#41-paso-1-instalar-herramientas-de-analisis" title="Permanent link">&para;</a></h3>
+<h3 id="41-paso-1-instalar-herramientas-de-analisis">⁠4.1. Paso 1: Instalar Herramientas de Análisis<a class="headerlink" href="#41-paso-1-instalar-herramientas-de-analisis" title="Permanent link">&para;</a></h3>
 <p><code>ab</code> (Apache Bench) ya debería estar disponible (viene con <code>apache2-utils</code>). Instalaremos <code>goaccess</code> para un análisis de logs más visual.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo apt install goaccess -y
 </span></code></pre></div>
-<h3 id="42-paso-2-prueba-de-carga-benchmark">4.2. Paso 2: Prueba de Carga (Benchmark)<a class="headerlink" href="#42-paso-2-prueba-de-carga-benchmark" title="Permanent link">&para;</a></h3>
+<h3 id="42-paso-2-prueba-de-carga-benchmark">⁠4.2. Paso 2: Prueba de Carga (Benchmark)<a class="headerlink" href="#42-paso-2-prueba-de-carga-benchmark" title="Permanent link">&para;</a></h3>
 <p>Vamos a simular 100 peticiones con 10 usuarios concurrentes.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a># -n: número total de peticiones
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a># -c: número de peticiones concurrentes
@@ -820,7 +820,7 @@
 <li>Capture una pantalla de la terminal con la salida completa del comando <code>ab</code>. * <strong>Anote el valor de "Requests per second:"</strong> (Ej: 5.78 [#/sec]).</li>
 </ul>
 </div>
-<h3 id="43-paso-3-analisis-de-logs-en-vivo">4.3. Paso 3: Análisis de Logs en Vivo<a class="headerlink" href="#43-paso-3-analisis-de-logs-en-vivo" title="Permanent link">&para;</a></h3>
+<h3 id="43-paso-3-analisis-de-logs-en-vivo">⁠4.3. Paso 3: Análisis de Logs en Vivo<a class="headerlink" href="#43-paso-3-analisis-de-logs-en-vivo" title="Permanent link">&para;</a></h3>
 <p>Abra una terminal y "escuche" el log de acceso de Apache.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>tail -f /var/log/apache2/wordpress.local_access.log
 </span></code></pre></div>
@@ -831,7 +831,7 @@
 <li>Capture una pantalla de la terminal <code>tail -f</code> que muestre la ráfaga de peticiones generadas por una sola recarga de la página.</li>
 </ul>
 </div>
-<h3 id="44-paso-4-analisis-estadistico-goaccess">4.4. Paso 4: Análisis Estadístico (GoAccess)<a class="headerlink" href="#44-paso-4-analisis-estadistico-goaccess" title="Permanent link">&para;</a></h3>
+<h3 id="44-paso-4-analisis-estadistico-goaccess">⁠4.4. Paso 4: Análisis Estadístico (GoAccess)<a class="headerlink" href="#44-paso-4-analisis-estadistico-goaccess" title="Permanent link">&para;</a></h3>
 <p><code>tail</code> es útil para ver el tráfico en vivo, pero <code>goaccess</code> nos da un resumen estadístico.</p>
 <ol>
 <li>
@@ -855,16 +855,16 @@
 <li>Genere algo de tráfico visitando varias páginas de su sitio WordPress. * Capture una pantalla del informe principal de <code>goaccess</code> (el "Dashboard") donde se vean las estadísticas de su sitio.</li>
 </ul>
 </div>
-<h2 id="5-parte-c-instalacion-del-frontend-nginx-proxy-cache">5. Parte C: Instalación del Frontend (Nginx Proxy Caché)<a class="headerlink" href="#5-parte-c-instalacion-del-frontend-nginx-proxy-cache" title="Permanent link">&para;</a></h2>
+<h2 id="5-parte-c-instalacion-del-frontend-nginx-proxy-cache">⁠5. Parte C: Instalación del Frontend (Nginx Proxy Caché)<a class="headerlink" href="#5-parte-c-instalacion-del-frontend-nginx-proxy-cache" title="Permanent link">&para;</a></h2>
 <p>Es hora de instalar Nginx y colocarlo "delante" de Apache para implementar la caché.</p>
-<h3 id="51-paso-1-instalar-nginx">5.1. Paso 1: Instalar Nginx<a class="headerlink" href="#51-paso-1-instalar-nginx" title="Permanent link">&para;</a></h3>
+<h3 id="51-paso-1-instalar-nginx">⁠5.1. Paso 1: Instalar Nginx<a class="headerlink" href="#51-paso-1-instalar-nginx" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo apt install nginx -y
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a># IMPORTANTE: Nginx intentará iniciarse y fallará porque Apache
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a># ya está usando el puerto 80. Lo detenemos inmediatamente.
 </span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>sudo systemctl stop nginx
 </span></code></pre></div>
-<h3 id="52-paso-2-reconfigurar-apache-al-puerto-8080">5.2. Paso 2: Reconfigurar Apache al Puerto 8080<a class="headerlink" href="#52-paso-2-reconfigurar-apache-al-puerto-8080" title="Permanent link">&para;</a></h3>
+<h3 id="52-paso-2-reconfigurar-apache-al-puerto-8080">⁠5.2. Paso 2: Reconfigurar Apache al Puerto 8080<a class="headerlink" href="#52-paso-2-reconfigurar-apache-al-puerto-8080" title="Permanent link">&para;</a></h3>
 <p>Debemos "mover" Apache a un puerto interno.</p>
 <ol>
 <li>
@@ -894,7 +894,7 @@
 <li>Capture la salida del comando <code>sudo ss -tlpn | grep apache2</code>. La salida debe mostrar que <code>apache2</code> está escuchando en el puerto <code>8080</code> (o <code>:::8080</code>).</li>
 </ul>
 </div>
-<h3 id="53-paso-3-configurar-nginx-como-proxy-cache">5.3. Paso 3: Configurar Nginx como Proxy Caché<a class="headerlink" href="#53-paso-3-configurar-nginx-como-proxy-cache" title="Permanent link">&para;</a></h3>
+<h3 id="53-paso-3-configurar-nginx-como-proxy-cache">⁠5.3. Paso 3: Configurar Nginx como Proxy Caché<a class="headerlink" href="#53-paso-3-configurar-nginx-como-proxy-cache" title="Permanent link">&para;</a></h3>
 <p>Ahora configuraremos Nginx para que escuche en el puerto 80, reenvíe las peticiones a Apache (en el puerto 8080) y almacene las respuestas en una caché.</p>
 <ol>
 <li>
@@ -965,9 +965,9 @@
 <li><strong>Crucial:</strong> Abra las "Herramientas de Desarrollador" del navegador (<code>F12</code> o <code>Ctrl+Shift+I</code>), vaya a la pestaña "Red" (Network), recargue la página (<code>F5</code>), seleccione la primera petición (<code>wordpress.local</code>), y capture una pantalla de las "Cabeceras de Respuesta" (Response Headers) donde se vea la cabecera <code>X-Proxy-Cache: MISS</code>.</li>
 </ul>
 </div>
-<h2 id="6-parte-d-verificacion-final-el-despues">6. Parte D: Verificación Final (El "Después")<a class="headerlink" href="#6-parte-d-verificacion-final-el-despues" title="Permanent link">&para;</a></h2>
+<h2 id="6-parte-d-verificacion-final-el-despues">⁠6. Parte D: Verificación Final (El "Después")<a class="headerlink" href="#6-parte-d-verificacion-final-el-despues" title="Permanent link">&para;</a></h2>
 <p>Hemos implementado la caché. ¿Ha funcionado?</p>
-<h3 id="61-paso-1-prueba-de-carga-benchmark">6.1. Paso 1: Prueba de Carga (Benchmark)<a class="headerlink" href="#61-paso-1-prueba-de-carga-benchmark" title="Permanent link">&para;</a></h3>
+<h3 id="61-paso-1-prueba-de-carga-benchmark">⁠6.1. Paso 1: Prueba de Carga (Benchmark)<a class="headerlink" href="#61-paso-1-prueba-de-carga-benchmark" title="Permanent link">&para;</a></h3>
 <p>Ejecute exactamente el mismo comando <code>ab</code> de antes.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>ab -n 100 -c 10 http://wordpress.local/
 </span></code></pre></div>
@@ -979,7 +979,7 @@
 <li><strong>Compare el nuevo "Requests per second:" con el del Checkpoint 4.</strong> El valor debería ser espectacularmente más alto (ej. 500-2000 [#/sec]).</li>
 </ul>
 </div>
-<h3 id="62-paso-2-analisis-de-logs-el-silencio-de-apache">6.2. Paso 2: Análisis de Logs (El Silencio de Apache)<a class="headerlink" href="#62-paso-2-analisis-de-logs-el-silencio-de-apache" title="Permanent link">&para;</a></h3>
+<h3 id="62-paso-2-analisis-de-logs-el-silencio-de-apache">⁠6.2. Paso 2: Análisis de Logs (El Silencio de Apache)<a class="headerlink" href="#62-paso-2-analisis-de-logs-el-silencio-de-apache" title="Permanent link">&para;</a></h3>
 <p>Repita el análisis de logs del Paso 4.3.</p>
 <ol>
 <li>
@@ -1000,7 +1000,7 @@
 <li>Capture una pantalla de la terminal <code>tail -f</code> del log de Apache que permanezca <strong>vacía</strong> mientras recarga la página en el navegador.</li>
 </ul>
 </div>
-<h3 id="63-paso-3-verificacion-de-cache-hit">6.3. Paso 3: Verificación de Caché (HIT)<a class="headerlink" href="#63-paso-3-verificacion-de-cache-hit" title="Permanent link">&para;</a></h3>
+<h3 id="63-paso-3-verificacion-de-cache-hit">⁠6.3. Paso 3: Verificación de Caché (HIT)<a class="headerlink" href="#63-paso-3-verificacion-de-cache-hit" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Abra las "Herramientas de Desarrollador" del navegador (<code>F12</code> -&gt; "Red").</p>
@@ -1018,7 +1018,7 @@
 <li>Capture una pantalla de las "Cabeceras de Respuesta" donde ahora se vea claramente la cabecera <code>X-Proxy-Cache: HIT</code>. Esto confirma que Nginx ha servido una copia de la caché.</li>
 </ul>
 </div>
-<h2 id="7-cuestiones">7. Cuestiones<a class="headerlink" href="#7-cuestiones" title="Permanent link">&para;</a></h2>
+<h2 id="7-cuestiones">⁠7. Cuestiones<a class="headerlink" href="#7-cuestiones" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Compare los valores de <code>Requests per second</code> de los Checkpoints 4 y 9. ¿Cuál ha sido la mejora porcentual aproximada?</p>
@@ -1036,7 +1036,7 @@
 <p>¿Qué directiva en la configuración de Nginx define cuánto tiempo se considera válida una página cacheada (ej. una con código <code>200 OK</code>)?</p>
 </li>
 </ol>
-<h2 id="8-referencias-y-lecturas-adicionales">8. Referencias y Lecturas Adicionales<a class="headerlink" href="#8-referencias-y-lecturas-adicionales" title="Permanent link">&para;</a></h2>
+<h2 id="8-referencias-y-lecturas-adicionales">⁠8. Referencias y Lecturas Adicionales<a class="headerlink" href="#8-referencias-y-lecturas-adicionales" title="Permanent link">&para;</a></h2>
 <h5 id="documentacion-de-software">Documentación de Software<a class="headerlink" href="#documentacion-de-software" title="Permanent link">&para;</a></h5>
 <ul>
 <li>

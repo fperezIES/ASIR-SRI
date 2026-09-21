@@ -582,10 +582,10 @@
 
 <h1 id="servidor-autoritativo-con-bind9"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Servidor autoritativo con BIND9<a class="headerlink" href="#servidor-autoritativo-con-bind9" title="Permanent link">&para;</a></h1>
 <p><img alt="" src="img/BIND_9_logo.jpg" width="40%" /></p>
-<h2 id="1-introduccion">1 Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
 <p>BIND9 es el servidor DNS más extendido. En este taller lo usaremos solo como <strong>autoritativo</strong> para publicar <strong>zonas</strong> propias (p. ej., acme.lan) y su <strong>inversa</strong> (PTR). </p>
 <p>La <strong>recursión</strong> permanecerá <strong>deshabilitada</strong>: es una separación clásica en producción (autoritativo vs. recursivo) que mejora seguridad y claridad operativa.</p>
-<h2 id="2-objetivos">2 Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Publicar zona directa e inversa en maestro (ns1-apellido) y replicarlas en secundario (ns2-apellido).</p>
@@ -603,7 +603,7 @@
 <p>Proteger transferencias con TSIG, y comentar pautas de producción.</p>
 </li>
 </ol>
-<h2 id="3-escenario-y-requisitos">3 Escenario y requisitos<a class="headerlink" href="#3-escenario-y-requisitos" title="Permanent link">&para;</a></h2>
+<h2 id="3-escenario-y-requisitos">⁠3. Escenario y requisitos<a class="headerlink" href="#3-escenario-y-requisitos" title="Permanent link">&para;</a></h2>
 <h5 id="zona-y-red-laboratorio">ZONA Y RED (LABORATORIO)<a class="headerlink" href="#zona-y-red-laboratorio" title="Permanent link">&para;</a></h5>
 <ul>
 <li>
@@ -652,7 +652,7 @@
 <p>Las pruebas usarán dig @IP. No se configurará recursión.</p>
 </li>
 </ul>
-<h2 id="4-preparacion-ns1-y-ns2">4 Preparación (ns1 y ns2)<a class="headerlink" href="#4-preparacion-ns1-y-ns2" title="Permanent link">&para;</a></h2>
+<h2 id="4-preparacion-ns1-y-ns2">⁠4. Preparación (ns1 y ns2)<a class="headerlink" href="#4-preparacion-ns1-y-ns2" title="Permanent link">&para;</a></h2>
 <p>Comprueba si <code>systemd-resolved</code> ocupa el puerto 53:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo ss -lntup | grep &#39;:53&#39;
 </span></code></pre></div>
@@ -677,8 +677,8 @@
 <blockquote>
 <p>Las consultas se harán explícitamente con dig @10.0.0.10 y dig @10.0.0.11.</p>
 </blockquote>
-<h2 id="5-configuracion-del-servidor-dns-maestro-ns1">5 Configuración del servidor DNS maestro (ns1)<a class="headerlink" href="#5-configuracion-del-servidor-dns-maestro-ns1" title="Permanent link">&para;</a></h2>
-<h3 id="51-opciones-globales-autoritativo-sin-recursion">5.1. Opciones globales (autoritativo, sin recursión)<a class="headerlink" href="#51-opciones-globales-autoritativo-sin-recursion" title="Permanent link">&para;</a></h3>
+<h2 id="5-configuracion-del-servidor-dns-maestro-ns1">⁠5. Configuración del servidor DNS maestro (ns1)<a class="headerlink" href="#5-configuracion-del-servidor-dns-maestro-ns1" title="Permanent link">&para;</a></h2>
+<h3 id="51-opciones-globales-autoritativo-sin-recursion">⁠5.1. Opciones globales (autoritativo, sin recursión)<a class="headerlink" href="#51-opciones-globales-autoritativo-sin-recursion" title="Permanent link">&para;</a></h3>
 <p>/etc/bind/named.conf.options:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>options {
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    directory &quot;/var/cache/bind&quot;;
@@ -695,7 +695,7 @@
 <p>Validar:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo named-checkconf
 </span></code></pre></div>
-<h3 id="52-zonas-declaracion">5.2. Zonas (declaración)<a class="headerlink" href="#52-zonas-declaracion" title="Permanent link">&para;</a></h3>
+<h3 id="52-zonas-declaracion">⁠5.2. Zonas (declaración)<a class="headerlink" href="#52-zonas-declaracion" title="Permanent link">&para;</a></h3>
 <p><code>/etc/bind/named.conf.local</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>zone &quot;acme.lan&quot; {
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    type master;
@@ -711,7 +711,7 @@
 </span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    also-notify { 10.0.0.11; };
 </span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>};
 </span></code></pre></div>
-<h3 id="53-ficheros-de-zona-version-inicial-sin-wwwmail">5.3. Ficheros de zona (versión inicial sin www/mail)<a class="headerlink" href="#53-ficheros-de-zona-version-inicial-sin-wwwmail" title="Permanent link">&para;</a></h3>
+<h3 id="53-ficheros-de-zona-version-inicial-sin-wwwmail">⁠5.3. Ficheros de zona (versión inicial sin www/mail)<a class="headerlink" href="#53-ficheros-de-zona-version-inicial-sin-wwwmail" title="Permanent link">&para;</a></h3>
 <p><code>/etc/bind/db.acme.lan</code>:</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
@@ -757,7 +757,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo named-checkzone acme.lan /etc/bind/db.acme.lan
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo named-checkzone 0.0.10.in-addr.arpa /etc/bind/db.10.0.0
 </span></code></pre></div>
-<h3 id="54-arranque-y-pruebas-iniciales">5.4. Arranque y pruebas iniciales<a class="headerlink" href="#54-arranque-y-pruebas-iniciales" title="Permanent link">&para;</a></h3>
+<h3 id="54-arranque-y-pruebas-iniciales">⁠5.4. Arranque y pruebas iniciales<a class="headerlink" href="#54-arranque-y-pruebas-iniciales" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo systemctl restart named
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo systemctl enable named
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>systemctl status named
@@ -781,8 +781,8 @@
 </li>
 </ul>
 </div>
-<h2 id="6-configuracion-del-secundario-ns2">6 Configuración del secundario (ns2)<a class="headerlink" href="#6-configuracion-del-secundario-ns2" title="Permanent link">&para;</a></h2>
-<h3 id="61-opciones-globales">6.1. Opciones globales<a class="headerlink" href="#61-opciones-globales" title="Permanent link">&para;</a></h3>
+<h2 id="6-configuracion-del-secundario-ns2">⁠6. Configuración del secundario (ns2)<a class="headerlink" href="#6-configuracion-del-secundario-ns2" title="Permanent link">&para;</a></h2>
+<h3 id="61-opciones-globales">⁠6.1. Opciones globales<a class="headerlink" href="#61-opciones-globales" title="Permanent link">&para;</a></h3>
 <p><code>/etc/bind/named.conf.options</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>options {
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    directory &quot;/var/cache/bind&quot;;
@@ -799,7 +799,7 @@
 <p>Validación:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo named-checkconf
 </span></code></pre></div>
-<h3 id="62-zonas-secundarias">6.2. Zonas secundarias<a class="headerlink" href="#62-zonas-secundarias" title="Permanent link">&para;</a></h3>
+<h3 id="62-zonas-secundarias">⁠6.2. Zonas secundarias<a class="headerlink" href="#62-zonas-secundarias" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo mkdir -p /var/cache/bind/slaves
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo chown bind:bind /var/cache/bind/slaves
 </span></code></pre></div>
@@ -816,7 +816,7 @@
 </span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    file &quot;slaves/db.10.0.0&quot;;
 </span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>};
 </span></code></pre></div>
-<h3 id="63-arranque-y-primera-transferencia">6.3. Arranque y primera transferencia<a class="headerlink" href="#63-arranque-y-primera-transferencia" title="Permanent link">&para;</a></h3>
+<h3 id="63-arranque-y-primera-transferencia">⁠6.3. Arranque y primera transferencia<a class="headerlink" href="#63-arranque-y-primera-transferencia" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo systemctl restart named
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo systemctl enable named
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>systemctl status named
@@ -845,9 +845,9 @@
 </li>
 </ul>
 </div>
-<h2 id="7-anadir-servicios-web-y-correo-dns-validacion">7 Añadir servicios web y correo (DNS + validación)<a class="headerlink" href="#7-anadir-servicios-web-y-correo-dns-validacion" title="Permanent link">&para;</a></h2>
+<h2 id="7-anadir-servicios-web-y-correo-dns-validacion">⁠7. Añadir servicios web y correo (DNS + validación)<a class="headerlink" href="#7-anadir-servicios-web-y-correo-dns-validacion" title="Permanent link">&para;</a></h2>
 <p>En este apartado modificaremos las zonas, incrementaremos el serial y validadresmos con dig.</p>
-<h3 id="71-registros-para-servidor-web-y-de-correo-ns1">7.1. Registros para servidor web y  de correo (ns1)<a class="headerlink" href="#71-registros-para-servidor-web-y-de-correo-ns1" title="Permanent link">&para;</a></h3>
+<h3 id="71-registros-para-servidor-web-y-de-correo-ns1">⁠7.1. Registros para servidor web y  de correo (ns1)<a class="headerlink" href="#71-registros-para-servidor-web-y-de-correo-ns1" title="Permanent link">&para;</a></h3>
 <p>Edita en el servidor maestro (ns1) <code>/etc/bind/db.acme.lan</code>, añadiendo (y subiendo el serial):</p>
 <div class="admonition warning">
 <p class="admonition-title">Aviso</p>
@@ -914,7 +914,7 @@
 </span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>sudo rndc notify acme.lan
 </span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>sudo rndc notify 0.0.10.in-addr.arpa
 </span></code></pre></div>
-<h3 id="72-comprobaciones-dig-ns1-y-ns2">7.2. Comprobaciones dig (ns1 y ns2)<a class="headerlink" href="#72-comprobaciones-dig-ns1-y-ns2" title="Permanent link">&para;</a></h3>
+<h3 id="72-comprobaciones-dig-ns1-y-ns2">⁠7.2. Comprobaciones dig (ns1 y ns2)<a class="headerlink" href="#72-comprobaciones-dig-ns1-y-ns2" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a># A y PTR
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>dig @10.0.0.10 www.acme.lan A +short
 </span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>dig @10.0.0.11 www.acme.lan A +short
@@ -939,7 +939,7 @@
 <li><code>dig @10.0.0.11 -x 10.0.0.25 +short</code></li>
 </ul>
 </div>
-<h2 id="8-despliegue-minimo-de-servicios-opcional">8 Despliegue mínimo de servicios (opcional)<a class="headerlink" href="#8-despliegue-minimo-de-servicios-opcional" title="Permanent link">&para;</a></h2>
+<h2 id="8-despliegue-minimo-de-servicios-opcional">⁠8. Despliegue mínimo de servicios (opcional)<a class="headerlink" href="#8-despliegue-minimo-de-servicios-opcional" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Solo para validar extremo a extremo en el laboratorio. Para el servidor web puedes utilizar máquinas de prácticas anteriores (NAT,) o usar una nueva.</p>
 </blockquote>
@@ -971,7 +971,7 @@
 <li>SMTP: <code>nc -vz mail.acme.lan 25</code> debe conectar y mostrar el banner de Postfix.</li>
 </ul>
 </div>
-<h2 id="9-ficheros-de-configuracion-y-cuestiones">9 Ficheros de configuración y cuestiones<a class="headerlink" href="#9-ficheros-de-configuracion-y-cuestiones" title="Permanent link">&para;</a></h2>
+<h2 id="9-ficheros-de-configuracion-y-cuestiones">⁠9. Ficheros de configuración y cuestiones<a class="headerlink" href="#9-ficheros-de-configuracion-y-cuestiones" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 4:</p>
 <p>Incluye en documento copia de los siguientes ficheros en su estado al final de la práctica:</p>
@@ -1002,8 +1002,8 @@
 <blockquote>
 <p>El resto de apartados del documento tienen caracter informativo. NO son necesarios para la práctica</p>
 </blockquote>
-<h2 id="10-anexos">10 Anexos<a class="headerlink" href="#10-anexos" title="Permanent link">&para;</a></h2>
-<h3 id="101-mantenimiento-cambios-y-propagacion">10.1 Mantenimiento (cambios y propagación)<a class="headerlink" href="#101-mantenimiento-cambios-y-propagacion" title="Permanent link">&para;</a></h3>
+<h2 id="10-anexos">⁠10. Anexos<a class="headerlink" href="#10-anexos" title="Permanent link">&para;</a></h2>
+<h3 id="101-mantenimiento-cambios-y-propagacion">⁠10.1. Mantenimiento (cambios y propagación)<a class="headerlink" href="#101-mantenimiento-cambios-y-propagacion" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Editar zona incrementando <strong>serial</strong> (YYYYMMDDnn).</p>
@@ -1022,7 +1022,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo rndc querylog   # ejecutar de nuevo para desactivar
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>journalctl -u named -e
 </span></code></pre></div>
-<h3 id="102-solucion-de-problemas">10.2 Solución de problemas<a class="headerlink" href="#102-solucion-de-problemas" title="Permanent link">&para;</a></h3>
+<h3 id="102-solucion-de-problemas">⁠10.2. Solución de problemas<a class="headerlink" href="#102-solucion-de-problemas" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>SERVFAIL general: named-checkconf, named-checkzone, serial, FQDN con punto final, recarga.</p>
@@ -1046,7 +1046,7 @@
 </span></code></pre></div>
 </li>
 </ul>
-<h3 id="103-buenas-practicas">10.3 Buenas prácticas<a class="headerlink" href="#103-buenas-practicas" title="Permanent link">&para;</a></h3>
+<h3 id="103-buenas-practicas">⁠10.3. Buenas prácticas<a class="headerlink" href="#103-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>Separación de roles: </p>
@@ -1102,7 +1102,7 @@
 <p>Hardening BIND: allow-transfer mínimo, rate-limit (RRL) si procede, y usuarios/paths dedicados.</p>
 </li>
 </ul>
-<h2 id="11-bibliografia-y-referencias">11 Bibliografía y referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="11-bibliografia-y-referencias">⁠11. Bibliografía y referencias<a class="headerlink" href="#11-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Documentación de BIND: <a href="https://bind9.readthedocs.io/en/stable/">https://bind9.readthedocs.io/en/stable/</a></li>
 </ul>

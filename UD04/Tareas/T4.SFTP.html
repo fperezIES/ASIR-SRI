@@ -597,7 +597,7 @@
 <p><strong>Red:</strong> Conectividad entre ambas máquinas.</p>
 </li>
 </ul>
-<h2 id="1-fase-1-puesta-en-marcha-del-servicio-lado-servidor">1. Fase 1: Puesta en Marcha del Servicio (Lado Servidor)<a class="headerlink" href="#1-fase-1-puesta-en-marcha-del-servicio-lado-servidor" title="Permanent link">&para;</a></h2>
+<h2 id="1-fase-1-puesta-en-marcha-del-servicio-lado-servidor">⁠1. Fase 1: Puesta en Marcha del Servicio (Lado Servidor)<a class="headerlink" href="#1-fase-1-puesta-en-marcha-del-servicio-lado-servidor" title="Permanent link">&para;</a></h2>
 <p>SFTP es un subsistema de SSH. Por tanto, no instalamos un "servidor SFTP" separado, sino el servidor SSH estándar.</p>
 <ol>
 <li>
@@ -621,7 +621,7 @@
 </blockquote>
 </div>
 <hr />
-<h2 id="2-fase-2-conexion-basica-con-filezilla-y-analisis-wireshark">2. Fase 2: Conexión Básica con FileZilla y Análisis Wireshark<a class="headerlink" href="#2-fase-2-conexion-basica-con-filezilla-y-analisis-wireshark" title="Permanent link">&para;</a></h2>
+<h2 id="2-fase-2-conexion-basica-con-filezilla-y-analisis-wireshark">⁠2. Fase 2: Conexión Básica con FileZilla y Análisis Wireshark<a class="headerlink" href="#2-fase-2-conexion-basica-con-filezilla-y-analisis-wireshark" title="Permanent link">&para;</a></h2>
 <p>Vamos a establecer una conexión inicial usando contraseña para ver la diferencia con FTP.</p>
 <ol>
 <li>
@@ -689,9 +689,9 @@
 </blockquote>
 </div>
 <hr />
-<h2 id="3-fase-3-autenticacion-avanzada-filezilla-con-clave-publica">3. Fase 3: Autenticación Avanzada (FileZilla con Clave pública)<a class="headerlink" href="#3-fase-3-autenticacion-avanzada-filezilla-con-clave-publica" title="Permanent link">&para;</a></h2>
+<h2 id="3-fase-3-autenticacion-avanzada-filezilla-con-clave-publica">⁠3. Fase 3: Autenticación Avanzada (FileZilla con Clave pública)<a class="headerlink" href="#3-fase-3-autenticacion-avanzada-filezilla-con-clave-publica" title="Permanent link">&para;</a></h2>
 <p>Vamos a eliminar el uso de contraseñas. Usaremos un par de claves: una <strong>Pública</strong> (que se queda en el servidor) y una <strong>Privada</strong> (que configuraremos en FileZilla).</p>
-<h3 id="31-generar-las-claves-en-el-cliente">3.1 Generar las claves (En el Cliente)<a class="headerlink" href="#31-generar-las-claves-en-el-cliente" title="Permanent link">&para;</a></h3>
+<h3 id="31-generar-las-claves-en-el-cliente">⁠3.1. Generar las claves (En el Cliente)<a class="headerlink" href="#31-generar-las-claves-en-el-cliente" title="Permanent link">&para;</a></h3>
 <p>Abre una terminal en Xubuntu y ejecuta:</p>
 <div class="language-Bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span>
 </span></code></pre></div>
@@ -703,12 +703,12 @@
 <p><strong>Importante:</strong> Cuando pida "Passphrase", déjalo vacío (Enter dos veces) para esta práctica.</p>
 </li>
 </ul>
-<h3 id="32-instalar-la-llave-en-el-servidor">3.2 Instalar la llave en el Servidor<a class="headerlink" href="#32-instalar-la-llave-en-el-servidor" title="Permanent link">&para;</a></h3>
+<h3 id="32-instalar-la-llave-en-el-servidor">⁠3.2. Instalar la llave en el Servidor<a class="headerlink" href="#32-instalar-la-llave-en-el-servidor" title="Permanent link">&para;</a></h3>
 <p>Usamos el comando <code>ssh-copy-id</code> para "presentarnos" al servidor:</p>
 <div class="language-Bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-copy-id<span class="w"> </span>usuario_remoto@192.168.1.10
 </span></code></pre></div>
 <p><em>(Introduce tu contraseña por última vez).</em></p>
-<h3 id="33-configurar-filezilla-para-usar-la-llave-privada">3.3 Configurar FileZilla para usar la Llave Privada<a class="headerlink" href="#33-configurar-filezilla-para-usar-la-llave-privada" title="Permanent link">&para;</a></h3>
+<h3 id="33-configurar-filezilla-para-usar-la-llave-privada">⁠3.3. Configurar FileZilla para usar la Llave Privada<a class="headerlink" href="#33-configurar-filezilla-para-usar-la-llave-privada" title="Permanent link">&para;</a></h3>
 <p>Aquí está el truco. Vamos a decir a FileZilla que use nuestro fichero de clave (<code>id_rsa</code>) en lugar de pedir contraseña.</p>
 <ol>
 <li>
@@ -759,7 +759,7 @@
 </ul>
 </div>
 <hr />
-<h2 id="4-fase-4-automatizacion-con-scp-la-alternativa-a-la-interfaz-grafica">4. Fase 4: Automatización con SCP (La alternativa a la interfaz gráfica)<a class="headerlink" href="#4-fase-4-automatizacion-con-scp-la-alternativa-a-la-interfaz-grafica" title="Permanent link">&para;</a></h2>
+<h2 id="4-fase-4-automatizacion-con-scp-la-alternativa-a-la-interfaz-grafica">⁠4. Fase 4: Automatización con SCP (La alternativa a la interfaz gráfica)<a class="headerlink" href="#4-fase-4-automatizacion-con-scp-la-alternativa-a-la-interfaz-grafica" title="Permanent link">&para;</a></h2>
 <p>FileZilla es genial para usuarios, pero los administradores usan scripts. <strong>SCP</strong> permite copiar archivos por terminal usando la misma seguridad que SFTP.</p>
 <ol>
 <li>
@@ -777,7 +777,7 @@
 </li>
 </ol>
 <hr />
-<h2 id="5-fase-5-hardenizacion-prohibido-contrasenas">5. Fase 5: Hardenización (Prohibido Contraseñas)<a class="headerlink" href="#5-fase-5-hardenizacion-prohibido-contrasenas" title="Permanent link">&para;</a></h2>
+<h2 id="5-fase-5-hardenizacion-prohibido-contrasenas">⁠5. Fase 5: Hardenización (Prohibido Contraseñas)<a class="headerlink" href="#5-fase-5-hardenizacion-prohibido-contrasenas" title="Permanent link">&para;</a></h2>
 <p>Ahora que FileZilla entra con llave, vamos a configurar el servidor para rechazar cualquier intento de conexión por contraseña tradicional.</p>
 <ol>
 <li>
@@ -823,7 +823,7 @@
 </ul>
 </div>
 <hr />
-<h2 id="6-cuestiones">6. Cuestiones<a class="headerlink" href="#6-cuestiones" title="Permanent link">&para;</a></h2>
+<h2 id="6-cuestiones">⁠6. Cuestiones<a class="headerlink" href="#6-cuestiones" title="Permanent link">&para;</a></h2>
 <p><strong>1. Gestión de claves en FileZilla:</strong></p>
 <p>Cuando configuraste el archivo de claves en FileZilla, seleccionaste el archivo privado (<code>id_rsa</code>).</p>
 <ul>
@@ -850,7 +850,7 @@
 <li>Si mañana te conectas a tu servidor y FileZilla te vuelve a mostrar esa alerta roja diciendo que <strong>la clave del host ha cambiado</strong>, ¿qué deberías pensar? ¿Es seguro continuar?</li>
 </ul>
 <hr />
-<h2 id="7-referencias-y-documentacion-adicional">7 Referencias y Documentación Adicional<a class="headerlink" href="#7-referencias-y-documentacion-adicional" title="Permanent link">&para;</a></h2>
+<h2 id="7-referencias-y-documentacion-adicional">⁠7. Referencias y Documentación Adicional<a class="headerlink" href="#7-referencias-y-documentacion-adicional" title="Permanent link">&para;</a></h2>
 <p>Para profundizar en el funcionamiento de SSH, la criptografía de clave pública y el uso avanzado de FileZilla, consulta los siguientes recursos:</p>
 <ul>
 <li>
