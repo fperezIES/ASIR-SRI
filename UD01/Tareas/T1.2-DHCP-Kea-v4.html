@@ -929,45 +929,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-prueba-de-alta-disponibilidad-ha" class="md-nav__link">
+  <a href="#9-observabilidad-replicacion-de-concesiones-leases" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠9. Prueba de alta disponibilidad (HA)
+      ⁠9. Observabilidad: Replicación de concesiones (Leases)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#10-captura-dora-usando-wireshark" class="md-nav__link">
+  <a href="#10-prueba-de-alta-disponibilidad-ha" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠10. Captura DORA usando Wireshark:
+      ⁠10. Prueba de alta disponibilidad (HA)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-configuracion-de-una-reserva" class="md-nav__link">
+  <a href="#11-captura-dora-usando-wireshark" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠11. Configuración de una reserva
+      ⁠11. Captura DORA usando Wireshark:
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-cuestiones" class="md-nav__link">
+  <a href="#12-configuracion-de-una-reserva" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠12. Cuestiones
+      ⁠12. Configuración de una reserva
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-referencias-de-comandos" class="md-nav__link">
+  <a href="#13-cuestiones" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠13. Referencias de comandos
+      ⁠13. Cuestiones
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-referencias-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠14. Referencias de comandos
     </span>
   </a>
   
@@ -1556,33 +1565,89 @@
 </ul>
 </div>
 <h3 id="73-consulta-estado-y-configuracion-via-rest">⁠7.3. Consulta estado y configuración vía REST:<a class="headerlink" href="#73-consulta-estado-y-configuracion-via-rest" title="Permanent link">&para;</a></h3>
-<p>En caso de necesidad, puedes comprobar la conectividad con los servidores con los siguientes comandos:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>curl<span class="w"> </span>-u<span class="w"> </span>admin:&lt;tu-contraseña&gt;<span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;command&quot;: &quot;status-get&quot;, &quot;service&quot;: [ &quot;dhcp4&quot; ] }&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span>http://10.0.0.10:8000/
+<p>Vamos a configurar el agente de control. </p>
+<p>En ubuntu:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1">#Instalar paquete de agente de control</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>isc-kea-ctrl-agent
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>curl<span class="w"> </span>-u<span class="w"> </span>admin:&lt;tu-contraseña&gt;<span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;command&quot;: &quot;status-get&quot;, &quot;service&quot;: [ &quot;dhcp4&quot; ] }&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span>http://10.0.0.20:8000/
+<p>En AlmaLinux:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>isc-kea-ctrl-agent
+</span></code></pre></div>
+<p>Edita el fichero de configuración del agente de control (en ambos servidores):</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="p">{</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="nt">&quot;Control-agent&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="nt">&quot;http-host&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.0.0.0&quot;</span><span class="p">,</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="nt">&quot;http-port&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8000</span><span class="p">,</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">    </span><span class="nt">&quot;authentication&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;basic&quot;</span><span class="p">,</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">      </span><span class="nt">&quot;realm&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kea-control-agent&quot;</span><span class="p">,</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">      </span><span class="nt">&quot;clients&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">          </span><span class="nt">&quot;user&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
+</span><span id="__span-26-11"><a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">          </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TuPasswordSeguraAqui&quot;</span>
+</span><span id="__span-26-12"><a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-26-13"><a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-26-14"><a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">          </span><span class="nt">&quot;user&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ha-peer&quot;</span><span class="p">,</span>
+</span><span id="__span-26-15"><a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="w">          </span><span class="nt">&quot;basic-auth-password-file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/etc/kea/ha-peer.pass&quot;</span>
+</span><span id="__span-26-16"><a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-26-17"><a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="w">      </span><span class="p">]</span>
+</span><span id="__span-26-18"><a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-26-19"><a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="w">    </span><span class="nt">&quot;control-sockets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-20"><a id="__codelineno-26-20" name="__codelineno-26-20" href="#__codelineno-26-20"></a><span class="w">      </span><span class="nt">&quot;dhcp4&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-21"><a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a><span class="w">        </span><span class="nt">&quot;socket-type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unix&quot;</span><span class="p">,</span>
+</span><span id="__span-26-22"><a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a><span class="w">        </span><span class="nt">&quot;socket-name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kea4-ctrl-socket&quot;</span>
+</span><span id="__span-26-23"><a id="__codelineno-26-23" name="__codelineno-26-23" href="#__codelineno-26-23"></a><span class="w">      </span><span class="p">}</span>
+</span><span id="__span-26-24"><a id="__codelineno-26-24" name="__codelineno-26-24" href="#__codelineno-26-24"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-26-25"><a id="__codelineno-26-25" name="__codelineno-26-25" href="#__codelineno-26-25"></a><span class="w">    </span><span class="nt">&quot;loggers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-26-26"><a id="__codelineno-26-26" name="__codelineno-26-26" href="#__codelineno-26-26"></a><span class="w">      </span><span class="p">{</span>
+</span><span id="__span-26-27"><a id="__codelineno-26-27" name="__codelineno-26-27" href="#__codelineno-26-27"></a><span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;kea-ctrl-agent&quot;</span><span class="p">,</span>
+</span><span id="__span-26-28"><a id="__codelineno-26-28" name="__codelineno-26-28" href="#__codelineno-26-28"></a><span class="w">        </span><span class="nt">&quot;output_options&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-26-29"><a id="__codelineno-26-29" name="__codelineno-26-29" href="#__codelineno-26-29"></a><span class="w">          </span><span class="p">{</span>
+</span><span id="__span-26-30"><a id="__codelineno-26-30" name="__codelineno-26-30" href="#__codelineno-26-30"></a><span class="w">            </span><span class="nt">&quot;output&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stdout&quot;</span>
+</span><span id="__span-26-31"><a id="__codelineno-26-31" name="__codelineno-26-31" href="#__codelineno-26-31"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-26-32"><a id="__codelineno-26-32" name="__codelineno-26-32" href="#__codelineno-26-32"></a><span class="w">        </span><span class="p">],</span>
+</span><span id="__span-26-33"><a id="__codelineno-26-33" name="__codelineno-26-33" href="#__codelineno-26-33"></a><span class="w">        </span><span class="nt">&quot;severity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INFO&quot;</span>
+</span><span id="__span-26-34"><a id="__codelineno-26-34" name="__codelineno-26-34" href="#__codelineno-26-34"></a><span class="w">      </span><span class="p">}</span>
+</span><span id="__span-26-35"><a id="__codelineno-26-35" name="__codelineno-26-35" href="#__codelineno-26-35"></a><span class="w">    </span><span class="p">]</span>
+</span><span id="__span-26-36"><a id="__codelineno-26-36" name="__codelineno-26-36" href="#__codelineno-26-36"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-26-37"><a id="__codelineno-26-37" name="__codelineno-26-37" href="#__codelineno-26-37"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Iniciar el servicio <code>kea-ctrl-agent</code> en ubuntu</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>#habilitar el servicio
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>sudo systemctl restart isc-kea-ctrl-agent.service
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>sudo systemctl enable isc-kea-ctrl-agent.service
+</span></code></pre></div>
+<p>Iniciar el servicio <code>kea-ctrl-agent</code> en Almalinux</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>kea-ctrl-agent
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>kea-ctrl-agent
+</span></code></pre></div>
+<p>En caso de necesidad, puedes comprobar la conectividad con los servidores con los siguientes comandos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>curl<span class="w"> </span>-u<span class="w"> </span>admin:TuPasswordSeguraAqui<span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;command&quot;: &quot;status-get&quot;, &quot;service&quot;: [ &quot;dhcp4&quot; ] }&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span>http://10.0.0.10:8000/
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>curl<span class="w"> </span>-u<span class="w"> </span>admin:TuPasswordSeguraAqui<span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{ &quot;command&quot;: &quot;status-get&quot;, &quot;service&quot;: [ &quot;dhcp4&quot; ] }&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">  </span>http://10.0.0.20:8000/
 </span></code></pre></div>
 <h2 id="8-pruebas-con-clientes">⁠8. Pruebas con clientes<a class="headerlink" href="#8-pruebas-con-clientes" title="Permanent link">&para;</a></h2>
 <p>En un cliente Linux:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo<span class="w"> </span>dhclient<span class="w"> </span>-r<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>dhclient
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>ip<span class="w"> </span>a<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A2<span class="w"> </span>inet
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>dhclient<span class="w"> </span>-r<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>dhclient
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>ip<span class="w"> </span>a<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A2<span class="w"> </span>inet
 </span></code></pre></div>
 <p>si no está instalado dhclient:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>sudo apt install isc-dhcp-client -y
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo apt install isc-dhcp-client -y
 </span></code></pre></div>
 <p>Valida:</p>
 <ul>
 <li>IP en <code>10.0.0.100–200</code> o una <strong>reserva</strong> (<code>10.0.0.50/60</code>).</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ip a
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>ip a
 </span></code></pre></div>
 <ul>
 <li>Gateway <code>10.0.0.1</code> y DNS <code>1.1.1.1 / 8.8.8.8</code>.</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ip r
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>ip r
 </span></code></pre></div>
 <ul>
 <li>
@@ -1597,14 +1662,37 @@
 </ul>
 </li>
 </ul>
-<h2 id="9-prueba-de-alta-disponibilidad-ha">⁠9. Prueba de alta disponibilidad (HA)<a class="headerlink" href="#9-prueba-de-alta-disponibilidad-ha" title="Permanent link">&para;</a></h2>
+<h2 id="9-observabilidad-replicacion-de-concesiones-leases">⁠9. Observabilidad: Replicación de concesiones (Leases)<a class="headerlink" href="#9-observabilidad-replicacion-de-concesiones-leases" title="Permanent link">&para;</a></h2>
+<p>Kea almacena las concesiones temporalmente en memoria para mayor velocidad, pero en nuestra configuración hemos indicado que persista los datos utilizando el <em>backend</em> <code>memfile</code> en un archivo CSV. Al utilizar el <em>hook</em> de Alta Disponibilidad, los servidores se comunican por el puerto 8000 para mantener estas bases de datos idénticas.</p>
+<p>Vamos a comprobar que el estado se replica correctamente:</p>
+<ol>
+<li>Asegúrate de que el <strong>servidor primario</strong> está activo y tu cliente tiene una IP dinámica (no la reserva) obtenida de este.</li>
+<li>En el <strong>servidor primario (Ubuntu)</strong>, inspecciona el archivo de <em>leases</em> (concesiones):</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="w">   </span>sudo<span class="w"> </span>cat<span class="w"> </span>/var/lib/kea/kea-leases4.csv
+</span></code></pre></div>
+<p>Deberías ver una fila con la IP concedida a tu cliente, su dirección MAC y los tiempos de validez.</p>
+<ol>
+<li>Ahora, ve al servidor secundario (AlmaLinux) y ejecuta el mismo comando:</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="w">   </span>sudo<span class="w"> </span>cat<span class="w"> </span>/var/lib/kea/kea-leases4.csv
+</span></code></pre></div>
+<p>Aunque el servidor secundario está en estado pasivo (standby) y no entregó esa IP, debería tener exactamente el mismo registro. Esto garantiza que, si el primario cae, el secundario sabe qué IPs están ocupadas y cuándo caducan, evitando conflictos de red.</p>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 6: Replicación de la base de datos de Leases</p>
+<ul>
+<li>Realiza una captura de pantalla mostrando el contenido del archivo kea-leases4.csv en el servidor secundario donde se vea la IP actual de tu cliente.</li>
+<li>Analiza brevemente las columnas del archivo CSV: ¿Qué valor tiene la columna state y qué crees que indica el campo valid_lft?</li>
+</ul>
+</div>
+<h2 id="10-prueba-de-alta-disponibilidad-ha">⁠10. Prueba de alta disponibilidad (HA)<a class="headerlink" href="#10-prueba-de-alta-disponibilidad-ha" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Con ambos servidores arriba, el <strong>primario</strong> atiende peticiones.</p>
 </li>
 <li>
 <p><strong>Detén</strong> el primario:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>isc-kea-dhcp4-server.service
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>isc-kea-dhcp4-server.service
 </span></code></pre></div>
 </li>
 <li>
@@ -1628,9 +1716,9 @@
 <p>En resumen: <strong>MCLT</strong> protege la coherencia de los leases durante una caída; <strong>split</strong> reparte quién responde a los clientes cuando ambos están sanos.</p>
 <p><strong>Kea no usa MCLT ni split</strong>. Su HA funciona con un <em>hook</em> propio (modos <em>hot-standby</em> o <em>load-balancing</em>) gobernado por tiempos de <em>heartbeat/response/ack/sync</em>, y en <em>load-balancing</em> reparte 50/50 sin el “hash split” configurable del ISC clásico.</p>
 </div>
-<h2 id="10-captura-dora-usando-wireshark">⁠10. Captura DORA usando Wireshark:<a class="headerlink" href="#10-captura-dora-usando-wireshark" title="Permanent link">&para;</a></h2>
+<h2 id="11-captura-dora-usando-wireshark">⁠11. Captura DORA usando Wireshark:<a class="headerlink" href="#11-captura-dora-usando-wireshark" title="Permanent link">&para;</a></h2>
 <p>Filtro de captura:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>port<span class="w"> </span><span class="m">67</span><span class="w"> </span>or<span class="w"> </span>port<span class="w"> </span><span class="m">68</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>port<span class="w"> </span><span class="m">67</span><span class="w"> </span>or<span class="w"> </span>port<span class="w"> </span><span class="m">68</span>
 </span></code></pre></div></p>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 4:</p>
@@ -1639,7 +1727,7 @@
 <li>Comprueba que funciona la alta disponibilidad, muestra capturas de DORA recibiendo la oferta desde ambos servidores. Comprueba la Opción 54 (DHCP Server Identifier) dentro de los paquetes <em>Offer</em> o <em>ACK</em></li>
 </ul>
 </div>
-<h2 id="11-configuracion-de-una-reserva">⁠11. Configuración de una reserva<a class="headerlink" href="#11-configuracion-de-una-reserva" title="Permanent link">&para;</a></h2>
+<h2 id="12-configuracion-de-una-reserva">⁠12. Configuración de una reserva<a class="headerlink" href="#12-configuracion-de-una-reserva" title="Permanent link">&para;</a></h2>
 <p>Configura alguno de los clientes usados con una reserva en los servidores DHCP.</p>
 <p>Comprueba que al renovar la IP recibe la ip reservada.</p>
 <p>Recuerda que el rango para asignaciones reservadas en esta práctica ha sido limitado al rango <code>10.0.0.50</code> - <code>10.0.0.60</code></p>
@@ -1662,7 +1750,7 @@ Requiere partir el pool de direccioens
 
 -->
 
-<h2 id="12-cuestiones">⁠12. Cuestiones<a class="headerlink" href="#12-cuestiones" title="Permanent link">&para;</a></h2>
+<h2 id="13-cuestiones">⁠13. Cuestiones<a class="headerlink" href="#13-cuestiones" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Cuestiones</p>
 <p>1) ¿En qué se diferencia la configuración de las contraseñas de admin y ha-peers en el kea-ctrl-agent? </p>
@@ -1675,82 +1763,82 @@ Requiere partir el pool de direccioens
 <li>¿Crees que sería conveniente ajustar alguno?</li>
 </ul>
 </div>
-<h2 id="13-referencias-de-comandos">⁠13. Referencias de comandos<a class="headerlink" href="#13-referencias-de-comandos" title="Permanent link">&para;</a></h2>
+<h2 id="14-referencias-de-comandos">⁠14. Referencias de comandos<a class="headerlink" href="#14-referencias-de-comandos" title="Permanent link">&para;</a></h2>
 <p>En este apartado se añaden algunos comandos vistos en prácticas anteriores que pueden ser necesarios en algún momento durante el desarrollo de esta práctica.</p>
-<h3 id="131-ajuste-de-permisos-de-archivos-de-contrasenas-kea">⁠13.1. Ajuste de permisos de archivos de contraseñas Kea<a class="headerlink" href="#131-ajuste-de-permisos-de-archivos-de-contrasenas-kea" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>chmod 0640 /etc/kea/kea-api-password
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>chown root /etc/kea/kea-api-password
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>chgrp _kea /etc/kea/kea-api-password
+<h3 id="141-ajuste-de-permisos-de-archivos-de-contrasenas-kea">⁠14.1. Ajuste de permisos de archivos de contraseñas Kea<a class="headerlink" href="#141-ajuste-de-permisos-de-archivos-de-contrasenas-kea" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>chmod 0640 /etc/kea/kea-api-password
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>chown root /etc/kea/kea-api-password
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>chgrp _kea /etc/kea/kea-api-password
 </span></code></pre></div>
-<h3 id="132-instalar-servidor-openssh-en-ubuntu">⁠13.2. Instalar servidor OpenSSH en Ubuntu<a class="headerlink" href="#132-instalar-servidor-openssh-en-ubuntu" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1">#Instalación</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="c1">#Inicar servicio</span>
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ssh
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>ssh
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
-</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>
-</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="c1">#Configuración del firewall</span>
-</span><span id="__span-33-10"><a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ufw
-</span><span id="__span-33-11"><a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
-</span><span id="__span-33-12"><a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
-</span><span id="__span-33-13"><a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+<h3 id="142-instalar-servidor-openssh-en-ubuntu">⁠14.2. Instalar servidor OpenSSH en Ubuntu<a class="headerlink" href="#142-instalar-servidor-openssh-en-ubuntu" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="c1">#Instalación</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="c1">#Inicar servicio</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ssh
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>ssh
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</span><span id="__span-40-8"><a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>
+</span><span id="__span-40-9"><a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="c1">#Configuración del firewall</span>
+</span><span id="__span-40-10"><a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ufw
+</span><span id="__span-40-11"><a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
+</span><span id="__span-40-12"><a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</span><span id="__span-40-13"><a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
 </span></code></pre></div>
-<h3 id="133-instalar-servidor-openssh-en-almalinux">⁠13.3. Instalar servidor OpenSSH en Almalinux<a class="headerlink" href="#133-instalar-servidor-openssh-en-almalinux" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a># Instalar
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>sudo dnf install openssh-server
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>
-</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a># Inicia y habilita el servicio SSH
-</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>sudo systemctl start sshd
-</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>sudo systemctl enable sshd
-</span><span id="__span-34-7"><a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a>
-</span><span id="__span-34-8"><a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a># Verifica el estado del servicio
-</span><span id="__span-34-9"><a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a>sudo systemctl status sshd
-</span><span id="__span-34-10"><a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a>
-</span><span id="__span-34-11"><a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a># Configura el firewall
-</span><span id="__span-34-12"><a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a>sudo firewall-cmd --zone=public --permanent --add-service=ssh
-</span><span id="__span-34-13"><a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a>sudo firewall-cmd --reload
-</span><span id="__span-34-14"><a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a>sudo firewall-cmd --list-all
+<h3 id="143-instalar-servidor-openssh-en-almalinux">⁠14.3. Instalar servidor OpenSSH en Almalinux<a class="headerlink" href="#143-instalar-servidor-openssh-en-almalinux" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a># Instalar
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>sudo dnf install openssh-server
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a># Inicia y habilita el servicio SSH
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>sudo systemctl start sshd
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>sudo systemctl enable sshd
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>
+</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a># Verifica el estado del servicio
+</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>sudo systemctl status sshd
+</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>
+</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a># Configura el firewall
+</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a>sudo firewall-cmd --zone=public --permanent --add-service=ssh
+</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a>sudo firewall-cmd --reload
+</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a>sudo firewall-cmd --list-all
 </span></code></pre></div>
-<h3 id="134-configuracion-router-nat-en-ubuntu">⁠13.4. Configuración router NAT en Ubuntu<a class="headerlink" href="#134-configuracion-router-nat-en-ubuntu" title="Permanent link">&para;</a></h3>
+<h3 id="144-configuracion-router-nat-en-ubuntu">⁠14.4. Configuración router NAT en Ubuntu<a class="headerlink" href="#144-configuracion-router-nat-en-ubuntu" title="Permanent link">&para;</a></h3>
 <h4 id="1341-configurar-como-router">13.4.1 Configurar como router<a class="headerlink" href="#1341-configurar-como-router" title="Permanent link">&para;</a></h4>
 <p>Para activar el reenvío de forma inmediata en el kernel (en memoria):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/proc/sys/net/ipv4/ip_forward
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/proc/sys/net/ipv4/ip_forward
 </span></code></pre></div>
 <p>Para que este cambio sea persistente tras reiniciar, en versiones modernas de Ubuntu/Debian el estándar es no modificar directamente <code>/etc/sysctl.conf</code>, sino añadir un archivo de configuración propio dentro del directorio <code>/etc/sysctl.d/</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;net.ipv4.ip_forward=1&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/99-ipforward.conf
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;net.ipv4.ip_forward=1&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/99-ipforward.conf
 </span></code></pre></div>
 <p>Aplica los cambios en el sistema:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo sysctl --system
+<div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>sudo sysctl --system
 </span></code></pre></div>
 <h4 id="1342-nat-y-reenvio-de-puertos">13.4.2 NAT y reenvío de puertos<a class="headerlink" href="#1342-nat-y-reenvio-de-puertos" title="Permanent link">&para;</a></h4>
 <p>Instalamos el paquete que nos permitirá hacer persistentes las configuraicones:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="c1">#Paquete para guardar configuración de iptables</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>iptables-persistent<span class="w"> </span>-y
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>
-</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="c1">#Primero limpiamos las tablas de iptables:</span>
-</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-F
-</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-X
-</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>–Z
-</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-F
-</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>
-</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="c1">#SNAT</span>
-</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-A<span class="w"> </span>FORWARD<span class="w"> </span>-j<span class="w"> </span>ACCEPT
-</span><span id="__span-38-12"><a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>POSTROUTING<span class="w"> </span>-s<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>-o<span class="w"> </span>enp0s3<span class="w"> </span>-j<span class="w"> </span>MASQUERADE
-</span><span id="__span-38-13"><a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a>
-</span><span id="__span-38-14"><a id="__codelineno-38-14" name="__codelineno-38-14" href="#__codelineno-38-14"></a>
-</span><span id="__span-38-15"><a id="__codelineno-38-15" name="__codelineno-38-15" href="#__codelineno-38-15"></a><span class="c1">## 14 REENVIO DE PUERTOS</span>
-</span><span id="__span-38-16"><a id="__codelineno-38-16" name="__codelineno-38-16" href="#__codelineno-38-16"></a><span class="c1">#SSH hacia Ubuntu:</span>
-</span><span id="__span-38-17"><a id="__codelineno-38-17" name="__codelineno-38-17" href="#__codelineno-38-17"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">1022</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.10:22
-</span><span id="__span-38-18"><a id="__codelineno-38-18" name="__codelineno-38-18" href="#__codelineno-38-18"></a><span class="c1"># SSH hacia AlmaLinux:</span>
-</span><span id="__span-38-19"><a id="__codelineno-38-19" name="__codelineno-38-19" href="#__codelineno-38-19"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">2022</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.20:22
-</span><span id="__span-38-20"><a id="__codelineno-38-20" name="__codelineno-38-20" href="#__codelineno-38-20"></a>
-</span><span id="__span-38-21"><a id="__codelineno-38-21" name="__codelineno-38-21" href="#__codelineno-38-21"></a><span class="c1">#Guardar la configuración</span>
-</span><span id="__span-38-22"><a id="__codelineno-38-22" name="__codelineno-38-22" href="#__codelineno-38-22"></a>sudo<span class="w"> </span>netfilter-persistent<span class="w"> </span>save
-</span><span id="__span-38-23"><a id="__codelineno-38-23" name="__codelineno-38-23" href="#__codelineno-38-23"></a>
-</span><span id="__span-38-24"><a id="__codelineno-38-24" name="__codelineno-38-24" href="#__codelineno-38-24"></a><span class="c1">#Comprobar configuración NAT</span>
-</span><span id="__span-38-25"><a id="__codelineno-38-25" name="__codelineno-38-25" href="#__codelineno-38-25"></a>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-L<span class="w"> </span>-n<span class="w"> </span>-v
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1">#Paquete para guardar configuración de iptables</span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>iptables-persistent<span class="w"> </span>-y
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="c1">#Primero limpiamos las tablas de iptables:</span>
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-F
+</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-X
+</span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>–Z
+</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-F
+</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a>
+</span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a><span class="c1">#SNAT</span>
+</span><span id="__span-45-11"><a id="__codelineno-45-11" name="__codelineno-45-11" href="#__codelineno-45-11"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-A<span class="w"> </span>FORWARD<span class="w"> </span>-j<span class="w"> </span>ACCEPT
+</span><span id="__span-45-12"><a id="__codelineno-45-12" name="__codelineno-45-12" href="#__codelineno-45-12"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>POSTROUTING<span class="w"> </span>-s<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>-o<span class="w"> </span>enp0s3<span class="w"> </span>-j<span class="w"> </span>MASQUERADE
+</span><span id="__span-45-13"><a id="__codelineno-45-13" name="__codelineno-45-13" href="#__codelineno-45-13"></a>
+</span><span id="__span-45-14"><a id="__codelineno-45-14" name="__codelineno-45-14" href="#__codelineno-45-14"></a>
+</span><span id="__span-45-15"><a id="__codelineno-45-15" name="__codelineno-45-15" href="#__codelineno-45-15"></a><span class="c1">## 14 REENVIO DE PUERTOS</span>
+</span><span id="__span-45-16"><a id="__codelineno-45-16" name="__codelineno-45-16" href="#__codelineno-45-16"></a><span class="c1">#SSH hacia Ubuntu:</span>
+</span><span id="__span-45-17"><a id="__codelineno-45-17" name="__codelineno-45-17" href="#__codelineno-45-17"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">1022</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.10:22
+</span><span id="__span-45-18"><a id="__codelineno-45-18" name="__codelineno-45-18" href="#__codelineno-45-18"></a><span class="c1"># SSH hacia AlmaLinux:</span>
+</span><span id="__span-45-19"><a id="__codelineno-45-19" name="__codelineno-45-19" href="#__codelineno-45-19"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">2022</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.20:22
+</span><span id="__span-45-20"><a id="__codelineno-45-20" name="__codelineno-45-20" href="#__codelineno-45-20"></a>
+</span><span id="__span-45-21"><a id="__codelineno-45-21" name="__codelineno-45-21" href="#__codelineno-45-21"></a><span class="c1">#Guardar la configuración</span>
+</span><span id="__span-45-22"><a id="__codelineno-45-22" name="__codelineno-45-22" href="#__codelineno-45-22"></a>sudo<span class="w"> </span>netfilter-persistent<span class="w"> </span>save
+</span><span id="__span-45-23"><a id="__codelineno-45-23" name="__codelineno-45-23" href="#__codelineno-45-23"></a>
+</span><span id="__span-45-24"><a id="__codelineno-45-24" name="__codelineno-45-24" href="#__codelineno-45-24"></a><span class="c1">#Comprobar configuración NAT</span>
+</span><span id="__span-45-25"><a id="__codelineno-45-25" name="__codelineno-45-25" href="#__codelineno-45-25"></a>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-L<span class="w"> </span>-n<span class="w"> </span>-v
 </span></code></pre></div></p>
 <h2 id="bibliografia-y-referencias">Bibliografía y referencias <!--skip--><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
