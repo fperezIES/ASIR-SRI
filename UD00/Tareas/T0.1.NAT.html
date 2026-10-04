@@ -1234,10 +1234,16 @@ Recarga las reglas del cortafuegos para aplicar el cambio:
 <p>Aunque en esta práctica utilizamos iptables por su enorme valor didáctico y la gran cantidad de documentación existente, el estándar nativo actual en el núcleo de Linux es nftables.  </p>
 <p>Distribuciones modernas como Ubuntu y AlmaLinux ya utilizan <code>nftables</code> como motor por defecto. Sin embargo, los comandos que vas a ejecutar funcionarán perfectamente porque estos sistemas incluyen una capa de compatibilidad (<code>iptables-nft</code>) que traduce las reglas de <code>iptables</code> al nuevo formato de forma transparente en segundo plano. Aprender esta sintaxis sigue siendo imprescindible hoy en día para administrar sistemas y entender el flujo de red.</p>
 </div>
-<p><strong>Configuración del router NAT</strong>;</p>
-<p>Para evitar interferencias con gestores de alto nivel, desactivamos UFW si estaba activo:</p>
+<p><strong>Configuración del router NAT</strong></p>
+<!--
+
+Para evitar interferencias con gestores de alto nivel, desactivamos UFW si estaba activo:
+
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>disable
 </span></code></pre></div>
+
+-->
+
 <p>Instalamos el paquete que nos permitirá hacer persistentes las configuraicones:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>iptables-persistent<span class="w"> </span>-y
 </span></code></pre></div>
