@@ -1186,9 +1186,11 @@ Recarga las reglas del cortafuegos para aplicar el cambio:
 
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 3</p>
-<p><strong>Captura:</strong>
-- Contenido del fichero de sysctl (cat /etc/sysctl.d/99-ipforward.conf).
-- Comprobación del parámetro activo en el kernel (sysctl net.ipv4.ip_forward).</p>
+<p><strong>Captura:</strong></p>
+<ul>
+<li>Contenido del fichero de sysctl (cat /etc/sysctl.d/99-ipforward.conf).</li>
+<li>Comprobación del parámetro activo en el kernel (sysctl net.ipv4.ip_forward).</li>
+</ul>
 </div>
 <!--    - Línea modificada en UFW (grep DEFAULT_FORWARD_POLICY /etc/default/ufw).
     - Salida tras recargar el cortafuegos (sudo ufw reload).
