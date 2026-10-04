@@ -1514,13 +1514,13 @@
 </span></code></pre></div>
 <p>Ajusta los permisos para que solamente root y el grupo kea puedan acceder a la contraseña:</p>
 <p>(En Almalinux el grupo se llama <code>kea</code>en ubuntu el grupo se llama <code>_kea</code>)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>chmod<span class="w"> </span><span class="m">0640</span><span class="w"> </span>/etc/kea/ha-peer.pass
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>chown<span class="w"> </span>root<span class="w"> </span>/etc/kea/ha-peer.pass
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>chgrp<span class="w"> </span>kea<span class="w"> </span>/etc/kea/ha-peer.pass
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">0640</span><span class="w"> </span>/etc/kea/ha-peer.pass
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root<span class="w"> </span>/etc/kea/ha-peer.pass
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>chgrp<span class="w"> </span>kea<span class="w"> </span>/etc/kea/ha-peer.pass
 </span></code></pre></div>
 <h2 id="7-arranque-y-verificacion">⁠7. Arranque y verificación<a class="headerlink" href="#7-arranque-y-verificacion" title="Permanent link">&para;</a></h2>
 <p>Antes de arrancar los servicios es buena práctica validar la sintaxis de los ficheros de configuración. Lo puedes hacer ejecutando el siguiente comando:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>kea-dhcp4<span class="w"> </span>-t<span class="w"> </span>/etc/kea/kea-dhcp4.conf
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>kea-dhcp4<span class="w"> </span>-t<span class="w"> </span>/etc/kea/kea-dhcp4.conf
 </span></code></pre></div>
 <h3 id="71-habilita-y-arranca-servicios-en-cada-nodo">⁠7.1. Habilita y arranca servicios en <strong>cada nodo</strong><a class="headerlink" href="#71-habilita-y-arranca-servicios-en-cada-nodo" title="Permanent link">&para;</a></h3>
 <p>Ubuntu:</p>
@@ -1715,14 +1715,15 @@ Requiere partir el pool de direccioens
 </span></code></pre></div>
 <h3 id="134-configuracion-router-nat-en-ubuntu">⁠13.4. Configuración router NAT en Ubuntu<a class="headerlink" href="#134-configuracion-router-nat-en-ubuntu" title="Permanent link">&para;</a></h3>
 <h4 id="1341-configurar-como-router">13.4.1 Configurar como router<a class="headerlink" href="#1341-configurar-como-router" title="Permanent link">&para;</a></h4>
+<p>Para activar el reenvío de forma inmediata en el kernel (en memoria):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/proc/sys/net/ipv4/ip_forward
 </span></code></pre></div>
-<p>Edita el fichero <code>/etc/sysctl.conf</code> y quita el comentario a la línea:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>net.ipv4.ip_forward=1
+<p>Para que este cambio sea persistente tras reiniciar, en versiones modernas de Ubuntu/Debian el estándar es no modificar directamente <code>/etc/sysctl.conf</code>, sino añadir un archivo de configuración propio dentro del directorio <code>/etc/sysctl.d/</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;net.ipv4.ip_forward=1&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/99-ipforward.conf
 </span></code></pre></div>
-<p>Aplicar:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo<span class="w"> </span>sysctl<span class="w"> </span>-p
-</span></code></pre></div></p>
+<p>Aplica los cambios en el sistema:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo sysctl --system
+</span></code></pre></div>
 <h4 id="1342-nat-y-reenvio-de-puertos">13.4.2 NAT y reenvío de puertos<a class="headerlink" href="#1342-nat-y-reenvio-de-puertos" title="Permanent link">&para;</a></h4>
 <p>Instalamos el paquete que nos permitirá hacer persistentes las configuraicones:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="c1">#Paquete para guardar configuración de iptables</span>
