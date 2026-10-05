@@ -1679,7 +1679,7 @@
 </span></code></pre></div>
 <p>Aunque el servidor secundario está en estado pasivo (standby) y no entregó esa IP, debería tener exactamente el mismo registro. Esto garantiza que, si el primario cae, el secundario sabe qué IPs están ocupadas y cuándo caducan, evitando conflictos de red.</p>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 6: Replicación de la base de datos de Leases</p>
+<p class="admonition-title">Checkpoint 4: Replicación de la base de datos de Leases</p>
 <ul>
 <li>Realiza una captura de pantalla mostrando el contenido del archivo kea-leases4.csv en el servidor secundario donde se vea la IP actual de tu cliente.</li>
 <li>Analiza brevemente las columnas del archivo CSV: ¿Qué valor tiene la columna state y qué crees que indica el campo valid_lft?</li>
@@ -1721,7 +1721,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>port<span class="w"> </span><span class="m">67</span><span class="w"> </span>or<span class="w"> </span>port<span class="w"> </span><span class="m">68</span>
 </span></code></pre></div></p>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 4:</p>
+<p class="admonition-title">Checkpoint 5:</p>
 <ul>
 <li>Verifica el contenido de los paquetes: direcciones de servidores y parámetros de configuración obtenidos.</li>
 <li>Comprueba que funciona la alta disponibilidad, muestra capturas de DORA recibiendo la oferta desde ambos servidores. Comprueba la Opción 54 (DHCP Server Identifier) dentro de los paquetes <em>Offer</em> o <em>ACK</em></li>
@@ -1732,7 +1732,7 @@
 <p>Comprueba que al renovar la IP recibe la ip reservada.</p>
 <p>Recuerda que el rango para asignaciones reservadas en esta práctica ha sido limitado al rango <code>10.0.0.50</code> - <code>10.0.0.60</code></p>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 5:</p>
+<p class="admonition-title">Checkpoint 6:</p>
 <p>Muestra captura de la configuración recibida por el cliente:</p>
 <ul>
 <li><code>ip a</code></li>
