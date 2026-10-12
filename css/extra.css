@@ -90,3 +90,84 @@
   margin-left: auto;
   margin-right: auto;
 }
+/* Color de acento personalizado (accent: custom en mkdocs.yml y mkdocs-serve.yml).
+   Naranja complementario del morado de la barra, con contraste AA como texto:
+   - Modo claro: #c2410c sobre blanco 5,2:1
+   - Modo oscuro: #ffab40 sobre el fondo slate 8,6:1 */
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #c2410c;
+  --md-accent-fg-color--transparent: #c2410c1a;
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #ffab40;
+  --md-accent-fg-color--transparent: #ffab401a;
+  --md-accent-bg-color: #000000de;
+  --md-accent-bg-color--light: #0000008a;
+}
+
+/* ---------- Centrado de imágenes, tablas y diagramas ---------- */
+/* Imágenes solas en su párrafo (las que tienen pie ya las centra Material en <figure>).
+   Se respetan las clases .img-left e .img-right. */
+.md-typeset p > img:only-child:not(.img-left):not(.img-right) {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Varias imágenes seguidas en el mismo párrafo: se centra el grupo */
+.md-typeset p:has(> img + img) {
+  text-align: center;
+}
+/* Tablas: se centra el bloque, pero el texto de las celdas sigue alineado a la izquierda */
+.md-typeset__scrollwrap {
+  text-align: center;
+}
+.md-typeset__table {
+  text-align: left;
+}
+/* Diagramas Mermaid */
+.md-typeset .mermaid {
+  text-align: center;
+}
+
+/* Ejercicios de clase (no se entregan): admonition "clase" */
+:root {
+  --md-admonition-icon--clase: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 17a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H9.46c.35.61.54 1.3.54 2h10v11h-9v2m4-10v2H9v13H7v-6H5v6H3v-8H1.5V9a2 2 0 0 1 2-2zM8 4a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2"/></svg>');
+}
+.md-typeset .admonition.clase,
+.md-typeset details.clase {
+  border-color: #00897b;
+}
+.md-typeset .clase > .admonition-title,
+.md-typeset .clase > summary {
+  background-color: rgba(0, 137, 123, 0.12);
+}
+.md-typeset .clase > .admonition-title::before,
+.md-typeset .clase > summary::before {
+  background-color: #00897b;
+  -webkit-mask-image: var(--md-admonition-icon--clase);
+          mask-image: var(--md-admonition-icon--clase);
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.clase,
+[data-md-color-scheme="slate"] .md-typeset details.clase {
+  border-color: #4db6ac;
+}
+[data-md-color-scheme="slate"] .md-typeset .clase > .admonition-title::before,
+[data-md-color-scheme="slate"] .md-typeset .clase > summary::before {
+  background-color: #4db6ac;
+}
+
+/* Pestañas (=== "..."): borde alrededor de todo el bloque para ver hasta dónde llega */
+.md-typeset .tabbed-set {
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+.md-typeset .tabbed-set > .tabbed-labels {
+  background-color: var(--md-default-fg-color--lightest);
+  padding: 0 0.6rem;
+}
+.md-typeset .tabbed-set > .tabbed-content {
+  padding: 0.3rem 0.8rem 0;
+}

@@ -1,0 +1,149 @@
+/* Simuladores de resolución DNS (UD02). Colores coherentes con los diagramas SVG. */
+.dns-sim {
+  --s-fg: var(--md-default-fg-color, #263238);
+  --s-muted: var(--md-default-fg-color--light, #455a64);
+  --s-line: var(--md-default-fg-color--lightest, #cfd8dc);
+  --s-card: var(--md-code-bg-color, #f5f5f5);
+  --s-purple: #5e35b1; --s-purple-bg: #ede7f6;
+  --s-blue: #01579b;   --s-blue-bg: #e1f5fe;
+  --s-amber: #8a6100;  --s-amber-bg: #fff8e1; --s-amber-dot: #f9a825;
+  --s-green: #2e7d32;  --s-green-bg: #e8f5e9;
+  --s-red: #b71c1c;    --s-red-bg: #ffebee;
+  --s-gray: #455a64;
+  border: 1px solid var(--s-line);
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+  margin: 1.2em 0;
+  font-size: 0.75rem;
+}
+[data-md-color-scheme="slate"] .dns-sim {
+  --s-purple: #d1c4e9; --s-purple-bg: #2d2445;
+  --s-blue: #81d4fa;   --s-blue-bg: #0d2c40;
+  --s-amber: #ffe082;  --s-amber-bg: #3a3014; --s-amber-dot: #ffca28;
+  --s-green: #a5d6a7;  --s-green-bg: #1b3320;
+  --s-red: #ef9a9a;    --s-red-bg: #3d1c1c;
+  --s-gray: #b0bec5;
+}
+
+/* Controles */
+.dns-sim__controls {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.3rem 0 0.6rem;
+}
+.dns-sim .md-button { margin: 0; padding: 0.3em 0.9em; font-size: 0.7rem; }
+.dns-sim .md-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.dns-sim select {
+  font: inherit; color: var(--s-fg); background: var(--s-card);
+  border: 1px solid var(--s-line); border-radius: 0.3rem; padding: 0.2em 0.4em;
+}
+.dns-sim__check { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.dns-sim__counter { color: var(--s-muted); font-weight: 700; }
+.dns-sim h4 { margin: 0.6em 0 0.4em; font-size: 0.75rem; }
+.dns-sim__muted { color: var(--s-muted); margin: 0; }
+
+/* Dos columnas que pasan a una en pantallas estrechas */
+.dns-sim__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 52em) { .dns-sim__cols { grid-template-columns: 1fr; } }
+
+/* Animación (SVG) */
+.dns-sim__svg { width: 100%; height: auto; display: block; }
+.dns-sim__link { stroke: var(--s-line); stroke-width: 2; }
+.dns-sim__ntitle { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--s-fg); }
+.dns-sim__nsub { font-size: 11.5px; text-anchor: middle; fill: var(--s-muted); }
+.dns-sim__packet text { font-size: 12.5px; font-weight: 700; text-anchor: middle; fill: var(--s-fg); paint-order: stroke; stroke: var(--md-default-bg-color, #fff); stroke-width: 4px; }
+.dns-sim__packet.is-query circle { fill: var(--s-blue); }
+.dns-sim__packet.is-referral circle { fill: var(--s-purple); }
+.dns-sim__packet.is-answer circle { fill: var(--s-green); }
+.dns-sim__packet.is-error circle { fill: var(--s-red); }
+.dns-sim__status { min-height: 2.6em; margin: 0.3rem 0; padding: 0.4rem 0.6rem; border-left: 4px solid var(--s-blue); background: var(--s-blue-bg); border-radius: 0.3rem; }
+
+/* Registro de mensajes */
+.dns-sim__log { max-height: 16rem; overflow-y: auto; margin: 0; padding: 0; }
+.dns-sim__log li { margin: 0.25em 0; padding: 0.15em 0.4em; border-left: 3px solid var(--s-line); }
+.dns-sim__log li.is-query { border-color: var(--s-blue); }
+.dns-sim__log li.is-referral { border-color: var(--s-purple); }
+.dns-sim__log li.is-answer { border-color: var(--s-green); background: var(--s-green-bg); }
+.dns-sim__log li.is-error { border-color: var(--s-red); background: var(--s-red-bg); }
+.dns-sim__log li.is-note { border-color: var(--s-amber-dot); background: var(--s-amber-bg); list-style: none; }
+
+/* Caché */
+.dns-sim__cache table { font-size: 0.7rem; width: 100%; display: table; }
+.dns-sim__cache td:first-child { font-family: var(--md-code-font-family, monospace); }
+.dns-sim__clock { font-weight: 400; color: var(--s-muted); }
+
+/* Simulador iterativo: cadena de servidores */
+.dns-sim__chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.4rem 0 0.6rem; }
+.dns-sim__chip {
+  display: flex; flex-direction: column; align-items: flex-start; cursor: pointer;
+  padding: 0.35em 0.7em; border-radius: 0.5rem; font: inherit; color: var(--s-fg);
+  background: var(--s-card); border: 2px solid var(--s-line);
+}
+.dns-sim__chip small { color: var(--s-muted); }
+.dns-sim__chip.is-done { border-color: var(--s-purple); }
+.dns-sim__chip.is-active { border-color: var(--s-purple); background: var(--s-purple-bg); }
+.dns-sim__arrow { color: var(--s-muted); font-weight: 700; }
+
+/* Bloques tipo dig */
+.dns-sim__dig {
+  margin: 0; padding: 0.6rem 0.7rem; overflow-x: auto; border-radius: 0.4rem;
+  background: var(--s-card); color: var(--s-fg); font-size: 0.68rem; line-height: 1.45;
+  font-family: var(--md-code-font-family, monospace); white-space: pre;
+}
+.dns-sim__dig .is-muted { color: var(--s-muted); }
+.dns-sim__dig .is-cmd { color: var(--s-blue); font-weight: 700; }
+.dns-sim__dig .is-ok { color: var(--s-green); font-weight: 700; }
+.dns-sim__dig .is-ref { color: var(--s-purple); font-weight: 700; }
+.dns-sim__dig .is-err { color: var(--s-red); font-weight: 700; }
+.dns-sim__explain { margin-top: 0.6rem; padding: 0.4rem 0.8rem; border-radius: 0.4rem; background: var(--s-purple-bg); }
+.dns-sim__explain p { margin: 0.4em 0; }
+
+/* Solo se numeran los mensajes, no las notas (con más especificidad que .md-typeset ol) */
+.dns-sim ol.dns-sim__log { list-style: none; counter-reset: msg; }
+.dns-sim ol.dns-sim__log li { margin-left: 0; }
+.dns-sim ol.dns-sim__log li:not(.is-note)::before { counter-increment: msg; content: counter(msg) ". "; font-weight: 700; }
+
+/* Borde con el color de acento para identificar el elemento interactivo */
+.dns-sim { border: 2px solid var(--md-accent-fg-color, #c2410c); }
+
+/* Cabecera: título y botón de pantalla completa */
+.dns-sim__header {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  margin: -0.8rem -0.8rem 0.6rem; padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--s-line); border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--md-accent-fg-color--transparent, #c2410c1a);
+}
+.dns-sim__fs {
+  font: inherit; font-size: 0.7rem; cursor: pointer; padding: 0.2em 0.7em; border-radius: 0.3rem;
+  color: var(--md-accent-fg-color, #c2410c); background: transparent;
+  border: 1px solid var(--md-accent-fg-color, #c2410c);
+}
+.dns-sim__fs:hover, .dns-sim__fs:focus-visible { background: var(--md-accent-fg-color, #c2410c); color: var(--md-accent-bg-color, #fff); }
+
+/* Pantalla completa: fondo del tema, letra mayor y contenido centrado */
+.dns-sim:fullscreen {
+  background: var(--md-default-bg-color, #fff); color: var(--s-fg);
+  margin: 0; border: none; border-radius: 0; padding: 1rem 2rem; overflow-y: auto; font-size: 0.9rem;
+}
+.dns-sim:fullscreen > * { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.dns-sim:fullscreen > .dns-sim__header { margin-top: -1rem; margin-bottom: 0.8rem; border-radius: 0; }
+.dns-sim:fullscreen .dns-sim__svg { max-height: 55vh; }
+.dns-sim:fullscreen ol.dns-sim__log { max-height: 30vh; }
+.dns-sim:-webkit-full-screen { background: var(--md-default-bg-color, #fff); width: 100%; height: 100%; overflow-y: auto; padding: 1rem 2rem; }
+
+/* Iconos de los equipos (servidor, cliente, switch) */
+.dns-sim__node.is-purple { --c: var(--s-purple); --c-bg: var(--s-purple-bg); }
+.dns-sim__node.is-blue { --c: var(--s-blue); --c-bg: var(--s-blue-bg); }
+.dns-sim__node.is-amber { --c: var(--s-amber-dot); --c-bg: var(--s-amber-bg); }
+.dns-sim__node.is-gray { --c: var(--s-gray); --c-bg: var(--s-card); }
+.dns-sim .ic-body { fill: var(--c-bg); stroke: var(--c); stroke-width: 2; }
+.dns-sim .ic-line { stroke: var(--c); stroke-width: 2; stroke-linecap: round; }
+.dns-sim .ic-led { fill: var(--s-green); }
+.dns-sim .ic-led.is-alt { fill: var(--c); }
+.dns-sim .ic-screen { fill: var(--c); opacity: 0.3; }
+.dns-sim .ic-port { fill: var(--c); opacity: 0.75; }
+.dns-sim .ic-x { stroke: var(--s-red); stroke-width: 5; stroke-linecap: round; display: none; }
+.dns-sim__node.is-down .ic-x { display: inline; }
+.dns-sim__node.is-down .ic-led { fill: var(--s-muted); }
+.dns-sim__node.is-down .ic-body { stroke-dasharray: 4 3; }
+/* Halo que marca los equipos que intervienen en el mensaje actual */
+.dns-sim .halo { fill: var(--md-accent-fg-color--transparent, #c2410c1a); stroke: var(--md-accent-fg-color, #c2410c); stroke-width: 2; opacity: 0; transition: opacity 0.25s; }
+.dns-sim__node.is-active .halo { opacity: 1; }

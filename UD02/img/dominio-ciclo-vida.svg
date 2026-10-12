@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="250" viewBox="0 0 940 250" role="img" aria-label="Ciclo de vida de un dominio gTLD caducado">
+<title>Ciclo de vida de un dominio gTLD caducado</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="939" height="249" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="35" y="78" width="176" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="123.0" y="106" font-size="13.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >Activo</text>
+<text x="123.0" y="148" font-size="12" text-anchor="middle" font-weight="700" fill="#263238" >Funciona con</text>
+<text x="123.0" y="165" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >normalidad</text>
+<rect x="215" y="78" width="206" height="46" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="318.0" y="106" font-size="13.5" text-anchor="middle" font-weight="700" fill="#6d4c00" >Periodo de gracia</text>
+<text x="318.0" y="148" font-size="12" text-anchor="middle" font-weight="700" fill="#263238" >0–45 días</text>
+<text x="318.0" y="165" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >renovación a precio normal</text>
+<rect x="425" y="78" width="186" height="46" rx="8" fill="#fff3e0" stroke="#bf360c" stroke-width="2"/>
+<text x="518.0" y="106" font-size="13.5" text-anchor="middle" font-weight="700" fill="#bf360c" >Redención</text>
+<text x="518.0" y="148" font-size="12" text-anchor="middle" font-weight="700" fill="#263238" >30 días</text>
+<text x="518.0" y="165" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >recuperación con recargo</text>
+<rect x="615" y="78" width="166" height="46" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="698.0" y="106" font-size="13.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >Pendiente de borrado</text>
+<text x="698.0" y="148" font-size="12" text-anchor="middle" font-weight="700" fill="#263238" >5 días</text>
+<text x="698.0" y="165" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >no se puede recuperar</text>
+<rect x="785" y="78" width="116" height="46" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="843.0" y="106" font-size="13.5" text-anchor="middle" font-weight="700" fill="#546e7a" >Libre</text>
+<text x="843.0" y="148" font-size="12" text-anchor="middle" font-weight="700" fill="#263238" >cualquiera puede</text>
+<text x="843.0" y="165" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >registrarlo</text>
+<line x1="213" y1="46" x2="213" y2="128" stroke="#b71c1c" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="213" y="38" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Fecha de caducidad</text>
+<text x="470.0" y="226" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >Desde el primer día de gracia, el proveedor puede dejar de publicar el DNS: la web y el correo dejan de funcionar.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="230" viewBox="0 0 1140 230" role="img" aria-label="Actores en el registro de un dominio">
+<title>Actores en el registro de un dominio</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1139" height="229" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="20" y="70" width="158" height="92" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="99.0" y="113.825" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Titular</text>
+<text x="99.0" y="130.325" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >tú o tu empresa</text>
+<polyline points="181,116.0 252,116.0" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="216.5" y="90.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >contrata</text>
+<text x="216.5" y="104.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >y paga</text>
+<rect x="255" y="70" width="158" height="92" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="334.0" y="113.825" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Revendedor</text>
+<text x="334.0" y="130.325" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >hosting, agencia web</text>
+<polyline points="416,116.0 487,116.0" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="451.5" y="90.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >usa la</text>
+<text x="451.5" y="104.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >plataforma de</text>
+<rect x="490" y="70" width="158" height="92" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="569.0" y="113.825" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Registrador</text>
+<text x="569.0" y="130.325" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >DonDominio, OVHcloud…</text>
+<polyline points="651,116.0 722,116.0" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="686.5" y="90.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >EPP: alta,</text>
+<text x="686.5" y="104.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >renovación…</text>
+<rect x="725" y="70" width="158" height="92" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="804.0" y="106.575" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Registro del TLD</text>
+<text x="804.0" y="123.075" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Red.es (.es)</text>
+<text x="804.0" y="138.575" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Verisign (.com)</text>
+<polyline points="886,116.0 957,116.0" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="921.5" y="90.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >publica</text>
+<text x="921.5" y="104.0" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >los NS</text>
+<rect x="960" y="70" width="158" height="92" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1039.0" y="106.575" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Zona del TLD</text>
+<text x="1039.0" y="123.075" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >publicada en el DNS</text>
+<text x="1039.0" y="138.575" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(a.nic.es…)</text>
+<text x="20" y="40" font-size="15" text-anchor="start" font-weight="700" fill="#263238" >Quién interviene cuando «compras» un dominio</text>
+<text x="570.0" y="200" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >El titular es quien tiene el derecho de uso: el dominio debe estar siempre a nombre de la empresa.</text>
+</svg>

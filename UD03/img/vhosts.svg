@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" viewBox="0 0 940 380" role="img" aria-label="Virtual hosts basados en nombre">
+<title>Virtual hosts basados en nombre</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="939" height="379" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="72" y="68" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="95.0" y1="99.28" x2="95.0" y2="107.28" stroke="#f9a825" stroke-width="2"/><line x1="83.0" y1="108.28" x2="107.0" y2="108.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="25" y="132" font-size="12.5" text-anchor="start" font-weight="700" fill="#01579b" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Host: empresa-a.test</text>
+<rect x="72" y="268" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="95.0" y1="299.28" x2="95.0" y2="307.28" stroke="#f9a825" stroke-width="2"/><line x1="83.0" y1="308.28" x2="107.0" y2="308.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="25" y="332" font-size="12.5" text-anchor="start" font-weight="700" fill="#01579b" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Host: empresa-b.test</text>
+<rect x="423" y="160" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="429" y1="169" x2="451" y2="169" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="429" y1="177" x2="451" y2="177" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="429" y1="185" x2="451" y2="185" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="448" cy="197" r="2.5" fill="#5e35b1"/>
+<text x="440" y="226" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Apache</text>
+<text x="440" y="244" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >una IP: 10.0.0.20:80</text>
+<polyline points="150,100 410,172" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<polyline points="150,280 410,208" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="660" y="80" width="250" height="70" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="785.0" y="112.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ServerName empresa-a.test</text>
+<text x="785.0" y="128.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >DocumentRoot /var/www/empresa-a</text>
+<polyline points="470,178 658,115" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<rect x="660" y="270" width="250" height="70" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="785.0" y="302.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ServerName empresa-b.test</text>
+<text x="785.0" y="318.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >DocumentRoot /var/www/empresa-b</text>
+<polyline points="470,202 658,305" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="470.0" y="364" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >Apache lee la cabecera Host y elige el &lt;VirtualHost&gt; cuyo ServerName (o ServerAlias) coincide.</text>
+</svg>

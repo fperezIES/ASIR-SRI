@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD03/1.http.html">
       
       
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="2.servidores-virtual-hosts.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -18,7 +22,7 @@
     
     
       
-        <title>Introducción al Protocolo HTTP (Hypertext Transfer Protocol) - Servicios de Red e Internet</title>
+        <title>⁠1. El protocolo HTTP - Servicios de Red e Internet</title>
       
     
     
@@ -55,6 +59,9 @@
     
     
     
+  
+  <meta name="robots" content="noindex, nofollow">
+
   </head>
   
   
@@ -65,7 +72,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -74,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#introduccion-al-protocolo-http-hypertext-transfer-protocol" class="md-skip">
+        <a href="#1-el-protocolo-http" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Introducción al Protocolo HTTP (Hypertext Transfer Protocol)
+              ⁠1. El protocolo HTTP
             
           </span>
         </div>
@@ -122,7 +129,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -132,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -290,8 +297,6 @@
       
         
       
-        
-      
     
     
     
@@ -401,162 +406,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Tareas
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            Tareas
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Virtualización de Linux con VirtualBox
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Acceso a redes públicas usando NAT
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Monitorización local en servidores Linux
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Instalación y uso de Wireshark
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -575,8 +424,6 @@
       
         
           
-        
-      
         
       
         
@@ -694,14 +541,27 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
   
   
   
   
     
     
+      
+        
+          
+        
+      
+        
       
         
       
@@ -717,44 +577,51 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
-    Tareas
+    UD02
     
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            Tareas
+            UD02
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+      <a href="../UD02/1.Introduccion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Clientes DHCP (Windows, GNU/Linux y macOS)
+    ⁠1. Introducción al DNS
     
   </span>
   
@@ -772,14 +639,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+      <a href="../UD02/2.Registro-dominios.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Estudio de DORA en Linux con Wireshark
+    ⁠2. Registro y gestión de un dominio
     
   </span>
   
@@ -797,14 +662,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+      <a href="../UD02/3.Operacion-administracion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
   
   <span class="md-ellipsis">
-    Instalación y configuración de DHCP en Linux (Kea)
+    ⁠4. Seguridad y protección del sistema de nombres
     
   </span>
   
@@ -818,6 +704,292 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.http.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-breve-historia" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.1. Breve historia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-identificar-recursos-uri-url-y-urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.2. Identificar recursos: URI, URL y URN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-funcionamiento-basico" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.3. Funcionamiento básico
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-metodos-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.4. Métodos HTTP
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-codigos-de-estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.5. Códigos de estado
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-mecanismos-de-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.6. Mecanismos de caché
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-evolucion-de-las-versiones-de-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.7. Evolución de las versiones de HTTP
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-organizaciones-clave-en-la-estandarizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.8. Organizaciones clave en la estandarización
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.9. Ejercicios
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.10. Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -846,551 +1018,416 @@
 
 
 
-<h1 id="introduccion-al-protocolo-http-hypertext-transfer-protocol">Introducción al Protocolo HTTP (Hypertext Transfer Protocol)<a class="headerlink" href="#introduccion-al-protocolo-http-hypertext-transfer-protocol" title="Permanent link">&para;</a></h1>
-<p>El <strong>Protocolo de Transferencia de Hipertexto (HTTP)</strong> es el fundamento de la World Wide Web. Es el protocolo de capa de aplicación que define cómo los clientes (como los navegadores web) y los servidores se comunican entre sí para intercambiar información. Prácticamente todo el contenido que consumimos en la web —documentos HTML, imágenes, hojas de estilo, scripts, datos JSON— se transfiere utilizando HTTP.</p>
-<p>Comprender su funcionamiento es esencial para cualquier administrador de sistemas, ya que sustenta la mayoría de los servicios orientados al usuario en Internet.</p>
-<h2 id="1-breve-historia-y-evolucion">1. Breve Historia y Evolución<a class="headerlink" href="#1-breve-historia-y-evolucion" title="Permanent link">&para;</a></h2>
-<p>Los inicios de HTTP están intrínsecamente ligados a la creación de la World Wide Web.</p>
+<h1 id="1-el-protocolo-http">⁠1. El protocolo HTTP<a class="headerlink" href="#1-el-protocolo-http" title="Permanent link">&para;</a></h1>
+<p>El <strong>protocolo de transferencia de hipertexto</strong> (<strong>HTTP</strong>, <em>Hypertext Transfer Protocol</em>) es la base de la <em>World Wide Web</em>. Es el protocolo de la capa de aplicación que define cómo se comunican los clientes (como los navegadores) y los servidores web. Casi todo lo que consumimos en la web (documentos HTML, imágenes, hojas de estilo, <em>scripts</em>, datos JSON) se transfiere con HTTP.</p>
+<p>Comprender su funcionamiento es esencial para un administrador de sistemas: sustenta la mayoría de los servicios orientados al usuario y es la herramienta principal para diagnosticar problemas de un servidor web.</p>
+<h2 id="11-breve-historia">⁠1.1. Breve historia<a class="headerlink" href="#11-breve-historia" title="Permanent link">&para;</a></h2>
+<p>Los inicios de HTTP están ligados a la creación de la web:</p>
 <ul>
-<li>
-<p><strong>Orígenes (HTTP/0.9):</strong> A finales de 1989 y principios de 1990, <strong>Tim Berners-Lee</strong> y su equipo en el CERN (Organización Europea para la Investigación Nuclear) estaban desarrollando el sistema "WorldWideWeb". Para que su navegador (el cliente) pudiera obtener documentos de hipertexto (HTML) de su servidor (httpd), inventaron un protocolo de comunicación extremadamente simple. Esta primera versión, conocida como <strong>HTTP/0.9</strong>, era un protocolo de una sola línea: el cliente enviaba una petición <code>GET</code> seguida de la ruta del documento, y el servidor respondía únicamente con el contenido HTML del archivo, cerrando la conexión inmediatamente.</p>
-</li>
-<li>
-<p><strong>La Formalización (HTTP/1.0):</strong> Con el auge de la web gráfica a mediados de los 90 (gracias a navegadores como Mosaic), el HTTP/0.9 se quedó corto. Se necesitaba más que solo HTML; se requerían imágenes, y se necesitaba metainformación. El <strong>HTTP/1.0</strong> (formalizado en el RFC 1945 en 1996) introdujo características clave:</p>
+<li><strong>HTTP/0.9 (1991):</strong> a finales de 1989, <strong>Tim Berners-Lee</strong> y su equipo del CERN (Organización Europea para la Investigación Nuclear) desarrollaban el sistema <em>WorldWideWeb</em>. Para que su navegador obtuviera documentos HTML de su servidor (<code>httpd</code>), inventaron un protocolo muy simple: el cliente enviaba <code>GET</code> seguido de la ruta del documento y el servidor respondía solo con el HTML y cerraba la conexión.</li>
+<li><strong>HTTP/1.0 (1996, RFC 1945):</strong> con la web gráfica (navegadores como Mosaic) hacía falta transferir imágenes y metainformación. Introdujo cabeceras, códigos de estado y los métodos <code>POST</code> y <code>HEAD</code>. Su principal inconveniente: <strong>abría una conexión TCP nueva por cada recurso</strong>.</li>
+<li><strong>HTTP/1.1 (1997, RFC 2068; revisado en 1999, RFC 2616):</strong> resolvió las ineficiencias de la versión 1.0 y ha sido el estándar de la web durante casi dos décadas. Se reescribió en 2014 (RFC 7230-7235) y de nuevo en 2022 (RFC 9110-9112).</li>
+<li><strong>HTTP/2 (2015)</strong> y <strong>HTTP/3 (2022):</strong> cambian la forma de transportar los mensajes para ganar rendimiento, pero mantienen los mismos métodos, códigos y cabeceras. Los veremos en el <a href="#17-evolucion-de-las-versiones-de-http">apartado 1.7</a>.</li>
+</ul>
+<h2 id="12-identificar-recursos-uri-url-y-urn">⁠1.2. Identificar recursos: URI, URL y URN<a class="headerlink" href="#12-identificar-recursos-uri-url-y-urn" title="Permanent link">&para;</a></h2>
+<p>Para pedir un recurso a un servidor, primero hay que poder identificarlo de forma única. Para eso existen los <strong>URI</strong> (<em>Uniform Resource Identifier</em>, identificador uniforme de recursos): cadenas de caracteres que identifican un recurso. Hay dos tipos:</p>
 <ul>
-<li>
-<p><strong>Cabeceras (Headers):</strong> Metadatos que describían la petición (ej. <code>User-Agent</code>) y la respuesta (ej. <code>Content-Type</code>).</p>
-</li>
-<li>
-<p><strong>Códigos de Estado:</strong> Respuestas numéricas (como <code>200 OK</code> o <code>404 Not Found</code>).</p>
-</li>
-<li>
-<p><strong>Nuevos Métodos:</strong> Se añadió <code>POST</code> (para enviar datos) y <code>HEAD</code> (para obtener solo cabeceras).</p>
-</li>
-<li>
-<p>Su principal inconveniente era que <strong>abría una nueva conexión TCP por cada recurso</strong> (HTML, luego una para cada imagen, CSS, etc.), lo cual era muy ineficiente.</p>
-</li>
+<li><strong>URL</strong> (<em>Uniform Resource Locator</em>): identifica el recurso e indica <strong>cómo y dónde localizarlo</strong>. La dirección que escribes en el navegador (<code>https://www.ejemplo.com</code>) es una URL.</li>
+<li><strong>URN</strong> (<em>Uniform Resource Name</em>): identifica un recurso por un <strong>nombre</strong> único y persistente, sin indicar dónde está. Por ejemplo, el ISBN de un libro: <code>urn:isbn:0-486-27557-4</code>.</li>
 </ul>
-</li>
-<li>
-<p><strong>La Madurez (HTTP/1.1):</strong> Publicado en 1997 (RFC 2616) y revisado en 2014, <strong>HTTP/1.1</strong> ha sido el estándar de la web durante casi dos décadas. Resolvió las principales ineficiencias de la versión 1.0 e introdujo mejoras fundamentales que aún hoy son cruciales, como veremos más adelante.</p>
-</li>
-</ul>
-<h2 id="2-identificando-recursos-uri-url-y-urn">2. Identificando Recursos: URI, URL y URN<a class="headerlink" href="#2-identificando-recursos-uri-url-y-urn" title="Permanent link">&para;</a></h2>
-<p>Para que un cliente (navegador) pueda solicitar un recurso (como un documento HTML o una imagen) a un servidor, primero debe existir una forma estándar de identificar ese recurso de manera inequívoca. Aquí es donde entran los Identificadores Uniformes de Recursos (URI).</p>
-<p>Un <strong>URI (Uniform Resource Identifier)</strong> es una cadena de caracteres que identifica un recurso en la red. Es un concepto general que se divide en dos categorías principales:</p>
-<ul>
-<li>
-<p><strong>URL (Uniform Resource Locator):</strong> Es el tipo de URI más común en la web. No solo identifica el recurso, sino que también proporciona el mecanismo para <strong>localizarlo</strong> (es decir, "dónde" está y "cómo" acceder a él). La dirección que escribes en tu navegador (<code>https://www.ejemplo.com</code>) es una URL.</p>
-</li>
-<li>
-<p><strong>URN (Uniform Resource Name):</strong> Identifica un recurso por un <strong>nombre</strong> único y persistente, pero no indica cómo o dónde encontrarlo. Un ejemplo común es un número ISBN para un libro (ej. <code>urn:isbn:0-486-27557-4</code>).</p>
-</li>
-</ul>
-<p>Una analogía habitual es que un <strong>URI</strong> es como la identidad de una persona. Un <strong>URN</strong> es como su número de DNI o pasaporte (la identifica unívocamente sin importar dónde esté). Una <strong>URL</strong> es como la dirección de su casa (que no solo la identifica, sino que dice exactamente dónde encontrarla).</p>
-<p>Dado que HTTP es un protocolo para <em>transferir</em> datos, depende fundamentalmente de las <strong>URLs</strong> para localizar los recursos que debe solicitar.</p>
-<h3 id="anatomia-de-una-url">Anatomía de una URL<a class="headerlink" href="#anatomia-de-una-url" title="Permanent link">&para;</a></h3>
-<p>Una URL HTTP o HTTPS típica tiene una estructura bien definida que proporciona al cliente toda la información que necesita para conectarse.</p>
-<p>Tomemos como ejemplo: <code>https://www.ejemplo.com:8080/ruta/al/recurso.html?id=123#seccion2</code></p>
+<p>Una analogía: un <strong>URN</strong> es como el DNI de una persona (la identifica estés donde estés) y una <strong>URL</strong> es como la dirección de su casa (te dice dónde encontrarla). Como HTTP sirve para transferir recursos, se basa en las <strong>URL</strong>.</p>
+<h3 id="121-anatomia-de-una-url">⁠1.2.1. Anatomía de una URL<a class="headerlink" href="#121-anatomia-de-una-url" title="Permanent link">&para;</a></h3>
+<p>Ejemplo: <code>https://www.ejemplo.com:8080/ruta/al/recurso.html?id=123#seccion2</code></p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Ejemplo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Esquema</strong></td>
+<td><code>https</code></td>
+<td>Protocolo que se usa: <code>http</code> o <code>https</code> (HTTP seguro).</td>
+</tr>
+<tr>
+<td><strong>Host</strong></td>
+<td><code>www.ejemplo.com</code></td>
+<td>Nombre (o IP) del servidor. Se resuelve con DNS.</td>
+</tr>
+<tr>
+<td><strong>Puerto</strong></td>
+<td><code>8080</code></td>
+<td>Opcional. Por defecto, <strong>80</strong> para <code>http</code> y <strong>443</strong> para <code>https</code>.</td>
+</tr>
+<tr>
+<td><strong>Ruta</strong></td>
+<td><code>/ruta/al/recurso.html</code></td>
+<td>Recurso dentro del servidor. Es lo que aparece en la línea de petición: <code>GET /ruta/al/recurso.html HTTP/1.1</code>.</td>
+</tr>
+<tr>
+<td><strong>Consulta</strong> (<em>query string</em>)</td>
+<td><code>?id=123</code></td>
+<td>Opcional. Pares <code>clave=valor</code> separados por <code>&amp;</code>: búsquedas, filtros...</td>
+</tr>
+<tr>
+<td><strong>Fragmento</strong></td>
+<td><code>#seccion2</code></td>
+<td>Opcional. Una parte dentro del recurso (un ancla de la página).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">El fragmento no viaja</p>
+<p>El fragmento (<code>#seccion2</code>) lo procesa solo el navegador: <strong>nunca se envía al servidor</strong> en la petición HTTP.</p>
+</div>
+<h2 id="13-funcionamiento-basico">⁠1.3. Funcionamiento básico<a class="headerlink" href="#13-funcionamiento-basico" title="Permanent link">&para;</a></h2>
+<p>HTTP sigue el modelo <strong>cliente-servidor</strong> con un esquema de <strong>petición-respuesta</strong> (<em>request-response</em>):</p>
 <ol>
-<li>
-<p><strong>Esquema (Scheme):</strong> <code>https://</code></p>
-<ul>
-<li>Indica el protocolo que debe usarse. En nuestro contexto, es <code>http://</code> o, más comúnmente hoy en día, <code>https://</code> (HTTP Seguro).</li>
+<li><strong>El cliente</strong> (navegador) abre una conexión TCP con el servidor (puerto 80 para HTTP o 443 para HTTPS).</li>
+<li><strong>Envía una petición</strong> HTTP. En HTTP/1.x es texto plano con tres partes:<ul>
+<li><strong>Línea de petición</strong>: método, ruta del recurso y versión (<code>GET /index.html HTTP/1.1</code>).</li>
+<li><strong>Cabeceras</strong> (<em>headers</em>): pares <code>Nombre: valor</code> con información adicional (<code>Host: www.ejemplo.com</code>, <code>Accept-Language: es-ES</code>).</li>
+<li><strong>Cuerpo</strong> (<em>body</em>): opcional. Datos enviados al servidor, como un formulario (con <code>POST</code> o <code>PUT</code>).</li>
 </ul>
 </li>
-<li>
-<p><strong>Autoridad (Authority):</strong> <code>www.ejemplo.com:8080</code></p>
-<ul>
-<li>
-<p>Esta parte indica a qué servidor conectarse y se compone de:</p>
-</li>
-<li>
-<p><strong>Host (o Dominio):</strong> <code>www.ejemplo.com</code> - Es el nombre (que se traduce a una dirección IP) del servidor web.</p>
-</li>
-<li>
-<p><strong>Puerto (Port):</strong> <code>:8080</code> - (Opcional) Especifica el "puerto" o canal de comunicación en el servidor. Si se omite, se usan los valores por defecto: puerto <strong>80</strong> para <code>http://</code> y puerto <strong>443</strong> para <code>https://</code>.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Ruta (Path):</strong> <code>/ruta/al/recurso.html</code></p>
-<ul>
-<li>Es la ruta específica del recurso dentro del servidor. Esta es la parte que el cliente pondrá en la línea de inicio de la petición HTTP (ej. <code>GET /ruta/al/recurso.html HTTP/1.1</code>).</li>
-</ul>
-</li>
-<li>
-<p><strong>Cadena de Consulta (Query String):</strong> <code>?id=123</code></p>
-<ul>
-<li>(Opcional) Comienza con un <code>?</code> y contiene pares <code>clave=valor</code> (separados por <code>&amp;</code> si hay varios). Se usa para enviar datos adicionales al servidor, como términos de búsqueda o filtros.</li>
-</ul>
-</li>
-<li>
-<p><strong>Fragmento (Fragment):</strong> <code>#seccion2</code></p>
-<ul>
-<li>
-<p>(Opcional) Comienza con un <code>#</code> y es un identificador de una parte específica <em>dentro</em> del recurso (como un ancla en una página HTML).</p>
-</li>
-<li>
-<p><strong>Importante:</strong> El fragmento es procesado únicamente por el cliente (el navegador) y <strong>nunca se envía al servidor</strong> en la petición HTTP.</p>
-</li>
-</ul>
-</li>
-</ol>
-<h2 id="3-funcionamiento-basico-y-caracteristicas">3. Funcionamiento Básico y Características<a class="headerlink" href="#3-funcionamiento-basico-y-caracteristicas" title="Permanent link">&para;</a></h2>
-<p>HTTP es un protocolo que sigue un modelo de comunicación <strong>cliente-servidor</strong> basado en un esquema de <strong>petición-respuesta</strong> (request-response).</p>
-<ol>
-<li>
-<p><strong>El Cliente (Navegador):</strong> Inicia la comunicación. Abre una conexión (generalmente TCP por el puerto 80 para HTTP o 443 para HTTPS) con el servidor.</p>
-</li>
-<li>
-<p><strong>La Petición (Request):</strong> El cliente envía un mensaje de petición HTTP. Este mensaje, en sus versiones 1.x, es de texto plano y consta de:</p>
-<ul>
-<li>
-<p><strong>Línea de Inicio:</strong> Contiene el método (ej. <code>GET</code>), la URI del recurso (ej. <code>/index.html</code>) y la versión del protocolo (ej. <code>HTTP/1.1</code>).</p>
-</li>
-<li>
-<p><strong>Cabeceras (Headers):</strong> Pares clave-valor que proveen información adicional (ej. <code>Host: www.ejemplo.com</code>, <code>Accept-Language: es-ES</code>).</p>
-</li>
-<li>
-<p><strong>Cuerpo (Body):</strong> (Opcional) Contiene los datos que se envían al servidor, como la información de un formulario (usado con <code>POST</code> o <code>PUT</code>).</p>
-</li>
+<li><strong>El servidor</strong> recibe la petición, la procesa (busca un fichero, ejecuta un programa, consulta una base de datos) y genera una respuesta.</li>
+<li><strong>Envía una respuesta</strong> con:<ul>
+<li><strong>Línea de estado</strong>: versión, código de estado y frase (<code>HTTP/1.1 200 OK</code>).</li>
+<li><strong>Cabeceras</strong>: describen la respuesta (<code>Content-Type: text/html</code>, <code>Content-Length: 1234</code>).</li>
+<li><strong>Cuerpo</strong>: opcional. El contenido solicitado (HTML, imagen, JSON...).</li>
 </ul>
 </li>
 </ol>
 <figure>
-<p><img alt="" src="img/http.solicitud.png" width="60%" /></p>
+<p><img alt="Formato de un mensaje de petición HTTP/1.1" src="img/http-peticion.svg" /></p>
 <figcaption>
-<p>Petición HTTP.
-     sp: caracter espacio, 
-     cr-lf: caracteres retorno de carro + nueva línea </p>
+<p>Formato de un mensaje de petición HTTP/1.1</p>
 </figcaption>
 </figure>
+<figure>
+<p><img alt="Formato de un mensaje de respuesta HTTP/1.1" src="img/http-respuesta.svg" /></p>
+<figcaption>
+<p>Formato de un mensaje de respuesta HTTP/1.1</p>
+</figcaption>
+</figure>
+<p>Una característica fundamental: HTTP es un <strong>protocolo sin estado</strong> (<em>stateless</em>). Cada petición es una transacción independiente: el servidor no recuerda las peticiones anteriores del mismo cliente. Para mantener una sesión (por ejemplo, tras iniciar sesión) se usan mecanismos externos al protocolo, como las <strong>cookies</strong>: el servidor envía <code>Set-Cookie</code> y el navegador la devuelve en la cabecera <code>Cookie</code> de cada petición siguiente.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ver una conversación HTTP desde la terminal</p>
+<p><code>curl -v</code> muestra la petición (líneas con <code>&gt;</code>) y la respuesta (líneas con <code>&lt;</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-v<span class="w"> </span>http://example.com/<span class="w"> </span>-o<span class="w"> </span>/dev/null
+</span></code></pre></div>
+</div>
+<h2 id="14-metodos-http">⁠1.4. Métodos HTTP<a class="headerlink" href="#14-metodos-http" title="Permanent link">&para;</a></h2>
+<p>Los <strong>métodos</strong> (a veces llamados "verbos") indican la acción que el cliente quiere realizar sobre el recurso:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Uso</th>
+<th>¿Seguro?</th>
+<th>¿Idempotente?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Obtener un recurso. El más usado.</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Como <code>GET</code>, pero sin cuerpo en la respuesta: comprobar si existe un recurso o ver sus metadatos.</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Enviar datos para que el servidor los procese (formulario, comentario, crear un recurso).</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Crear o reemplazar por completo un recurso en una URI.</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>Modificar parcialmente un recurso.</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Eliminar un recurso.</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>Consultar qué métodos admite el servidor para una URI (se usa en CORS).</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Seguro</strong>: no debería modificar nada en el servidor.</li>
+<li><strong>Idempotente</strong>: repetir la misma petición varias veces tiene el mismo efecto que hacerla una vez. Por eso el navegador avisa antes de reenviar un formulario <code>POST</code>.</li>
+</ul>
+<h2 id="15-codigos-de-estado">⁠1.5. Códigos de estado<a class="headerlink" href="#15-codigos-de-estado" title="Permanent link">&para;</a></h2>
+<p>Los <strong>códigos de estado</strong> son números de 3 cifras que el servidor incluye en la línea de estado para indicar el resultado. Se agrupan en cinco clases:</p>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Significado</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1xx</strong></td>
+<td>Informativo: la petición se ha recibido y el proceso continúa.</td>
+<td><code>100 Continue</code>, <code>101 Switching Protocols</code></td>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td>Éxito.</td>
+<td><code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td>Redirección: el cliente debe hacer algo más.</td>
+<td><code>301 Moved Permanently</code>, <code>302 Found</code>, <code>304 Not Modified</code>, <code>307</code>/<code>308</code> (redirección conservando el método)</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td>Error del cliente: petición incorrecta o no permitida.</td>
+<td><code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, <code>405 Method Not Allowed</code></td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td>Error del servidor: no pudo atender una petición válida.</td>
+<td><code>500 Internal Server Error</code>, <code>502 Bad Gateway</code>, <code>503 Service Unavailable</code>, <code>504 Gateway Timeout</code></td>
+</tr>
+</tbody>
+</table>
+<p>Algunos que conviene distinguir:</p>
+<ul>
+<li><strong><code>301</code> frente a <code>302</code></strong>: redirección permanente (el navegador y los buscadores la recuerdan) frente a temporal.</li>
+<li><strong><code>304 Not Modified</code></strong>: el recurso no ha cambiado desde la copia que tiene el cliente; la respuesta no lleva cuerpo (ver caché).</li>
+<li><strong><code>401</code> frente a <code>403</code></strong>: <code>401</code> significa "identifícate" (falta autenticación o es incorrecta); <code>403</code> significa "sé quién eres, pero no tienes permiso" (o el acceso está prohibido para todos).</li>
+<li><strong><code>502</code>/<code>504</code></strong>: los devuelve un <strong>proxy</strong> cuando el servidor que tiene detrás falla o no responde a tiempo.</li>
+</ul>
+<h2 id="16-mecanismos-de-cache">⁠1.6. Mecanismos de caché<a class="headerlink" href="#16-mecanismos-de-cache" title="Permanent link">&para;</a></h2>
+<p>Para mejorar el rendimiento y reducir la carga del servidor y la latencia, HTTP define un sistema de <strong>caché</strong>: se guardan copias de las respuestas (en el navegador o en un proxy intermedio) para no tener que pedirlas de nuevo.</p>
+<figure>
+<p><img alt="Proxy caché: aciertos (HIT) y fallos (MISS)" src="img/http-proxy-cache.svg" /></p>
+<figcaption>
+<p>Un proxy caché sirve las respuestas que tiene guardadas (HIT) y solo pide al servidor de origen las que no tiene (MISS)</p>
+</figcaption>
+</figure>
+<p>El control se hace con cabeceras HTTP:</p>
+<ul>
+<li><strong><code>Cache-Control</code></strong>: la cabecera principal. Algunas directivas:<ul>
+<li><code>max-age=3600</code>: la respuesta se puede reutilizar durante 3600 s (1 hora) sin preguntar.</li>
+<li><code>no-cache</code>: se puede guardar, pero hay que <strong>validarla</strong> con el servidor antes de cada uso.</li>
+<li><code>no-store</code>: prohíbe guardar la respuesta en cualquier caché (datos sensibles).</li>
+<li><code>private</code> / <code>public</code>: solo la caché del navegador / también las cachés compartidas (proxies, CDN).</li>
+</ul>
+</li>
+<li>
+<p><strong>Validación</strong>: cuando la copia caduca, el cliente no la descarga de nuevo directamente. Primero pregunta si ha cambiado:</p>
+<ul>
+<li><strong><code>ETag</code></strong>: identificador de la versión del recurso (como una huella). El cliente lo envía en <code>If-None-Match</code>.</li>
+<li><strong><code>Last-Modified</code></strong>: fecha de modificación. El cliente la envía en <code>If-Modified-Since</code>.</li>
+</ul>
+<p>Si no ha cambiado, el servidor responde <strong><code>304 Not Modified</code></strong> sin cuerpo y el cliente reutiliza su copia.</p>
+</li>
+</ul>
+<p>Lo veremos con más detalle en <a href="4.Arquitecturas-web.html">Arquitecturas web</a>.</p>
+<h2 id="17-evolucion-de-las-versiones-de-http">⁠1.7. Evolución de las versiones de HTTP<a class="headerlink" href="#17-evolucion-de-las-versiones-de-http" title="Permanent link">&para;</a></h2>
+<p>Las limitaciones de rendimiento de cada versión han impulsado la siguiente.</p>
+<h3 id="171-http10-1996">⁠1.7.1. HTTP/1.0 (1996)<a class="headerlink" href="#171-http10-1996" title="Permanent link">&para;</a></h3>
+<p>Formalizado en el RFC 1945, dio a HTTP su estructura básica:</p>
+<ul>
+<li><strong>Cabeceras</strong> en la petición y en la respuesta, como <code>Content-Type</code> (tipo de recurso, por ejemplo <code>image/jpeg</code>) y <code>User-Agent</code>.</li>
+<li><strong>Códigos de estado</strong> (<code>200 OK</code>, <code>404 Not Found</code>...).</li>
+<li><strong>Métodos</strong> <code>POST</code> y <code>HEAD</code>, además de <code>GET</code>.</li>
+<li><strong>Desventaja principal</strong>: abría una conexión TCP nueva para cada recurso (el HTML y luego cada imagen...). Cada conexión necesita un intercambio previo (<em>handshake</em> de TCP) que añade un tiempo de ida y vuelta (<strong>RTT</strong>, <em>Round-Trip Time</em>).</li>
+</ul>
+<h3 id="172-http11-1997">⁠1.7.2. HTTP/1.1 (1997)<a class="headerlink" href="#172-http11-1997" title="Permanent link">&para;</a></h3>
+<p>Fue el gran estándar durante dos décadas. Sus mejoras:</p>
+<ul>
+<li><strong>Conexiones persistentes</strong> (<em>Keep-Alive</em>): <strong>la mejora más importante</strong>. Reutiliza la misma conexión TCP para varias peticiones y respuestas, ahorrando el establecimiento de conexión de cada recurso.</li>
+<li><strong>Cabecera <code>Host</code> obligatoria</strong>: permite el <strong>alojamiento virtual</strong> (<em>virtual hosting</em>): muchos sitios web con distinto dominio en la misma IP.</li>
+<li><strong>Mejoras de caché</strong>: cabeceras <code>Cache-Control</code> y <code>ETag</code>, mucho más potentes que <code>Expires</code> de HTTP/1.0.</li>
+<li><strong>Transferencia por trozos</strong> (<em>chunked</em>): el servidor puede empezar a enviar una respuesta sin conocer aún su tamaño total.</li>
+<li><strong>Pipelining</strong>: permitía enviar varias peticiones sin esperar a las respuestas, pero el servidor debía responder en orden. Si la primera respuesta era lenta, bloqueaba a las demás (<strong>bloqueo de cabeza de línea</strong>, <em>Head-of-Line Blocking</em>). Por eso los navegadores nunca lo activaron por defecto; en su lugar abren hasta 6 conexiones en paralelo por servidor.</li>
+</ul>
+<figure>
+<p><img alt="Conexiones no persistentes (HTTP/1.0) y persistentes (HTTP/1.1)" src="img/http-conexiones.svg" /></p>
+<figcaption>
+<p>Tiempo necesario para descargar dos objetos sin y con conexión persistente</p>
+</figcaption>
+</figure>
+<h3 id="173-http2-2015">⁠1.7.3. HTTP/2 (2015)<a class="headerlink" href="#173-http2-2015" title="Permanent link">&para;</a></h3>
+<p>Basado en el protocolo SPDY de Google, nació para resolver las limitaciones de HTTP/1.1. No cambia la semántica (mismos métodos, códigos y cabeceras), sino el <strong>transporte</strong>:</p>
+<ul>
+<li><strong>Protocolo binario</strong>: los mensajes se dividen en tramas binarias, más eficientes de procesar que el texto.</li>
+<li><strong>Multiplexación</strong>: <strong>la característica estrella</strong>. Varias peticiones y respuestas viajan a la vez, intercaladas, por <strong>una única</strong> conexión TCP, y pueden llegar en cualquier orden. Elimina el bloqueo de cabeza de línea de HTTP.</li>
+<li><strong>Compresión de cabeceras (HPACK)</strong>: las cabeceras de peticiones sucesivas son muy parecidas y se comprimen de forma eficiente.</li>
+<li><strong>Server Push</strong>: el servidor podía enviar recursos antes de que se los pidieran. Se usó poco y los principales navegadores lo han <strong>retirado</strong> (Chrome en 2022, Firefox en 2024).</li>
+<li><strong>Desventaja</strong>: sigue sufriendo el <strong>bloqueo de cabeza de línea de TCP</strong>. Si se pierde un paquete TCP, toda la conexión espera a su retransmisión, aunque el paquete solo afectara a una de las respuestas.</li>
+</ul>
+<p>En la práctica, los navegadores solo usan HTTP/2 <strong>sobre TLS</strong> (HTTPS).</p>
+<h3 id="174-http3-2022">⁠1.7.4. HTTP/3 (2022)<a class="headerlink" href="#174-http3-2022" title="Permanent link">&para;</a></h3>
+<p>La versión más reciente (RFC 9114), diseñada para eliminar la dependencia de TCP:</p>
+<ul>
+<li><strong>Basado en QUIC</strong>: HTTP/3 no usa TCP, sino <strong>QUIC</strong>, un protocolo de transporte construido sobre <strong>UDP</strong>.</li>
+<li><strong>Flujos independientes</strong>: QUIC multiplexa en la capa de transporte. Si se pierde un paquete de una imagen, solo se detiene esa transferencia; el resto continúa. <strong>Resuelve el bloqueo de cabeza de línea de TCP</strong>.</li>
+<li><strong>Seguridad integrada</strong>: QUIC incluye TLS 1.3. No existe HTTP/3 sin cifrar.</li>
+<li><strong>Conexión más rápida</strong>: la conexión y la negociación del cifrado se hacen a la vez (1 RTT, o 0 RTT al reconectar).</li>
+<li><strong>Migración de conexión</strong>: la conexión sobrevive a un cambio de red (de wifi a datos móviles).</li>
+</ul>
+<figure>
+<p><img alt="Pila de protocolos de HTTP/1.1, HTTP/2 y HTTP/3" src="img/http-versiones.svg" /></p>
+<figcaption>
+<p>Pila de protocolos de cada versión de HTTP</p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">¿Cómo sabe el navegador qué versión usar?</p>
+<p>HTTP/2 se negocia durante el saludo TLS (extensión <strong>ALPN</strong>). Para HTTP/3, el servidor anuncia en una respuesta anterior la cabecera <code>Alt-Svc: h3=":443"</code> (o un registro DNS de tipo HTTPS) y el navegador prueba por UDP en las siguientes conexiones. En las herramientas de desarrollador (pestaña Red, columna "Protocolo") verás <code>HTTP/1.1</code>, <code>HTTP/2</code> o <code>HTTP/3</code>.</p>
+</div>
+<h2 id="18-organizaciones-clave-en-la-estandarizacion">⁠1.8. Organizaciones clave en la estandarización<a class="headerlink" href="#18-organizaciones-clave-en-la-estandarizacion" title="Permanent link">&para;</a></h2>
+<p>Para que la web funcione a escala global, navegadores, servidores y proxies de distintos fabricantes deben hablar exactamente el mismo idioma. Esta interoperabilidad se consigue con <strong>estándares abiertos</strong>. Unas organizaciones definen los protocolos de comunicación (la infraestructura) y otras las tecnologías del contenido.</p>
+<h3 id="181-ietf-internet-engineering-task-force">⁠1.8.1. IETF (<em>Internet Engineering Task Force</em>)<a class="headerlink" href="#181-ietf-internet-engineering-task-force" title="Permanent link">&para;</a></h3>
+<p>El <strong>IETF</strong> es la organización más importante para el protocolo HTTP.</p>
+<ul>
+<li><strong>Misión</strong>: "hacer que Internet funcione mejor" mediante documentos técnicos de calidad.</li>
+<li><strong>Funcionamiento</strong>: es una comunidad abierta, no una empresa. El trabajo se hace en grupos de trabajo (<em>Working Groups</em>) y las decisiones se toman por consenso.</li>
+<li><strong>Publicaciones</strong>: sus estándares se publican como <strong>RFC</strong> (<em>Request for Comments</em>), la especificación técnica definitiva de un protocolo.</li>
+<li><strong>Relación con HTTP</strong>: <strong>el IETF es el responsable del estándar HTTP</strong>. Todas sus versiones son RFC del IETF (HTTP/1.1, RFC 9112; HTTP/2, RFC 9113; HTTP/3, RFC 9114), igual que TCP, UDP, TLS y QUIC.</li>
+<li><strong>Registros de la IANA</strong>: los métodos, códigos de estado, cabeceras y números de puerto oficiales se publican en registros que mantiene la <strong>IANA</strong> (<em>Internet Assigned Numbers Authority</em>), siguiendo las reglas que fijan los RFC del IETF.</li>
+</ul>
+<h3 id="182-w3c-world-wide-web-consortium">⁠1.8.2. W3C (<em>World Wide Web Consortium</em>)<a class="headerlink" href="#182-w3c-world-wide-web-consortium" title="Permanent link">&para;</a></h3>
+<p>El <strong>W3C</strong> desarrolla los estándares del <strong>contenido</strong> de la web.</p>
+<ul>
+<li><strong>Misión</strong>: fundado por Tim Berners-Lee para llevar la web a su máximo potencial con protocolos y directrices que aseguren su crecimiento a largo plazo.</li>
+<li><strong>Publicaciones</strong>: sus estándares se llaman "Recomendaciones del W3C".</li>
+<li><strong>Estándares clave</strong>: CSS, SVG, las directrices de accesibilidad (WCAG) y muchas API web.</li>
+</ul>
+<p>La diferencia clave: el <strong>IETF</strong> define <strong>cómo</strong> se transfiere un documento (HTTP); el <strong>W3C</strong> y el WHATWG definen <strong>qué es</strong> ese documento (HTML) y <strong>cómo debe verse</strong> (CSS).</p>
+<h3 id="183-whatwg-web-hypertext-application-technology-working-group">⁠1.8.3. WHATWG (<em>Web Hypertext Application Technology Working Group</em>)<a class="headerlink" href="#183-whatwg-web-hypertext-application-technology-working-group" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Origen</strong>: lo crearon en 2004 personas de Apple, Mozilla y Opera (después se unieron Google y Microsoft), que consideraban que el W3C avanzaba demasiado despacio y se alejaba de las necesidades reales de los desarrolladores.</li>
+<li><strong>Enfoque</strong>: la evolución práctica de HTML y de las API del navegador. Es el impulsor de <strong>HTML5</strong>.</li>
+<li><strong>Estándares vivos</strong> (<em>Living Standards</em>): en lugar de publicar versiones cada varios años, sus estándares se actualizan de forma continua.</li>
+<li><strong>Situación actual</strong>: desde 2019, el WHATWG mantiene los estándares de HTML y DOM, y el W3C colabora y los publica como Recomendación.</li>
+</ul>
+<h2 id="19-ejercicios">⁠1.9. Ejercicios<a class="headerlink" href="#19-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Anatomía de una URL</p>
+<p>Para la URL <code>https://aules.edu.gva.es/fp/course/view.php?id=4521#section-3</code>, indica el esquema, el host, el puerto que se usará, la ruta, la cadena de consulta y el fragmento. ¿Qué parte <strong>no</strong> llega al servidor?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ul>
+<li>Esquema: <code>https</code></li>
+<li>Host: <code>aules.edu.gva.es</code></li>
+<li>Puerto: no aparece, así que se usa el de <code>https</code>, el <strong>443</strong>.</li>
+<li>Ruta: <code>/fp/course/view.php</code></li>
+<li>Consulta: <code>?id=4521</code></li>
+<li>Fragmento: <code>#section-3</code></li>
+</ul>
+<p>El fragmento no se envía al servidor: lo usa el navegador para desplazarse a esa sección. La línea de petición será <code>GET /fp/course/view.php?id=4521 HTTP/1.1</code>.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: ¿Qué código devolverías?</p>
+<p>Indica el código de estado más adecuado en cada caso:</p>
 <ol>
-<li>
-<p><strong>El Servidor (Servidor Web):</strong> Recibe la petición, la procesa (busca el archivo, ejecuta un script, consulta una base de datos) y genera una respuesta.</p>
-</li>
-<li>
-<p><strong>La Respuesta (Response):</strong> El servidor envía un mensaje de respuesta HTTP, que consta de:</p>
-<ul>
-<li>
-<p><strong>Línea de Estado:</strong> Contiene la versión del protocolo, un código de estado numérico y un mensaje descriptivo (ej. <code>HTTP/1.1 200 OK</code>).</p>
-</li>
-<li>
-<p><strong>Cabeceras (Headers):</strong> Pares clave-valor que describen la respuesta (ej. <code>Content-Type: text/html</code>, <code>Content-Length: 1234</code>).</p>
-</li>
-<li>
-<p><strong>Cuerpo (Body):</strong> (Opcional) El contenido del recurso solicitado (el HTML, la imagen, el JSON, etc.).</p>
-</li>
-</ul>
-</li>
+<li>El usuario pide <code>/informe.pdf</code>, que no existe.</li>
+<li>El usuario pide una página de la intranet sin haber iniciado sesión.</li>
+<li>Un usuario identificado intenta entrar en el panel de administración, pero no es administrador.</li>
+<li>Has movido el sitio de <code>http://</code> a <code>https://</code> para siempre.</li>
+<li>El navegador pregunta si el logo ha cambiado y no ha cambiado.</li>
+<li>Nginx actúa como proxy y el servidor Apache de detrás está apagado.</li>
 </ol>
-<figure>
-<p><img alt="" src="img/http.resputesta.png" width="60%" /></p>
-<figcaption>
-<p>Respuesta HTTP.
-    sp: caracter espacio, 
-    cr-lf: caracteres retorno de carro + nueva línea </p>
-</figcaption>
-</figure>
-<p>Una característica fundamental de HTTP es que es un <strong>protocolo sin estado (stateless)</strong>. Esto significa que cada petición es tratada por el servidor como una transacción independiente y aislada. El servidor no guarda memoria de las peticiones anteriores del mismo cliente. Para gestionar sesiones de usuario (como un inicio de sesión), se desarrollaron mecanismos externos al protocolo, como las <strong>cookies</strong>.</p>
-<h2 id="4-metodos-http">4. Métodos HTTP<a class="headerlink" href="#4-metodos-http" title="Permanent link">&para;</a></h2>
-<p>Los métodos, a veces llamados "verbos HTTP", indican la acción que el cliente desea realizar sobre el recurso solicitado. Los más comunes son:</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li><code>404 Not Found</code>.</li>
+<li><code>401 Unauthorized</code> (debe autenticarse). Si la aplicación usa un formulario de inicio de sesión, lo habitual es redirigir con <code>302</code> a la página de <em>login</em>.</li>
+<li><code>403 Forbidden</code>: está identificado, pero no tiene permiso.</li>
+<li><code>301 Moved Permanently</code> (o <code>308</code>, que además conserva el método).</li>
+<li><code>304 Not Modified</code>.</li>
+<li><code>502 Bad Gateway</code> (o <code>504 Gateway Timeout</code> si el servidor no responde a tiempo).</li>
+</ol>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Conexiones persistentes</p>
+<p>Una página tiene un HTML, una hoja de estilos y 8 imágenes, todo en el mismo servidor. El RTT es de 50 ms. Sin contar el tiempo de transmisión, ¿cuánto se tarda en descargar todo con HTTP/1.0 (una conexión por objeto, una tras otra) y con HTTP/1.1 (una conexión persistente, una petición tras otra)?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<p>Son 10 objetos.</p>
 <ul>
-<li>
-<p><strong>GET:</strong> El método más usado. Solicita la recuperación de un recurso. Es un método seguro (no debería alterar el estado del servidor) e <strong>idempotente</strong> (múltiples peticiones idénticas tienen el mismo efecto que una sola).</p>
-</li>
-<li>
-<p><strong>POST:</strong> Se utiliza para enviar datos a un servidor para que sean procesados, habitualmente para crear un nuevo recurso (ej. publicar un comentario, enviar un formulario). No es idempotente.</p>
-</li>
-<li>
-<p><strong>PUT:</strong> Se usa para crear o reemplazar completamente un recurso en una URI específica. Es idempotente.</p>
-</li>
-<li>
-<p><strong>DELETE:</strong> Elimina el recurso especificado. Es idempotente.</p>
-</li>
-<li>
-<p><strong>HEAD:</strong> Idéntico a <code>GET</code>, pero el servidor <em>no</em> debe devolver el cuerpo (body) en la respuesta. Se usa para comprobar la existencia de un recurso o sus metadatos (como la fecha de modificación) sin descargarlo.</p>
-</li>
-<li>
-<p><strong>OPTIONS:</strong> Devuelve los métodos HTTP que el servidor soporta para una URI específica (usado a menudo en CORS).</p>
-</li>
-<li>
-<p><strong>PATCH:</strong> Se utiliza para aplicar modificaciones parciales a un recurso.</p>
-</li>
+<li><strong>HTTP/1.0</strong>: cada objeto necesita 1 RTT para abrir la conexión TCP y 1 RTT para la petición y la respuesta: 10 × 2 = <strong>20 RTT = 1000 ms</strong>.</li>
+<li><strong>HTTP/1.1</strong> persistente: 1 RTT para abrir la conexión y 1 RTT por objeto: 1 + 10 = <strong>11 RTT = 550 ms</strong>.</li>
 </ul>
-<h2 id="5-codigos-de-estado">5. Códigos de Estado<a class="headerlink" href="#5-codigos-de-estado" title="Permanent link">&para;</a></h2>
-<p>Los <strong>códigos de estado</strong> son números de 3 dígitos que el servidor incluye en la primera línea de la respuesta para indicar el resultado de la petición. Se agrupan en cinco clases:</p>
+<p>En la realidad, los navegadores abren varias conexiones en paralelo y, con HTTP/2, piden todos los objetos a la vez por una única conexión, por lo que el tiempo es todavía menor.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: GET y POST</p>
+<p>¿Por qué no se debe usar <code>GET</code> para enviar un formulario con la contraseña del usuario, aunque se use HTTPS? ¿Y por qué el navegador avisa al recargar una página que se obtuvo con <code>POST</code>?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 4</summary>
+<p>Con <code>GET</code>, los datos van en la <strong>URL</strong> (<code>?usuario=ana&amp;clave=1234</code>). Aunque HTTPS cifra la URL en tránsito, la URL completa queda guardada en el historial del navegador y en los registros (<em>logs</em>) del servidor y de los proxies, y puede filtrarse en la cabecera <code>Referer</code>. Con <code>POST</code>, los datos van en el cuerpo del mensaje.</p>
+<p>El navegador avisa al recargar una respuesta de <code>POST</code> porque <code>POST</code> <strong>no es idempotente</strong>: repetirlo podría, por ejemplo, enviar dos veces el mismo pedido o el mismo comentario.</p>
+</details>
+<h2 id="110-bibliografia-y-referencias">⁠1.10. Bibliografía y referencias <!-- skip --><a class="headerlink" href="#110-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><strong>Organizaciones de estandarización</strong></p>
 <ul>
-<li>
-<p><strong>1xx (Respuestas Informativas):</strong> Indican que la petición fue recibida y el proceso continúa. (Ej. <code>100 Continue</code>).</p>
-</li>
-<li>
-<p><strong>2xx (Respuestas Exitosas):</strong> La petición fue recibida, entendida y aceptada con éxito.</p>
-<ul>
-<li>
-<p><code>200 OK</code>: Petición exitosa.</p>
-</li>
-<li>
-<p><code>201 Created</code>: Se ha creado un nuevo recurso (tras un <code>POST</code> o <code>PUT</code>).</p>
-</li>
-<li>
-<p><code>204 No Content</code>: Petición exitosa, pero no hay contenido que devolver.</p>
-</li>
+<li>IETF: <a href="https://www.ietf.org/">https://www.ietf.org/</a></li>
+<li>W3C: <a href="https://www.w3.org/">https://www.w3.org/</a></li>
+<li>WHATWG: <a href="https://whatwg.org/">https://whatwg.org/</a></li>
 </ul>
-</li>
-<li>
-<p><strong>3xx (Redirecciones):</strong> El cliente necesita tomar acciones adicionales para completar la petición.</p>
+<p><strong>Documentación de referencia (MDN)</strong></p>
 <ul>
-<li>
-<p><code>301 Moved Permanently</code>: El recurso ha sido movido permanentemente a una nueva URI.</p>
-</li>
-<li>
-<p><code>302 Found</code>: Redirección temporal.</p>
-</li>
+<li>Visión general de HTTP: <a href="https://developer.mozilla.org/es/docs/Web/HTTP">https://developer.mozilla.org/es/docs/Web/HTTP</a></li>
+<li>Métodos de petición: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Methods">https://developer.mozilla.org/es/docs/Web/HTTP/Methods</a></li>
+<li>Códigos de estado: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Status">https://developer.mozilla.org/es/docs/Web/HTTP/Status</a></li>
+<li>Cabeceras: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Headers">https://developer.mozilla.org/es/docs/Web/HTTP/Headers</a></li>
+<li>Caché: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Caching">https://developer.mozilla.org/es/docs/Web/HTTP/Caching</a></li>
 </ul>
-</li>
-<li>
-<p><strong>4xx (Errores del Cliente):</strong> La petición contiene sintaxis incorrecta o no puede ser procesada. Estos _sí_son "códigos de error" atribuibles al cliente.</p>
+<p><strong>Registros oficiales de la IANA</strong></p>
 <ul>
-<li>
-<p><code>400 Bad Request</code>: El servidor no pudo entender la petición.</p>
-</li>
-<li>
-<p><code>401 Unauthorized</code>: Se requiere autenticación.</p>
-</li>
-<li>
-<p><code>403 Forbidden</code>: El servidor entiende la petición, pero se niega a autorizarla (un problema de permisos).</p>
-</li>
-<li>
-<p><code>404 Not Found</code>: El recurso solicitado no se encuentra en el servidor.</p>
-</li>
+<li>Métodos: <a href="https://www.iana.org/assignments/http-methods/http-methods.xhtml">https://www.iana.org/assignments/http-methods/http-methods.xhtml</a></li>
+<li>Códigos de estado: <a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml">https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml</a></li>
+<li>Campos de cabecera: <a href="https://www.iana.org/assignments/http-fields/http-fields.xhtml">https://www.iana.org/assignments/http-fields/http-fields.xhtml</a></li>
 </ul>
-</li>
-<li>
-<p><strong>5xx (Errores del Servidor):</strong> El servidor falló al intentar procesar una petición aparentemente válida.</p>
+<p><strong>Especificaciones (RFC)</strong></p>
 <ul>
-<li>
-<p><code>500 Internal Server Error</code>: Un error genérico inesperado en el servidor.</p>
-</li>
-<li>
-<p><code>503 Service Unavailable</code>: El servidor no está disponible (por sobrecarga o mantenimiento).</p>
-</li>
+<li>RFC 9110, <em>HTTP Semantics</em> (2022): <a href="https://datatracker.ietf.org/doc/html/rfc9110">https://datatracker.ietf.org/doc/html/rfc9110</a></li>
+<li>RFC 9111, <em>HTTP Caching</em> (2022): <a href="https://datatracker.ietf.org/doc/html/rfc9111">https://datatracker.ietf.org/doc/html/rfc9111</a></li>
+<li>RFC 9112, <em>HTTP/1.1</em> (2022): <a href="https://datatracker.ietf.org/doc/html/rfc9112">https://datatracker.ietf.org/doc/html/rfc9112</a></li>
+<li>RFC 9113, <em>HTTP/2</em> (2022): <a href="https://datatracker.ietf.org/doc/html/rfc9113">https://datatracker.ietf.org/doc/html/rfc9113</a></li>
+<li>RFC 9114, <em>HTTP/3</em> (2022): <a href="https://datatracker.ietf.org/doc/html/rfc9114">https://datatracker.ietf.org/doc/html/rfc9114</a></li>
+<li>RFC 9000, <em>QUIC</em>: <a href="https://datatracker.ietf.org/doc/html/rfc9000">https://datatracker.ietf.org/doc/html/rfc9000</a></li>
+<li>Históricos: RFC 1945, <em>HTTP/1.0</em> (<a href="https://datatracker.ietf.org/doc/html/rfc1945">enlace</a>); RFC 2616, <em>HTTP/1.1</em> de 1999 (<a href="https://datatracker.ietf.org/doc/html/rfc2616">enlace</a>).</li>
 </ul>
-</li>
-</ul>
-<h2 id="6-mecanismos-de-cache">6. Mecanismos de Caché<a class="headerlink" href="#6-mecanismos-de-cache" title="Permanent link">&para;</a></h2>
-<p>Para mejorar el rendimiento y reducir la carga del servidor y la latencia de la red, HTTP define un robusto sistema de caché. El objetivo es almacenar copias locales de las respuestas (en el navegador del cliente o en un proxy intermedio) para evitar tener que solicitarlas de nuevo.</p>
-<figure>
-<p><img alt="" src="img/http.proxy.cache.png" width="50%" /></p>
-<figcaption>
-<p>Proxy caché</p>
-</figcaption>
-</figure>
-<p>El control se realiza mediante cabeceras HTTP:</p>
+<p><strong>Para ampliar</strong></p>
 <ul>
-<li>
-<p><strong><code>Cache-Control</code>:</strong> Es la cabecera principal. Permite definir directivas como:</p>
-<ul>
-<li>
-<p><code>max-age=3600</code>: Indica que el recurso puede ser reutilizado desde la caché durante 3600 segundos (1 hora).</p>
-</li>
-<li>
-<p><code>no-cache</code>: Obliga al cliente a <em>validar</em> el recurso con el servidor antes de usarlo (ver <code>ETag</code>).</p>
-</li>
-<li>
-<p><code>no-store</code>: Prohíbe almacenar la respuesta en cualquier caché.</p>
-</li>
-<li>
-<p><code>private</code> / <code>public</code>: Indica si la caché es privada (navegador) o compartida (proxy).</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Validación de Caché:</strong> Cuando una caché expira (pasa el <code>max-age</code>), el cliente no la descarga de nuevo automáticamente. Primero valida si ha cambiado usando:</p>
-<ul>
-<li>
-<p><strong><code>ETag</code> (Entity Tag):</strong> Un "hash" o identificador único de la versión del recurso. El cliente envía la <code>ETag</code> que tiene en la cabecera <code>If-None-Match</code>. Si el servidor ve que la <code>ETag</code> sigue siendo la misma, responde con un <code>304 Not Modified</code> (sin cuerpo), y el cliente usa su copia local.</p>
-</li>
-<li>
-<p><strong><code>Last-Modified</code>:</strong> Similar, pero usa la fecha de modificación (el cliente la envía de vuelta en <code>If-Modified-Since</code>).</p>
-</li>
-</ul>
-</li>
-</ul>
-<h2 id="7-evolucion-de-las-versiones-de-http">7. Evolución de las Versiones de HTTP<a class="headerlink" href="#7-evolucion-de-las-versiones-de-http" title="Permanent link">&para;</a></h2>
-<p>Las limitaciones de rendimiento de HTTP/1.0 impulsaron una evolución continua del protocolo.</p>
-<h3 id="http10-1996">HTTP/1.0 (1996)<a class="headerlink" href="#http10-1996" title="Permanent link">&para;</a></h3>
-<p>Formalizado en el RFC 1945, esta versión trajo la estructura moderna básica a HTTP, superando la simplicidad extrema de HTTP/0.9.</p>
-<ul>
-<li>
-<p><strong>Cabeceras (Headers):</strong> Introdujo las cabeceras tanto en la petición como en la respuesta, permitiendo la transmisión de metadatos. Ejemplos clave fueron <code>Content-Type</code> (para indicar el tipo de recurso, como <code>image/jpeg</code>) y <code>User-Agent</code>.</p>
-</li>
-<li>
-<p><strong>Códigos de Estado:</strong> Creó el sistema de códigos de estado numéricos (ej. <code>200 OK</code>, <code>404 Not Found</code>) para que el cliente entendiera el resultado de su petición.</p>
-</li>
-<li>
-<p><strong>Nuevos Métodos:</strong> Añadió el método <code>POST</code> (para enviar datos al servidor) y <code>HEAD</code> (para obtener solo las cabeceras).</p>
-</li>
-<li>
-<p><em>Desventaja Principal:</em> Era muy ineficiente. Abría una nueva conexión TCP por cada recurso individual (el HTML, y luego una nueva por cada imagen, etc.), generando una gran latencia.</p>
-</li>
-</ul>
-<figure>
-<p><img alt="" src="img/http.tiempo.recepcion.png" width="60%" /></p>
-<figcaption>
-<p>Retraso en el envío de un objeto HTTP por una conexión TCP</p>
-</figcaption>
-</figure>
-<h3 id="http11-1997">HTTP/1.1 (1997)<a class="headerlink" href="#http11-1997" title="Permanent link">&para;</a></h3>
-<p>Fue el gran estándar durante dos décadas. Sus ventajas sobre HTTP/1.0 fueron cruciales:</p>
-<ul>
-<li>
-<p><strong>Conexiones Persistentes (Keep-Alive):</strong> <strong>La mejora más importante.</strong> HTTP/1.1 reutiliza la misma conexión TCP para múltiples peticiones y respuestas (ej. descargar el HTML, el CSS y las imágenes por la misma conexión), reduciendo drásticamente la latencia de establecimiento de TCP.</p>
-</li>
-<li>
-<p><strong>Cabecera <code>Host</code>:</strong> Permitió el <em>virtual hosting</em>, posibilitando que múltiples sitios web (con diferentes dominios) residieran en la misma dirección IP.</p>
-</li>
-<li>
-<p><strong>Mejoras de Caché:</strong> Introdujo las cabeceras <code>Cache-Control</code> y <code>ETag</code>, mucho más potentes que las de HTTP/1.0 (<code>Expires</code>).</p>
-</li>
-<li>
-<p><strong>Pipelining:</strong> Permitía a un cliente enviar múltiples peticiones por la conexión persistente <em>sin</em> esperar la respuesta de la anterior. Sin embargo, el servidor <em>debía</em> responder en el mismo orden. Esto sufría del problema de <strong>Bloqueo de Cabeza de Línea (Head-of-Line Blocking)</strong>: si la primera petición era lenta, bloqueaba todas las demás detrás de ella.</p>
-</li>
-</ul>
-<h3 id="http2-2015">HTTP/2 (2015)<a class="headerlink" href="#http2-2015" title="Permanent link">&para;</a></h3>
-<p>Nació (basado en el protocolo SPDY de Google) para solucionar las limitaciones de HTTP/1.1, especialmente el HOL Blocking. No cambió la semántica (mismos métodos, códigos), pero sí el <em>transporte</em>.</p>
-<ul>
-<li>
-<p><strong>Protocolo Binario:</strong> A diferencia del texto plano de HTTP/1.x, HTTP/2 es binario. Es más eficiente y menos propenso a errores de "parseo".</p>
-</li>
-<li>
-<p><strong>Multiplexación:</strong> <strong>La característica estrella.</strong> Permite múltiples flujos (streams) de peticiones y respuestas simultáneas sobre una <em>única</em> conexión TCP. Las respuestas pueden llegar desordenadas, solucionando el HOL Blocking a nivel de aplicación.</p>
-</li>
-<li>
-<p><strong>Compresión de Cabeceras (HPACK):</strong> Las cabeceras de peticiones sucesivas suelen ser muy similares. HPACK las comprime de forma muy eficiente, reduciendo el <em>overhead</em>.</p>
-</li>
-<li>
-<p><strong>Server Push:</strong> El servidor puede "empujar" recursos al cliente antes de que este los pida (ej. enviar el CSS junto al HTML), anticipando sus necesidades.</p>
-</li>
-<li>
-<p><em>Desventaja:</em> Aunque soluciona el HOL Blocking de HTTP, sigue sufriendo el <strong>HOL Blocking de TCP</strong>. Si un paquete TCP (que puede contener trozos de varias peticiones multiplexadas) se pierde, toda la conexión TCP debe esperar a su retransmisión.</p>
-</li>
-</ul>
-<h3 id="http3-2022">HTTP/3 (2022)<a class="headerlink" href="#http3-2022" title="Permanent link">&para;</a></h3>
-<p>La versión más reciente, diseñada para solucionar el último gran cuello de botella: la dependencia de TCP.</p>
-<ul>
-<li>
-<p><strong>Basado en QUIC:</strong> HTTP/3 no usa TCP. Utiliza <strong>QUIC</strong>, un nuevo protocolo de transporte construido sobre <strong>UDP</strong>.</p>
-</li>
-<li>
-<p><strong>Streams Nativos:</strong> QUIC implementa la multiplexación a nivel de transporte. Los flujos (streams) son independientes. Si un paquete UDP (perteneciente a un stream, ej. una imagen) se pierde, solo ese stream se detiene, pero los demás (ej. el HTML) continúan. <strong>Soluciona el HOL Blocking de TCP</strong>.</p>
-</li>
-<li>
-<p><strong>Seguridad Integrada:</strong> QUIC integra TLS 1.3 de forma nativa.</p>
-</li>
-<li>
-<p><strong>Establecimiento Rápido:</strong> El "handshake" de conexión (que incluye la negociación de cifrado) es mucho más rápido que la combinación TCP + TLS (0-RTT o 1-RTT).</p>
-</li>
-</ul>
-<h2 id="8-organizaciones-clave-en-la-estandarizacion-de-la-web-y-http">8. Organizaciones Clave en la Estandarización de la Web y HTTP<a class="headerlink" href="#8-organizaciones-clave-en-la-estandarizacion-de-la-web-y-http" title="Permanent link">&para;</a></h2>
-<p>Para que la World Wide Web funcione a escala global, es imprescindible que todos los componentes (navegadores de diferentes fabricantes, servidores web, proxies y otros dispositivos) hablen exactamente el "mismo idioma". Esta interoperabilidad se logra gracias a los estándares abiertos, desarrollados por varias organizaciones clave.</p>
-<p>En el ecosistema de la web, existe una separación de responsabilidades: unas organizaciones definen los protocolos de transporte y comunicación (la "infraestructura"), mientras que otras definen las tecnologías de contenido que se transportan (la "información").</p>
-<h3 id="ietf-internet-engineering-task-force">IETF (Internet Engineering Task Force)<a class="headerlink" href="#ietf-internet-engineering-task-force" title="Permanent link">&para;</a></h3>
-<p>El Grupo de Trabajo de Ingeniería de Internet es la organización más importante en lo que respecta al protocolo HTTP.</p>
-<ul>
-<li>
-<p><strong>Misión:</strong> Su objetivo es "hacer que Internet funcione mejor" mediante la producción de documentos técnicos de alta calidad que influyen en cómo la gente diseña, usa y gestiona Internet.</p>
-</li>
-<li>
-<p><strong>Funcionamiento:</strong> Es una comunidad abierta, no una corporación formal. El trabajo se realiza en "Grupos de Trabajo" (Working Groups) y las decisiones se toman por consenso.</p>
-</li>
-<li>
-<p><strong>Publicaciones (RFCs):</strong> Sus estándares se publican como <strong>RFC (Request for Comments)</strong>. Estos documentos son la especificación técnica definitiva de un protocolo.</p>
-</li>
-<li>
-<p><strong>Relevancia para HTTP:</strong> <strong>El IETF es el dueño del estándar HTTP.</strong> Todas las versiones del protocolo (HTTP/1.0 - RFC 1945, HTTP/1.1 - RFC 2616 y revisiones, HTTP/2 - RFC 7540, y HTTP/3 - RFC 9114) son RFCs del IETF. También estandarizan los protocolos sobre los que HTTP se apoya, como TCP, UDP y QUIC.</p>
-</li>
-<li>
-<p><strong>IANA:</strong> El IETF también supervisa la <strong>IANA (Autoridad de Asignación de Números de Internet)</strong>, que gestiona los registros de parámetros de protocolo, como la lista oficial de códigos de estado, métodos y los números de puerto (ej. el puerto 80 para HTTP y el 443 para HTTPS).</p>
-</li>
-</ul>
-<h3 id="w3c-world-wide-web-consortium">W3C (World Wide Web Consortium)<a class="headerlink" href="#w3c-world-wide-web-consortium" title="Permanent link">&para;</a></h3>
-<p>El Consorcio de la World Wide Web es la organización principal para los estándares del contenido de la web.</p>
-<ul>
-<li>
-<p><strong>Misión:</strong> Fue fundado por el propio inventor de la web, Tim Berners-Lee, para guiar la web a su máximo potencial mediante el desarrollo de protocolos y directrices que aseguren su crecimiento a largo plazo.</p>
-</li>
-<li>
-<p><strong>Publicaciones (Recommendations):</strong> Sus estándares se conocen formalmente como "Recomendaciones del W3C".</p>
-</li>
-<li>
-<p><strong>Relevancia para HTTP:</strong> El W3C no define HTTP en sí mismo, pero define las tecnologías fundamentales que <em>utilizan</em> HTTP para ser transferidas.</p>
-</li>
-<li>
-<p><strong>Estándares Clave:</strong> HTML (Hypertext Markup Language), CSS (Cascading Style Sheets), DOM (Document Object Model), XML, SVG, y directrices de accesibilidad (WCAG).</p>
-</li>
-</ul>
-<p>Para entender la diferencia clave: el <strong>IETF</strong> define <em>cómo</em> se transfiere un documento (HTTP), mientras que el <strong>W3C</strong> define <em>qué es</em> ese documento (HTML) y <em>cómo debe verse</em> (CSS).</p>
-<h3 id="whatwg-web-hypertext-application-technology-working-group">WHATWG (Web Hypertext Application Technology Working Group)<a class="headerlink" href="#whatwg-web-hypertext-application-technology-working-group" title="Permanent link">&para;</a></h3>
-<p>Este grupo cobró una inmensa relevancia en la evolución moderna de la web.</p>
-<ul>
-<li>
-<p><strong>Origen:</strong> Fue formado en 2004 por individuos de los principales fabricantes de navegadores (Apple, Fundación Mozilla y Opera; más tarde se unieron Google y Microsoft) que sentían que el W3C avanzaba demasiado lento y se estaba alejando de las necesidades prácticas de los desarrolladores (especialmente con XHTML 2.0).</p>
-</li>
-<li>
-<p><strong>Enfoque:</strong> El WHATWG se centró en la evolución pragmática de HTML y las APIs del navegador. Son los principales impulsores de lo que hoy conocemos como <strong>HTML5</strong>.</p>
-</li>
-<li>
-<p><strong>Estándares Vivos (Living Standards):</strong> A diferencia de las "versiones" estáticas del IETF o W3C, el WHATWG mantiene "estándares vivos". Esto significa que documentos como el estándar HTML se actualizan continuamente en lugar de publicar una nueva versión cada varios años.</p>
-</li>
-<li>
-<p><strong>Relación Actual:</strong> Tras años de cierta tensión, el W3C y el WHATWG ahora colaboran estrechamente. El WHATWG desarrolla el estándar HTML y DOM, y el W3C participa y lo publica como una Recomendación formal.</p>
-</li>
-</ul>
-<hr />
-<h2 id="recursos-y-enlaces-de-interes">Recursos y Enlaces de Interés<a class="headerlink" href="#recursos-y-enlaces-de-interes" title="Permanent link">&para;</a></h2>
-<p>Para profundizar en el Protocolo de Transferencia de Hipertexto y los estándares web, puedes consultar las siguientes organizaciones y documentos oficiales.</p>
-<h5 id="organizaciones-de-estandarizacion">Organizaciones de Estandarización<a class="headerlink" href="#organizaciones-de-estandarizacion" title="Permanent link">&para;</a></h5>
-<ul>
-<li>
-<p><strong>IETF (Internet Engineering Task Force):</strong> Es la organización que desarrolla y publica los estándares de Internet, incluyendo el protocolo HTTP. Sus documentos se publican como RFCs (Request for Comments).</p>
-<ul>
-<li><a href="https://www.ietf.org/">https://www.ietf.org/</a></li>
-</ul>
-</li>
-<li>
-<p><strong>W3C (World Wide Web Consortium):</strong> Liderado por Tim Berners-Lee, el W3C es la principal organización de estándares para las tecnologías de contenido de la web, como HTML, CSS y DOM.</p>
-<ul>
-<li><a href="https://www.w3.org/">https://www.w3.org/</a></li>
-</ul>
-</li>
-<li>
-<p><strong>WHATWG (Web Hypertext Application Technology Working Group):</strong> Grupo de trabajo que mantiene los "estándares vivos" de tecnologías clave para navegadores, incluyendo el estándar HTML y las APIs del DOM.</p>
-<ul>
-<li><a href="https://whatwg.org/">https://whatwg.org/</a></li>
-</ul>
-</li>
-<li>
-<p><strong>IANA (Internet Assigned Numbers Authority):</strong> La autoridad que gestiona los registros oficiales de los parámetros de los protocolos definidos por el IETF.</p>
-</li>
-</ul>
-<h5 id="documentacion-de-referencia-mdn">Documentación de Referencia (MDN)<a class="headerlink" href="#documentacion-de-referencia-mdn" title="Permanent link">&para;</a></h5>
-<p><strong>MDN Web Docs</strong> (desarrollado por Mozilla) es considerado el recurso de referencia más completo y accesible para desarrolladores web.</p>
-<ul>
-<li>
-<p><strong>Visión general de HTTP:</strong> Un portal completo sobre el protocolo, su funcionamiento y sus conceptos.</p>
-<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP">https://developer.mozilla.org/es/docs/Web/HTTP</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Métodos de petición HTTP:</strong> Documentación detallada de cada uno de los "verbos" HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc.).</p>
-<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Methods">https://developer.mozilla.org/es/docs/Web/HTTP/Methods</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Códigos de estado HTTP:</strong> Un listado y explicación de todos los códigos de respuesta, agrupados por categorías (1xx, 2xx, 3xx, 4xx, 5xx).</p>
-<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Status">https://developer.mozilla.org/es/docs/Web/HTTP/Status</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Cabeceras HTTP:</strong> El listado de referencia completo de todas las cabeceras de petición y respuesta.</p>
-<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Headers">https://developer.mozilla.org/es/docs/Web/HTTP/Headers</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Caché en HTTP:</strong> Una guía detallada sobre cómo funciona el sistema de caché, incluyendo el uso de <code>Cache-Control</code> y <code>ETag</code>.</p>
-<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Caching">https://developer.mozilla.org/es/docs/Web/HTTP/Caching</a></li>
-</ul>
-</li>
-</ul>
-<h5 id="registros-oficiales-de-iana">Registros Oficiales de IANA<a class="headerlink" href="#registros-oficiales-de-iana" title="Permanent link">&para;</a></h5>
-<p>Estos son los registros canónicos que listan todos los métodos, códigos de estado y cabeceras reconocidos oficialmente.</p>
-<ul>
-<li>
-<p><strong>Registro de Métodos HTTP:</strong> La lista oficial de métodos (verbos) válidos.</p>
-<ul>
-<li><a href="https://www.iana.org/assignments/http-methods/http-methods.xhtml">https://www.iana.org/assignments/http-methods/http-methods.xhtml</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Registro de Códigos de Estado HTTP:</strong> La lista maestra de todos los códigos de estado.</p>
-<ul>
-<li><a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml">https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml</a></li>
-</ul>
-</li>
-<li>
-<p><strong>Registro de Campos de Cabecera:</strong> El listado de todas las cabeceras estándar.</p>
-<ul>
-<li><a href="https://www.iana.org/assignments/http-fields/http-fields.xhtml">https://www.iana.org/assignments/http-fields/http-fields.xhtml</a></li>
-</ul>
-</li>
-</ul>
-<h5 id="especificaciones-rfcs">Especificaciones (RFCs)<a class="headerlink" href="#especificaciones-rfcs" title="Permanent link">&para;</a></h5>
-<p>Estos son los documentos técnicos que definen formalmente el protocolo.</p>
-<ul>
-<li>
-<p><strong>Especificaciones Actuales (Serie RFC 911x - Junio 2022):</strong> Esta serie actualiza y reemplaza a las RFCs anteriores (como 2616 y 7230-7235 para HTTP/1.1, y 7540 para HTTP/2).</p>
-<ul>
-<li>
-<p><strong>RFC 9110: HTTP Semantics:</strong> Define la semántica central de HTTP (métodos, códigos de estado, cabeceras).</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a></li>
-</ul>
-</li>
-<li>
-<p><strong>RFC 9112: HTTP/1.1:</strong> La especificación actualizada para HTTP/1.1.</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc9112">https://www.rfc-editor.org/rfc/rfc9112</a></li>
-</ul>
-</li>
-<li>
-<p><strong>RFC 9113: HTTP/2:</strong> La especificación actualizada para HTTP/2.</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc9113">https://www.rfc-editor.org/rfc/rfc9113</a></li>
-</ul>
-</li>
-<li>
-<p><strong>RFC 9114: HTTP/3:</strong> La especificación formal para HTTP/3.</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc9114">https://www.rfc-editor.org/rfc/rfc9114</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Protocolos Subyacentes:</strong></p>
-<ul>
-<li>
-<p><strong>RFC 9000: QUIC:</strong> El protocolo de transporte sobre UDP que sirve como base para HTTP/3.</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>RFCs Históricos (Mencionados en el texto):</strong></p>
-<ul>
-<li>
-<p><strong>RFC 1945: HTTP/1.0:</strong> La especificación original de HTTP/1.0 (1996).</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc1945">https://www.rfc-editor.org/rfc/rfc1945</a></li>
-</ul>
-</li>
-<li>
-<p><strong>RFC 2616: HTTP/1.1:</strong> El estándar de HTTP/1.1 (1999) que definió la web durante casi dos décadas (ahora obsoleto por la serie RFC 911x).</p>
-<ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc2616">https://www.rfc-editor.org/rfc/rfc2616</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li>Ilya Grigorik, <em>High Performance Browser Networking</em> (libro gratuito en línea): <a href="https://hpbn.co/">https://hpbn.co/</a></li>
 </ul>
 
 
@@ -1398,6 +1435,9 @@
 
 
 
+
+  
+  
 
 
 

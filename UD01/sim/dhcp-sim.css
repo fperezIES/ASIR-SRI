@@ -1,0 +1,129 @@
+/* Simulador DORA con dos servidores DHCP (UD01). Mismos colores que los simuladores DNS. */
+.dhcp-sim {
+  --s-fg: var(--md-default-fg-color, #263238);
+  --s-muted: var(--md-default-fg-color--light, #455a64);
+  --s-line: var(--md-default-fg-color--lightest, #cfd8dc);
+  --s-card: var(--md-code-bg-color, #f5f5f5);
+  --s-purple: #5e35b1; --s-purple-bg: #ede7f6;
+  --s-blue: #01579b;   --s-blue-bg: #e1f5fe;
+  --s-amber: #8a6100;  --s-amber-bg: #fff8e1; --s-amber-dot: #f9a825;
+  --s-green: #2e7d32;  --s-green-bg: #e8f5e9;
+  --s-red: #b71c1c;    --s-red-bg: #ffebee;
+  --s-gray: #455a64;   --s-gray-bg: #eceff1;
+  border: 1px solid var(--s-line);
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+  margin: 1.2em 0;
+  font-size: 0.75rem;
+}
+[data-md-color-scheme="slate"] .dhcp-sim {
+  --s-purple: #d1c4e9; --s-purple-bg: #2d2445;
+  --s-blue: #81d4fa;   --s-blue-bg: #0d2c40;
+  --s-amber: #ffe082;  --s-amber-bg: #3a3014; --s-amber-dot: #ffca28;
+  --s-green: #a5d6a7;  --s-green-bg: #1b3320;
+  --s-red: #ef9a9a;    --s-red-bg: #3d1c1c;
+  --s-gray: #b0bec5;   --s-gray-bg: #263238;
+}
+
+.dhcp-sim__title { margin: 0 0 0.4rem; }
+.dhcp-sim__controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.3rem 0 0.5rem; }
+.dhcp-sim .md-button { margin: 0; padding: 0.3em 0.9em; font-size: 0.7rem; }
+.dhcp-sim .md-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.dhcp-sim select {
+  font: inherit; color: var(--s-fg); background: var(--s-card);
+  border: 1px solid var(--s-line); border-radius: 0.3rem; padding: 0.2em 0.4em; max-width: 100%;
+}
+.dhcp-sim__check { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.dhcp-sim h4 { margin: 0.6em 0 0.4em; font-size: 0.75rem; }
+.dhcp-sim__muted { color: var(--s-muted); margin: 0; }
+
+.dhcp-sim__cols { display: grid; grid-template-columns: 3fr 2fr; gap: 0.8rem; }
+@media (max-width: 52em) { .dhcp-sim__cols { grid-template-columns: 1fr; } }
+
+/* Animación */
+.dhcp-sim__svg { width: 100%; height: auto; display: block; }
+.dhcp-sim__link { stroke: var(--s-line); stroke-width: 2; fill: none; }
+.dhcp-sim__link.is-ha { stroke-dasharray: 6 5; stroke: var(--s-purple); opacity: 0.6; }
+.dhcp-sim__hatext { font-size: 12px; font-weight: 700; fill: var(--s-purple); }
+.dhcp-sim__node.is-down .is-state { fill: var(--s-red); font-weight: 700; }
+.dhcp-sim__ntitle { font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--s-fg); }
+.dhcp-sim__nsub { font-size: 11.5px; text-anchor: middle; fill: var(--s-muted); font-family: var(--md-code-font-family, monospace); }
+.dhcp-sim__nsub.is-state { fill: var(--s-fg); font-family: inherit; font-weight: 700; }
+.dhcp-sim__packet text { font-size: 12.5px; font-weight: 700; text-anchor: middle; fill: var(--s-fg); paint-order: stroke; stroke: var(--md-default-bg-color, #fff); stroke-width: 4px; }
+.dhcp-sim__packet.is-bcast circle { fill: var(--s-blue); }
+.dhcp-sim__packet.is-offer circle { fill: var(--s-purple); }
+.dhcp-sim__packet.is-ack circle { fill: var(--s-green); }
+.dhcp-sim__packet.is-sync circle { fill: var(--s-amber-dot); }
+.dhcp-sim__status { min-height: 2.6em; margin: 0.3rem 0; padding: 0.4rem 0.6rem; border-left: 4px solid var(--s-blue); background: var(--s-blue-bg); border-radius: 0.3rem; }
+
+/* Registro de mensajes */
+.dhcp-sim__log { max-height: 18rem; overflow-y: auto; margin: 0; padding: 0; }
+.dhcp-sim__log li { margin: 0.25em 0; padding: 0.15em 0.4em; border-left: 3px solid var(--s-line); }
+.dhcp-sim__log li[tabindex] { cursor: pointer; }
+.dhcp-sim__log li[tabindex]:hover, .dhcp-sim__log li[tabindex]:focus { background: var(--s-card); outline: none; }
+.dhcp-sim__log li.is-bcast { border-color: var(--s-blue); }
+.dhcp-sim__log li.is-offer { border-color: var(--s-purple); }
+.dhcp-sim__log li.is-ack { border-color: var(--s-green); background: var(--s-green-bg); }
+.dhcp-sim__log li.is-sync { border-color: var(--s-amber-dot); }
+.dhcp-sim__log li.is-note { border-color: var(--s-amber-dot); background: var(--s-amber-bg); list-style: none; }
+
+/* Campos del mensaje */
+.dhcp-sim__fields table { font-size: 0.68rem; width: 100%; display: table; }
+.dhcp-sim__fields th { text-align: left; font-weight: 400; color: var(--s-muted); }
+.dhcp-sim__fields td { font-family: var(--md-code-font-family, monospace); }
+.dhcp-sim__fields .is-bcast { color: var(--s-blue); }
+.dhcp-sim__fields .is-offer { color: var(--s-purple); }
+.dhcp-sim__fields .is-ack { color: var(--s-green); }
+.dhcp-sim__fields .is-sync { color: var(--s-amber); }
+
+/* Solo se numeran los mensajes, no las notas (con más especificidad que .md-typeset ol) */
+.dhcp-sim ol.dhcp-sim__log { list-style: none; counter-reset: msg; }
+.dhcp-sim ol.dhcp-sim__log li { margin-left: 0; }
+.dhcp-sim ol.dhcp-sim__log li:not(.is-note)::before { counter-increment: msg; content: counter(msg) ". "; font-weight: 700; }
+
+/* Borde con el color de acento para identificar el elemento interactivo */
+.dhcp-sim { border: 2px solid var(--md-accent-fg-color, #c2410c); }
+
+/* Cabecera: título y botón de pantalla completa */
+.dhcp-sim__header {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  margin: -0.8rem -0.8rem 0.6rem; padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--s-line); border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--md-accent-fg-color--transparent, #c2410c1a);
+}
+.dhcp-sim__fs {
+  font: inherit; font-size: 0.7rem; cursor: pointer; padding: 0.2em 0.7em; border-radius: 0.3rem;
+  color: var(--md-accent-fg-color, #c2410c); background: transparent;
+  border: 1px solid var(--md-accent-fg-color, #c2410c);
+}
+.dhcp-sim__fs:hover, .dhcp-sim__fs:focus-visible { background: var(--md-accent-fg-color, #c2410c); color: var(--md-accent-bg-color, #fff); }
+
+/* Pantalla completa: fondo del tema, letra mayor y contenido centrado */
+.dhcp-sim:fullscreen {
+  background: var(--md-default-bg-color, #fff); color: var(--s-fg);
+  margin: 0; border: none; border-radius: 0; padding: 1rem 2rem; overflow-y: auto; font-size: 0.9rem;
+}
+.dhcp-sim:fullscreen > * { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.dhcp-sim:fullscreen > .dhcp-sim__header { margin-top: -1rem; margin-bottom: 0.8rem; border-radius: 0; }
+.dhcp-sim:fullscreen .dhcp-sim__svg { max-height: 55vh; }
+.dhcp-sim:fullscreen ol.dhcp-sim__log { max-height: 30vh; }
+.dhcp-sim:-webkit-full-screen { background: var(--md-default-bg-color, #fff); width: 100%; height: 100%; overflow-y: auto; padding: 1rem 2rem; }
+
+/* Iconos de los equipos (servidor, cliente, switch) */
+.dhcp-sim__node.is-purple { --c: var(--s-purple); --c-bg: var(--s-purple-bg); }
+.dhcp-sim__node.is-blue { --c: var(--s-blue); --c-bg: var(--s-blue-bg); }
+.dhcp-sim__node.is-amber { --c: var(--s-amber-dot); --c-bg: var(--s-amber-bg); }
+.dhcp-sim__node.is-gray { --c: var(--s-gray); --c-bg: var(--s-card); }
+.dhcp-sim .ic-body { fill: var(--c-bg); stroke: var(--c); stroke-width: 2; }
+.dhcp-sim .ic-line { stroke: var(--c); stroke-width: 2; stroke-linecap: round; }
+.dhcp-sim .ic-led { fill: var(--s-green); }
+.dhcp-sim .ic-led.is-alt { fill: var(--c); }
+.dhcp-sim .ic-screen { fill: var(--c); opacity: 0.3; }
+.dhcp-sim .ic-port { fill: var(--c); opacity: 0.75; }
+.dhcp-sim .ic-x { stroke: var(--s-red); stroke-width: 5; stroke-linecap: round; display: none; }
+.dhcp-sim__node.is-down .ic-x { display: inline; }
+.dhcp-sim__node.is-down .ic-led { fill: var(--s-muted); }
+.dhcp-sim__node.is-down .ic-body { stroke-dasharray: 4 3; }
+/* Halo que marca los equipos que intervienen en el mensaje actual */
+.dhcp-sim .halo { fill: var(--md-accent-fg-color--transparent, #c2410c1a); stroke: var(--md-accent-fg-color, #c2410c); stroke-width: 2; opacity: 0; transition: opacity 0.25s; }
+.dhcp-sim__node.is-active .halo { opacity: 1; }

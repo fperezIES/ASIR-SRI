@@ -18,7 +18,7 @@
     
     
       
-        <title>Análisis de Protocolo HTTP con Wireshark y Telnet - Servicios de Red e Internet</title>
+        <title>Análisis del protocolo HTTP con Wireshark y Telnet - Servicios de Red e Internet</title>
       
     
     
@@ -55,6 +55,9 @@
     
     
     
+  
+  <meta name="robots" content="noindex, nofollow">
+
   </head>
   
   
@@ -65,7 +68,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -74,7 +77,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#analisis-de-protocolo-http-con-wireshark-y-telnet" class="md-skip">
+        <a href="#analisis-del-protocolo-http-con-wireshark-y-telnet" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Análisis de Protocolo HTTP con Wireshark y Telnet
+              Análisis del protocolo HTTP con Wireshark y Telnet
             
           </span>
         </div>
@@ -122,7 +125,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -132,7 +135,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -290,8 +293,6 @@
       
         
       
-        
-      
     
     
     
@@ -401,162 +402,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Tareas
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            Tareas
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Virtualización de Linux con VirtualBox
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Acceso a redes públicas usando NAT
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Monitorización local en servidores Linux
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Instalación y uso de Wireshark
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -575,8 +420,6 @@
       
         
           
-        
-      
         
       
         
@@ -694,14 +537,27 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
   
   
   
   
     
     
+      
+        
+          
+        
+      
+        
       
         
       
@@ -717,44 +573,51 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
-    Tareas
+    UD02
     
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            Tareas
+            UD02
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Clientes DHCP (Windows, GNU/Linux y macOS)
+    ⁠1. Introducción al DNS
     
   </span>
   
@@ -772,14 +635,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Estudio de DORA en Linux con Wireshark
+    ⁠2. Registro y gestión de un dominio
     
   </span>
   
@@ -797,14 +658,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
   
   <span class="md-ellipsis">
-    Instalación y configuración de DHCP en Linux (Kea)
+    ⁠4. Seguridad y protección del sistema de nombres
     
   </span>
   
@@ -818,6 +700,158 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -846,352 +880,231 @@
 
 
 
-<h1 id="analisis-de-protocolo-http-con-wireshark-y-telnet"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Análisis de Protocolo HTTP con Wireshark y Telnet<a class="headerlink" href="#analisis-de-protocolo-http-con-wireshark-y-telnet" title="Permanent link">&para;</a></h1>
-<h3 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h3>
+<h1 id="analisis-del-protocolo-http-con-wireshark-y-telnet"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Análisis del protocolo HTTP con Wireshark y Telnet<a class="headerlink" href="#analisis-del-protocolo-http-con-wireshark-y-telnet" title="Permanent link">&para;</a></h1>
+<h2 id="1-objetivos">⁠1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>
-<p>Comprender el rol de un <strong>sniffer de red</strong> como Wireshark.</p>
-</li>
-<li>
-<p>Diferenciar entre el análisis de DevTools (navegador) y el análisis de Wireshark (red).</p>
-</li>
-<li>
-<p>Capturar e inspeccionar tráfico HTTP.</p>
-</li>
-<li>
-<p>Identificar y analizar los componentes de una petición y respuesta HTTP (códigos, cabeceras).</p>
-</li>
-<li>
-<p>Comprobar los efectos de la <strong>compresión (gzip)</strong> y los <strong>tipos MIME</strong>.</p>
-</li>
-<li>
-<p>Entender el funcionamiento de las <strong>conexiones persistentes (Keep-Alive)</strong>.</p>
-</li>
-<li>
-<p>Simular peticiones HTTP manualmente usando <code>telnet</code> para entender el protocolo en su forma más pura.</p>
-</li>
+<li>Comprender el papel de un <strong>analizador de red</strong> (<em>sniffer</em>) como Wireshark.</li>
+<li>Diferenciar el análisis desde el navegador (DevTools) del análisis de la red (Wireshark).</li>
+<li>Capturar e inspeccionar tráfico HTTP.</li>
+<li>Identificar las partes de una petición y una respuesta HTTP (códigos, cabeceras).</li>
+<li>Comprobar el efecto de la <strong>compresión</strong> (<code>gzip</code>) y de los <strong>tipos MIME</strong>.</li>
+<li>Entender las <strong>conexiones persistentes</strong> (<em>Keep-Alive</em>).</li>
+<li>Escribir peticiones HTTP a mano con <code>telnet</code> para ver el protocolo en su forma más pura.</li>
 </ul>
-<h3 id="2-contexto-devtools-vs-wireshark">2. Contexto: ¿DevTools vs. Wireshark?<a class="headerlink" href="#2-contexto-devtools-vs-wireshark" title="Permanent link">&para;</a></h3>
-<p>En la práctica anterior usamos las Herramientas de Desarrollador (DevTools) del navegador. Son excelentes para depurar, pero nos muestran la "visión" del navegador.</p>
-<p><strong>Wireshark</strong> es un <strong>sniffer</strong>: "espía" <em>todos</em> los paquetes que pasan por una interfaz de red. Nos muestra la verdad absoluta de lo que se está enviando y recibiendo, byte a byte.</p>
-<p>Importante: HTTP vs. HTTPS</p>
-<p>Vamos a analizar <code>http://&lt;IP_SERVIDOR&gt;</code>. Como este tráfico es local y no está cifrado (HTTP), Wireshark puede leerlo. Si intentáramos espiar https://google.com (HTTPS), ¡solo veríamos datos cifrados e ininteligibles! </p>
-<hr />
-<h3 id="3-instalacion-y-configuracion-de-wireshark">3. Instalación y Configuración de Wireshark<a class="headerlink" href="#3-instalacion-y-configuracion-de-wireshark" title="Permanent link">&para;</a></h3>
-<p>Ya realizaste la instalación de Wireshark en la práctica anterior <a href="../../UD00/Tareas/T0.3-WireShark-setup.html">Instalación y uso de Wireshark</a>. Se repiten aquí los pasos fundamentarles para instalarlo:</p>
-<p>Trabajaremos sobre una máquina virtual <strong>Xubuntu</strong> (o similar).</p>
-<ol>
-<li>
-<p><strong>Instalar Wireshark:</strong></p>
-<div class="language-Bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<h2 id="2-devtools-frente-a-wireshark">⁠2. DevTools frente a Wireshark<a class="headerlink" href="#2-devtools-frente-a-wireshark" title="Permanent link">&para;</a></h2>
+<p>En la práctica anterior usamos las herramientas de desarrollador del navegador. Son excelentes para depurar, pero muestran lo que el <strong>navegador</strong> quiere enseñarnos (por ejemplo, ya descomprimido).</p>
+<p><strong>Wireshark</strong> es un <strong>analizador de red</strong>: captura <strong>todos</strong> los paquetes que pasan por una interfaz de red y nos muestra exactamente lo que se envía y se recibe, byte a byte.</p>
+<div class="admonition note">
+<p class="admonition-title">HTTP frente a HTTPS</p>
+<p>Vamos a analizar <code>http://&lt;IP_SERVIDOR&gt;</code>. Como el tráfico <strong>no está cifrado</strong>, Wireshark puede leerlo. Si capturaras el tráfico de <code>https://www.google.com</code>, solo verías datos cifrados ilegibles: eso es precisamente lo que protege HTTPS.</p>
+</div>
+<h2 id="3-instalacion-de-wireshark">⁠3. Instalación de Wireshark<a class="headerlink" href="#3-instalacion-de-wireshark" title="Permanent link">&para;</a></h2>
+<p>Ya instalaste Wireshark en la práctica <a href="../../UD00/Tareas/T0.3-WireShark-setup.html">Instalación y uso de Wireshark</a>. Si necesitas instalarlo de nuevo en el equipo cliente (Xubuntu o similar):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>wireshark
 </span></code></pre></div>
-</li>
-<li>
-<p>Configurar Permisos (¡Crucial!)</p>
-<p>Por seguridad, Wireshark no debe ejecutarse como root (con sudo). Para permitir que tu usuario normal capture paquetes, debes añadirte al grupo wireshark.</p>
-<div class="language-Bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. Reconfigura el paquete para permitir a no-superusuarios capturar</span>
+<p>Por seguridad, Wireshark no debe ejecutarse como <code>root</code>. Para que tu usuario pueda capturar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Permite capturar a usuarios sin privilegios (elige &lt;Sí&gt; en la pantalla que aparece)</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>dpkg-reconfigure<span class="w"> </span>wireshark-common
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Añade tu usuario al grupo wireshark</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>wireshark<span class="w"> </span><span class="nv">$USER</span>
 </span></code></pre></div>
-<p>(En la pantalla que aparece, usa la tecla de flecha para seleccionar <strong><Sí></strong> y pulsa <code>Enter</code>).</p>
-<div class="language-Bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 2. Añade tu usuario actual al grupo &#39;wireshark&#39;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># ($USER es una variable que contiene tu nombre de usuario)</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>wireshark<span class="w"> </span><span class="nv">$USER</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>Aplicar Cambios:</p>
-</li>
-</ol>
 <div class="admonition warning">
-<p class="admonition-title">Aviso</p>
-<p>¡Debes CERRAR SESIÓN y volver a INICIAR SESIÓN en tu máquina virtual para que los nuevos permisos de grupo tengan efecto!</p>
+<p class="admonition-title">Cierra sesión</p>
+<p><strong>Cierra la sesión y vuelve a entrar</strong> para que el nuevo grupo tenga efecto.</p>
 </div>
-<hr />
-<h3 id="4-capturando-trafico">4. Capturando Tráfico<a class="headerlink" href="#4-capturando-trafico" title="Permanent link">&para;</a></h3>
+<h2 id="4-captura-de-trafico">⁠4. Captura de tráfico<a class="headerlink" href="#4-captura-de-trafico" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Ejecuta <strong>Wireshark</strong> desde el menú de aplicaciones.</p>
-</li>
-<li>
-<p>Verás una lista de interfaces. Selecciona la interfaz usada para conectarte con el servidor, si está en local usa <strong>loopback</strong>,  si el servidor está en otra máquina selecciona la interfaz conectada a la misma red que el servidor..</p>
-</li>
-<li>
-<p>En la barra de filtro de captura (arriba), escribe <code>tcp port http</code> y pulsa <code>Enter</code>. Esto filtrará el <em>display</em> para mostrar solo paquetes del protocolo HTTP.</p>
-</li>
-<li>
-<p>Para limpiar la captura entre ejercicios, puedes usar el icono de "Reiniciar captura" (una aleta de tiburón verde).</p>
-</li>
+<li>Abre <strong>Wireshark</strong> desde el menú de aplicaciones.</li>
+<li>Selecciona la interfaz por la que llega el tráfico: <strong>loopback</strong> (<code>lo</code>) si el servidor está en la misma máquina, o la interfaz conectada a la red del servidor si está en otra.</li>
+<li>Para capturar solo el tráfico web, escribe <code>tcp port 80</code> en el <strong>filtro de captura</strong> (el campo junto a la lista de interfaces) antes de empezar. Si ya estás capturando, escribe <code>http</code> en la <strong>barra de filtro de visualización</strong> (la de arriba) y pulsa <code>Intro</code>.</li>
+<li>Para empezar de nuevo entre ejercicios, usa el botón <strong>"Reiniciar la captura actual"</strong> de la barra de herramientas.</li>
 </ol>
-<p>Análisis con "Follow TCP Stream"</p>
-<p>La mejor forma de ver una conversación HTTP es hacer clic derecho en un paquete HTTP (ej: GET...) y seleccionar Follow -&gt; TCP Stream. Esto abre una ventana que reconstruye la conversación:</p>
+<div class="admonition tip">
+<p class="admonition-title">Filtro de captura y filtro de visualización</p>
 <ul>
-<li>
-<p>Texto en <strong>Rojo</strong>: Lo que envió el Cliente (tu navegador).</p>
-</li>
-<li>
-<p>Texto en <strong>Azul</strong>: Lo que respondió el Servidor (tu Apache).</p>
-</li>
+<li>El <strong>filtro de captura</strong> (sintaxis BPF, como <code>tcp port 80</code>) decide qué paquetes se guardan. Se fija antes de capturar.</li>
+<li>El <strong>filtro de visualización</strong> (sintaxis de Wireshark, como <code>http</code> o <code>tcp.port == 80</code>) solo oculta paquetes de una captura ya hecha.</li>
+</ul>
+</div>
+<h3 id="41-seguir-el-flujo-tcp">⁠4.1. Seguir el flujo TCP<a class="headerlink" href="#41-seguir-el-flujo-tcp" title="Permanent link">&para;</a></h3>
+<p>La mejor forma de ver una conversación HTTP es hacer clic derecho en un paquete HTTP (por ejemplo, <code>GET ...</code>) y elegir <strong>Seguir → Flujo TCP</strong> (<em>Follow → TCP Stream</em>). Se abre una ventana que reconstruye la conversación:</p>
+<ul>
+<li>Texto en <strong>rojo</strong>: lo que envió el cliente (el navegador).</li>
+<li>Texto en <strong>azul</strong>: lo que respondió el servidor (Apache).</li>
 </ul>
 <figure>
-<p><img alt="" src="img/wireshart-tcp-follow.png" width="80%" /></p>
+<p><img alt="Menú contextual para seguir el flujo TCP" src="img/wireshart-tcp-follow.png" width="80%" /></p>
 <figcaption>
-<p>Menú contextual para mostrar <code>HTTP Stream</code></p>
+<p>Menú contextual para seguir el flujo TCP</p>
 </figcaption>
 </figure>
 <figure>
-<p><img alt="" src="img/wireshark-tcp-follow-text.png" width="width" /></p>
+<p><img alt="Ejemplo de conversación HTTP en la ventana Seguir flujo TCP" src="img/wireshark-tcp-follow-text.png" width="60%" /></p>
 <figcaption>
-<p>Ejemplo de captura de tráfico HTTP con Wireshark</p>
+<p>Ejemplo de conversación HTTP capturada con Wireshark</p>
 </figcaption>
 </figure>
-<hr />
-<h3 id="5-ejercicios-de-analisis-con-wireshark">5. Ejercicios de Análisis con Wireshark<a class="headerlink" href="#5-ejercicios-de-analisis-con-wireshark" title="Permanent link">&para;</a></h3>
-<h4 id="51-ejercicio-1-el-error-404-not-found">5.1. Ejercicio 1: El Error <code>404 Not Found</code><a class="headerlink" href="#51-ejercicio-1-el-error-404-not-found" title="Permanent link">&para;</a></h4>
+<h2 id="5-ejercicios-de-analisis-con-wireshark">⁠5. Ejercicios de análisis con Wireshark<a class="headerlink" href="#5-ejercicios-de-analisis-con-wireshark" title="Permanent link">&para;</a></h2>
+<h3 id="51-el-error-404-not-found">⁠5.1. El error 404 Not Found<a class="headerlink" href="#51-el-error-404-not-found" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Inicia la captura en Wireshark de tráfico http en la interfaz adecuada.</p>
-</li>
-<li>
-<p>En tu navegador, intenta cargar un recurso que no existe: <code>http://&lt;IP_SEVIDOR&gt;/noexiste.html</code></p>
-</li>
-<li>
-<p>Detén la captura (botón rojo).</p>
-</li>
-<li>
-<p>Busca la petición en Wireshark, haz clic derecho y selecciona <strong>Follow -&gt; TCP Stream</strong>.</p>
-</li>
+<li>Inicia la captura en la interfaz adecuada.</li>
+<li>En el navegador, carga un recurso que no existe: <code>http://&lt;IP_SERVIDOR&gt;/noexiste.html</code>.</li>
+<li>Detén la captura (botón rojo).</li>
+<li>Busca la petición, haz clic derecho y elige <strong>Seguir → Flujo TCP</strong>.</li>
 </ol>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 1:</p>
-<ul>
-<li>Pega una captura de pantalla de la ventana "Follow TCP Stream". Identifica y <strong>subraya</strong> la línea de la petición (<code>GET...</code>) y la línea del código de estado (<code>HTTP/1.1 404...</code>).</li>
-</ul>
+<p class="admonition-title">Checkpoint 1: Petición con error 404</p>
+<p>Captura de la ventana "Seguir flujo TCP" en la que hayas <strong>subrayado</strong> la línea de petición (<code>GET ...</code>) y la línea de estado (<code>HTTP/1.1 404 ...</code>).</p>
 </div>
-<h4 id="52-ejercicio-2-el-exito-200-ok-y-la-compresion">5.2. Ejercicio 2: El Éxito <code>200 OK</code> (y la Compresión)<a class="headerlink" href="#52-ejercicio-2-el-exito-200-ok-y-la-compresion" title="Permanent link">&para;</a></h4>
+<h3 id="52-el-exito-200-ok-y-la-compresion">⁠5.2. El éxito 200 OK y la compresión<a class="headerlink" href="#52-el-exito-200-ok-y-la-compresion" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Reinicia la captura.</p>
-</li>
-<li>
-<p>Abre la página por defecto de Apache: <code>http://&lt;IP_SERVIDOR&gt;/</code></p>
-</li>
-<li>
-<p>Fuerza una recarga completa con <strong><code>Ctrl+F5</code></strong> (para evitar la caché).</p>
-</li>
-<li>
-<p>Detén la captura y abre <strong>Follow -&gt; TCP Stream</strong>.</p>
-</li>
+<li>Reinicia la captura.</li>
+<li>Abre la página por defecto de Apache: <code>http://&lt;IP_SERVIDOR&gt;/</code>.</li>
+<li>Fuerza una recarga completa con <strong><code>Ctrl+F5</code></strong> (para no usar la caché).</li>
+<li>Detén la captura y abre <strong>Seguir → Flujo TCP</strong>.</li>
 </ol>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 2: </p>
-<p><strong>Responde</strong>
-- ¿Cuál es el código de estado de la respuesta?</p>
-<ul>
-<li>
-<p>Mira el cuerpo (el <code>&lt;body&gt;</code>) de la respuesta (texto azul). Verás un montón de caracteres ilegibles (Ej: <code>...Vn...</code>). <strong>¿Por qué no puedes leer el HTML?</strong></p>
-</li>
-<li>
-<p><strong>Pista:</strong> Busca en las cabeceras de la respuesta (la parte de texto azul <em>antes</em> del cuerpo) la cabecera <strong><code>Content-Encoding</code></strong>. ¿Qué valor tiene? (Probablemente <code>gzip</code>).</p>
-</li>
-</ul>
-</div>
-<h4 id="53-ejercicio-3-archivo-en-cache-304-not-modified">5.3. Ejercicio 3: Archivo en caché <code>304 Not Modified</code><a class="headerlink" href="#53-ejercicio-3-archivo-en-cache-304-not-modified" title="Permanent link">&para;</a></h4>
+<p class="admonition-title">Ejercicio 1: Respuesta comprimida</p>
 <ol>
-<li>
-<p>Reinicia la captura.</p>
-</li>
-<li>
-<p>Abre la página por defecto de Apache: <code>http://&lt;IP_SERVIDOR&gt;/</code></p>
-</li>
-<li>
-<p>Recarga la página desde la barra de direcciones del navegador: haz click y pulsa enter.</p>
-</li>
-<li>
-<p>Detén la captura y abre <strong>Follow -&gt; TCP Stream</strong>.</p>
-</li>
+<li>¿Cuál es el código de estado de la respuesta?</li>
+<li>Mira el cuerpo de la respuesta (texto azul, después de la línea en blanco). Verás caracteres ilegibles. <strong>¿Por qué no puedes leer el HTML?</strong></li>
+<li>Busca en las cabeceras de la respuesta la cabecera <strong><code>Content-Encoding</code></strong>. ¿Qué valor tiene? ¿Qué cabecera de la <strong>petición</strong> ha permitido al servidor usarla?</li>
+</ol>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Wireshark también sabe descomprimir</p>
+<p>Si eliges <strong>Seguir → Flujo HTTP</strong> en lugar de Flujo TCP, Wireshark descomprime el cuerpo y muestra el HTML legible. El flujo TCP muestra los bytes tal como viajan por la red.</p>
+</div>
+<h3 id="53-recurso-en-cache-304-not-modified">⁠5.3. Recurso en caché: 304 Not Modified<a class="headerlink" href="#53-recurso-en-cache-304-not-modified" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Reinicia la captura.</li>
+<li>Abre <code>http://&lt;IP_SERVIDOR&gt;/</code> y espera a que cargue.</li>
+<li>Pulsa <strong><code>F5</code></strong> (recarga normal, no forzada).</li>
+<li>Detén la captura y abre <strong>Seguir → Flujo TCP</strong> de la segunda petición.</li>
 </ol>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 3</p>
-<p><strong>Responde:</strong></p>
-<ul>
-<li>
-<p>¿Cuál es el código de estado de la respuesta?</p>
-</li>
-<li>
-<p>¿Cómo sabe el servidor qué versión tiene el cliente? (Revisa parámetros de la cabecera del cliente)</p>
-</li>
-</ul>
-</div>
-<h4 id="54-ejercicio-4-desactivando-la-compresion">5.4. Ejercicio 4: Desactivando la Compresión<a class="headerlink" href="#54-ejercicio-4-desactivando-la-compresion" title="Permanent link">&para;</a></h4>
-<p>Vamos a forzar al servidor a que <em>no</em> comprima la respuesta.</p>
+<p class="admonition-title">Ejercicio 2: Petición condicional</p>
 <ol>
-<li>
-<p>Reinicia la captura en Wireshark.</p>
-</li>
-<li>
-<p>En <strong>Firefox</strong>, abre las DevTools (<code>Ctrl+Shift+I</code>) y ve a la pestaña "Red".</p>
-</li>
-<li>
-<p>Carga <code>http://&lt;IP_servidor&gt;/</code>.</p>
-</li>
-<li>
-<p>Selecciona la primera petición (<code>GET</code> a <code>localhost</code>).</p>
-</li>
-<li>
-<p>En el panel derecho, busca el botón <strong>"Editar y reenviar"</strong> (Edit and Resend).</p>
-</li>
-<li>
-<p>En la sección "Cabeceras de la Petición", busca la cabecera <code>Accept-Encoding</code>.</p>
-</li>
-<li>
-<p><strong>Bórra su valor</strong> (deja <code>Accept-Encoding:</code> en blanco).</p>
-</li>
-<li>
-<p>Pulsa el botón <strong>"Enviar"</strong> (Send).</p>
-</li>
-<li>
-<p>Ahora, vuelve a <strong>Wireshark</strong>. Busca esta <em>nueva</em> petición y abre <strong>Follow -&gt; TCP Stream</strong>.</p>
-</li>
+<li>¿Cuál es el código de estado de la respuesta? ¿Lleva cuerpo?</li>
+<li>¿Cómo sabe el servidor qué versión del recurso tiene ya el navegador? Busca en la <strong>petición</strong> las cabeceras <code>If-None-Match</code> e <code>If-Modified-Since</code>, y en la respuesta del ejercicio anterior las cabeceras <code>ETag</code> y <code>Last-Modified</code>.</li>
 </ol>
-<div class="admonition question">
-<p class="admonition-title">Checkpoint 4</p>
-<p><strong>Responde:</strong></p>
-<ul>
-<li>
-<p>¿Qué ha cambiado en el cuerpo (<code>&lt;body&gt;</code>) de la respuesta en Wireshark? ¿Puedes leer el HTML ahora?</p>
-</li>
-<li>
-<p>¿Por qué ha cambiado? (Compara la cabecera <code>Accept-Encoding</code> de esta petición con la del ejercicio anterior).</p>
-</li>
-</ul>
 </div>
-<h4 id="55-ejercicio-e5-tipos-de-contenido-mime">5.5. Ejercicio e5: Tipos de Contenido (MIME)<a class="headerlink" href="#55-ejercicio-e5-tipos-de-contenido-mime" title="Permanent link">&para;</a></h4>
+<h3 id="54-sin-compresion">⁠5.4. Sin compresión<a class="headerlink" href="#54-sin-compresion" title="Permanent link">&para;</a></h3>
+<p>Vamos a comparar la misma petición con y sin compresión usando <code>curl</code>, que no pide compresión salvo que se lo indiquemos:</p>
 <ol>
+<li>Reinicia la captura.</li>
 <li>
-<p>Reinicia la captura.</p>
-</li>
-<li>
-<p>Carga la imagen del gato de la práctica anterior: <code>http://&lt;IP_SERVIDOR&gt;DOR&gt;/gato.jpg</code></p>
-</li>
-<li>
-<p>Abre <strong>Follow -&gt; TCP Stream</strong>.</p>
-</li>
-</ol>
-<div class="admonition question">
-<p class="admonition-title">Checkpoint 5</p>
-<p><strong>Responde:</strong></p>
-<ul>
-<li>
-<p>¿Cuál es la cabecera <strong><code>Content-Type</code></strong> de la respuesta? (Ej: <code>image/jpeg</code>).</p>
-</li>
-<li>
-<p>¿El cuerpo de la respuesta es legible? ¿Por qué?</p>
-</li>
-<li>
-<p>¿Cómo sabe el cliente que ha recibido toda la información, si la conexión no se cierrra al terminar? (revisa parámetros de la cabecera de la respuesta)</p>
-</li>
-</ul>
-</div>
-<h4 id="56-ejercicio-6-conexiones-persistentes">5.6. Ejercicio 6: Conexiones Persistentes<a class="headerlink" href="#56-ejercicio-6-conexiones-persistentes" title="Permanent link">&para;</a></h4>
-<ol>
-<li>
-<p>Reinicia la captura.</p>
-</li>
-<li>
-<p>Carga la web completa que hiciste en la práctica anterior: <code>http://&lt;IP_SERVIDOR&gt;/miweb.html</code> (la que tenía el gato y el perro).</p>
-</li>
-<li>
-<p>Detén la captura. Verás múltiples peticiones (<code>GET /miweb.html</code>, <code>GET /gato.jpg</code>, <code>GET /perro.jpg</code>).</p>
-</li>
-</ol>
-<div class="admonition question">
-<p class="admonition-title">Checkpoint 6</p>
-<p><strong>Responde:</strong></p>
-<ul>
-<li>
-<p>¿Se reutiliza la misma conexión TCP para descargar los 3 ficheros, o se crean 3 conexiones separadas? (Pista: mira los puertos de origen y destino, ¿son los mismos?).</p>
-</li>
-<li>
-<p>¿Qué versión de HTTP se está usando?</p>
-</li>
-</ul>
-<blockquote>
-<p><strong>Concepto:</strong> Esto se llama <strong>conexión persistente</strong> (o <code>Keep-Alive</code>), es una característica clave de <strong>HTTP/1.1</strong> para hacer la web más rápida.</p>
-</blockquote>
-</div>
-<hr />
-<h3 id="6-peticiones-manuales-con-telnet">6. Peticiones Manuales con Telnet<a class="headerlink" href="#6-peticiones-manuales-con-telnet" title="Permanent link">&para;</a></h3>
-<p>Vamos a convertirnos en el navegador. Usaremos <code>telnet</code>, un cliente TCP básico, para "hablar" HTTP manualmente con el servidor. Vamos a teclear nuestras propias peticiones.</p>
-<ol>
-<li>
-<p>Instala telnet: <code>sudo apt install telnet</code></p>
-</li>
-<li>
-<p>Abre una terminal y conéctate al puerto 80 de tu servidor:</p>
-<div class="language-Bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>telnet<span class="w"> </span>&lt;IP_SERVIDOR&gt;<span class="w"> </span><span class="m">80</span>
+<p>En una terminal del cliente, ejecuta:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>http://&lt;IP_SERVIDOR&gt;/<span class="w">                 </span><span class="c1"># sin Accept-Encoding</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>--compressed<span class="w"> </span>http://&lt;IP_SERVIDOR&gt;/<span class="w">    </span><span class="c1"># con Accept-Encoding</span>
 </span></code></pre></div>
-<p>(Verás algo como <code>Connected to server.</code> Ahora estás conectado al servidor Apache).</p>
+</li>
+<li>
+<p>Detén la captura y abre <strong>Seguir → Flujo TCP</strong> de cada una de las dos peticiones.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Negociación de la compresión</p>
+<ol>
+<li>¿Qué diferencias ves entre las dos peticiones? ¿Y entre los cuerpos de las dos respuestas? ¿Cuál puedes leer?</li>
+<li>Compara la cabecera <code>Content-Length</code> de las dos respuestas. ¿Cuánto ahorra la compresión?</li>
+<li>¿Por qué decide el servidor no comprimir la primera respuesta?</li>
+</ol>
+</div>
+<h3 id="55-tipos-de-contenido-mime">⁠5.5. Tipos de contenido (MIME)<a class="headerlink" href="#55-tipos-de-contenido-mime" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Reinicia la captura.</li>
+<li>Carga la imagen del gato de la práctica anterior: <code>http://&lt;IP_SERVIDOR&gt;/gato.jpg</code>.</li>
+<li>Abre <strong>Seguir → Flujo TCP</strong>.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Respuesta binaria</p>
+<ol>
+<li>¿Qué valor tiene la cabecera <strong><code>Content-Type</code></strong> de la respuesta?</li>
+<li>¿El cuerpo de la respuesta es legible? ¿Por qué?</li>
+<li>Si la conexión no se cierra al terminar, ¿cómo sabe el cliente que ya ha recibido la imagen completa? (Revisa las cabeceras de la respuesta).</li>
+</ol>
+</div>
+<h3 id="56-conexiones-persistentes">⁠5.6. Conexiones persistentes<a class="headerlink" href="#56-conexiones-persistentes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Reinicia la captura.</li>
+<li>Carga la web de la práctica anterior: <code>http://&lt;IP_SERVIDOR&gt;/miweb.html</code> (con el gato y el perro), forzando la recarga con <code>Ctrl+F5</code>.</li>
+<li>Detén la captura. Verás varias peticiones: <code>GET /miweb.html</code>, <code>GET /gato.jpg</code>, <code>GET /perro.jpg</code>.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Una conexión o varias</p>
+<ol>
+<li>¿Se reutiliza la misma conexión TCP para los tres ficheros, o se abren varias? (Pista: compara los <strong>puertos de origen</strong> del cliente; también puedes usar <em>Estadísticas → Conversaciones → TCP</em>).</li>
+<li>¿Qué versión de HTTP se usa?</li>
+</ol>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Conexiones persistentes</p>
+<p>La reutilización de una conexión TCP para varias peticiones se llama <strong>conexión persistente</strong> (<em>Keep-Alive</em>) y es una característica clave de <strong>HTTP/1.1</strong>. Aun así, los navegadores abren varias conexiones en paralelo para descargar más rápido, así que puede que veas dos o más.</p>
+</div>
+<h2 id="6-peticiones-manuales-con-telnet">⁠6. Peticiones manuales con Telnet<a class="headerlink" href="#6-peticiones-manuales-con-telnet" title="Permanent link">&para;</a></h2>
+<p>Ahora vamos a hacer de navegador. Usaremos <code>telnet</code>, un cliente TCP básico, para "hablar" HTTP a mano con el servidor.</p>
+<ol>
+<li>Instala telnet: <code>sudo apt install telnet</code>.</li>
+<li>
+<p>Conéctate al puerto 80 del servidor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>telnet<span class="w"> </span>&lt;IP_SERVIDOR&gt;<span class="w"> </span><span class="m">80</span>
+</span></code></pre></div>
+<p>Verás <code>Connected to ...</code>: estás conectado a Apache.</p>
 </li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">Importante</p>
-<p>En HTTP, después de enviar las cabeceras, debes enviar <strong>una línea en blanco</strong> (pulsar <code>Intro</code> 2 veces) para decirle al servidor "¡He terminado de pedir, ahora respóndeme!".</p>
-</div>
-<h4 id="61-ejercicio-6-peticion-http10">6.1. Ejercicio 6: Petición HTTP/1.0<a class="headerlink" href="#61-ejercicio-6-peticion-http10" title="Permanent link">&para;</a></h4>
-<p>Escribe <em>exactamente</em> lo siguiente y pulsa <code>Intro</code> después de cada línea:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>GET /miweb.html HTTP/1.0
-</span></code></pre></div>
-<p>(Pulsa <code>Intro</code> una segunda vez para enviar la línea en blanco).</p>
+<p class="admonition-title">La línea en blanco y los tiempos de espera</p>
 <ul>
-<li><strong>Observa:</strong> Recibirás las cabeceras y el HTML completo. El servidor <strong>cerrará la conexión</strong>automáticamente (<code>Connection: close</code> es el comportamiento por defecto en HTTP/1.0).</li>
+<li>Tras las cabeceras hay que enviar <strong>una línea en blanco</strong> (pulsa <code>Intro</code> dos veces) para indicar al servidor que la petición ha terminado.</li>
+<li>Apache espera unos 20 segundos a que llegue la petición completa (si no, responde <code>408 Request Timeout</code>) y, en HTTP/1.1, cierra la conexión tras 5 segundos sin actividad. Escribe rápido, o prepara el texto y <strong>pégalo</strong>.</li>
 </ul>
-<h4 id="62-ejercicio-7-peticion-head">6.2. Ejercicio 7: Petición <code>HEAD</code><a class="headerlink" href="#62-ejercicio-7-peticion-head" title="Permanent link">&para;</a></h4>
-<p>Vuelve a conectarte (<code>telnet localhost 80</code>). Ahora pide solo las cabeceras con el método <code>HEAD</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>HEAD /miweb.html HTTP/1.0
+</div>
+<h3 id="61-peticion-http10">⁠6.1. Petición HTTP/1.0<a class="headerlink" href="#61-peticion-http10" title="Permanent link">&para;</a></h3>
+<p>Escribe exactamente lo siguiente y pulsa <code>Intro</code> <strong>dos veces</strong>:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nf">GET</span> <span class="nn">/miweb.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.0</span>
 </span></code></pre></div>
-<p>(Pulsa <code>Intro</code> 2 veces).</p>
+<p>Recibirás las cabeceras y el HTML completo, y el servidor <strong>cerrará la conexión</strong> (en HTTP/1.0, la conexión se cierra tras cada respuesta, salvo que se pida lo contrario).</p>
+<h3 id="62-peticion-head">⁠6.2. Petición HEAD<a class="headerlink" href="#62-peticion-head" title="Permanent link">&para;</a></h3>
+<p>Vuelve a conectarte (<code>telnet &lt;IP_SERVIDOR&gt; 80</code>) y pide solo las cabeceras con el método <code>HEAD</code>:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nf">HEAD</span> <span class="nn">/miweb.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.0</span>
+</span></code></pre></div>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 7</p>
-<p><strong>Responde:</strong> 
-- ¿Qué has recibido? 
-- ¿Cuál es la diferencia principal comparado con <code>GET</code>? (Pista: ¿Dónde está el <code>&lt;body&gt;</code>?).</p>
+<p class="admonition-title">Ejercicio 6: GET frente a HEAD</p>
+<p>¿Qué has recibido? ¿Cuál es la diferencia principal con la respuesta a <code>GET</code>?</p>
 </div>
-<h4 id="63-ejercicio-8-el-reto-de-http11">6.3. Ejercicio 8: El Reto de HTTP/1.1<a class="headerlink" href="#63-ejercicio-8-el-reto-de-http11" title="Permanent link">&para;</a></h4>
-<p>Vuelve a conectarte (<code>telnet localhost 80</code>). Intenta hacer una petición HTTP/1.1 (la versión moderna):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>GET /miweb.html HTTP/1.1
+<h3 id="63-el-reto-de-http11">⁠6.3. El reto de HTTP/1.1<a class="headerlink" href="#63-el-reto-de-http11" title="Permanent link">&para;</a></h3>
+<p>Vuelve a conectarte e intenta una petición HTTP/1.1:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nf">GET</span> <span class="nn">/miweb.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 </span></code></pre></div>
-<p>(Pulsa <code>Intro</code> 2 veces).</p>
-<ul>
-<li><strong>Resultado:</strong> El servidor te devolverá un error <strong><code>400 Bad Request</code></strong>.</li>
-</ul>
+<p>El servidor responderá <strong><code>400 Bad Request</code></strong>.</p>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 8</p>
-<ul>
-<li><strong>Responde:</strong> ¿Por qué crees que ha fallado?</li>
-</ul>
+<p class="admonition-title">Ejercicio 7: Petición incorrecta</p>
+<p>¿Por qué ha fallado la petición? ¿Qué le falta?</p>
 </div>
-<blockquote>
-<p><strong>Explicación:</strong> HTTP/1.1 <strong>obliga</strong> a incluir la cabecera <code>Host:</code>, ya que un mismo servidor (una misma IP) puede alojar cientos de sitios web (dominios) diferentes.</p>
-</blockquote>
-<h4 id="64-ejercicio-9-peticion-http11-correcta">6.4. Ejercicio 9: Petición HTTP/1.1 (Correcta)<a class="headerlink" href="#64-ejercicio-9-peticion-http11-correcta" title="Permanent link">&para;</a></h4>
-<p>Vuelve a conectarte (<code>telnet localhost 80</code>). Ahora haz la petición HTTP/1.1 completa:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>GET /miweb.html HTTP/1.1
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Host: &lt;IP_SERVIDOR&gt;
+<h3 id="64-peticion-http11-correcta">⁠6.4. Petición HTTP/1.1 correcta<a class="headerlink" href="#64-peticion-http11-correcta" title="Permanent link">&para;</a></h3>
+<p>Vuelve a conectarte y escribe la petición completa:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nf">GET</span> <span class="nn">/miweb.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">Host</span><span class="o">:</span> <span class="l">&lt;IP_SERVIDOR&gt;</span>
 </span></code></pre></div>
-<p>(Pulsa <code>Intro</code> 2 veces).</p>
-<ul>
-<li>
-<p><strong>¡Ahora sí!</strong> El servidor responde con un <code>200 OK</code>.</p>
-</li>
-<li>
-<p><strong>Observa:</strong> Fíjate en la cabecera <code>Connection: keep-alive</code>. La conexión <em>no</em> se cierra. El servidor se queda esperando a que le pidas más cosas (como las imágenes), justo como vimos en el Ejercicio 5. Puedes pulsar <code>Ctrl+]</code> y escribir <code>quit</code> para salir.</p>
-</li>
-</ul>
+<p>Ahora sí responde <code>200 OK</code>. Fíjate en que la conexión <strong>no se cierra</strong> inmediatamente: el servidor espera más peticiones por la misma conexión. Para salir, pulsa <code>Ctrl+]</code> y escribe <code>quit</code> (o espera a que Apache cierre la conexión).</p>
 <div class="admonition question">
-<p class="admonition-title">Checkpoint 9</p>
-<p>- Compara las cabeceras de respuesta de HTTP/1.0 (Ejercicio 6) y HTTP/1.1 (Ejercicio 9). ¿Qué diferencias clave observas?</p>
+<p class="admonition-title">Checkpoint 2: Peticiones con Telnet</p>
+<p>Captura de la terminal con las respuestas a la petición HTTP/1.0 (apartado 6.1) y a la petición HTTP/1.1 correcta (apartado 6.4).</p>
 </div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 8: HTTP/1.0 frente a HTTP/1.1</p>
+<p>Compara las cabeceras de respuesta de la petición HTTP/1.0 y de la HTTP/1.1. ¿Qué diferencias observas en la gestión de la conexión? ¿Qué cabeceras lo indican?</p>
+</div>
+<h2 id="7-referencias">⁠7. Referencias<a class="headerlink" href="#7-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Wireshark, guía de usuario: <a href="https://www.wireshark.org/docs/wsug_html_chunked/">https://www.wireshark.org/docs/wsug_html_chunked/</a></li>
+<li>Wireshark, filtros de visualización: <a href="https://wiki.wireshark.org/DisplayFilters">https://wiki.wireshark.org/DisplayFilters</a></li>
+<li>MDN, conexiones en HTTP/1.x: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Connection_management_in_HTTP_1.x">https://developer.mozilla.org/es/docs/Web/HTTP/Connection_management_in_HTTP_1.x</a></li>
+<li>MDN, compresión (en inglés): <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression</a></li>
+</ul>
 
 
 

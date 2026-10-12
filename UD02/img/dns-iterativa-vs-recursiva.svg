@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520" role="img" aria-label="Consultas iterativas frente a recursivas en cadena">
+<title>Consultas iterativas frente a recursivas en cadena</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="939" height="519" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="20" y="20" width="440" height="410" rx="12" fill="none" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="240" y="48" font-size="15" text-anchor="middle" font-weight="700" fill="#2e7d32" >A) Consultas iterativas (lo que se usa)</text>
+<rect x="45" y="80" width="150" height="56" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="120.0" y="105.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<text x="120.0" y="122.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(stub resolver)</text>
+<rect x="45" y="216" width="150" height="64" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="120.0" y="245.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Resolutor</text>
+<text x="120.0" y="262.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(caché)</text>
+<polyline points="120,138 120,214" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<circle cx="142" cy="176" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="142" y="180.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<rect x="266" y="80" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="359.0" y="102.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Raíz</text>
+<text x="359.0" y="118.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( . )</text>
+<text x="359.0" y="133.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >«pregunta a .com»</text>
+<rect x="266" y="200" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="359.0" y="222.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >TLD</text>
+<text x="359.0" y="238.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( .com )</text>
+<text x="359.0" y="253.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >«pregunta a example.com»</text>
+<rect x="266" y="320" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="359.0" y="342.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Autoritativo</text>
+<text x="359.0" y="358.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( example.com )</text>
+<text x="359.0" y="373.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >«la IP es …»</text>
+<polyline points="197,230 264,112" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<circle cx="216.5" cy="171.0" r="12" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="216.5" y="175.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<polyline points="197,248 264,232" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<circle cx="230.5" cy="224.0" r="12" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="230.5" y="228.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<polyline points="197,266 264,352" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<circle cx="216.5" cy="309.0" r="12" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="216.5" y="313.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<text x="240" y="405" font-size="12.5" text-anchor="middle" font-weight="400" fill="#263238" >El resolutor pregunta a cada servidor por turno</text>
+<text x="240" y="422" font-size="12.5" text-anchor="middle" font-weight="400" fill="#263238" >y él mismo va siguiendo las remisiones.</text>
+<rect x="480" y="20" width="440" height="410" rx="12" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="700" y="48" font-size="15" text-anchor="middle" font-weight="700" fill="#b71c1c" >B) Recursiva en cadena (NO se usa)</text>
+<rect x="505" y="80" width="150" height="56" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="580.0" y="105.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<text x="580.0" y="122.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(stub resolver)</text>
+<rect x="505" y="216" width="150" height="64" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="580.0" y="245.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Resolutor</text>
+<text x="580.0" y="262.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(caché)</text>
+<polyline points="580,138 580,214" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<circle cx="602" cy="176" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="602" y="180.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<rect x="726" y="80" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="819.0" y="102.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Raíz</text>
+<text x="819.0" y="118.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( . )</text>
+<text x="819.0" y="133.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >pregunta a .com y espera</text>
+<rect x="726" y="200" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="819.0" y="222.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >TLD</text>
+<text x="819.0" y="238.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( .com )</text>
+<text x="819.0" y="253.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >pregunta a example.com y espera</text>
+<rect x="726" y="320" width="186" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="819.0" y="342.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Autoritativo</text>
+<text x="819.0" y="358.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >( example.com )</text>
+<text x="819.0" y="373.9" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >«la IP es …»</text>
+<polyline points="657,236 724,118" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<circle cx="685" cy="176" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="685" y="180.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<polyline points="819,146 819,198" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<circle cx="842" cy="172.0" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="842" y="176.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<polyline points="819,266 819,318" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<circle cx="842" cy="292.0" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="842" y="296.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<text x="700" y="405" font-size="12.5" text-anchor="middle" font-weight="400" fill="#263238" >Cada servidor delega la consulta completa en el siguiente</text>
+<text x="700" y="422" font-size="12.5" text-anchor="middle" font-weight="400" fill="#263238" >y espera; la respuesta vuelve por la misma cadena.</text>
+<polyline points="40,462 80,462" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)" marker-start="url(#arr-orange)"/>
+<text x="90" y="466" font-size="12.5" text-anchor="start" font-weight="400" fill="#263238" >Consulta recursiva: «resuélvelo tú y dame la respuesta final»</text>
+<polyline points="40,492 80,492" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<text x="90" y="496" font-size="12.5" text-anchor="start" font-weight="400" fill="#263238" >Consulta iterativa: «dime lo que sepas» (la respuesta o a quién preguntar)</text>
+<text x="910" y="466" font-size="12" text-anchor="end" font-weight="400" fill="#455a64" font-style="italic" >Cada flecha = consulta + respuesta</text>
+</svg>

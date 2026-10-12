@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD03/2.servidores-virtual-hosts.html">
       
       
+        <link rel="prev" href="1.http.html">
+      
+      
+        <link rel="next" href="3.Seguridad-web.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -18,7 +22,7 @@
     
     
       
-        <title>Servidores Web - Fundamentos y Virtual Hosts - Servicios de Red e Internet</title>
+        <title>⁠2. Servidores web: configuración, módulos y virtual hosts - Servicios de Red e Internet</title>
       
     
     
@@ -55,6 +59,9 @@
     
     
     
+  
+  <meta name="robots" content="noindex, nofollow">
+
   </head>
   
   
@@ -65,7 +72,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -74,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#servidores-web-fundamentos-y-virtual-hosts" class="md-skip">
+        <a href="#2-servidores-web-configuracion-modulos-y-virtual-hosts" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Servidores Web - Fundamentos y Virtual Hosts
+              ⁠2. Servidores web: configuración, módulos y virtual hosts
             
           </span>
         </div>
@@ -122,7 +129,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -132,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -290,8 +297,6 @@
       
         
       
-        
-      
     
     
     
@@ -401,162 +406,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Tareas
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            Tareas
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.0-virtualbox-linux.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Virtualización de Linux con VirtualBox
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.1.NAT.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Acceso a redes públicas usando NAT
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.2-Monitorizacion-local.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Monitorización local en servidores Linux
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../UD00/Tareas/T0.3-WireShark-setup.html" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
-  <span class="md-ellipsis">
-    Instalación y uso de Wireshark
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -575,8 +424,6 @@
       
         
           
-        
-      
         
       
         
@@ -694,14 +541,27 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
   
   
   
   
     
     
+      
+        
+          
+        
+      
+        
       
         
       
@@ -717,44 +577,51 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
-    Tareas
+    UD02
     
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
-            Tareas
+            UD02
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.0-DHCP-clientes.html" class="md-nav__link">
+      <a href="../UD02/1.Introduccion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Clientes DHCP (Windows, GNU/Linux y macOS)
+    ⁠1. Introducción al DNS
     
   </span>
   
@@ -772,14 +639,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.1-DHCP-DORA-wireshark.html" class="md-nav__link">
+      <a href="../UD02/2.Registro-dominios.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
-  
   <span class="md-ellipsis">
-    Estudio de DORA en Linux con Wireshark
+    ⁠2. Registro y gestión de un dominio
     
   </span>
   
@@ -797,14 +662,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../UD01/Tareas/T1.2-DHCP-Kea-v4.html" class="md-nav__link">
+      <a href="../UD02/3.Operacion-administracion.html" class="md-nav__link">
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg>
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
   
   <span class="md-ellipsis">
-    Instalación y configuración de DHCP en Linux (Kea)
+    ⁠4. Seguridad y protección del sistema de nombres
     
   </span>
   
@@ -818,6 +704,265 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2.servidores-virtual-hosts.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-que-es-un-servidor-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.1. ¿Qué es un servidor web?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-funcionalidades-de-un-servidor-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.2. Funcionalidades de un servidor web
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-servidores-web-mas-usados" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.3. Servidores web más usados
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-apache-en-debian-y-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.4. Apache en Debian y Ubuntu
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-virtual-hosts-alojamiento-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.5. Virtual hosts (alojamiento virtual)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.6. Ejercicios
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-bibliografia-y-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠2.7. Bibliografía y referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -846,241 +991,357 @@
 
 
 
-<h1 id="servidores-web-fundamentos-y-virtual-hosts">Servidores Web - Fundamentos y Virtual Hosts<a class="headerlink" href="#servidores-web-fundamentos-y-virtual-hosts" title="Permanent link">&para;</a></h1>
-<h2 id="1-que-es-un-servidor-web">1 ¿Qué es un Servidor Web?<a class="headerlink" href="#1-que-es-un-servidor-web" title="Permanent link">&para;</a></h2>
-<p>En esencia, un <strong>servidor web</strong> es un software (y por extensión, la máquina donde se ejecuta) cuya tarea principal es <strong>escuchar peticiones HTTP o HTTPS</strong> provenientes de clientes (navegadores web) y devolver los recursos solicitados.</p>
-<p>Podemos imaginarlo como el bibliotecario de Internet. Cuando un navegador (cliente) le pide un libro específico (una página web, una imagen, etc.) usando su dirección (una URL), el servidor web busca ese recurso y se lo entrega. Si no lo encuentra, devuelve un error (como el famoso <code>404 Not Found</code>).</p>
-<p>Este proceso sigue el <strong>modelo cliente-servidor</strong>. El servidor está siempre a la escucha (esperando peticiones en puertos específicos, generalmente el <strong>80</strong> para HTTP y el <strong>443</strong> para HTTPS) y el cliente es quien inicia la comunicación.</p>
-<h2 id="2-funcionalidades-clave-de-un-servidor-web">2 Funcionalidades Clave de un Servidor Web<a class="headerlink" href="#2-funcionalidades-clave-de-un-servidor-web" title="Permanent link">&para;</a></h2>
-<p>Aunque su tarea básica es simple (servir archivos), los servidores web modernos gestionan una gran cantidad de tareas complejas:</p>
+<h1 id="2-servidores-web-configuracion-modulos-y-virtual-hosts">⁠2. Servidores web: configuración, módulos y virtual hosts<a class="headerlink" href="#2-servidores-web-configuracion-modulos-y-virtual-hosts" title="Permanent link">&para;</a></h1>
+<h2 id="21-que-es-un-servidor-web">⁠2.1. ¿Qué es un servidor web?<a class="headerlink" href="#21-que-es-un-servidor-web" title="Permanent link">&para;</a></h2>
+<p>Un <strong>servidor web</strong> es un programa (y, por extensión, la máquina donde se ejecuta) cuya tarea principal es <strong>escuchar peticiones HTTP o HTTPS</strong> de los clientes (navegadores) y devolver los recursos solicitados.</p>
+<p>Podemos imaginarlo como el bibliotecario de Internet: cuando un navegador le pide un recurso (una página, una imagen) mediante su URL, el servidor lo busca y lo entrega. Si no lo encuentra, devuelve un error (el famoso <code>404 Not Found</code>).</p>
+<p>Sigue el <strong>modelo cliente-servidor</strong>: el servidor está siempre a la escucha, normalmente en el puerto <strong>80</strong> (HTTP) y el <strong>443</strong> (HTTPS), y el cliente inicia la comunicación.</p>
+<h2 id="22-funcionalidades-de-un-servidor-web">⁠2.2. Funcionalidades de un servidor web<a class="headerlink" href="#22-funcionalidades-de-un-servidor-web" title="Permanent link">&para;</a></h2>
+<p>Aunque su tarea básica es sencilla (servir ficheros), un servidor web moderno hace mucho más:</p>
 <ul>
-<li>
-<p><strong>Servicio de Contenido Estático:</strong> Es la función más básica. Entregar archivos tal cual están almacenados en el disco: HTML, CSS, JavaScript, imágenes (JPG, PNG), PDFs, etc.</p>
-</li>
-<li>
-<p><strong>Gestión de Contenido Dinámico:</strong> El servidor web por sí solo no "entiende" lenguajes como PHP, Python o Java. Su trabajo es identificar que se solicita un recurso dinámico y <strong>pasar la petición a un intérprete o motor de aplicaciones</strong> (como PHP-FPM, Gunicorn, Tomcat). Una vez que el intérprete genera el HTML, el servidor web lo toma y se lo envía de vuelta al cliente.</p>
-</li>
-<li>
-<p><strong>Seguridad y Cifrado (SSL/TLS):</strong> Es el responsable de gestionar las conexiones seguras HTTPS. Negocia el <em>handshake</em> SSL/TLS con el navegador, descifra las peticiones entrantes y cifra las respuestas salientes.</p>
-</li>
-<li>
-<p><strong>Control de Acceso y Autenticación:</strong> Permite restringir el acceso a ciertos directorios o recursos, por ejemplo, mediante contraseñas (<code>.htaccess</code> en Apache) o filtrado por dirección IP.</p>
-</li>
-<li>
-<p><strong>Logs (Registros):</strong> Mantiene un registro detallado de cada petición recibida: quién la hizo (IP), qué recurso solicitó, a qué hora, si fue exitosa o no (códigos de estado), etc. Es vital para la depuración y la analítica.</p>
-</li>
-<li>
-<p><strong>Alojamiento Virtual (Virtual Hosts):</strong> Esta es una función crucial en producción. Permite que <strong>una sola máquina, con una sola IP, aloje cientos de sitios web</strong> diferentes, como veremos en detalle más adelante.</p>
-</li>
-<li>
-<p><strong>Redirecciones y Reesritura de URLs:</strong> Permite redirigir a un usuario de una URL a otra (ej. de <code>http://</code> a <code>https://</code> o de <code>empresa.com</code> a <code>www.empresa.com</code>) o "reescribir" URLs para que sean más amigables (ej. convertir <code>sitio.com/ver_articulo.php?id=123</code> en <code>sitio.com/blog/mi-articulo</code>).</p>
-</li>
-<li>
-<p><strong>Balanceo de Carga y Proxy Inverso:</strong> Servidores como Nginx son famosos por su capacidad de actuar como <strong>proxy inverso</strong>, recibiendo la petición y distribuyéndola inteligentemente entre varios servidores de aplicación (backend), mejorando el rendimiento y la disponibilidad.</p>
-</li>
+<li><strong>Contenido estático</strong>: entregar ficheros tal como están en el disco: HTML, CSS, JavaScript, imágenes, PDF...</li>
+<li><strong>Contenido dinámico</strong>: el servidor web no entiende lenguajes como PHP, Python o Java. Identifica que se pide un recurso dinámico y <strong>pasa la petición a un intérprete o servidor de aplicaciones</strong> (PHP-FPM, Gunicorn, Tomcat). Cuando este genera el HTML, el servidor web lo envía al cliente.</li>
+<li><strong>Cifrado (TLS)</strong>: gestiona las conexiones HTTPS: negocia el cifrado con el navegador, descifra las peticiones y cifra las respuestas.</li>
+<li><strong>Control de acceso y autenticación</strong>: restringe el acceso a directorios o recursos por contraseña o por dirección IP.</li>
+<li><strong>Registros</strong> (<em>logs</em>): anota cada petición (quién, qué recurso, cuándo, con qué resultado). Son vitales para la depuración, la seguridad y las estadísticas.</li>
+<li><strong>Alojamiento virtual</strong> (<em>virtual hosts</em>): una sola máquina, con una sola IP, puede servir <strong>muchos sitios web</strong> distintos.</li>
+<li><strong>Redirecciones y reescritura de URL</strong>: redirigir de <code>http://</code> a <code>https://</code> o de <code>empresa.com</code> a <code>www.empresa.com</code>, o convertir <code>ver_articulo.php?id=123</code> en <code>/blog/mi-articulo</code>.</li>
+<li><strong>Proxy inverso y balanceo de carga</strong>: recibir las peticiones y repartirlas entre varios servidores internos (<em>backend</em>).</li>
 </ul>
-<h2 id="3-panoramica-del-mercado-servidores-populares">3 Panorámica del Mercado: Servidores Populares<a class="headerlink" href="#3-panoramica-del-mercado-servidores-populares" title="Permanent link">&para;</a></h2>
-<p>El mercado de servidores web está dominado por unos pocos grandes actores. Cada uno tiene su filosofía y sus puntos fuertes:</p>
+<h2 id="23-servidores-web-mas-usados">⁠2.3. Servidores web más usados<a class="headerlink" href="#23-servidores-web-mas-usados" title="Permanent link">&para;</a></h2>
+<p>El mercado está dominado por unos pocos programas, cada uno con su filosofía:</p>
 <ul>
-<li>
-<p><strong>Nginx (se pronuncia "Engine-Ex"):</strong></p>
-<ul>
-<li>
-<p><strong>Filosofía:</strong> Alto rendimiento, arquitectura asíncrona y orientada a eventos. Es extremadamente eficiente en el manejo de miles de conexiones simultáneas (resuelve el "problema C10k").</p>
-</li>
-<li>
-<p><strong>Uso Común:</strong> Servidor web principal, pero brilla especialmente como <strong>proxy inverso</strong> y <strong>balanceador de carga</strong> frente a otros servidores de aplicación.</p>
-</li>
+<li><strong>Nginx</strong> (se pronuncia "engine-ex"): arquitectura asíncrona orientada a eventos, muy eficiente con miles de conexiones simultáneas. Muy usado como servidor web y, sobre todo, como <strong>proxy inverso</strong> y <strong>balanceador de carga</strong>. <strong>OpenResty</strong> es una distribución de Nginx muy extendida.</li>
+<li><strong>Apache HTTP Server</strong>: el veterano. Conocido por su fiabilidad, flexibilidad y su sistema de <strong>módulos</strong>. Es el clásico del alojamiento compartido gracias a la configuración por directorio (<code>.htaccess</code>).</li>
+<li><strong>LiteSpeed</strong>: alto rendimiento y compatible con la configuración de Apache (incluido <code>.htaccess</code>). Muy popular entre proveedores de <em>hosting</em>.</li>
+<li><strong>Microsoft IIS</strong> (<em>Internet Information Services</em>): integrado en Windows Server; habitual con aplicaciones .NET y ASP.NET.</li>
+<li><strong>Caddy</strong>: servidor moderno escrito en Go que obtiene y renueva <strong>automáticamente</strong> los certificados HTTPS.</li>
+<li><strong>Cloudflare</strong>: no es un servidor que se instale, sino una <strong>CDN</strong> y proxy inverso que se sitúa <em>delante</em> de los servidores web. Como responde en nombre de millones de sitios, las encuestas lo detectan como "servidor".</li>
 </ul>
-</li>
-<li>
-<p><strong>Apache HTTP Server:</strong></p>
-<ul>
-<li>
-<p><strong>Filosofía:</strong> El veterano. Es conocido por su fiabilidad, flexibilidad y su sistema de módulos (se le puede añadir casi cualquier funcionalidad).</p>
-</li>
-<li>
-<p><strong>Uso Común:</strong> Alojamiento web tradicional (hosting compartido). Su sistema de configuración descentralizada por directorios (<code>.htaccess</code>) es muy popular, aunque puede impactar en el rendimiento.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>LiteSpeed Web Server (LSWS):</strong></p>
-<ul>
-<li>
-<p><strong>Filosofía:</strong> Alto rendimiento, diseñado como un "reemplazo directo" de Apache. Es compatible con las configuraciones de Apache (incluyendo <code>.htaccess</code>) pero con una arquitectura de eventos similar a Nginx.</p>
-</li>
-<li>
-<p><strong>Uso Común:</strong> Muy popular en proveedores de hosting que buscan el rendimiento de Nginx con la compatibilidad de Apache.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Microsoft IIS (Internet Information Services):</strong></p>
-<ul>
-<li>
-<p><strong>Filosofía:</strong> La solución de Microsoft, profundamente integrada en el ecosistema de Windows Server.</p>
-</li>
-<li>
-<p><strong>Uso Común:</strong> Imprescindible en entornos empresariales que dependen de tecnologías Microsoft, como .NET y ASP.NET.</p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Otros notables:</strong></p>
-<ul>
-<li>
-<p><strong>Caddy:</strong> Un servidor moderno escrito en Go, famoso por gestionar automáticamente los certificados SSL/TLS (HTTPS automático y por defecto).</p>
-</li>
-<li>
-<p><strong>Cloudflare Server:</strong> Técnicamente un servicio de CDN y proxy inverso que se sitúa <em>delante</em> de los servidores web, pero debido a su enorme popularidad, W3Techs lo reporta como uno de los "servidores" más detectados.</p>
-</li>
-</ul>
-</li>
-</ul>
-<h3 id="estadisticas-de-adopcion">Estadísticas de Adopción<a class="headerlink" href="#estadisticas-de-adopcion" title="Permanent link">&para;</a></h3>
-<figure>
-<p><img alt="" src="img/Captura%20de%20pantalla%202025-11-03%20a%20las%206.43.22.png" width="70%" /></p>
-<figcaption>
-<p><a href="https://www.netcraft.com/blog/september-2025-web-server-survey">Netcraftt</a>: Estadísticas sitios activos septiembre 2025</p>
-</figcaption>
-</figure>
-<p>Según los datos de <strong><a href="https://w3techs.com/technologies/overview/web_server">W3Techs</a></strong> (que analiza las tecnologías de los 10 millones de sitios web más importantes), el panorama de uso es el siguiente:</p>
+<p><strong>Cuota de uso</strong> según <a href="https://w3techs.com/technologies/overview/web_server">W3Techs</a> (porcentaje de sitios web cuyo servidor es conocido, octubre de 2026):</p>
 <table>
 <thead>
 <tr>
-<th><strong>Servidor</strong></th>
-<th><strong>Cuota de Mercado (Sitios Activos)</strong></th>
+<th>Servidor</th>
+<th>Cuota</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Nginx</strong></td>
-<td>~33.3%</td>
+<td>Cloudflare</td>
+<td>31,6 %</td>
 </tr>
 <tr>
-<td><strong>Apache</strong></td>
-<td>~25.3.2%</td>
+<td>Nginx</td>
+<td>30,7 %</td>
 </tr>
 <tr>
-<td><strong>Cloudflare Server</strong></td>
-<td>~24.8%</td>
+<td>Apache</td>
+<td>21,8 %</td>
 </tr>
 <tr>
-<td><strong>LiteSpeed</strong></td>
-<td>~14.8%</td>
+<td>LiteSpeed</td>
+<td>14,2 %</td>
 </tr>
 <tr>
-<td><strong>Otros</strong></td>
-<td>&lt; 1%</td>
+<td>Node.js</td>
+<td>7,2 %</td>
+</tr>
+<tr>
+<td>Microsoft IIS</td>
+<td>3,0 %</td>
+</tr>
+<tr>
+<td>Caddy</td>
+<td>1,1 %</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Nota:</strong> Aunque Apache y Nginx están muy cerca, Nginx lidera en sitios de alto tráfico. Cloudflare no compite directamente, sino que se pone "delante", por eso su cuota es tan alta.</p>
-</blockquote>
-<hr />
-<h2 id="4-virtual-hosts-alojamiento-virtual">4 Virtual Hosts (Alojamiento Virtual)<a class="headerlink" href="#4-virtual-hosts-alojamiento-virtual" title="Permanent link">&para;</a></h2>
-<h3 id="sirviendo-multiples-sitios-web">Sirviendo Múltiples Sitios Web<a class="headerlink" href="#sirviendo-multiples-sitios-web" title="Permanent link">&para;</a></h3>
-<p>En un entorno de producción, es habitual que un único servidor físico (con una única dirección IP) necesite alojar y servir múltiples sitios web independientes (por ejemplo, <code>empresa-a.com</code>, <code>empresa-b.com</code> y <code>proyecto-interno.com</code>). Gestionar esto con servidores separados sería ineficiente y costoso.</p>
-<p>La solución de Apache para este escenario se denomina <strong>Alojamiento Virtual</strong> o <strong>Virtual Hosts</strong>.</p>
-<h4 id="el-avance-clave-la-cabecera-host">El Avance Clave: La Cabecera <code>Host</code><a class="headerlink" href="#el-avance-clave-la-cabecera-host" title="Permanent link">&para;</a></h4>
-<p>¿Cómo sabe el servidor qué sitio web debe entregar si todas las peticiones llegan a la misma dirección IP?</p>
-<p>Como descubrimos en la práctica anterior con Telnet, <strong>HTTP/1.0</strong> no tenía una forma estándar de especificar esto. Sin embargo, <strong>HTTP/1.1</strong> hizo obligatoria la inclusión de la cabecera <code>Host:</code> en todas las peticiones.</p>
+<div class="admonition note">
+<p class="admonition-title">Las estadísticas dependen de cómo se mida</p>
+<p>Un sitio puede usar varios servidores (por ejemplo, Cloudflare delante de Apache), por eso la suma supera el 100 %. Otras encuestas, como la de <a href="https://www.netcraft.com/blog/july-2026-web-server-survey">Netcraft</a>, cuentan todos los sitios de Internet (incluidos los aparcados) y dan cifras distintas. La tendencia es la misma: Apache pierde cuota, y Nginx (con OpenResty) y Cloudflare ganan.</p>
+</div>
+<h2 id="24-apache-en-debian-y-ubuntu">⁠2.4. Apache en Debian y Ubuntu<a class="headerlink" href="#24-apache-en-debian-y-ubuntu" title="Permanent link">&para;</a></h2>
+<p>En las prácticas usaremos <strong>Apache 2.4</strong> en Ubuntu. Debian y Ubuntu organizan su configuración de una forma propia, más modular que la original de Apache.</p>
+<h3 id="241-estructura-de-la-configuracion">⁠2.4.1. Estructura de la configuración<a class="headerlink" href="#241-estructura-de-la-configuracion" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><span class="filename">/etc/apache2/</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/etc/apache2/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── apache2.conf        # configuración global; incluye todo lo demás
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── envvars             # variables (usuario www-data, directorio de logs...)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── ports.conf          # puertos de escucha (Listen 80, Listen 443)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── conf-available/     # fragmentos de configuración disponibles
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── conf-enabled/       #   ... y activados (enlaces simbólicos)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── mods-available/     # módulos disponibles (.load y .conf)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── mods-enabled/       #   ... y activados
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── sites-available/    # virtual hosts disponibles
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>└── sites-enabled/      #   ... y activados
+</span></code></pre></div>
+<p>Apache solo lee lo que está en los directorios <code>*-enabled</code>, que contienen <strong>enlaces simbólicos</strong> a los ficheros de <code>*-available</code>. Así se activa y desactiva cada pieza sin borrar su configuración, con estas órdenes:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a2ensite</code> / <code>a2dissite</code></td>
+<td>Activar / desactivar un sitio (<em>virtual host</em>)</td>
+</tr>
+<tr>
+<td><code>a2enmod</code> / <code>a2dismod</code></td>
+<td>Activar / desactivar un módulo</td>
+</tr>
+<tr>
+<td><code>a2enconf</code> / <code>a2disconf</code></td>
+<td>Activar / desactivar un fragmento de configuración</td>
+</tr>
+</tbody>
+</table>
+<p>Otras órdenes y ficheros útiles:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest<span class="w">      </span><span class="c1"># comprueba la sintaxis antes de recargar</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>-S<span class="w">              </span><span class="c1"># muestra los virtual hosts y cuál es el de por defecto</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>-M<span class="w">              </span><span class="c1"># lista los módulos cargados</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2<span class="w">   </span><span class="c1"># aplica cambios de configuración sin cortar conexiones</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2<span class="w">  </span><span class="c1"># necesario al activar o desactivar módulos</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ls<span class="w"> </span>/var/log/apache2/<span class="w">            </span><span class="c1"># access.log y error.log</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Comprueba antes de recargar</p>
+<p>Ejecuta siempre <code>apache2ctl configtest</code> antes de <code>reload</code>. Si hay un error de sintaxis y reinicias, Apache no arranca y <strong>todos</strong> los sitios del servidor dejan de funcionar.</p>
+</div>
+<h3 id="242-modulos">⁠2.4.2. Módulos<a class="headerlink" href="#242-modulos" title="Permanent link">&para;</a></h3>
+<p>Apache tiene un núcleo pequeño y casi toda su funcionalidad se añade con <strong>módulos</strong>. Algunos de los más usados:</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mod_ssl</code></td>
+<td>HTTPS (TLS)</td>
+</tr>
+<tr>
+<td><code>mod_rewrite</code></td>
+<td>Reescritura de URL con reglas (URL "amigables", redirecciones complejas)</td>
+</tr>
+<tr>
+<td><code>mod_headers</code></td>
+<td>Añadir o modificar cabeceras HTTP (seguridad, caché)</td>
+</tr>
+<tr>
+<td><code>mod_deflate</code></td>
+<td>Compresión gzip de las respuestas</td>
+</tr>
+<tr>
+<td><code>mod_expires</code></td>
+<td>Cabeceras de caché <code>Expires</code> y <code>Cache-Control: max-age</code></td>
+</tr>
+<tr>
+<td><code>mod_auth_basic</code> + <code>mod_authn_file</code></td>
+<td>Autenticación con usuario y contraseña</td>
+</tr>
+<tr>
+<td><code>mod_proxy</code> + <code>mod_proxy_http</code> / <code>mod_proxy_fcgi</code></td>
+<td>Proxy inverso y conexión con PHP-FPM</td>
+</tr>
+<tr>
+<td><code>mod_status</code></td>
+<td>Página de estado del servidor (peticiones en curso, procesos)</td>
+</tr>
+<tr>
+<td><code>mod_http2</code></td>
+<td>Soporte de HTTP/2</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><span class="filename">Activar un módulo y aplicarlo</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>a2enmod<span class="w"> </span>headers
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">MPM: cómo atiende Apache las peticiones</p>
+<p>El <strong>MPM</strong> (<em>Multi-Processing Module</em>) decide cómo reparte Apache el trabajo entre procesos e hilos. Solo puede haber uno activo:</p>
 <ul>
-<li>
-<p><strong>Petición 1:</strong></p>
-<p><code>HTTP
-GET /index.html HTTP/1.1
-Host: www.sitio1.com</code></p>
-</li>
-<li>
-<p><strong>Petición 2:</strong></p>
-<p><code>HTTP
-GET / HTTP/1.1
-Host: www.sitio2.com</code></p>
-</li>
+<li><strong><code>mpm_event</code></strong>: el predeterminado en Ubuntu. Usa hilos y gestiona muy bien las conexiones persistentes. Se combina con <strong>PHP-FPM</strong> para ejecutar PHP.</li>
+<li><strong><code>mpm_prefork</code></strong>: un proceso por conexión, sin hilos. Es el que exige el antiguo <code>mod_php</code> (<code>libapache2-mod-php</code>). Consume mucha más memoria.</li>
 </ul>
-<p>Cuando Apache recibe una petición, lee la cabecera <code>Host:</code> y la utiliza para dirigir el tráfico al "Virtual Host" correcto, que tiene su propia configuración, su propio directorio de archivos (<code>DocumentRoot</code>) y sus propios logs.</p>
-<h4 id="tipos-de-alojamiento-virtual">Tipos de Alojamiento Virtual<a class="headerlink" href="#tipos-de-alojamiento-virtual" title="Permanent link">&para;</a></h4>
+</div>
+<h3 id="243-tipos-mime">⁠2.4.3. Tipos MIME<a class="headerlink" href="#243-tipos-mime" title="Permanent link">&para;</a></h3>
+<p>Para que el navegador sepa qué hacer con cada respuesta, el servidor indica el tipo de contenido en la cabecera <strong><code>Content-Type</code></strong>, usando los <strong>tipos MIME</strong> (<em>Multipurpose Internet Mail Extensions</em>), con el formato <code>tipo/subtipo</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo MIME</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text/html</code></td>
+<td>Página HTML</td>
+</tr>
+<tr>
+<td><code>text/css</code></td>
+<td>Hoja de estilos</td>
+</tr>
+<tr>
+<td><code>text/javascript</code></td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td><code>application/json</code></td>
+<td>Datos JSON (API)</td>
+</tr>
+<tr>
+<td><code>application/pdf</code></td>
+<td>Documento PDF</td>
+</tr>
+<tr>
+<td><code>image/png</code>, <code>image/jpeg</code>, <code>image/svg+xml</code>, <code>image/webp</code></td>
+<td>Imágenes</td>
+</tr>
+<tr>
+<td><code>application/octet-stream</code></td>
+<td>Datos binarios genéricos: el navegador suele ofrecer descargarlos</td>
+</tr>
+</tbody>
+</table>
+<p>Apache asigna el tipo MIME según la <strong>extensión</strong> del fichero, usando la tabla de <code>/etc/mime.types</code> (módulo <code>mod_mime</code>). Se pueden añadir tipos con la directiva <code>AddType</code>:</p>
+<div class="language-apache highlight"><span class="filename">Ejemplo: servir ficheros .md como texto</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">AddType</span><span class="w"> </span>text/markdown<span class="w"> </span>.md
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Un tipo MIME incorrecto rompe la web</p>
+<p>Si un servidor envía una hoja de estilos como <code>text/plain</code> o un <em>script</em> como <code>application/octet-stream</code>, el navegador puede negarse a usarlo y la página se ve sin estilos o sin funcionar. Lo comprobarás en las herramientas de desarrollador (pestaña Red, columna "Tipo").</p>
+</div>
+<h2 id="25-virtual-hosts-alojamiento-virtual">⁠2.5. Virtual hosts (alojamiento virtual)<a class="headerlink" href="#25-virtual-hosts-alojamiento-virtual" title="Permanent link">&para;</a></h2>
+<h3 id="251-varios-sitios-en-un-mismo-servidor">⁠2.5.1. Varios sitios en un mismo servidor<a class="headerlink" href="#251-varios-sitios-en-un-mismo-servidor" title="Permanent link">&para;</a></h3>
+<p>En producción es habitual que un único servidor (con una única IP) aloje varios sitios web independientes, por ejemplo <code>empresa-a.com</code>, <code>empresa-b.com</code> e <code>intranet.empresa-a.com</code>. Tener un servidor para cada uno sería ineficiente y caro. La solución de Apache se llama <strong>alojamiento virtual</strong> o <strong>virtual hosts</strong>.</p>
+<h3 id="252-la-clave-la-cabecera-host">⁠2.5.2. La clave: la cabecera Host<a class="headerlink" href="#252-la-clave-la-cabecera-host" title="Permanent link">&para;</a></h3>
+<p>¿Cómo sabe el servidor qué sitio debe entregar si todas las peticiones llegan a la misma IP? Gracias a la cabecera <strong><code>Host</code></strong>, obligatoria desde <strong>HTTP/1.1</strong> (lo comprobarás en la práctica con Telnet):</p>
+<div class="language-http highlight"><span class="filename">Dos peticiones a la misma IP</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nf">GET</span> <span class="nn">/index.html</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">Host</span><span class="o">:</span> <span class="l">www.sitio1.com</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>GET / HTTP/1.1
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Host: www.sitio2.com
+</span></code></pre></div>
+<p>Apache lee la cabecera <code>Host</code> y la compara con las directivas <code>ServerName</code> y <code>ServerAlias</code> de cada <em>virtual host</em>. Cada uno tiene su propia configuración, su directorio de ficheros (<code>DocumentRoot</code>) y sus propios registros.</p>
+<figure>
+<p><img alt="Virtual hosts basados en nombre" src="img/vhosts.svg" /></p>
+<figcaption>
+<p>Virtual hosts basados en nombre: una IP, varios sitios</p>
+</figcaption>
+</figure>
+<h3 id="253-tipos-de-alojamiento-virtual">⁠2.5.3. Tipos de alojamiento virtual<a class="headerlink" href="#253-tipos-de-alojamiento-virtual" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p><strong>Basado en IP (Histórico):</strong> Consiste en asignar una dirección IP diferente a cada sitio web en el mismo servidor. Es costoso (requiere múltiples IPs) y rara vez se utiliza hoy en día.</p>
-</li>
-<li>
-<p><strong>Basado en Nombre (Estándar):</strong> Todos los sitios "escuchan" en la misma IP (y generalmente en el mismo puerto, 80 o 443). Apache utiliza la cabecera <code>Host:</code> para distinguirlos. Este es el método que configuraremos.</p>
-</li>
+<li><strong>Basado en IP</strong> (histórico): cada sitio tiene una IP distinta. Necesita muchas direcciones IP y hoy apenas se usa.</li>
+<li><strong>Basado en nombre</strong> (el estándar): todos los sitios comparten IP y puerto (80 o 443) y se distinguen por la cabecera <code>Host</code>. Es el que configuraremos.</li>
 </ol>
-<h4 id="estructura-de-configuracion-en-apache-debianubuntu">Estructura de Configuración en Apache (Debian/Ubuntu)<a class="headerlink" href="#estructura-de-configuracion-en-apache-debianubuntu" title="Permanent link">&para;</a></h4>
-<p>En la práctica de instalación, exploramos el directorio <code>/etc/apache2/</code>. Para gestionar los Virtual Hosts, se utilizan dos subdirectorios específicos:</p>
+<div class="admonition note">
+<p class="admonition-title">¿Y con HTTPS?</p>
+<p>Con HTTPS, el servidor tiene que elegir el certificado <strong>antes</strong> de recibir la petición HTTP (y, por tanto, antes de ver la cabecera <code>Host</code>). Lo resuelve la extensión <strong>SNI</strong> (<em>Server Name Indication</em>) de TLS: el navegador indica el nombre del sitio en el primer mensaje del saludo TLS. Todos los navegadores actuales la usan.</p>
+</div>
+<h3 id="254-configuracion-de-un-virtual-host">⁠2.5.4. Configuración de un virtual host<a class="headerlink" href="#254-configuracion-de-un-virtual-host" title="Permanent link">&para;</a></h3>
+<p>Cada sitio se define en un fichero de <code>/etc/apache2/sites-available/</code>:</p>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/sites-available/empresa-a.test.conf</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="c"># Nombre principal: se compara con la cabecera Host</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>empresa-a.test
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="c"># Otros nombres que también atiende este sitio</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.empresa-a.test
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="c"># Directorio con los ficheros del sitio</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/empresa-a</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="c"># Registros propios de este sitio</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/empresa-a_error.log
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/empresa-a_access.log<span class="w"> </span>combined
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Activar el sitio</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>empresa-a.test.conf
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">El sitio por defecto</p>
+<p>Si la cabecera <code>Host</code> no coincide con ningún <code>ServerName</code> ni <code>ServerAlias</code> (por ejemplo, si accedes por la IP), Apache usa el <strong>primer</strong> <em>virtual host</em> definido para esa IP y puerto, que es el primero en orden alfabético de <code>sites-enabled</code>. Por eso el sitio de ejemplo de Ubuntu se llama <code>000-default.conf</code>. Compruébalo con <code>sudo apache2ctl -S</code>.</p>
+</div>
+<h3 id="255-el-equivalente-en-nginx-server-blocks">⁠2.5.5. El equivalente en Nginx: <em>server blocks</em><a class="headerlink" href="#255-el-equivalente-en-nginx-server-blocks" title="Permanent link">&para;</a></h3>
+<p>Nginx usa el mismo concepto con bloques <code>server</code>. La directiva <code>server_name</code> hace el papel de <code>ServerName</code>/<code>ServerAlias</code>:</p>
+<div class="language-nginx highlight"><span class="filename">/etc/nginx/sites-available/empresa-a.test</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">empresa-a.test</span><span class="w"> </span><span class="s">www.empresa-a.test</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kn">root</span><span class="w"> </span><span class="s">/var/www/empresa-a</span><span class="p">;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="kn">access_log</span><span class="w"> </span><span class="s">/var/log/nginx/empresa-a_access.log</span><span class="p">;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="26-ejercicios">⁠2.6. Ejercicios<a class="headerlink" href="#26-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: ¿Qué sitio responde?</p>
+<p>En un servidor con IP <code>10.0.0.20</code> están activos <code>000-default.conf</code>, <code>empresa-a.test.conf</code> (con <code>ServerAlias www.empresa-a.test</code>) y <code>empresa-b.test.conf</code>. ¿Qué sitio responde a cada una de estas peticiones?</p>
+<ol>
+<li><code>http://www.empresa-a.test</code></li>
+<li><code>http://empresa-b.test</code></li>
+<li><code>http://10.0.0.20</code></li>
+<li><code>http://intranet.empresa-a.test</code> (que resuelve a la misma IP)</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ol>
+<li><code>empresa-a.test</code>, por su <code>ServerAlias</code>.</li>
+<li><code>empresa-b.test</code>.</li>
+<li><code>000-default.conf</code>: la cabecera <code>Host: 10.0.0.20</code> no coincide con ningún nombre, así que responde el sitio por defecto (el primero alfabéticamente).</li>
+<li>También <code>000-default.conf</code>. El nombre no está en ningún <code>ServerName</code> ni <code>ServerAlias</code>, aunque se parezca a <code>empresa-a.test</code>. Si se quisiera que respondiera <code>empresa-a.test</code>, habría que añadirlo como <code>ServerAlias</code> (o usar un comodín, <code>ServerAlias *.empresa-a.test</code>).</li>
+</ol>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: reload o restart</p>
+<p>Indica si basta con <code>systemctl reload apache2</code> o hace falta <code>restart</code> en cada caso: añadir un <em>virtual host</em>, activar <code>mod_ssl</code>, cambiar el <code>DocumentRoot</code> de un sitio, cambiar el MPM de <code>prefork</code> a <code>event</code>.</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
 <ul>
-<li>
-<p><code>/etc/apache2/sites-available/</code>: Este directorio almacena los <em>archivos de configuración</em> para todos los sitios web que <em>potencialmente</em> podríamos querer servir. Aquí crearemos nuestros archivos <code>.conf</code>.</p>
-</li>
-<li>
-<p><code>/etc/apache2/sites-enabled/</code>: Este directorio contiene <strong>enlaces simbólicos</strong> a los archivos de configuración de <code>sites-available</code> que están <em>actualmente activos</em>.</p>
-</li>
+<li>Añadir un <em>virtual host</em>: <strong>reload</strong>.</li>
+<li>Activar <code>mod_ssl</code>: <strong>restart</strong> (cargar o descargar módulos requiere reiniciar).</li>
+<li>Cambiar el <code>DocumentRoot</code>: <strong>reload</strong>.</li>
+<li>Cambiar el MPM: <strong>restart</strong> (es un módulo, y además cambia cómo se crean los procesos).</li>
 </ul>
-<p>Apache solo lee los archivos (enlaces) que están en <code>sites-enabled</code>. Esta estructura nos permite habilitar y deshabilitar sitios de forma rápida y limpia sin tener que borrar sus archivos de configuración.</p>
-<p>Para gestionar estos enlaces, Apache proporciona comandos auxiliares:</p>
+<p><code>reload</code> aplica la configuración nueva sin cortar las conexiones en curso; <code>restart</code> detiene y arranca el servicio. En ambos casos, antes conviene ejecutar <code>apache2ctl configtest</code>.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Tipos MIME</p>
+<p>Un compañero sube a su servidor un fichero <code>informe.docx</code> y, al abrir el enlace, el navegador muestra caracteres extraños en lugar de descargarlo. Con <code>curl -I</code> ve <code>Content-Type: text/plain</code>. ¿Qué está pasando y cómo se soluciona?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<p>El servidor no conoce la extensión <code>.docx</code> y la envía con un tipo MIME incorrecto, así que el navegador intenta mostrar el binario como texto. La solución es indicar el tipo correcto:</p>
+<div class="language-apache highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">AddType</span><span class="w"> </span>application/vnd.openxmlformats-officedocument.wordprocessingml.document<span class="w"> </span>.docx
+</span></code></pre></div>
+<p>En Ubuntu ese tipo ya está en <code>/etc/mime.types</code> (paquete <code>media-types</code>). Si falta, puede deberse a un servidor configurado a mano o a un <code>DefaultType</code>/<code>ForceType</code> mal puesto.</p>
+</details>
+<h2 id="27-bibliografia-y-referencias">⁠2.7. Bibliografía y referencias <!-- skip --><a class="headerlink" href="#27-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<p><strong>Estadísticas</strong></p>
 <ul>
-<li>
-<p><code>a2ensite &lt;fichero.conf&gt;</code>: (Apache 2 Enable Site) Crea el enlace simbólico en <code>sites-enabled</code>.</p>
-</li>
-<li>
-<p><code>a2dissite &lt;fichero.conf&gt;</code>: (Apache 2 Disable Site) Elimina el enlace simbólico de <code>sites-enabled</code>.</p>
-</li>
+<li>W3Techs, <em>Usage of web servers</em>: <a href="https://w3techs.com/technologies/overview/web_server">https://w3techs.com/technologies/overview/web_server</a></li>
+<li>Netcraft, <em>Web Server Survey</em>: <a href="https://www.netcraft.com/blog/july-2026-web-server-survey">https://www.netcraft.com/blog/july-2026-web-server-survey</a></li>
 </ul>
-<h2 id="5-referencias-y-enlaces-de-interes">5 Referencias y Enlaces de Interés<a class="headerlink" href="#5-referencias-y-enlaces-de-interes" title="Permanent link">&para;</a></h2>
-<p>Aquí tienes los enlaces directos a las fuentes y documentación oficial para profundizar en los conceptos que hemos visto:</p>
+<p><strong>Conceptos</strong></p>
 <ul>
-<li><strong>Estadísticas de Mercado:</strong><ul>
-<li><strong>W3Techs - Web Server Surveys:</strong> La fuente de los datos de cuota de mercado. Se actualiza regularmente y ofrece un desglose detallado.<ul>
-<li><a href="https://w3techs.com/technologies/overview/web_server">https://w3techs.com/technologies/overview/web_server</a></li>
+<li>MDN, ¿Qué es un servidor web?: <a href="https://developer.mozilla.org/es/docs/Learn/Common_questions/What_is_a_web_server">https://developer.mozilla.org/es/docs/Learn/Common_questions/What_is_a_web_server</a></li>
+<li>MDN, tipos MIME: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Basics_of_HTTP/MIME_types">https://developer.mozilla.org/es/docs/Web/HTTP/Basics_of_HTTP/MIME_types</a></li>
 </ul>
-</li>
-<li>Netcraft - https://www.netcraft.com/blog/september-2025-web-server-survey</li>
-</ul>
-</li>
-<li>
-<p><strong>Conceptos Web Generales:</strong></p>
+<p><strong>Documentación oficial</strong></p>
 <ul>
-<li><strong>Mozilla Developer Network (MDN):</strong> La mejor referencia para cualquier concepto relacionado con la web. Su artículo sobre qué es un servidor web es un gran punto de partida.<ul>
-<li><a href="https://developer.mozilla.org/es/docs/Learn/Common_questions/What_is_a_web_server">https://developer.mozilla.org/es/docs/Learn/Common_questions/What_is_a_web_server</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Documentación Oficial de Servidores:</strong></p>
-<ul>
-<li><strong>Apache HTTP Server:</strong> La documentación oficial del proyecto. La sección de "Virtual Hosts" es la referencia principal para la configuración que hemos descrito.<ul>
-<li><strong>Documentación General (2.4):</strong> <a href="https://httpd.apache.org/docs/2.4/">https://httpd.apache.org/docs/2.4/</a></li>
-<li><strong>Guía de Virtual Hosts:</strong> <a href="https://httpd.apache.org/docs/2.4/vhosts/">https://httpd.apache.org/docs/2.4/vhosts/</a></li>
-</ul>
-</li>
-<li><strong>Nginx:</strong> Documentación oficial de Nginx, el líder actual del mercado. Es útil comparar cómo Nginx maneja los "Server Blocks" (su equivalente a los Virtual Hosts).<ul>
-<li><strong>Documentación General:</strong> <a href="https://nginx.org/en/docs/">https://nginx.org/en/docs/</a></li>
-<li><strong>Guía de "Server Blocks":</strong> <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html#server">https://nginx.org/en/docs/http/ngx_http_core_module.html#server</a></li>
-</ul>
-</li>
-<li><strong>Microsoft IIS:</strong> La documentación oficial de Microsoft para administradores de IIS.<ul>
-<li><strong>Documentación en MS Learn:</strong> <a href="https://learn.microsoft.com/es-es/iis/">https://learn.microsoft.com/es-es/iis/</a></li>
-</ul>
-</li>
-<li><strong>LiteSpeed:</strong> Documentación oficial de LiteSpeed Web Server.<ul>
-<li><a href="https://www.litespeedtech.com/docs">https://www.litespeedtech.com/docs</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong>Wikis de Distribuciones (Contexto ASIR):</strong><ul>
-<li><strong>Wiki de Debian - Apache2:</strong> Información muy útil y específica sobre cómo Apache está empaquetado y estructurado en Debian (y derivados como Ubuntu), incluyendo el uso de <code>a2ensite</code>.<ul>
-<li><a href="https://wiki.debian.org/Apache2"> https://wiki.debian.org/Apache2</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li>Apache HTTP Server 2.4: <a href="https://httpd.apache.org/docs/2.4/">https://httpd.apache.org/docs/2.4/</a></li>
+<li>Virtual hosts en Apache: <a href="https://httpd.apache.org/docs/2.4/vhosts/">https://httpd.apache.org/docs/2.4/vhosts/</a></li>
+<li>Módulos de Apache: <a href="https://httpd.apache.org/docs/2.4/mod/">https://httpd.apache.org/docs/2.4/mod/</a></li>
+<li>Nginx: <a href="https://nginx.org/en/docs/">https://nginx.org/en/docs/</a></li>
+<li>Nginx, cómo elige el <em>server block</em>: <a href="https://nginx.org/en/docs/http/request_processing.html">https://nginx.org/en/docs/http/request_processing.html</a></li>
+<li>Microsoft IIS: <a href="https://learn.microsoft.com/es-es/iis/">https://learn.microsoft.com/es-es/iis/</a></li>
+<li>LiteSpeed: <a href="https://docs.litespeedtech.com/">https://docs.litespeedtech.com/</a></li>
+<li>Wiki de Debian, Apache2: <a href="https://wiki.debian.org/Apache2">https://wiki.debian.org/Apache2</a></li>
 </ul>
 
 
@@ -1088,6 +1349,9 @@ Host: www.sitio2.com</code></p>
 
 
 
+
+  
+  
 
 
 
