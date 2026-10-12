@@ -762,6 +762,40 @@
 <div class="admonition warning">
 <p class="admonition-title">Redes que interceptan el DNS</p>
 <p>Esta práctica no funcionará si la red <strong>intercepta o bloquea</strong> las consultas DNS hacia Internet (<em>DNS hijacking</em>). Lo hacen algunas redes de centros educativos y algunos operadores domésticos. Si te ocurre, haz la versión alternativa, con Unbound como <a href="T3.2.forwarder-unbound.html">reenviador (<em>forwarder</em>)</a> (T2.3.2): el reto, la comprobación y la entrega son los mismos.</p>
+<p><strong>Cómo saber qué versión te toca.</strong> Antes de empezar, ejecuta estas dos consultas en el <strong>router</strong> (si no tienes <code>dig</code>, instálalo con <code>sudo apt install -y bind9-dnsutils</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. Pregunta directa a un servidor raíz (a.root-servers.net), sin pedirle que resuelva por ti</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>dig<span class="w"> </span>@198.41.0.4<span class="w"> </span>www.uv.es<span class="w"> </span>+norecurse<span class="w"> </span>+time<span class="o">=</span><span class="m">3</span><span class="w"> </span>+tries<span class="o">=</span><span class="m">1</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 2. Pregunta a una IP de documentación, donde no hay ningún servidor DNS</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>dig<span class="w"> </span>@192.0.2.1<span class="w"> </span>www.uv.es<span class="w"> </span>+time<span class="o">=</span><span class="m">3</span><span class="w"> </span>+tries<span class="o">=</span><span class="m">1</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Qué significa</th>
+<th>Qué práctica haces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong>: <code>ANSWER: 0</code> y, en la sección <code>AUTHORITY</code>, los servidores de <code>es.</code> (<code>a.nic.es</code>, <code>g.nic.es</code>...).<br><strong>2</strong>: <code>timed out</code> y <code>no servers could be reached</code>.</td>
+<td>El servidor raíz te contesta con una <strong>referencia</strong> (a quién preguntar después) y nadie se hace pasar por el servidor que no existe. Tu red deja salir el DNS.</td>
+<td><strong>Recursiva</strong> (esta, T2.3.1)</td>
+</tr>
+<tr>
+<td><strong>1</strong>: <code>timed out</code> o <code>no servers could be reached</code>.</td>
+<td>La red <strong>bloquea</strong> las consultas DNS hacia Internet.</td>
+<td><strong>Reenviador</strong> (T2.3.2)</td>
+</tr>
+<tr>
+<td><strong>1</strong>: aparece la IP de <code>www.uv.es</code> en la sección <code>ANSWER</code>, <strong>o 2</strong>: recibes una respuesta.</td>
+<td>La red <strong>intercepta</strong> las consultas: te contesta otro resolutor en lugar del servidor al que preguntabas. Un servidor raíz nunca da la IP final, y en <code>192.0.2.1</code> no hay nadie.</td>
+<td><strong>Reenviador</strong> (T2.3.2)</td>
+</tr>
+</tbody>
+</table>
+<p>Si trabajas en el centro y en casa, haz la prueba en las dos redes: el resultado puede ser distinto.</p>
 </div>
 <h2 id="1-objetivos">⁠1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
 <ul>
@@ -806,8 +840,8 @@
 <h2 id="3-parte-a-guiada-instalacion-y-configuracion">⁠3. Parte A (guiada): instalación y configuración<a class="headerlink" href="#3-parte-a-guiada-instalacion-y-configuracion" title="Permanent link">&para;</a></h2>
 <h3 id="31-instalacion">⁠3.1. Instalación<a class="headerlink" href="#31-instalacion" title="Permanent link">&para;</a></h3>
 <p>En el <strong>router</strong>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unbound<span class="w"> </span>bind9-dnsutils
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unbound<span class="w"> </span>bind9-dnsutils
 </span></code></pre></div>
 <p>El paquete de Ubuntu ya deja preparado:</p>
 <ul>
@@ -815,31 +849,31 @@
 <li><code>/etc/unbound/unbound.conf.d/remote-control.conf</code>: activa <code>unbound-control</code> mediante un <em>socket</em> local.</li>
 <li>Las direcciones de los servidores raíz (<em>root hints</em>) están incluidas en el propio programa.</li>
 </ul>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ls<span class="w"> </span>/etc/unbound/unbound.conf.d/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ls<span class="w"> </span>/etc/unbound/unbound.conf.d/
 </span></code></pre></div>
 <h3 id="32-configuracion-del-resolutor">⁠3.2. Configuración del resolutor<a class="headerlink" href="#32-configuracion-del-resolutor" title="Permanent link">&para;</a></h3>
 <p>Crea el fichero <code>/etc/unbound/unbound.conf.d/resolver.conf</code>:</p>
-<div class="language-yaml highlight"><span class="filename">/etc/unbound/unbound.conf.d/resolver.conf</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">server</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="c1"># Direcciones en las que escucha (nunca la interfaz externa)</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="c1"># Quién puede usar el resolutor</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">access-control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.0/8 allow</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">access-control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24 allow</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="c1"># Privacidad y rendimiento (algunas ya son el valor por defecto)</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">qname-minimisation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">harden-dnssec-stripped</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nt">edns-buffer-size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1232</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">prefetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="c1"># Si tu red no tiene IPv6 funcional, evita esperas inútiles</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="nt">do-ip6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="c1"># Registro de consultas (útil en la práctica; desactívalo en producción)</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">log-queries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nt">verbosity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<div class="language-yaml highlight"><span class="filename">/etc/unbound/unbound.conf.d/resolver.conf</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">server</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="c1"># Direcciones en las que escucha (nunca la interfaz externa)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="c1"># Quién puede usar el resolutor</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">access-control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.0/8 allow</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">access-control</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.0/24 allow</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="c1"># Privacidad y rendimiento (algunas ya son el valor por defecto)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">qname-minimisation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">harden-dnssec-stripped</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="nt">edns-buffer-size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1232</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="nt">prefetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="c1"># Si tu red no tiene IPv6 funcional, evita esperas inútiles</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">    </span><span class="nt">do-ip6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="c1"># Registro de consultas (útil en la práctica; desactívalo en producción)</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">    </span><span class="nt">log-queries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">yes</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="nt">verbosity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </span></code></pre></div>
 <ul>
 <li><code>interface</code>: direcciones en las que escucha. Solo la LAN y <em>localhost</em>: así no es un <strong>resolutor abierto</strong> a Internet.</li>
@@ -853,10 +887,10 @@
 <p>Ubuntu trae <code>systemd-resolved</code> escuchando en <code>127.0.0.53</code> y <code>127.0.0.54</code>. Como Unbound escucha en <code>127.0.0.1</code> y <code>10.0.0.1</code>, <strong>no hay conflicto</strong>. Sí lo habría con <code>interface: 0.0.0.0</code>.</p>
 </div>
 <p>Comprueba la sintaxis, arranca el servicio y mira en qué direcciones escucha:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>unbound-checkconf
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>unbound
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unbound
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tulpn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;:53 &#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>unbound-checkconf
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>unbound
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>unbound
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tulpn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;:53 &#39;</span>
 </span></code></pre></div>
 <p>Debe aparecer <code>unbound</code> en <code>127.0.0.1:53</code> y <code>10.0.0.1:53</code> (UDP y TCP), y <code>systemd-resolved</code> en <code>127.0.0.53</code> y <code>127.0.0.54</code>.</p>
 <p>Si no arranca, revisa el registro (<code>sudo journalctl -u unbound -b --no-pager | tail -n 50</code>) o ejecútalo en primer plano para ver los errores (<code>sudo systemctl stop unbound &amp;&amp; sudo unbound -d -vv</code>).</p>
@@ -868,41 +902,41 @@
 <ol>
 <li>
 <p>Consulta un nombre a través del resolutor <strong>dos veces</strong> y compara el <code>Query time</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.example.org
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.example.org
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.example.org
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.example.org
 </span></code></pre></div>
 <p>La segunda respuesta sale de la <strong>caché</strong>. Fíjate también en los <em>flags</em>: debe aparecer <strong><code>ad</code></strong> (<em>authenticated data</em>), porque Unbound ha validado la firma DNSSEC.</p>
 </li>
 <li>
 <p>Prueba un dominio con una firma DNSSEC incorrecta a propósito:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>dnssec-failed.org
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>dnssec-failed.org
 </span></code></pre></div>
 <p>El resultado es <code>SERVFAIL</code>: Unbound prefiere no responder antes que dar una respuesta que puede estar falsificada.</p>
 </li>
 <li>
 <p>Consulta las estadísticas y el contenido de la caché:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>stats_noreset<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;total.num.(queries|cachehits|cachemiss)|cache.count&#39;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>lookup<span class="w"> </span>www.example.org<span class="w">     </span><span class="c1"># qué servidores usaría para ese nombre</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>dump_cache<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>example<span class="w">   </span><span class="c1"># contenido de la caché</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush<span class="w"> </span>www.example.org<span class="w">       </span><span class="c1"># borra un nombre de la caché</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>stats_noreset<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;total.num.(queries|cachehits|cachemiss)|cache.count&#39;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>lookup<span class="w"> </span>www.example.org<span class="w">     </span><span class="c1"># qué servidores usaría para ese nombre</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>dump_cache<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>example<span class="w">   </span><span class="c1"># contenido de la caché</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush<span class="w"> </span>www.example.org<span class="w">       </span><span class="c1"># borra un nombre de la caché</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>Desde el <strong>cliente</strong> de la LAN, comprueba que puede usar el resolutor:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>bind9-dnsutils<span class="w">     </span><span class="c1"># si no tienes dig</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.upv.es
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>bind9-dnsutils<span class="w">     </span><span class="c1"># si no tienes dig</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.upv.es
 </span></code></pre></div>
 <p>La línea <code>SERVER: 10.0.0.1#53</code> indica qué servidor ha respondido.</p>
 </li>
 </ol>
 <h3 id="34-el-trafico-de-una-resolucion">⁠3.4. El tráfico de una resolución<a class="headerlink" href="#34-el-trafico-de-una-resolucion" title="Permanent link">&para;</a></h3>
 <p>Vamos a ver qué hace el resolutor cuando no tiene la respuesta en caché. En el <strong>router</strong>, captura el tráfico DNS de la <strong>interfaz externa</strong> y guárdalo en un fichero de texto:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>enp0s3<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>captura-resolucion.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>enp0s3<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>captura-resolucion.txt
 </span></code></pre></div>
 <p>En otra terminal, vacía la caché y resuelve un nombre que no hayas consultado antes; después repítelo:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush_zone<span class="w"> </span>.
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush_zone<span class="w"> </span>.
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
 </span></code></pre></div>
 <p>Detén <code>tcpdump</code> con <code>Ctrl+C</code>. En <code>captura-resolucion.txt</code> verás las consultas a los servidores <strong>raíz</strong>, a los de <strong><code>.es</code></strong> y a los <strong>autoritativos</strong> de <code>uv.es</code>, y qué nombre se pregunta a cada uno (minimización de QNAME). Cuando la respuesta sale de la caché, no hay tráfico en la interfaz externa.</p>
 <div class="admonition question">
@@ -938,8 +972,8 @@
 </details>
 <h3 id="43-r3-no-dar-pistas-a-un-atacante">⁠4.3. R3: no dar pistas a un atacante<a class="headerlink" href="#43-r3-no-dar-pistas-a-un-atacante" title="Permanent link">&para;</a></h3>
 <p>Cualquiera puede preguntar a un servidor DNS su <strong>versión</strong> y su <strong>nombre</strong> con consultas especiales de clase <code>CHAOS</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>version.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>id.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>version.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>id.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
 </span></code></pre></div>
 <p>Conocer la versión exacta facilita buscar vulnerabilidades. Configura Unbound para que <strong>no revele ni su versión ni su nombre</strong>.</p>
 <p><strong>Lo habrás conseguido cuando</strong> esas dos consultas ya no devuelvan la versión ni el nombre de la máquina.</p>
@@ -952,14 +986,14 @@
 <ol>
 <li>
 <p>En el <strong>router</strong> (con <code>sudo</code>, porque necesita consultar las estadísticas de Unbound):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>router
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>router
 </span></code></pre></div>
 </li>
 <li>
 <p>En el <strong>cliente</strong> de la LAN (cuando pregunte la versión, pulsa Intro: <code>recursivo</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>cliente
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>cliente
 </span></code></pre></div>
 </li>
 </ol>
