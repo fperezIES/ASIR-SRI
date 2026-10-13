@@ -1031,6 +1031,81 @@
 <li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 4.</li>
 </ol>
 <p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<div class="admonition tip">
+<p class="admonition-title">Cómo pasar los ficheros de las máquinas virtuales a tu equipo</p>
+<p>El <em>script</em> guarda el informe en la carpeta desde la que lo ejecutas (normalmente, tu carpeta personal). Para subirlo a Aules tienes que llevarlo al equipo desde el que entras en Aules. Elige una de estas formas:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Subir desde el cliente</label><label for="__tabbed_1_2">scp desde el anfitrión</label><label for="__tabbed_1_3">Carpeta compartida</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Es lo más sencillo: el cliente Xubuntu tiene navegador, así que puedes entrar en Aules desde él y subir los ficheros directamente.</p>
+<p>Antes, trae al cliente los ficheros del router con <code>scp</code> (copia ficheros a través de SSH). En el cliente, cambiando <code>usuario</code> por tu usuario del router:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:informe-T2.3.1-router-*.txt&quot;</span><span class="w"> </span>.
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:captura-resolucion.txt&quot;</span><span class="w"> </span>.
+</span></code></pre></div>
+<p>La primera vez te pedirá que confirmes la huella del servidor (<code>yes</code>) y después la contraseña. El punto final (<code>.</code>) significa «a la carpeta actual».</p>
+</div>
+<div class="tabbed-block">
+<p>El adaptador externo del router (<code>enp0s3</code>) está en modo puente, así que el equipo anfitrión llega a él con su IP (míralo con <code>ip -br a</code> en el router). <code>scp</code> viene instalado en Linux, macOS y Windows 10/11 (úsalo desde PowerShell).</p>
+<ol>
+<li>
+<p>El cliente está en la red interna y el anfitrión no lo ve. Primero, <strong>en el cliente</strong>, envía su informe al router:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>scp<span class="w"> </span>informe-T2.3.1-cliente-*.txt<span class="w"> </span>usuario@10.0.0.1:
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En el anfitrión</strong>, copia todos los ficheros desde el router:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:captura-resolucion.txt&quot;</span><span class="w"> </span>.
+</span></code></pre></div>
+</li>
+</ol>
+<p><strong>Alternativa: un adaptador «solo-anfitrión».</strong> Para conectarte de forma sencilla desde el anfitrión a cualquier máquina, también a las de la red interna, añádeles un adaptador de red de tipo <strong>Adaptador solo-anfitrión</strong> (<em>host-only</em>). VirtualBox crea una red privada entre el anfitrión y las máquinas virtuales (normalmente <code>192.168.56.0/24</code>, con DHCP) que no da salida a Internet ni afecta a la red interna.</p>
+<ol>
+<li>Con la máquina apagada, en <strong>Configuración → Red</strong>, activa un adaptador libre (por ejemplo, el 3) y elige <strong>Adaptador solo-anfitrión</strong>.</li>
+<li>
+<p>Configura la nueva interfaz por DHCP. En el cliente Xubuntu lo hace solo NetworkManager. En Ubuntu Server, añade un fichero de Netplan (el adaptador 3 suele ser <code>enp0s9</code>; compruébalo con <code>ip -br a</code>) y aplícalo con <code>sudo netplan apply</code>:</p>
+<div class="language-yaml highlight"><span class="filename">/etc/netplan/60-solo-anfitrion.yaml</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="nt">enp0s9</span><span class="p">:</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">      </span><span class="nt">dhcp4-overrides</span><span class="p">:</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">        </span><span class="nt">use-routes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># no cambia la ruta por defecto</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">        </span><span class="nt">use-dns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">      </span><span class="c1"># no cambia el DNS de la máquina</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Instala <code>openssh-server</code> en la máquina, mira su IP en la red solo-anfitrión (<code>192.168.56.X</code>) y copia desde el anfitrión:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@192.168.56.X:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
+</span></code></pre></div>
+</li>
+</ol>
+<p>Un adaptador nuevo añade una MAC a la <strong>huella</strong> del informe: añádelo una sola vez, déjalo todo el curso y avísalo en la primera entrega en la que aparezca.</p>
+</div>
+<div class="tabbed-block">
+<p>Si tienes instaladas las <em>Guest Additions</em> de VirtualBox en el cliente Xubuntu:</p>
+<ol>
+<li>En VirtualBox, <strong>Dispositivos → Carpetas compartidas</strong>: añade una carpeta del anfitrión y marca <strong>Automontar</strong> y <strong>Hacer permanente</strong>.</li>
+<li>
+<p>En el cliente, añade tu usuario al grupo <code>vboxsf</code> y cierra y vuelve a abrir la sesión:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>vboxsf<span class="w"> </span><span class="nv">$USER</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>La carpeta aparece en <code>/media/sf_&lt;nombre&gt;</code>. Copia allí los ficheros (los del router, tráelos antes al cliente con <code>scp</code>, como en la primera pestaña):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cp<span class="w"> </span>informe-T2.3.1-*.txt<span class="w"> </span>captura-resolucion.txt<span class="w"> </span>/media/sf_&lt;nombre&gt;/
+</span></code></pre></div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Para <code>scp</code> hace falta un servidor SSH en el router. Si no lo instalaste, hazlo con <code>sudo apt install -y openssh-server</code> (y, si tienes <code>ufw</code> activo, <code>sudo ufw allow ssh</code>).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Copia el fichero, no su contenido</p>
+<p>No copies y pegues el texto del informe desde la terminal ni lo abras y guardes con un editor (el Bloc de notas de Windows, por ejemplo, puede cambiar los finales de línea). Cualquier cambio, aunque no se vea, invalida el <strong>sello</strong>. Si has ejecutado el <em>script</em> varias veces, tendrás varios informes: sube el más reciente (<code>ls -l informe-*</code>).</p>
+</div>
 <h2 id="9-bibliografia-y-referencias">⁠9. Bibliografía y referencias<a class="headerlink" href="#9-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Documentación de Unbound: <a href="https://unbound.docs.nlnetlabs.nl/en/latest/">https://unbound.docs.nlnetlabs.nl/en/latest/</a></li>
