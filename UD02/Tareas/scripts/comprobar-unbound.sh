@@ -34,6 +34,14 @@ fi
 # --- Datos del alumno y del escenario (se pueden pasar como variables) -------
 [[ -z "${NOMBRE:-}" ]]   && read -r -p "Nombre y apellidos: " NOMBRE
 [[ -z "${APELLIDO:-}" ]] && read -r -p "Tu apellido en el dominio (minúsculas, sin tildes; p. ej. garcia): " APELLIDO
+# El apellido forma el dominio (apellido.test) y el nombre del informe:
+# solo minúsculas, cifras y guiones (sin espacios ni tildes)
+APELLIDO="${APELLIDO,,}"
+until [[ "$APELLIDO" =~ ^[a-z0-9-]+$ ]]; do
+    echo "«$APELLIDO» no vale: escribe solo el apellido del dominio, sin espacios ni tildes (p. ej. garcia)."
+    read -r -p "Tu apellido en el dominio: " APELLIDO || exit 1
+    APELLIDO="${APELLIDO,,}"
+done
 [[ -z "${ROUTER:-}" ]]   && { read -r -p "IP del router en la LAN [10.0.0.1]: " ROUTER; ROUTER="${ROUTER:-10.0.0.1}"; }
 DOMINIO="${APELLIDO}.test"
 BLOQUEADO="tiktok.com"

@@ -38,6 +38,14 @@ pedir() {   # pedir VARIABLE "pregunta" "valor por defecto"
 }
 pedir NOMBRE   "Nombre y apellidos"
 pedir APELLIDO "Tu apellido en el dominio (minúsculas, sin tildes; p. ej. garcia)"
+# El apellido forma el dominio (apellido.test) y el nombre del informe:
+# solo minúsculas, cifras y guiones (sin espacios ni tildes)
+APELLIDO="${APELLIDO,,}"
+until [[ "$APELLIDO" =~ ^[a-z0-9-]+$ ]]; do
+    echo "«$APELLIDO» no vale: escribe solo el apellido del dominio, sin espacios ni tildes (p. ej. garcia)."
+    read -r -p "Tu apellido en el dominio: " APELLIDO || exit 1
+    APELLIDO="${APELLIDO,,}"
+done
 pedir NS1      "IP de ns1" "10.0.0.10"
 pedir NS2      "IP de ns2" "10.0.0.11"
 pedir WWW      "IP del servidor web" "10.0.0.20"

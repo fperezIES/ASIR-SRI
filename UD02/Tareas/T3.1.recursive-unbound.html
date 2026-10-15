@@ -930,13 +930,25 @@
 </li>
 </ol>
 <h3 id="34-el-trafico-de-una-resolucion">⁠3.4. El tráfico de una resolución<a class="headerlink" href="#34-el-trafico-de-una-resolucion" title="Permanent link">&para;</a></h3>
-<p>Vamos a ver qué hace el resolutor cuando no tiene la respuesta en caché. En el <strong>router</strong>, captura el tráfico DNS de la <strong>interfaz externa</strong> y guárdalo en un fichero de texto:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>enp0s3<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>captura-resolucion.txt
+<p>Vamos a ver qué hace el resolutor cuando no tiene la respuesta en caché. En el <strong>router</strong>, captura el tráfico DNS de la <strong>interfaz externa</strong> y guárdalo en un fichero de texto.</p>
+<p>Primero, averigua por qué interfaz sale el router a Internet (aparece tras <code>dev</code>; en los ejemplos, <code>enp0s3</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">1</span>.1.1.1
 </span></code></pre></div>
+<p>Después, lanza la captura en esa interfaz (cambia <code>enp0s3</code> si la tuya es otra):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-lni<span class="w"> </span>enp0s3<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>captura-resolucion.txt
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué <code>-l</code>?</p>
+<p>Cuando la salida de <code>tcpdump</code> va a una tubería (<code>| tee</code>), se guarda en un búfer y no se escribe hasta llenarlo. Al pulsar <code>Ctrl+C</code> ese búfer se pierde y el fichero queda vacío. La opción <code>-l</code> hace que escriba cada línea en cuanto la captura.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">No captures en <code>lo</code></p>
+<p>Por <code>lo</code> solo verás la pregunta de <code>dig</code> a Unbound y su respuesta, no las consultas que Unbound hace a Internet. Si la captura sale vacía, comprueba que usas la interfaz que indica <code>ip route get 1.1.1.1</code>.</p>
+</div>
 <p>En otra terminal, vacía la caché y resuelve un nombre que no hayas consultado antes; después repítelo:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush_zone<span class="w"> </span>.
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>unbound-control<span class="w"> </span>flush_zone<span class="w"> </span>.
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>www.uv.es
 </span></code></pre></div>
 <p>Detén <code>tcpdump</code> con <code>Ctrl+C</code>. En <code>captura-resolucion.txt</code> verás las consultas a los servidores <strong>raíz</strong>, a los de <strong><code>.es</code></strong> y a los <strong>autoritativos</strong> de <code>uv.es</code>, y qué nombre se pregunta a cada uno (minimización de QNAME). Cuando la respuesta sale de la caché, no hay tráfico en la interfaz externa.</p>
 <div class="admonition question">
@@ -972,8 +984,8 @@
 </details>
 <h3 id="43-r3-no-dar-pistas-a-un-atacante">⁠4.3. R3: no dar pistas a un atacante<a class="headerlink" href="#43-r3-no-dar-pistas-a-un-atacante" title="Permanent link">&para;</a></h3>
 <p>Cualquiera puede preguntar a un servidor DNS su <strong>versión</strong> y su <strong>nombre</strong> con consultas especiales de clase <code>CHAOS</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>version.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>id.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>version.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>dig<span class="w"> </span>@10.0.0.1<span class="w"> </span>id.server<span class="w"> </span>chaos<span class="w"> </span>txt<span class="w"> </span>+short
 </span></code></pre></div>
 <p>Conocer la versión exacta facilita buscar vulnerabilidades. Configura Unbound para que <strong>no revele ni su versión ni su nombre</strong>.</p>
 <p><strong>Lo habrás conseguido cuando</strong> esas dos consultas ya no devuelvan la versión ni el nombre de la máquina.</p>
@@ -986,14 +998,14 @@
 <ol>
 <li>
 <p>En el <strong>router</strong> (con <code>sudo</code>, porque necesita consultar las estadísticas de Unbound):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>router
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>router
 </span></code></pre></div>
 </li>
 <li>
 <p>En el <strong>cliente</strong> de la LAN (cuando pregunte la versión, pulsa Intro: <code>recursivo</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>cliente
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-unbound.sh
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>bash<span class="w"> </span>comprobar-unbound.sh<span class="w"> </span>cliente
 </span></code></pre></div>
 </li>
 </ol>
@@ -1039,8 +1051,8 @@
 <div class="tabbed-block">
 <p>Es lo más sencillo: el cliente Xubuntu tiene navegador, así que puedes entrar en Aules desde él y subir los ficheros directamente.</p>
 <p>Antes, trae al cliente los ficheros del router con <code>scp</code> (copia ficheros a través de SSH). En el cliente, cambiando <code>usuario</code> por tu usuario del router:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:informe-T2.3.1-router-*.txt&quot;</span><span class="w"> </span>.
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:captura-resolucion.txt&quot;</span><span class="w"> </span>.
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:informe-T2.3.1-router-*.txt&quot;</span><span class="w"> </span>.
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@10.0.0.1:captura-resolucion.txt&quot;</span><span class="w"> </span>.
 </span></code></pre></div>
 <p>La primera vez te pedirá que confirmes la huella del servidor (<code>yes</code>) y después la contraseña. El punto final (<code>.</code>) significa «a la carpeta actual».</p>
 </div>
@@ -1049,13 +1061,13 @@
 <ol>
 <li>
 <p>El cliente está en la red interna y el anfitrión no lo ve. Primero, <strong>en el cliente</strong>, envía su informe al router:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>scp<span class="w"> </span>informe-T2.3.1-cliente-*.txt<span class="w"> </span>usuario@10.0.0.1:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>scp<span class="w"> </span>informe-T2.3.1-cliente-*.txt<span class="w"> </span>usuario@10.0.0.1:
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>En el anfitrión</strong>, copia todos los ficheros desde el router:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:captura-resolucion.txt&quot;</span><span class="w"> </span>.
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@IP_DEL_ROUTER:captura-resolucion.txt&quot;</span><span class="w"> </span>.
 </span></code></pre></div>
 </li>
 </ol>
@@ -1064,19 +1076,19 @@
 <li>Con la máquina apagada, en <strong>Configuración → Red</strong>, activa un adaptador libre (por ejemplo, el 3) y elige <strong>Adaptador solo-anfitrión</strong>.</li>
 <li>
 <p>Configura la nueva interfaz por DHCP. En el cliente Xubuntu lo hace solo NetworkManager. En Ubuntu Server, añade un fichero de Netplan (el adaptador 3 suele ser <code>enp0s9</code>; compruébalo con <code>ip -br a</code>) y aplícalo con <code>sudo netplan apply</code>:</p>
-<div class="language-yaml highlight"><span class="filename">/etc/netplan/60-solo-anfitrion.yaml</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">network</span><span class="p">:</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="nt">enp0s9</span><span class="p">:</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">      </span><span class="nt">dhcp4-overrides</span><span class="p">:</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">        </span><span class="nt">use-routes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># no cambia la ruta por defecto</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">        </span><span class="nt">use-dns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">      </span><span class="c1"># no cambia el DNS de la máquina</span>
+<div class="language-yaml highlight"><span class="filename">/etc/netplan/60-solo-anfitrion.yaml</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span><span class="nt">enp0s9</span><span class="p">:</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">      </span><span class="nt">dhcp4-overrides</span><span class="p">:</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">        </span><span class="nt">use-routes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># no cambia la ruta por defecto</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">        </span><span class="nt">use-dns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">      </span><span class="c1"># no cambia el DNS de la máquina</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>Instala <code>openssh-server</code> en la máquina, mira su IP en la red solo-anfitrión (<code>192.168.56.X</code>) y copia desde el anfitrión:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@192.168.56.X:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>scp<span class="w"> </span><span class="s2">&quot;usuario@192.168.56.X:informe-T2.3.1-*.txt&quot;</span><span class="w"> </span>.
 </span></code></pre></div>
 </li>
 </ol>
@@ -1088,12 +1100,12 @@
 <li>En VirtualBox, <strong>Dispositivos → Carpetas compartidas</strong>: añade una carpeta del anfitrión y marca <strong>Automontar</strong> y <strong>Hacer permanente</strong>.</li>
 <li>
 <p>En el cliente, añade tu usuario al grupo <code>vboxsf</code> y cierra y vuelve a abrir la sesión:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>vboxsf<span class="w"> </span><span class="nv">$USER</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>vboxsf<span class="w"> </span><span class="nv">$USER</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>La carpeta aparece en <code>/media/sf_&lt;nombre&gt;</code>. Copia allí los ficheros (los del router, tráelos antes al cliente con <code>scp</code>, como en la primera pestaña):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cp<span class="w"> </span>informe-T2.3.1-*.txt<span class="w"> </span>captura-resolucion.txt<span class="w"> </span>/media/sf_&lt;nombre&gt;/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>cp<span class="w"> </span>informe-T2.3.1-*.txt<span class="w"> </span>captura-resolucion.txt<span class="w"> </span>/media/sf_&lt;nombre&gt;/
 </span></code></pre></div>
 </li>
 </ol>
