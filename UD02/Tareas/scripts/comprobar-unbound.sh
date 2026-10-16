@@ -105,6 +105,25 @@ no_escucha_en(){ ! ss -lnu | grep -qF "$1:53 "; }
 no_escucha_todas() { ! ss -lnup | grep unbound | grep -qE '(0\.0\.0\.0|\*):53 '; }
 no_revela()    { ! q @"$ROUTER" "$1" chaos txt +short | grep -qiF "$2"; }
 dhcp_tiene()   { grep -qE "$1" <<< "$DHCP"; }
+# aviso_concesion: qué ha recibido el cliente por DHCP, hace cuánto y cómo renovarlo.
+# NetworkManager no actualiza estos datos hasta que renueva la concesión.
+aviso_concesion() {
+    local ifz con opc dns dom exp dur
+    ifz="$(ip route show default 2>/dev/null | awk '{print $5; exit}')"
+    [[ -z "$ifz" ]] && return
+    con="$(nmcli -g GENERAL.CONNECTION device show "$ifz" 2>/dev/null)"
+    opc="$(nmcli -t -f DHCP4 device show "$ifz" 2>/dev/null)"
+    dns="$(awk -F' = ' '/:domain_name_servers = / {print $2}' <<< "$opc")"
+    dom="$(awk -F' = ' '/:domain_(name|search) = / {print $2}' <<< "$opc" | paste -sd' ')"
+    exp="$(awk -F' = ' '/:expiry = / {print $2}' <<< "$opc")"
+    dur="$(awk -F' = ' '/:dhcp_lease_time = / {print $2}' <<< "$opc")"
+    echo "        Recibido por DHCP en $ifz: DNS ${dns:-ninguno}; dominio ${dom:-ninguno}"
+    if [[ "$exp" =~ ^[0-9]+$ && "$dur" =~ ^[0-9]+$ ]]; then
+        echo "        Concesión obtenida hace $(( ($(date +%s) - exp + dur) / 60 )) min."
+    fi
+    echo "        Si has cambiado Kea después, renueva la concesión y repite la comprobación:"
+    echo "          sudo nmcli connection up \"${con:-<conexión>}\""
+}
 
 # >>> huella-laboratorio v1 >>>
 # Bloque común a TODOS los scripts de comprobación (copia de programación/herramientas/huella.sh).
@@ -243,6 +262,9 @@ if [[ "$MODO" == "cliente" ]]; then
         DHCP="$(nmcli -t -f DHCP4 device show 2>/dev/null)"
         comprobar "R1: el DHCP entrega $ROUTER como único servidor DNS" dhcp_tiene "domain_name_servers = ${ROUTER//./\\.}\$"
         comprobar "R1: el DHCP entrega el dominio de búsqueda $DOMINIO" dhcp_tiene "domain_(name|search) = .*${DOMINIO//./\\.}"
+        if ! dhcp_tiene "domain_name_servers = ${ROUTER//./\\.}\$" || ! dhcp_tiene "domain_(name|search) = .*${DOMINIO//./\\.}"; then
+            aviso_concesion
+        fi
     else
         echo "[AVISO] No hay nmcli: comprueba a mano que el cliente recibe el DNS y el dominio por DHCP."
     fi
