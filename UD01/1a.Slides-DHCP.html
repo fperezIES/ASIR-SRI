@@ -1,475 +1,1074 @@
 <!doctype html>
 <html lang="es">
-
+<!-- Plantilla de presentaciones visuales (reveal.js + tema SRI).
+     El cuerpo del .md son <section> en HTML; se insertan tal cual.
+     Guía de uso en Claude.md («Presentaciones (reveal.js)»). -->
 <head>
-	<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<!--
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
--->
-
- <title>Diapositivas DHCP</title>
-
+<meta name="robots" content="noindex, nofollow">
+<title>Diapositivas DHCP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
 <link rel="stylesheet" href="../reveal/dist/reveal.css">
-<link rel="stylesheet" href="../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../reveal/plugin/highlight/monokai.css">
-<!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
+<link rel="stylesheet" href="../reveal/vendor/mdi/css/materialdesignicons.min.css">
+<link rel="stylesheet" href="../reveal/sri/sri.css">
 </head>
-
-<body>   
- <div class="reveal">
-    <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#1e3a5f" -->
-### DHCP
-#### Dynamic Host Configuration Protocol
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## Introducción al Protocolo DHCP
-
---
-
-### DHCP ( [RFC 2131](https://www.rfc-editor.org/info/rfc2131) ): Objetivo y alcance 
-
-- Automatiza la entrega de 
-	- IP
-	- , máscara/prefijo
-	- , gateway,
-	- DNS y más 
-
-- Acelera el **alta** de dispositivos y reduce **errores**
-
-- Asegura **homogeneidad** en LAN, WLAN y redes empresariales
-
---
-
-
-### Dónde aporta más valor
-
-- Aulas, oficinas flexibles y Wi-Fi público con **alta rotación**
-
-- Redes residenciales y campus con **cambios de subred**
-
-- **Despliegues masivos**: VDI, IoT, TPVs
-
---
-
-### Ventajas clave
-
-- Escalabilidad y homogeneidad de la configuración
-
-- Concesiones temporales, reservas y opciones por subred/VLAN o clase
-
-- Integración con alta disponibilidad, DDNS y políticas de seguridad
-
---
-
-
-### Riesgos y limitaciones
-
-- **Dependencia** del servicio: caída de servidor o relays
-
-- **Servidores no autorizados** que entregan parámetros erróneos
-
-- **Agotamiento** de ámbitos en horas punta
-
-- Opciones mal definidas que degradan servicios (mala configuración)
-
-- Cambio de IP al cambiar de subred interrumpe sesiones
-
-
---
-
-
-### Historia: De RARP a BOOTP y DHCP
-
-- **RARP** (1984): 
-	- obtiene IPv4 desde MAC; 
-	- **sin máscara/gateway/DNS**; 
-	- requiere mismo dominio de broadcast
-
-- **BOOTP** (1985): 
-	- añade parámetros de arranque 
-	- y **relay** agent entre subredes
-
-- **DHCP** (1993): **extensión compatible con BOOTP**;
-	- modelo cliente-servidor sobre **UDP**
-	- entrega parámetros en un intercambio
-
-  
-
-
-  
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## Arquitectura DHCP
-
---
-
-### Arquitectura: modelo básico
-
-- **Cliente sin IP** difunde solicitud
-
-- Servidor ofrece y, tras aceptación, registra concesión temporal
-
-
---
-
-### Uso de IP antes de “tener IP”
-
-- Broadcast
-	- **Origen** **0.0.0.0** 
-	- y **destino 255.255.255.255** en la solicitud inicial 
-- El servidor suele responder 
-	- por difusión 
-	- o genera entrada ARP temporal para **enviar a nivel de enlace**
-
---
-
-### Topologías habituales
-
-- **Servidor por subred** 
-	- entornos pequeños
-
-- **Servidor central** con **relays** en routers o switches de las VLAN
-	- Grandes redes corporativas
-
-- **Alta disponibilidad** 
-	- mediante **clúster** 
-	- o **failover** según fabricante
-
-
---
-
-## Topología de Servidor con Relay
-
-![](img/DHCP-Clientes-Servidores.png)<!-- .element: width="50%" -->
-
---
-
-### Relay y option 82
-
-- Relay reenvía solicitudes a través de límites de broadcast 
-	- usando `giaddr`:  Gateway IP Address
-
-- **Opción 82** añade datos como puerto, VLAN o identificador de circuito
-
-- Permite políticas por puerto/VLAN y trazabilidad
-
---
-
-### Hosts multihomed
-
-- Varias interfaces en redes distintas
-
-- Cada interfaz negocia de forma independiente
-
-- Estados y concesiones separadas por interfaz
-
-    
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## DHCPv4: flujo DORA
-
---
-
-
-### DHCPv4: flujo DORA
-
-- **Discover**: cliente difunde DHCPDISCOVER
-
-- **Offer**: servidor(es) ofrecen IP y lease
-
-- **Request**: cliente solicita oferta elegida
-
-- **Ack**: servidor confirma; 
-	- DHCPNAK ante conflicto
-
---
-
-### Mensajes y campos relevantes
-
-- **DHCPINFORM**: solo opciones
-
-- **DHCPRELEASE**: libera IP
-
-- Identificación: 
-	- client-id (opción 61) o chaddr (client hardware addres);
-	- server-identifier (54)
-
-- parameter-request-list (55), vendor-class (60), PXE (66/67)
-
-  
-
---
-
-  
-
-### Transporte y fiabilidad
-
-- **Puertos UDP 67 (servidor) y 68 (cliente)**
-
-- **Múltiples respuestas toleradas**
-	- Se acepta la primera válida
-
-- Retransmisiones con backoff exponencial y jitter
-	- Evita **tormentas de broadcast** en reinicios masivos
-  
-
---
-
-### Intercambio de mensajes DHCP DORA
-
- 
-
-![](img/DHCP-protocolo.png)<!-- .element: width="35%" -->
-
-
-  
-
---
-
-
-  
-
-### IPv6: RA y SLAAC
-
-- **RA**: Router Advertisements 
-	- anuncian prefijos y puerta de enlace
-
-- **SLAAC** ( _Stateless Address Autoconfiguration_)
-	- genera dirección global 
-	- y realiza **DAD** (_Duplicate Address Detection_)
-		- Neighbor Discovery Protocol (NDP)
-
-- **DHCPv6** coexiste para direcciones y/o opciones
-
-  
-
---
-
-  
-
-### IPv6: banderas y SARR
-
-- M=0/O=0: SLAAC puro (RDNSS opcional en RA)
-
-- M=1/O=0: direcciones y opciones por DHCPv6
-
-- M=0/O=1: dirección por SLAAC y opciones por DHCPv6
-
-- Flujo SARR: Solicit, Advertise, Request, Reply; renovación y liberación análogas
-
-
-  
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## Ciclo de vida de la concesión
-
-
---
-
-### Ciclo de vida de la concesión
-
-- INITIALIZE → SELECT → REQUEST → BOUND
-
-- RENEW (T1 ≈ 50 %) con el servidor original
-
-- REBIND (T2 ≈ 87,5 %) a cualquier servidor si no hay respuesta
-
-- Expiración devuelve al estado inicial
-
---
-
-### Estados adicionales y liberación
-
-- INIT-REBOOT/REBOOT: intento de reutilizar IP anterior
-
-- DHCPRELEASE: terminación anticipada y liberación inmediata
-
---
-
-### Estados del cliente DHCP
-
-![](img/DHCP-estados.png)<!-- .element: width="50%" -->
-
-
-
-
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## Políticas habituales
-
---
-
-### Tipos de asignación
-
-- **Dinámica**: IP del pool con tiempo definido
-
-- **Automática**: primera IP libre recordada indefinidamente
-
-- **Estática por servidor** (reserva): mapeo identificador→IP fija
-
-- **Estática manual en host**: útil pero propensa a errores y solapamientos
-
---
-
-### Políticas habituales
-
-- Clases por 
-	- OUI/MAC, vendor-class 
-		- _Organizationally Unique Identifier_: Fabricante según Mac
-	- opción 82 (circuit-id, remote-id)
-
-- Exclusiones de rangos para evitar conflictos
-
-- Duración de lease por red/perfil; 
-	- precaución con “infinitos”
-
---
-
-### Opciones de configuración comunes
-
-- 1: máscara de subred (IPv4)
-
-- 3: puerta de enlace
-
-- 6: servidores DNS
-
-- 15: dominio de búsqueda
-
-- 42: NTP
-
-- 66/67: TFTP y bootfile (PXE)
-
-- 119: búsqueda DNS extendida
-
-- En IPv6: dns-servers y domain-search por DHCPv6 o RDNSS en RA
-
-
---
-
-### Alta disponibilidad e integración
-
-- Failover DHCPv4 (según fabricante): 
-	- reparto y sincronización de concesiones
-
-- **Relays** por VLAN/subred para centralizar control
-
-- **DDNS** (RFC 2136): actualización automática de nombres
-
-- Separación de ámbitos por VLAN con opción 82
-
-
----
-
-<!-- .slide: data-background="#4a5568" -->
-## Problemas típicos
-
-
---
-
-### Problemas típicos: síntomas
-
-- IP 169.254.x.y (APIPA): 
-	- sin respuesta DHCP o fallo de VLAN/relay/enlace
-
-- Conectividad limitada o sin DNS: 
-	- opciones 3/6 incorrectas o filtrado UDP 67/68
-
-- Intermitencias al moverse entre VLANs: 
-	- leases largos
-
-- Direcciones duplicadas:  reservas solapadas o estáticas en el rango
-
-- Agotamiento de pool:
-	- más dispositivos, NICs múltiples o “fantasma”
-
-
---
-
-
-### Problemas típicos: diagnóstico
-
-- **Capturas** en cliente y relay (DORA/SARR y tiempos)
-
-- Verificación de option 82 y giaddr en paquetes reenviados
-
-- Revisión de **tablas** de **DHCP Snooping** y **ARP**
-
-- Comprobación de relojes/NTP en servidor y clientes
-
-
-
---
-
-
-### Resumen operativo
-
-- Planificar ámbitos por VLAN con **20-30 % de margen**
-
-- Implementar **relays** en L3 y habilitar opción 82
-
-- Activar **DHCP Snooping/DAI/IP Source Guard y definir puertos confiables**
-
-- Integrar con DDNS
-
-- **Monitorizar DORA**, expiraciones y agotamientos para ajustar
-
-  
-
-
-                </textarea>
-            </section>
-        </div>
-    </div>
-
-
-    <script src="../reveal/dist/reveal.js"></script>
-    <script src="../reveal/plugin/zoom/zoom.js"></script>
-    <script src="../reveal/plugin/markdown/markdown.js"></script>
-    <script src="../reveal/plugin/highlight/highlight.js"></script>
-    <script src="../reveal/plugin/notes/notes.js"></script>
-    <script src="../reveal/plugin/math/math.js"></script>
-
-    <script>
-        Reveal.initialize({
-                width: "80%",
-    //	    	width: 1280,
-    //		    height: 720,
-    //	    	margin: 0.05,
-                controls: true,
-                progress: true,
-                history: true,
-                center: true,
-                hash: true,
-                navigationMode: 'linear',
-                slideNumber: true,
-                showSlideNumber: 'all',
-                slideNumber: 'c/t',
-                plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
-        });
-    </script>
+<body>
+<div class="reveal">
+<div class="slides">
+<!-- =====================================================================
+     Presentación de la UD01 (DHCP). Formato: ver Claude.md, apartado
+     «Presentaciones (reveal.js)». Cada <section> de primer nivel es una
+     columna (un apartado); sus <section> internas se apilan en vertical.
+     Salidas reales: laboratorio Docker (imagen sri-dns-lab + kea-dhcp4-server
+     e isc-dhcp-client), red 10.0.0.0/24, Kea en 10.0.0.10, 2026-10-18.
+     ===================================================================== -->
+
+<!-- ============================ PORTADA ============================ -->
+<section data-seccion="Portada">
+
+<section id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-lan-connect big-icon"></span>
+  <div class="kicker">Servicios de Red e Internet · UD01</div>
+  <h1>DHCP</h1>
+  <div class="sub">De <code style="background:rgba(255,255,255,.15);color:#fff">0.0.0.0</code> a <code style="background:rgba(255,255,255,.15);color:#fff">10.0.0.100/24</code> en cuatro mensajes: cómo un equipo recibe su configuración de red, cómo se administra el servicio y cómo se protege</div>
+  <div class="hint"><kbd>→</kbd> <kbd>←</kbd> avanzar y retroceder · <kbd>Esc</kbd> mapa de diapositivas · <kbd>S</kbd> notas · <kbd>Alt</kbd>+clic zoom</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD01</span><h2>Mapa de la unidad</h2><span class="mdi mdi-map-legend"></span></div>
+<div class="grid g3">
+  <a class="card c-purple" href="#/b1" style="border-bottom:none">
+    <span class="mdi mdi-lan-connect"></span><h3>1 · Protocolo DHCP</h3>
+    <p>Mensajes y DORA, concesiones, estados, reservas, opciones y diagnóstico.</p>
+  </a>
+  <a class="card c-blue" href="#/b2" style="border-bottom:none">
+    <span class="mdi mdi-auto-fix"></span><h3>2 · Sin servidor</h3>
+    <p>APIPA en IPv4 y SLAAC en IPv6: qué pasa cuando nadie responde.</p>
+  </a>
+  <a class="card c-red" href="#/b3" style="border-bottom:none">
+    <span class="mdi mdi-shield-lock"></span><h3>3 · Seguridad</h3>
+    <p>Servidores falsos, agotamiento, DHCP Snooping y buenas prácticas.</p>
+  </a>
+</div>
+<div class="box tip mt"><strong class="t">Cómo moverse</strong>Cada bloque es una columna de diapositivas. Con <kbd>→</kbd> se recorren todas en orden; con <kbd>Esc</kbd> se ve el mapa completo y se salta a cualquier apartado.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD01</span><h2>Al terminar la unidad sabrás…</h2><span class="mdi mdi-target"></span></div>
+<ul class="yes">
+  <li class="fragment">Explicar <b>qué entrega</b> un servidor DHCP y por qué se usa en casi todas las redes.</li>
+  <li class="fragment">Seguir el intercambio <b>DORA</b> en una captura e identificar direcciones, puertos y opciones.</li>
+  <li class="fragment">Interpretar el <b>ciclo de vida</b> de una concesión: T1, T2, renovación y caducidad.</li>
+  <li class="fragment">Configurar un servidor <b>Kea</b> con ámbitos, reservas y opciones.</li>
+  <li class="fragment">Reconocer los síntomas de un fallo (APIPA) y aplicar medidas de <b>seguridad</b>.</li>
+</ul>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD01</span><h2>Teoría y laboratorio van de la mano</h2><span class="mdi mdi-flask"></span></div>
+<div class="flow">
+  <div class="step c-teal"><span class="mdi mdi-human-male-board"></span><b>T1.0 Clientes DHCP</b>Windows, Linux y macOS<br><small>ejercicio de clase</small></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-magnify-scan"></span><b>T1.1 DORA</b>captura con Wireshark<br><small>obligatoria</small></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-server-network"></span><b>T1.2 Kea</b>servidor DHCPv4<br><small>obligatoria</small></div>
+</div>
+<div class="box note"><strong class="t">El laboratorio del curso</strong>Red <code>10.0.0.0/24</code>, puerta de enlace <code>10.0.0.1</code>, servidor Kea en <code>10.0.0.10</code> y rango <code>10.0.0.100</code>–<code>10.0.0.200</code>. Las salidas de estas diapositivas se han obtenido en un laboratorio igual.</div>
+</section>
+
+</section>
+
+<!-- ======================= BLOQUE 1: PROTOCOLO ======================= -->
+<section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.DHCP.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 1</div>
+  <h1>Protocolo DHCP</h1>
+  <ul class="toc">
+    <li><a href="#/s1-1"><span class="n">1.1</span>Introducción y motivación</a></li>
+    <li><a href="#/s1-2"><span class="n">1.2</span>Historia y arranque IP</a></li>
+    <li><a href="#/s1-3"><span class="n">1.3</span>Arquitectura y topologías</a></li>
+    <li><a href="#/s1-4"><span class="n">1.4</span>Funcionamiento y mensajes</a></li>
+    <li><a href="#/s1-5"><span class="n">1.5</span>Estados y concesión</a></li>
+    <li><a href="#/s1-6"><span class="n">1.6</span>Asignaciones y reservas</a></li>
+    <li><a href="#/s1-7"><span class="n">1.7</span>Opciones</a></li>
+    <li><a href="#/s1-8"><span class="n">1.8</span>Alta disponibilidad</a></li>
+    <li><a href="#/s1-9"><span class="n">1.9</span>Diagnóstico</a></li>
+    <li><a href="#/s1-10"><span class="n">1.10</span>Resumen operativo</a></li>
+  </ul>
+  <div class="bloque-num">1</div>
+</div>
+</section>
+
+<!-- 1.1 -->
+<section data-seccion="1.1 Introducción y motivación" data-apuntes="1.DHCP.html#11-introduccion-y-motivacion">
+
+<section id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.1</span>
+  <h2>Introducción<br>y motivación</h2>
+  <div class="q">Llegas a clase, abres el portátil y ya tienes Internet. ¿Quién le ha dicho su IP?</div>
+  <span class="mdi mdi-laptop big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Qué entrega un servidor DHCP</h2><span class="mdi mdi-package-variant"></span></div>
+<p class="center"><b>DHCP</b> (<i>Dynamic Host Configuration Protocol</i>): protocolo que entrega a cada equipo su <b>configuración de red</b> sin tocarlo a mano.</p>
+<div class="grid g4">
+  <div class="card c-purple fragment"><span class="mdi mdi-ip-network"></span><h3>Dirección IP</h3><p>y su máscara o prefijo: <code>10.0.0.100/24</code></p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-router-network"></span><h3>Puerta de enlace</h3><p>el router para salir de la red: <code>10.0.0.1</code></p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-dns"></span><h3>Servidores DNS</h3><p>quién traduce los nombres: <code>1.1.1.1</code></p></div>
+  <div class="card c-orange fragment"><span class="mdi mdi-dots-horizontal-circle"></span><h3>Y más</h3><p>dominio, NTP, rutas, arranque por red…</p></div>
+</div>
+<div class="box note fragment"><strong class="t">Una IP prestada</strong>El servidor no regala la dirección: la presta durante un tiempo, la <b>concesión</b> (<i>lease</i>). Luego hay que renovarla.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Dónde más se nota</h2><span class="mdi mdi-map-marker-multiple"></span></div>
+<div class="grid g3">
+  <div class="card c-teal"><span class="mdi mdi-wifi"></span><h3>Mucha rotación</h3><p>Aulas, oficinas flexibles y wifi público: entran y salen equipos cada hora.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-swap-horizontal-bold"></span><h3>Cambio de red</h3><p>El mismo portátil pasa de la red de casa a la del instituto sin tocar nada.</p></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-devices"></span><h3>Despliegues masivos</h3><p>Puestos virtuales, IoT, terminales de venta: cientos de equipos con la misma configuración.</p></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Ventajas y riesgos</h2><span class="mdi mdi-scale-balance"></span></div>
+<div class="vs">
+  <div class="card c-green">
+    <span class="mdi mdi-thumb-up"></span><h3>Ventajas</h3>
+    <ul>
+      <li><b>Escala</b>: igual de fácil con 10 que con 10 000 equipos.</li>
+      <li><b>Homogénea</b>: todos reciben la misma configuración.</li>
+      <li>Concesiones, <b>reservas</b> y opciones por red o tipo de equipo.</li>
+      <li>Se integra con DNS dinámico y con la seguridad de los <i>switches</i>.</li>
+    </ul>
+  </div>
+  <div class="mid">vs</div>
+  <div class="card c-red fragment">
+    <span class="mdi mdi-alert"></span><h3>Riesgos</h3>
+    <ul>
+      <li>Si cae el servidor o el <i>relay</i>, <b>nadie obtiene IP</b>.</li>
+      <li>Servidores <b>falsos</b> (<i>rogue DHCP</i>).</li>
+      <li><b>Agotamiento</b> del rango en horas punta.</li>
+      <li>Un DNS o <i>gateway</i> mal puesto: la red «va a medias».</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.2 -->
+<section data-seccion="1.2 Historia y arranque IP" data-apuntes="1.DHCP.html#12-historia-y-fundamentos-del-arranque-ip">
+
+<section id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.2</span>
+  <h2>Historia y<br>arranque IP</h2>
+  <div class="q">¿Cómo envía un paquete IP un equipo que todavía no tiene IP?</div>
+  <span class="mdi mdi-history big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.2</span><h2>De RARP a DHCP</h2><span class="mdi mdi-timeline-clock"></span></div>
+<div class="flow">
+  <div class="step c-gray"><span class="mdi mdi-numeric-1-circle"></span><b>RARP · 1984</b>MAC → IP<br>solo la IP<br>servidor en la misma red</div>
+  <div class="arrow fragment"></div>
+  <div class="step c-blue fragment"><span class="mdi mdi-power"></span><b>BOOTP · 1985</b>más parámetros de arranque<br>aparece el <b>relay agent</b></div>
+  <div class="arrow fragment"></div>
+  <div class="step c-purple fragment"><span class="mdi mdi-lan-connect"></span><b>DHCP · 1993</b>compatible con BOOTP<br>concesiones y opciones</div>
+</div>
+<div class="box note fragment"><strong class="t">Compatibilidad</strong>DHCP usa el mismo formato y los mismos puertos que BOOTP. Por eso <code>tcpdump</code> todavía lo llama <code>BOOTP/DHCP</code> y los <i>relays</i> antiguos siguieron funcionando.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.2</span><h2>El primer paquete: IP sin tener IP</h2><span class="mdi mdi-email-fast"></span></div>
+<div class="anat">
+  <div class="seg c-gray"><span class="v">0.0.0.0</span><span class="k fragment" data-fragment-index="1">origen<br>«aún no tengo IP»</span></div><span class="dot">:</span>
+  <div class="seg c-orange"><span class="v">68</span><span class="k fragment" data-fragment-index="2">puerto UDP<br>del cliente</span></div>
+  <div class="seg c-purple"><span class="v">→</span><span class="k"></span></div>
+  <div class="seg c-blue"><span class="v">255.255.255.255</span><span class="k fragment" data-fragment-index="3">destino<br>difusión limitada</span></div><span class="dot">:</span>
+  <div class="seg c-green"><span class="v">67</span><span class="k fragment" data-fragment-index="4">puerto UDP<br>del servidor</span></div>
+</div>
+<p class="center fragment" data-fragment-index="5"><b>Difusión</b> (<i>broadcast</i>): el paquete llega a todos los equipos de la red local… y no atraviesa los routers.</p>
+<div class="box tip fragment" data-fragment-index="6"><strong class="t">¿Y la respuesta?</strong>El servidor no puede usar ARP con una IP que el cliente aún no tiene. Dos opciones: responder por <b>difusión</b> o enviar la trama directamente a la <b>MAC</b> del cliente. Kea hace lo segundo (lo verás en la captura de 1.4).</div>
+</section>
+
+</section>
+
+<!-- 1.3 -->
+<section data-seccion="1.3 Arquitectura y topologías" data-apuntes="1.DHCP.html#13-arquitectura-y-topologias">
+
+<section id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.3</span>
+  <h2>Arquitectura<br>y topologías</h2>
+  <div class="q">Si la difusión no cruza los routers, ¿hace falta un servidor DHCP en cada red?</div>
+  <span class="mdi mdi-sitemap big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Tres formas de montarlo</h2><span class="mdi mdi-server-network"></span></div>
+<div class="grid g3">
+  <div class="card c-gray"><span class="mdi mdi-home"></span><h3>Un servidor por red</h3><p>Redes pequeñas: el propio router de casa o un servidor en cada subred.</p></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-transit-connection-variant"></span><h3>Central + <i>relays</i></h3><p>Un solo servidor para todas las VLAN. Los routers reenvían las peticiones.</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-server-plus"></span><h3>Alta disponibilidad</h3><p>Dos servidores que comparten las concesiones (<i>failover</i>). Lo harás en la T1.2.</p></div>
+</div>
+<div class="box note fragment"><strong class="t">Equipos con varias interfaces</strong>Un equipo <i>multihomed</i> negocia cada interfaz por separado: puede tener una concedida y otra esperando respuesta.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>El agente <i>relay</i></h2><span class="mdi mdi-transit-connection-variant"></span></div>
+<figure class="fig"><img src="img/dhcp-relay.svg" alt="Servidor DHCP central y agente relay en el router"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Qué hace el <i>relay</i></h2><span class="mdi mdi-swap-horizontal"></span></div>
+<ol class="steps">
+  <li class="fragment">Escucha las <b>difusiones</b> DHCP de su red (no cruzarían el router).</li>
+  <li class="fragment">Las reenvía en <b>unicast</b> al servidor central y escribe su IP en el campo <b>giaddr</b> (<i>gateway IP address</i>).</li>
+  <li class="fragment">Puede añadir la <b>opción 82</b>: puerto físico, VLAN o identificador de circuito.</li>
+  <li class="fragment">El servidor elige el <b>ámbito</b> que corresponde a ese giaddr y responde al <i>relay</i>, que se lo pasa al cliente.</li>
+</ol>
+<div class="box tip fragment"><strong class="t">En un router Cisco</strong><code>ip helper-address 10.0.0.10</code> en la interfaz de cada VLAN.</div>
+</section>
+
+</section>
+
+<!-- 1.4 -->
+<section data-seccion="1.4 Funcionamiento y mensajes" data-apuntes="1.DHCP.html#14-funcionamiento-y-mensajes">
+
+<section id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.4</span>
+  <h2>Funcionamiento<br>y mensajes</h2>
+  <div class="q">¿Cuántos mensajes hacen falta para conseguir una IP?</div>
+  <div class="lead">Respuesta: cuatro. Se conocen como DORA.</div>
+  <span class="mdi mdi-message-processing big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>DORA paso a paso</h2><span class="mdi mdi-handshake"></span></div>
+<div class="flow">
+  <div class="step c-orange"><span class="mdi mdi-bullhorn"></span><b>Discover</b>«¿hay algún servidor?»<br><small>cliente · difusión</small></div>
+  <div class="arrow fragment"></div>
+  <div class="step c-blue fragment"><span class="mdi mdi-gift"></span><b>Offer</b>«te ofrezco esta IP»<br><small>uno o varios servidores</small></div>
+  <div class="arrow fragment"></div>
+  <div class="step c-orange fragment"><span class="mdi mdi-hand-pointing-up"></span><b>Request</b>«acepto la de este servidor»<br><small>cliente · difusión</small></div>
+  <div class="arrow fragment"></div>
+  <div class="step c-blue fragment"><span class="mdi mdi-check-decagram"></span><b>Ack</b>«confirmado, es tuya»<br><small>servidor elegido</small></div>
+</div>
+<div class="box note fragment"><strong class="t">¿Por qué el Request va en difusión?</strong>Para que los <b>demás</b> servidores que hicieron una oferta se enteren de que no han sido elegidos y liberen la IP que reservaron.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>DORA con direcciones y puertos</h2><span class="mdi mdi-swap-vertical-bold"></span></div>
+<figure class="fig tall"><img src="img/dhcp-dora.svg" alt="Intercambio DORA entre cliente y servidor"><figcaption>Datos del laboratorio: Kea en <code>10.0.0.10</code> y un cliente Linux.</figcaption></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>DORA desde el cliente</h2><span class="mdi mdi-console"></span></div>
+<pre data-title="sudo dhclient -v eth0  (salida real, recortada)" class="term"><code class="nohighlight" data-noescape><span class="dim">Listening on LPF/eth0/08:00:27:5a:1c:3e</span>
+<span class="hl">DHCPDISCOVER</span> on eth0 to 255.255.255.255 port 67 interval 3 (xid=0x9c70f023)
+<span class="hl">DHCPOFFER</span> of 10.0.0.100 from 10.0.0.10
+<span class="hl">DHCPREQUEST</span> for 10.0.0.100 on eth0 to 255.255.255.255 port 67 (xid=0x23f0709c)
+<span class="hl">DHCPACK</span> of 10.0.0.100 from 10.0.0.10 (xid=0x9c70f023)
+<span class="ok">bound to 10.0.0.100 -- renewal in 1436 seconds.</span></code></pre>
+<ul>
+  <li class="fragment"><b>xid</b>: identificador de la transacción. Así el cliente sabe qué respuestas son para él.</li>
+  <li class="fragment"><b>bound</b>: el cliente ya tiene la IP (estado BOUND, lo veremos en 1.5).</li>
+  <li class="fragment"><b>renewal in 1436 seconds</b>: intentará renovar a mitad de la concesión (3600 s), con algo de azar.</li>
+</ul>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>Discover y Offer en la red</h2><span class="mdi mdi-magnify-scan"></span></div>
+<div class="cols">
+<pre data-title="tcpdump -n -e -v port 67 or port 68  (salida real, recortada)" class="term" style="font-size:.5em"><code class="nohighlight" data-noescape>08:00:27:5a:1c:3e &gt; <span class="hl">ff:ff:ff:ff:ff:ff</span>
+  <span class="hl">0.0.0.0.68 &gt; 255.255.255.255.67</span>: BOOTP/DHCP, Request
+    DHCP-Message (53): <span class="hl">Discover</span>
+    Hostname (12): "pc-alumno"
+    Parameter-Request (55):
+      Subnet-Mask (1), Default-Gateway (3),
+      Domain-Name-Server (6), Domain-Name (15),
+      NTP (42), Classless-Static-Route (121) <span class="dim">…</span>
+
+5a:a7:09:70:03:96 &gt; <span class="hl">08:00:27:5a:1c:3e</span>
+  <span class="hl">10.0.0.10.67 &gt; 10.0.0.100.68</span>: BOOTP/DHCP, Reply
+    Your-IP <span class="ok">10.0.0.100</span>
+    DHCP-Message (53): <span class="hl">Offer</span>
+    Subnet-Mask (1): 255.255.255.0
+    Default-Gateway (3): 10.0.0.1
+    Domain-Name-Server (6): 1.1.1.1,8.8.8.8
+    Lease-Time (51): 3600
+    Server-ID (54): 10.0.0.10</code></pre>
+  <ul style="font-size:.8em">
+    <li class="fragment">Discover: trama a la MAC de <b>difusión</b> <code>ff:ff:ff:ff:ff:ff</code>.</li>
+    <li class="fragment">El cliente pide qué quiere en la <b>opción 55</b>.</li>
+    <li class="fragment">Offer: Kea responde a la <b>MAC del cliente</b> y a la IP que le ofrece.</li>
+    <li class="fragment"><b>Your-IP</b>: la dirección ofrecida.</li>
+    <li class="fragment">Cada dato viaja en una <b>opción</b> numerada: 1, 3, 6, 51, 54…</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>Otros mensajes</h2><span class="mdi mdi-email-multiple"></span></div>
+<div class="grid g4">
+  <div class="card c-red"><span class="mdi mdi-close-octagon"></span><h3>DHCPNAK</h3><p>El servidor rechaza la petición: esa IP ya no vale (por ejemplo, el equipo ha cambiado de red).</p></div>
+  <div class="card c-amber fragment"><span class="mdi mdi-alert-circle"></span><h3>DHCPDECLINE</h3><p>El cliente comprueba con ARP que la IP ya la usa otro y la rechaza.</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-exit-run"></span><h3>DHCPRELEASE</h3><p>El cliente devuelve la IP antes de tiempo.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-information"></span><h3>DHCPINFORM</h3><p>El cliente ya tiene IP fija y solo pide las opciones (DNS, dominio…).</p></div>
+</div>
+<div class="grid g3 fragment mt">
+  <div class="stat c-gray"><span class="n">61</span><span class="l"><b>client-id</b><br>identifica al cliente</span></div>
+  <div class="stat c-gray"><span class="n">54</span><span class="l"><b>server-identifier</b><br>qué servidor responde</span></div>
+  <div class="stat c-gray"><span class="n">60</span><span class="l"><b>vendor-class</b><br>tipo o fabricante del equipo</span></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>¿Y si nadie responde?</h2><span class="mdi mdi-timer-sand"></span></div>
+<div class="cols c64">
+<pre data-title="dhclient -v -1 eth0, sin servidor  (salida real)" class="term"><code class="nohighlight" data-noescape>DHCPDISCOVER on eth0 to 255.255.255.255 port 67 <span class="hl">interval 3</span>
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 <span class="hl">interval 7</span>
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 <span class="hl">interval 9</span>
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 2
+<span class="bad">No DHCPOFFERS received.</span></code></pre>
+  <div>
+    <p class="fragment">El cliente <b>reintenta</b> y espera cada vez más (<i>backoff</i> exponencial), con algo de azar.</p>
+    <p class="fragment">El azar evita que, tras un apagón, cientos de equipos pregunten <b>a la vez</b>.</p>
+    <p class="fragment small muted">El último intervalo es corto porque se acababa el tiempo de espera configurado (20 s).</p>
+  </div>
+</div>
+<div class="box tip fragment"><strong class="t">Varias ofertas</strong>Si responden varios servidores, el cliente se queda normalmente con <b>la primera</b> válida. Esto es justo lo que aprovecha un servidor falso (bloque 3).</div>
+</section>
+
+<section data-apuntes="1.DHCP.html#141-proceso-en-ipv4-dora">
+<div class="hd"><span class="num">1.4</span><h2>Pruébalo en el simulador</h2><span class="mdi mdi-play-circle"></span></div>
+<div class="cols mid">
+  <div>
+    <ol class="steps">
+      <li>Lanza un DORA y observa qué mensajes van en <b>difusión</b>.</li>
+      <li>Fíjate en la IP de origen del Discover: <code>0.0.0.0</code>.</li>
+      <li>Compara los campos de la Offer y del Ack.</li>
+    </ol>
+  </div>
+  <div class="center">
+    <a href="1.DHCP.html#141-proceso-en-ipv4-dora" target="_blank" style="border:none">
+      <div class="stat c-orange" style="padding:40px"><span class="mdi mdi-gamepad-variant" style="font-size:110px;color:var(--acc)"></span><span class="l" style="font-size:.9em">Abrir el simulador de los apuntes</span></div>
+    </a>
+    <p class="small">En el laboratorio: práctica T1.1 con Wireshark.</p>
+  </div>
+</div>
+</section>
+
+<section data-apuntes="1.DHCP.html#142-proceso-en-ipv6-dhcpv6-y-relacion-con-raslaac">
+<div class="hd"><span class="num">1.4</span><h2>Y en IPv6: el router da las pistas</h2><span class="mdi mdi-numeric-6-box"></span></div>
+<p class="center">El router envía periódicamente <b>RA</b> (<i>Router Advertisement</i>): prefijo de red, puerta de enlace y dos banderas, <b>M</b> y <b>O</b>.</p>
+<div class="grid g3">
+  <div class="card c-green fragment"><span class="mdi mdi-auto-fix"></span><h3>M=0 · O=0</h3><p><b>SLAAC puro</b>: el equipo se fabrica su dirección con el prefijo. DNS por RDNSS en el propio RA.</p></div>
+  <div class="card c-teal fragment"><span class="mdi mdi-call-split"></span><h3>M=0 · O=1</h3><p>Dirección por <b>SLAAC</b>; DNS y dominio por <b>DHCPv6</b>.</p></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-server-network"></span><h3>M=1</h3><p>Direcciones y opciones por <b>DHCPv6</b>, con control centralizado.</p></div>
+</div>
+<div class="flow fragment" style="margin-top:20px">
+  <div class="step c-orange"><b>Solicit</b></div><div class="arrow"></div>
+  <div class="step c-blue"><b>Advertise</b></div><div class="arrow"></div>
+  <div class="step c-orange"><b>Request</b></div><div class="arrow"></div>
+  <div class="step c-blue"><b>Reply</b></div>
+</div>
+<p class="center small fragment">DHCPv6 tiene su propio «DORA» (SARR) e identifica al cliente por el <b>DUID</b>, no por la MAC.</p>
+</section>
+
+</section>
+
+<!-- 1.5 -->
+<section data-seccion="1.5 Estados y concesión" data-apuntes="1.DHCP.html#15-estados-del-cliente-y-ciclo-de-vida-de-la-concesion">
+
+<section id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.5</span>
+  <h2>Estados del cliente<br>y concesión</h2>
+  <div class="q">La IP es prestada. ¿Qué hace el cliente para no perderla?</div>
+  <span class="mdi mdi-timer-sync big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>El reloj de la concesión</h2><span class="mdi mdi-timer-outline"></span></div>
+<figure class="fig"><img src="img/dhcp-concesion.svg" alt="Ciclo de vida de una concesión: T1, T2 y caducidad"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>T1 y T2, sin drama</h2><span class="mdi mdi-clock-fast"></span></div>
+<div class="grid g3">
+  <div class="stat c-green"><span class="n">50 %</span><span class="l"><b>T1 · RENEWING</b><br>pregunta al servidor que le dio la IP, en unicast</span></div>
+  <div class="stat c-amber fragment"><span class="n">87,5 %</span><span class="l"><b>T2 · REBINDING</b><br>su servidor no contesta: pregunta a cualquiera, en difusión</span></div>
+  <div class="stat c-red fragment"><span class="n">100 %</span><span class="l"><b>Caduca</b><br>deja de usar la IP y vuelve a empezar (INIT)</span></div>
+</div>
+<div class="box example fragment"><strong class="t">Como un préstamo de la biblioteca</strong>A mitad de plazo pides la renovación en tu biblioteca. Si está cerrada, casi al final lo intentas en cualquier otra de la red. Si nadie te renueva, devuelves el libro.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>La concesión guardada en el cliente</h2><span class="mdi mdi-file-document"></span></div>
+<div class="cols c64">
+<pre data-title="/var/lib/dhcp/dhclient.leases  (salida real)" class="term"><code class="nohighlight" data-noescape>lease {
+  interface "eth0";
+  <span class="hl">fixed-address 10.0.0.100;</span>
+  option subnet-mask 255.255.255.0;
+  <span class="hl">option dhcp-lease-time 3600;</span>
+  option routers 10.0.0.1;
+  option dhcp-server-identifier 10.0.0.10;
+  option domain-name-servers 1.1.1.1,8.8.8.8;
+  option domain-name "corp.local";
+  <span class="ok">renew 0 2026/10/18 21:40:57;</span>
+  <span class="ok">rebind 0 2026/10/18 22:09:31;</span>
+  <span class="bad">expire 0 2026/10/18 22:17:01;</span>
+}</code></pre>
+  <ul style="font-size:.85em">
+    <li class="fragment">Concedida a las 21:17:01 por 3600 s.</li>
+    <li class="fragment"><b>expire</b>: justo 1 hora después.</li>
+    <li class="fragment"><b>rebind</b>: 52,5 min = 87,5 %.</li>
+    <li class="fragment"><b>renew</b>: a los 24 min, no a los 30. <code>dhclient</code> adelanta un poco T1 al azar.</li>
+    <li class="fragment">Las horas van en UTC.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>Los estados del cliente</h2><span class="mdi mdi-state-machine"></span></div>
+<figure class="fig tall"><img src="img/dhcp-estados.svg" alt="Estados del cliente DHCP"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>Reiniciar y liberar (salidas reales)</h2><span class="mdi mdi-restart"></span></div>
+<div class="cols">
+  <div>
+<pre data-title="Arranque con una concesión vigente (recortada)" class="term" style="font-size:.5em"><code class="nohighlight" data-noescape><span class="hl">DHCPREQUEST</span> for 10.0.0.100 on eth0 to 255.255.255.255 port 67
+DHCPACK of 10.0.0.100 from 10.0.0.10
+bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
+    <p class="fragment"><b>INIT-REBOOT</b>: sin Discover. El cliente pide directamente la IP que ya tenía.</p>
+  </div>
+  <div class="fragment">
+<pre data-title="sudo dhclient -v -r eth0" class="term" style="font-size:.5em"><code class="nohighlight" data-noescape><span class="hl">DHCPRELEASE</span> of 10.0.0.100 on eth0 to 10.0.0.10 port 67</code></pre>
+<pre data-title="Registro de Kea (recortada)" class="term" style="font-size:.5em"><code class="nohighlight" data-noescape>DHCP4_RELEASE [hwtype=1 08:00:27:5a:1c:3e] <span class="dim">…</span>
+  <span class="ok">address 10.0.0.100 was released properly.</span></code></pre>
+    <p><b>RELEASE</b> va en unicast al servidor: ya conoce su IP.</p>
+  </div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.6 -->
+<section data-seccion="1.6 Asignaciones y reservas" data-apuntes="1.DHCP.html#16-asignaciones-reservas-y-politicas">
+
+<section id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.6</span>
+  <h2>Asignaciones,<br>reservas y políticas</h2>
+  <div class="q">La impresora cambia de IP cada semana y nadie puede imprimir. ¿Qué hacemos?</div>
+  <span class="mdi mdi-bookmark-check big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>Cuatro formas de dar una IP</h2><span class="mdi mdi-format-list-bulleted-type"></span></div>
+<div class="grid g4">
+  <div class="card c-purple"><span class="mdi mdi-timer-sand"></span><h3>Dinámica</h3><p>Una IP libre del rango, <b>prestada</b> durante un tiempo. La habitual.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-infinity"></span><h3>Automática</h3><p>La primera IP libre, para siempre. El servidor la recuerda.</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-bookmark-check"></span><h3>Reserva</h3><p>MAC → IP fija, pero entregada por DHCP. Gestión centralizada.</p></div>
+  <div class="card c-gray fragment"><span class="mdi mdi-hand-back-right"></span><h3>Manual en el equipo</h3><p>Configurada a mano. Sin control central: riesgo de duplicados.</p></div>
+</div>
+<div class="fragment mt">
+<pre data-title="/etc/kea/kea-dhcp4.conf  (reserva, como en la T1.2)"><code class="language-json">"reservations": [
+  { "hw-address": "aa:bb:cc:dd:ee:01", "ip-address": "10.0.0.50" }
+]</code></pre>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>Políticas habituales</h2><span class="mdi mdi-tune-variant"></span></div>
+<div class="grid g3">
+  <div class="card c-purple"><span class="mdi mdi-shape"></span><h3>Clases de clientes</h3><p>Distintas opciones según el fabricante (OUI), el <i>vendor-class</i> o la opción 82: teléfonos IP, PC, IoT…</p></div>
+  <div class="card c-orange fragment"><span class="mdi mdi-cancel"></span><h3>Exclusiones</h3><p>Trozos del rango que nunca se entregan: routers y servidores con IP fija.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-clock-edit"></span><h3>Tiempo de concesión</h3><p>Según la red:</p>
+    <span class="chip">laboratorio: 1 h</span><span class="chip">oficina: 1-7 días</span><span class="chip">invitados: corto</span></div>
+</div>
+<div class="box warning fragment"><strong class="t">Concesiones «infinitas»</strong>Solo para equipos críticos y con cuidado: una IP que nunca caduca nunca vuelve al rango.</div>
+</section>
+
+</section>
+
+<!-- 1.7 -->
+<section data-seccion="1.7 Opciones" data-apuntes="1.DHCP.html#17-opciones-de-configuracion-comunes">
+
+<section id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.7</span>
+  <h2>Opciones de<br>configuración</h2>
+  <div class="q">Además de la IP, ¿qué más le puede decir el servidor al equipo?</div>
+  <span class="mdi mdi-tune big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.7</span><h2>Las opciones más usadas</h2><span class="mdi mdi-numeric"></span></div>
+<div class="grid g4">
+  <div class="stat c-purple"><span class="n">1</span><span class="l">máscara de subred</span></div>
+  <div class="stat c-blue"><span class="n">3</span><span class="l">puerta de enlace<br><code>routers</code></span></div>
+  <div class="stat c-green"><span class="n">6</span><span class="l">servidores DNS</span></div>
+  <div class="stat c-teal"><span class="n">15</span><span class="l">dominio de búsqueda</span></div>
+  <div class="stat c-gray fragment"><span class="n">42</span><span class="l">servidores NTP</span></div>
+  <div class="stat c-orange fragment"><span class="n">66 · 67</span><span class="l">servidor TFTP y fichero<br>de arranque (PXE)</span></div>
+  <div class="stat c-gray fragment"><span class="n">119</span><span class="l">lista de dominios<br>de búsqueda</span></div>
+  <div class="stat c-red fragment"><span class="n">121</span><span class="l">rutas estáticas<br>(sin clases)</span></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.7</span><h2>Opciones en Kea</h2><span class="mdi mdi-code-json"></span></div>
+<div class="cols c64 mid">
+<pre data-title="/etc/kea/kea-dhcp4.conf  (fragmento)"><code class="language-json">"subnet4": [ {
+  "id": 1,
+  "subnet": "10.0.0.0/24",
+  "pools": [ { "pool": "10.0.0.100 - 10.0.0.200" } ],
+  "option-data": [
+    { "name": "routers", "data": "10.0.0.1" },
+    { "name": "domain-name-servers", "data": "1.1.1.1, 8.8.8.8" },
+    { "name": "domain-name", "data": "corp.local" }
+  ]
+} ]</code></pre>
+  <ul style="font-size:.85em">
+    <li class="fragment"><code>routers</code> → opción <b>3</b></li>
+    <li class="fragment"><code>domain-name-servers</code> → opción <b>6</b></li>
+    <li class="fragment"><code>domain-name</code> → opción <b>15</b></li>
+    <li class="fragment">Son las que aparecían en la Offer capturada y en <code>dhclient.leases</code>.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.7</span><h2>La opción 121 manda sobre la 3</h2><span class="mdi mdi-routes"></span></div>
+<div class="cols mid">
+  <div>
+    <p>La <b>opción 121</b> (<i>Classless Static Route</i>) mete rutas en la tabla del cliente: útil en VPN con túnel dividido o redes segmentadas.</p>
+    <p class="fragment">Cada ruta es un par <b>red/prefijo → siguiente salto</b>.</p>
+  </div>
+  <div class="box warning fragment" style="margin:0"><strong class="t">Error típico</strong>Si el cliente recibe la 121, <b>ignora la 3</b>. Si no incluyes <code>0.0.0.0/0</code> dentro de la 121, el equipo se queda sin salida a Internet.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.8 -->
+<section data-seccion="1.8 Alta disponibilidad" data-apuntes="1.DHCP.html#18-alta-disponibilidad-integracion-y-escalado">
+<section id="s1-8">
+<div class="hd"><span class="num">1.8</span><h2>Alta disponibilidad, integración y escalado</h2><span class="mdi mdi-server-plus"></span></div>
+<div class="grid g4">
+  <div class="card c-green fragment"><span class="mdi mdi-server-plus"></span><h3><i>Failover</i></h3><p>Dos servidores que se reparten la carga y <b>sincronizan</b> las concesiones (T1.2: primario <code>10.0.0.10</code>, secundario <code>10.0.0.20</code>).</p></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-transit-connection-variant"></span><h3><i>Relays</i> por VLAN</h3><p>Menos difusión y un único punto de control.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-dns"></span><h3>DNS dinámico</h3><p><b>DDNS</b>: al conceder una IP, el servidor registra el nombre del equipo en el DNS.</p></div>
+  <div class="card c-orange fragment"><span class="mdi mdi-lan"></span><h3>Ámbitos por VLAN</h3><p>Con la opción 82, se sabe de qué puerto y sede viene cada petición.</p></div>
+</div>
+</section>
+</section>
+
+<!-- 1.9 -->
+<section data-seccion="1.9 Diagnóstico" data-apuntes="1.DHCP.html#19-diagnostico-y-problemas-tipicos">
+
+<section id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.9</span>
+  <h2>Diagnóstico y<br>problemas típicos</h2>
+  <div class="q">«No tengo Internet». ¿Por dónde empiezas a mirar?</div>
+  <span class="mdi mdi-stethoscope big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.9</span><h2>Síntoma → causa probable</h2><span class="mdi mdi-clipboard-pulse"></span></div>
+<table>
+  <tr><th>Síntoma</th><th>Causa probable</th></tr>
+  <tr><td>IP <code>169.254.x.y</code></td><td class="fragment">Nadie responde: servidor caído, VLAN o <i>relay</i> mal, cable.</td></tr>
+  <tr><td>Hay IP, pero no navega o no resuelve</td><td class="fragment">Opciones 3 o 6 incorrectas, o UDP 67/68 filtrado.</td></tr>
+  <tr><td>Cortes al cambiar de VLAN</td><td class="fragment">Concesión demasiado larga: ajustar duración, T1 y T2.</td></tr>
+  <tr><td>IP duplicada</td><td class="fragment">Reservas solapadas o IP fijas dentro del rango.</td></tr>
+  <tr><td>Equipos nuevos sin IP</td><td class="fragment">Rango agotado: más equipos de lo previsto o concesiones que no se liberan.</td></tr>
+</table>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.9</span><h2>Cómo investigarlo</h2><span class="mdi mdi-magnify"></span></div>
+<div class="grid g2">
+  <div class="card row c-purple fragment"><span class="mdi mdi-shark-fin"></span><div><h3>Captura</h3>En el cliente y en el <i>relay</i>: ¿sale el Discover? ¿llega la Offer? ¿cuánto tarda?</div></div>
+  <div class="card row c-blue fragment"><span class="mdi mdi-transit-connection-variant"></span><div><h3><i>Relay</i></h3>Comprobar giaddr y opción 82 en los paquetes reenviados.</div></div>
+  <div class="card row c-orange fragment"><span class="mdi mdi-table-search"></span><div><h3>Tablas del <i>switch</i></h3>Bindings de DHCP Snooping y tabla ARP: ¿cuadran IP y MAC?</div></div>
+  <div class="card row c-green fragment"><span class="mdi mdi-clock-check"></span><div><h3>Relojes (NTP)</h3>Un reloj desfasado adelanta o retrasa las caducidades.</div></div>
+</div>
+<div class="box tip fragment"><strong class="t">Primer paso en el cliente</strong><code>ip -4 addr</code> · <code>ip route</code> · <code>sudo dhclient -v</code> (Linux) &nbsp;|&nbsp; <code>ipconfig /all</code> · <code>ipconfig /renew</code> (Windows).</div>
+</section>
+
+</section>
+
+<!-- 1.10 -->
+<section data-seccion="1.10 Resumen operativo" data-apuntes="1.DHCP.html#110-resumen-operativo">
+<section id="s1-10">
+<div class="hd"><span class="num">1.10</span><h2>Resumen operativo</h2><span class="mdi mdi-clipboard-check"></span></div>
+<ul class="yes">
+  <li class="fragment">Planificar ámbitos por VLAN con <b>20-30 % libre</b> y concesiones acordes al uso.</li>
+  <li class="fragment"><i>Relays</i> en los routers de cada VLAN, con opción 82 para la trazabilidad.</li>
+  <li class="fragment">DHCP Snooping, DAI e IP Source Guard, con los puertos de confianza bien definidos.</li>
+  <li class="fragment">DNS dinámico para que los nombres sigan a las IP.</li>
+  <li class="fragment"><b>Monitorizar</b> DORA, caducidades y ocupación del rango para dimensionar.</li>
+</ul>
+</section>
+</section>
+
+<!-- Repaso del bloque 1 -->
+<section data-seccion="Repaso del bloque 1">
+
+<section id="r1">
+<div class="hd"><span class="num">1</span><h2>Repaso: lee la captura</h2><span class="mdi mdi-pencil"></span></div>
+<pre class="term" data-title="tcpdump (salida real, recortada)"><code class="nohighlight" data-noescape>0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:5a:1c:3e
+    DHCP-Message (53): Request
+    Server-ID (54): 10.0.0.10
+    Requested-IP (50): 10.0.0.100</code></pre>
+<div class="quiz">¿Qué mensaje de DORA es? ¿Por qué el origen sigue siendo <code>0.0.0.0</code>? ¿Para qué sirve la opción 54?</div>
+<div class="answer fragment">Es el <b>Request</b> (3.º de DORA). El cliente aún no tiene la IP confirmada: no la usará hasta el <b>Ack</b>. La opción 54 dice <b>qué servidor</b> ha elegido, para que los demás retiren su oferta.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1</span><h2>Repaso: el reloj</h2><span class="mdi mdi-pencil"></span></div>
+<div class="quiz">Un servidor concede IP por <b>8 horas</b>. ¿Cuándo intentará renovar el cliente? ¿Y cuándo preguntará a cualquier servidor? Si el servidor se apaga a las 2 h, ¿cuándo se queda el cliente sin IP?</div>
+<div class="grid g3 mt">
+  <div class="stat c-green fragment"><span class="n">4 h</span><span class="l">T1 (50 %): RENEWING</span></div>
+  <div class="stat c-amber fragment"><span class="n">7 h</span><span class="l">T2 (87,5 %): REBINDING</span></div>
+  <div class="stat c-red fragment"><span class="n">8 h</span><span class="l">caduca: la IP se pierde a las 8 h de la última renovación</span></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1</span><h2>Repaso: dos VLAN, un servidor</h2><span class="mdi mdi-pencil"></span></div>
+<div class="quiz">Los equipos de la VLAN 20 reciben <code>169.254.x.y</code>, pero los de la VLAN 10 funcionan. El servidor está en otra red. ¿Qué revisarías primero?</div>
+<div class="answer fragment">El <b><i>relay</i></b> de la VLAN 20: que el router tenga <code>ip helper-address</code> en esa interfaz y que exista en el servidor un <b>ámbito</b> para la red de su giaddr. Si el servidor funciona para la VLAN 10, el servidor no es el problema.</div>
+</section>
+
+</section>
+
+<!-- ======================= BLOQUE 2: SIN SERVIDOR ======================= -->
+<section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.APIPA-SLAAC.html" data-background-gradient="linear-gradient(135deg, #0d47a1 0%, #4527a0 60%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 2</div>
+  <h1>Autoconfiguración sin servidor</h1>
+  <ul class="toc">
+    <li><a href="#/s2-1"><span class="n">2.1</span>APIPA (IPv4)</a></li>
+    <li><a href="#/s2-2"><span class="n">2.2</span>IPv6 sin servidor: SLAAC</a></li>
+    <li><a href="#/s2-3"><span class="n">2.3</span>Conclusión</a></li>
+  </ul>
+  <div class="bloque-num">2</div>
+</div>
+</section>
+
+<!-- 2.1 -->
+<section data-seccion="2.1 APIPA" data-apuntes="2.APIPA-SLAAC.html#21-apipa-ipv4">
+
+<section id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.1</span>
+  <h2>APIPA (IPv4)</h2>
+  <div class="q">Nadie responde al Discover. ¿Se queda el equipo sin IP?</div>
+  <span class="mdi mdi-lifebuoy big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.1</span><h2>Una IP de emergencia</h2><span class="mdi mdi-car-emergency"></span></div>
+<p class="center"><b>APIPA</b> (<i>Automatic Private IP Addressing</i>): el equipo se pone él mismo una IP de <code>169.254.0.0/16</code> cuando no recibe respuesta DHCP.</p>
+<ol class="steps">
+  <li class="fragment">Intenta contactar con un servidor DHCP… y nadie responde.</li>
+  <li class="fragment">Elige al azar una IP entre <code>169.254.1.0</code> y <code>169.254.254.255</code>.</li>
+  <li class="fragment">Pregunta por <b>ARP</b> si alguien ya la usa.</li>
+  <li class="fragment">Si está libre, se la queda; si no, prueba con otra.</li>
+</ol>
+<p class="center small fragment">Windows y macOS la aplican siempre; en Linux depende del gestor de red.</p>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.1</span><h2>Qué se puede hacer con ella</h2><span class="mdi mdi-help-circle"></span></div>
+<div class="cols">
+  <div class="card c-green"><span class="mdi mdi-check"></span><h3>Sí</h3>
+    <ul class="yes"><li>Hablar con otros equipos de la <b>misma red local</b>.</li><li>Compartir ficheros o una impresora en una red pequeña sin DHCP.</li></ul></div>
+  <div class="card c-red fragment"><span class="mdi mdi-close"></span><h3>No</h3>
+    <ul class="no-list"><li>Salir de la subred: <b>no hay puerta de enlace</b>.</li><li>Resolver nombres: <b>no hay DNS</b>.</li><li>Usar Internet, el correo o las aplicaciones de la empresa.</li></ul></div>
+</div>
+<div class="box warning fragment"><strong class="t">En una empresa, APIPA es un síntoma</strong>Si ves <code>169.254.x.y</code>, algo falla: el servidor DHCP, la VLAN, el <i>relay</i> o el cable. Conviene <b>monitorizar</b> la aparición de estas direcciones.</div>
+</section>
+
+</section>
+
+<!-- 2.2 -->
+<section data-seccion="2.2 IPv6 sin servidor" data-apuntes="2.APIPA-SLAAC.html#22-ipv6-sin-servidor">
+
+<section id="s2-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.2</span>
+  <h2>IPv6 sin servidor</h2>
+  <div class="q">¿Y si autoconfigurarse no fuera una emergencia, sino lo normal?</div>
+  <span class="mdi mdi-auto-fix big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.2</span><h2>SLAAC en cuatro pasos</h2><span class="mdi mdi-auto-fix"></span></div>
+<div class="flow">
+  <div class="step c-gray"><span class="mdi mdi-link-variant"></span><b>Link-local</b>se crea <code>fe80::…</code><br>siempre disponible</div>
+  <div class="arrow fragment"></div>
+  <div class="step c-blue fragment"><span class="mdi mdi-router-wireless"></span><b>RA del router</b>anuncia el prefijo<br><code>2001:db8:1::/64</code></div>
+  <div class="arrow fragment"></div>
+  <div class="step c-purple fragment"><span class="mdi mdi-puzzle"></span><b>Prefijo + ID</b>añade su identificador<br>(MAC o aleatorio)</div>
+  <div class="arrow fragment"></div>
+  <div class="step c-green fragment"><span class="mdi mdi-check-network"></span><b>DAD</b>comprueba que nadie<br>la usa y la adopta</div>
+</div>
+<div class="box note fragment"><strong class="t">¿Y el DNS?</strong>La opción <b>RDNSS</b> del RA indica los servidores DNS, sin necesidad de DHCPv6. <b>SLAAC</b> = <i>Stateless Address Autoconfiguration</i>; <b>DAD</b> = detección de direcciones duplicadas.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.2</span><h2>SLAAC, DHCPv6 o los dos</h2><span class="mdi mdi-compare-horizontal"></span></div>
+<div class="vs">
+  <div class="card c-green">
+    <span class="mdi mdi-thumb-up"></span><h3>A favor de SLAAC</h3>
+    <ul>
+      <li><b>Resiliencia</b>: sin servidor, hay direcciones.</li>
+      <li>Configuración mínima en redes enormes.</li>
+    </ul>
+  </div>
+  <div class="mid">+</div>
+  <div class="card c-purple fragment">
+    <span class="mdi mdi-server-network"></span><h3>Lo que aporta DHCPv6</h3>
+    <ul>
+      <li>Opciones que SLAAC no da (NTP, parámetros propios).</li>
+      <li><b>Control y auditoría</b>: quién tiene cada dirección.</li>
+    </ul>
+  </div>
+</div>
+<div class="box tip fragment"><strong class="t">Lo habitual en una empresa</strong><b>RA para los prefijos</b> y <b>DHCPv6 para las opciones</b> (bandera O=1). Decidirlo y <b>documentarlo</b>.</div>
+</section>
+
+</section>
+
+<!-- 2.3 -->
+<section data-seccion="2.3 Conclusión" data-apuntes="2.APIPA-SLAAC.html#23-conclusion">
+<section id="s2-3">
+<div class="hd"><span class="num">2.3</span><h2>Dos ideas parecidas, dos papeles distintos</h2><span class="mdi mdi-scale-balance"></span></div>
+<div class="vs">
+  <div class="card c-orange">
+    <span class="mdi mdi-car-emergency"></span><h3>APIPA · IPv4</h3>
+    <p>Un <b>modo de emergencia</b>. Su aparición avisa de que el DHCP o la red fallan.</p>
+  </div>
+  <div class="mid">vs</div>
+  <div class="card c-blue fragment">
+    <span class="mdi mdi-chess-knight"></span><h3>SLAAC · IPv6</h3>
+    <p>Una <b>herramienta de diseño</b>: conectividad básica garantizada y escalable.</p>
+  </div>
+</div>
+<div class="quiz fragment mt">Un equipo con IPv4 <code>169.254.20.7</code> y una IPv6 global <code>2001:db8:1::…</code>. ¿Qué funciona y qué falla?</div>
+<div class="answer fragment">IPv4 no recibe respuesta DHCP (APIPA), pero el router IPv6 sí envía RA: el equipo tiene <b>conectividad IPv6</b> y sin IPv4. Hay que revisar el DHCPv4 o su <i>relay</i>.</div>
+</section>
+</section>
+
+<!-- ======================= BLOQUE 3: SEGURIDAD ======================= -->
+<section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.DHCP-seguidad.html" data-background-gradient="linear-gradient(135deg, #7f0000 0%, #4527a0 60%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 3</div>
+  <h1>Seguridad en DHCP</h1>
+  <ul class="toc">
+    <li><a href="#/s3-1"><span class="n">3.1</span>Amenazas frecuentes</a></li>
+    <li><a href="#/s3-2"><span class="n">3.2</span>Contramedidas en la red</a></li>
+    <li><a href="#/s3-3"><span class="n">3.3</span>Buenas prácticas en el servidor</a></li>
+    <li><a href="#/s3-4"><span class="n">3.4</span>Prácticas corporativas</a></li>
+    <li><a href="#/s3-5"><span class="n">3.5</span>Diseño</a></li>
+    <li><a href="#/s3-6"><span class="n">3.6</span>Glosario</a></li>
+  </ul>
+  <div class="bloque-num">3</div>
+</div>
+</section>
+
+<!-- 3.1 -->
+<section data-seccion="3.1 Amenazas frecuentes" data-apuntes="3.DHCP-seguidad.html#31-amenazas-frecuentes">
+
+<section id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">3.1</span>
+  <h2>Amenazas frecuentes</h2>
+  <div class="q">DHCP no tiene autenticación. ¿Qué pasa si cualquiera puede responder?</div>
+  <span class="mdi mdi-incognito big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>Un protocolo que confía en todos</h2><span class="mdi mdi-shield-alert"></span></div>
+<div class="grid g4">
+  <div class="card c-red"><span class="mdi mdi-server-off"></span><h3><i>Rogue DHCP</i></h3><p>Un servidor no autorizado entrega IP, <i>gateway</i> o DNS falsos.</p></div>
+  <div class="card c-orange fragment"><span class="mdi mdi-tune"></span><h3>Opciones maliciosas</h3><p>Ofertas con opciones que llevan al cliente a servicios del atacante.</p></div>
+  <div class="card c-amber fragment"><span class="mdi mdi-water-off"></span><h3><i>Starvation</i></h3><p>Pedir concesiones con MAC inventadas hasta <b>agotar</b> el rango.</p></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-account-convert"></span><h3><i>Spoofing</i></h3><p>Usar la IP de otro equipo para saltarse controles o interceptar tráfico.</p></div>
+</div>
+<div class="box note fragment"><strong class="t">Contexto</strong>DHCP se diseñó para redes de confianza: sin autenticación ni cifrado. La protección tiene que venir de la <b>red</b> (<i>switches</i>) y de la <b>administración</b> del servidor.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>El servidor falso gana la carrera</h2><span class="mdi mdi-run-fast"></span></div>
+<figure class="fig"><img src="img/dhcp-rogue.svg" alt="Un servidor DHCP falso responde antes que el legítimo"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>El ataque en el laboratorio (salida real)</h2><span class="mdi mdi-console"></span></div>
+<pre data-title="sudo dhclient -v eth0  (recortada)" class="term"><code class="nohighlight" data-noescape>DHCPDISCOVER on eth0 to 255.255.255.255 port 67
+DHCPOFFER of 10.0.0.150 from <span class="bad">10.0.0.66</span>
+DHCPREQUEST for 10.0.0.150 on eth0 to 255.255.255.255 port 67
+DHCPACK of 10.0.0.150 from <span class="bad">10.0.0.66</span>
+bound to 10.0.0.150</code></pre>
+<pre data-title="ip route · dhclient.leases  (recortada)" class="term fragment"><code class="nohighlight" data-noescape>default via <span class="bad">10.0.0.66</span> dev eth0
+  option routers <span class="bad">10.0.0.66</span>;
+  option domain-name-servers <span class="bad">10.0.0.66</span>;</code></pre>
+<p class="fragment">El cliente <b>no sospecha nada</b>: tiene IP, puerta de enlace y DNS. Todos son del atacante.</p>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>La carrera, vista en la red</h2><span class="mdi mdi-flag-checkered"></span></div>
+<pre data-title="tcpdump -n -v en el cliente  (salida real, recortada)" class="term" style="font-size:.55em"><code class="nohighlight" data-noescape><span class="dim">21:18:05.464793</span> IP 0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request
+    DHCP-Message (53), length 1: Discover
+<span class="dim">21:18:05.465400</span> IP <span class="bad">10.0.0.66.67</span> &gt; 10.0.0.150.68: BOOTP/DHCP, Reply
+    DHCP-Message (53), length 1: Offer
+<span class="dim">21:18:05.465496</span> IP 0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request
+    DHCP-Message (53), length 1: Request
+    Server-ID (54), length 4: <span class="bad">10.0.0.66</span>
+<span class="dim">21:18:05.465911</span> IP <span class="bad">10.0.0.66.67</span> &gt; 10.0.0.150.68: BOOTP/DHCP, Reply
+    DHCP-Message (53), length 1: ACK
+<span class="dim">21:18:05.519318</span> IP <span class="ok">10.0.0.10.67</span> &gt; 10.0.0.100.68: BOOTP/DHCP, Reply
+    DHCP-Message (53), length 1: Offer  <span class="dim">← llega tarde</span></code></pre>
+<ul>
+  <li class="fragment">El Request lleva la <b>opción 54 = 10.0.0.66</b>: el cliente ha elegido al falso.</li>
+  <li class="fragment">La oferta legítima llega 54 ms después y <b>se ignora</b>.</li>
+</ul>
+<p class="small muted fragment">Para reproducirlo, se retrasó 50 ms el servidor legítimo con <code>tc</code>. En una red real, gana el que esté más cerca o menos cargado.</p>
+</section>
+
+<section data-apuntes="3.DHCP-seguidad.html#311-ataque-pasos-tipicos">
+<div class="hd"><span class="num">3.1</span><h2>Cómo se encadena el ataque</h2><span class="mdi mdi-link-variant"></span></div>
+<ol class="steps">
+  <li class="fragment">El atacante se conecta a la red y monta su servidor DHCP.</li>
+  <li class="fragment">Espera peticiones… o provoca un <i>starvation</i> para que el legítimo se quede sin IP.</li>
+  <li class="fragment">Responde con opciones manipuladas:
+    <span class="chip mono c-red">3 gateway</span><span class="chip mono c-red">6 DNS</span><span class="chip mono c-red">15 dominio</span><span class="chip mono c-red">44 WINS</span><span class="chip mono c-red">252 proxy WPAD</span></li>
+  <li class="fragment">Los clientes usan su DNS, su <i>gateway</i> o su <i>proxy</i>.</li>
+  <li class="fragment"><b>MITM</b> (<i>man in the middle</i>): redirigir, capturar credenciales o inyectar contenido.</li>
+</ol>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>Agotamiento del rango (salida real)</h2><span class="mdi mdi-water-off"></span></div>
+<div class="cols c46">
+<pre data-title="Tres MAC distintas, rango de 2 IP (recortada)" class="term" style="font-size:.55em"><code class="nohighlight" data-noescape><span class="dim">## MAC 02:00:00:00:00:01</span>
+DHCPACK of <span class="ok">10.0.0.100</span> from 10.0.0.10
+<span class="dim">## MAC 02:00:00:00:00:02</span>
+DHCPACK of <span class="ok">10.0.0.101</span> from 10.0.0.10
+<span class="dim">## MAC 02:00:00:00:00:03</span>
+DHCPDISCOVER on eth0 <span class="dim">… interval 3</span>
+DHCPDISCOVER on eth0 <span class="dim">… interval 3</span>
+DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
+<span class="bad">DHCPDISCOVER on eth0 … interval 7</span></code></pre>
+  <div>
+<pre data-title="Registro de Kea (recortada)" class="term fragment" style="font-size:.5em"><code class="nohighlight" data-noescape><span class="bad">WARN</span> ALLOC_ENGINE_V4_ALLOC_FAIL
+  [hwtype=1 02:00:00:00:00:03] <span class="dim">…</span>
+  <span class="bad">failed to allocate an IPv4 address</span>
+  <span class="bad">after 2 attempt(s)</span></code></pre>
+    <ul style="font-size:.8em">
+      <li class="fragment">El servidor <b>no responde</b>: no tiene IP que ofrecer.</li>
+      <li class="fragment">Un atacante hace lo mismo con <b>miles</b> de MAC inventadas por segundo.</li>
+      <li class="fragment">Señal de alarma: muchas concesiones nuevas en poco tiempo.</li>
+    </ul>
+  </div>
+</div>
+<div class="box note fragment"><strong class="t">Herramientas de auditoría</strong>Yersinia, Ettercap, Responder o Scapy automatizan estos ataques. Se usan en pruebas de intrusión <b>autorizadas</b> para validar las contramedidas.</div>
+</section>
+
+</section>
+
+<!-- 3.2 -->
+<section data-seccion="3.2 Contramedidas en la red" data-apuntes="3.DHCP-seguidad.html#32-contramedidas-habituales-en-la-infraestructura">
+
+<section id="s3-2">
+<div class="hd"><span class="num">3.2</span><h2>DHCP Snooping</h2><span class="mdi mdi-shield-check"></span></div>
+<figure class="fig"><img src="img/dhcp-snooping.svg" alt="DHCP Snooping: puertos trust y untrust"><figcaption>Solo los puertos <b>trust</b> pueden enviar respuestas DHCP. El <i>switch</i> anota cada concesión en la tabla de bindings.</figcaption></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.2</span><h2>Más defensas en la red</h2><span class="mdi mdi-wall"></span></div>
+<div class="grid g3">
+  <div class="card c-purple"><span class="mdi mdi-table-check"></span><h3>DAI e IP Source Guard</h3><p>Usan la tabla de bindings: si la IP o la MAC no cuadran con lo concedido, el tráfico se bloquea.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-numeric-6-box"></span><h3>RA Guard y DHCPv6 Shield</h3><p>Lo mismo en IPv6: filtran anuncios de router y respuestas DHCPv6 no autorizados.</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-badge-account"></span><h3>802.1X o MAB</h3><p>El equipo se autentica <b>antes</b> de entrar en la red.</p></div>
+</div>
+<div class="box tip fragment"><strong class="t">Sigla a sigla</strong><b>DAI</b>: <i>Dynamic ARP Inspection</i>. <b>MAB</b>: <i>MAC Authentication Bypass</i>, autenticación por MAC para equipos sin 802.1X (impresoras, cámaras).</div>
+</section>
+
+</section>
+
+<!-- 3.3 -->
+<section data-seccion="3.3 Buenas prácticas en el servidor" data-apuntes="3.DHCP-seguidad.html#33-buenas-practicas-en-el-servidor">
+<section id="s3-3">
+<div class="hd"><span class="num">3.3</span><h2>Buenas prácticas en el servidor</h2><span class="mdi mdi-server-security"></span></div>
+<div class="grid g3">
+  <div class="card c-purple fragment"><span class="mdi mdi-bell-alert"></span><h3>Registro y alertas</h3><p>Avisar si el rango pasa del 70 % o 90 %, o si hay ráfagas de peticiones.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-test-tube"></span><h3>Probar antes</h3><p>Cambios primero en un entorno de pruebas, con vuelta atrás.</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-bookmark-check"></span><h3>Reservas</h3><p>Para servidores, impresoras y equipos de red.</p></div>
+  <div class="card c-orange fragment"><span class="mdi mdi-lifebuoy"></span><h3>Rango de emergencia</h3><p>Preparado para activarlo si el principal se agota o falla.</p></div>
+  <div class="card c-teal fragment"><span class="mdi mdi-clock-check"></span><h3>NTP</h3><p>Misma hora en servidor y registros: así se pueden cruzar eventos.</p></div>
+  <div class="card c-gray fragment"><span class="mdi mdi-backup-restore"></span><h3>Copias</h3><p>De <code>/etc/kea/</code> y de las concesiones. Y probar la restauración.</p></div>
+</div>
+</section>
+</section>
+
+<!-- 3.4 -->
+<section data-seccion="3.4 Prácticas corporativas" data-apuntes="3.DHCP-seguidad.html#34-seguridad-y-buenas-practicas-corporativas">
+<section id="s3-4">
+<div class="hd"><span class="num">3.4</span><h2>Seguridad en una empresa</h2><span class="mdi mdi-domain"></span></div>
+<div class="cols">
+  <div>
+<pre data-title="/etc/kea/kea-dhcp4.conf"><code class="language-json">"interfaces-config": {
+  "interfaces": [ "enp0s3" ]
+}</code></pre>
+    <p class="small">Kea solo escucha en la interfaz de la LAN.</p>
+    <p class="fragment">Cortafuegos mínimo:
+      <span class="chip mono">UDP 67/68</span> DHCP
+      <span class="chip mono">TCP 8000</span> <i>failover</i></p>
+  </div>
+  <ul class="yes">
+    <li class="fragment">DHCP Snooping: <b>trust</b> solo hacia los servidores autorizados.</li>
+    <li class="fragment">Registros <b>centralizados</b> (rsyslog, Graylog).</li>
+    <li class="fragment">Copias periódicas de la configuración y de las concesiones.</li>
+    <li class="fragment">Reservas documentadas en la <b>CMDB</b> (inventario de configuración): MAC → IP.</li>
+  </ul>
+</div>
+</section>
+</section>
+
+<!-- 3.5 -->
+<section data-seccion="3.5 Diseño" data-apuntes="3.DHCP-seguidad.html#35-buenas-practicas-de-diseno">
+<section id="s3-5">
+<div class="hd"><span class="num">3.5</span><h2>Buenas prácticas de diseño</h2><span class="mdi mdi-floor-plan"></span></div>
+<div class="grid g2">
+  <div class="card row c-purple fragment"><span class="mdi mdi-chart-donut"></span><div><h3>Margen y monitorización</h3>Rangos más amplios de lo que se usa hoy, vigilando su ocupación.</div></div>
+  <div class="card row c-blue fragment"><span class="mdi mdi-call-split"></span><div><h3>Separar ámbitos</h3>Infraestructura por un lado y usuarios por otro: un agotamiento de usuarios no tumba las impresoras.</div></div>
+  <div class="card row c-orange fragment"><span class="mdi mdi-cancel"></span><div><h3>Exclusiones en migraciones</h3>Bloquear las IP fijas heredadas mientras se pasan a DHCP.</div></div>
+  <div class="card row c-green fragment"><span class="mdi mdi-file-document-edit"></span><div><h3>Documentar IPv6</h3>SLAAC, DHCPv6 o mixto: decidirlo antes y dejarlo por escrito.</div></div>
+</div>
+</section>
+</section>
+
+<!-- 3.6 -->
+<section data-seccion="3.6 Glosario" data-apuntes="3.DHCP-seguidad.html#36-glosario">
+<section id="s3-6">
+<div class="hd"><span class="num">3.6</span><h2>Glosario</h2><span class="mdi mdi-book-alphabet"></span></div>
+<div class="grid g3">
+  <div class="card mini c-purple"><h3>Ámbito (<i>scope</i>)</h3>Rango de IP de una subred que el servidor puede asignar, con sus opciones.</div>
+  <div class="card mini c-blue"><h3>Concesión (<i>lease</i>)</h3>Asignación temporal de una IP a un cliente.</div>
+  <div class="card mini c-green"><h3>Reserva</h3>IP fija que el servidor entrega siempre al mismo cliente (por su MAC).</div>
+  <div class="card mini c-red"><h3><i>Rogue DHCP</i></h3>Servidor DHCP no autorizado que entrega configuraciones falsas.</div>
+  <div class="card mini c-amber"><h3><i>Starvation</i></h3>Pedir direcciones de forma masiva hasta agotar el rango.</div>
+  <div class="card mini c-teal"><h3>DHCP Snooping</h3>Filtro del <i>switch</i> que solo admite respuestas DHCP por puertos de confianza y guarda los bindings.</div>
+</div>
+</section>
+</section>
+
+<!-- Repaso del bloque 3 -->
+<section data-seccion="Repaso del bloque 3">
+
+<section id="r3">
+<div class="hd"><span class="num">3</span><h2>Repaso: algo no cuadra</h2><span class="mdi mdi-pencil"></span></div>
+<pre data-title="Equipo de un usuario que dice que «Internet va rara» (salida real, recortada)" class="term" style="font-size:.55em"><code class="nohighlight" data-noescape>$ ip -4 -br addr show eth0
+eth0@if25        UP             10.0.0.150/24
+$ ip route | grep default
+default via 10.0.0.66 dev eth0
+<span class="dim"># en /var/lib/dhcp/dhclient.leases:</span>
+  option routers 10.0.0.66;
+  option dhcp-server-identifier 10.0.0.66;
+  option domain-name-servers 10.0.0.66;</code></pre>
+<div class="quiz">En la red, el servidor DHCP es <code>10.0.0.10</code> y la puerta de enlace, <code>10.0.0.1</code>. ¿Qué ocurre y cómo lo evitarías?</div>
+<div class="answer fragment">Un <b>servidor DHCP falso</b> en <code>10.0.0.66</code> ha ganado la carrera: el tráfico y las consultas DNS de este equipo pasan por el atacante. Solución: <b>DHCP Snooping</b> con <i>trust</i> solo en el puerto del servidor legítimo; mientras tanto, localizar el puerto del <code>10.0.0.66</code> en la tabla MAC del <i>switch</i>.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3</span><h2>Repaso: ¿qué defensa para cada ataque?</h2><span class="mdi mdi-pencil"></span></div>
+<table>
+  <tr><th>Ataque</th><th>Defensa principal</th></tr>
+  <tr><td><i>Rogue DHCP</i></td><td class="fragment">DHCP Snooping (puertos <i>trust</i> / <i>untrust</i>)</td></tr>
+  <tr><td><i>Starvation</i></td><td class="fragment">Límite de MAC por puerto y de peticiones por segundo; alertas de ocupación</td></tr>
+  <tr><td>Usar la IP de otro</td><td class="fragment">IP Source Guard y DAI, con la tabla de bindings</td></tr>
+  <tr><td>RA falsos en IPv6</td><td class="fragment">RA Guard</td></tr>
+</table>
+</section>
+
+</section>
+
+<!-- ============================ CIERRE ============================ -->
+<section data-seccion="Resumen">
+
+<section id="resumen">
+<div class="hd"><span class="num">UD01</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
+<div class="grid g2">
+  <div class="card c-purple fragment"><span class="mdi mdi-handshake"></span><h3>DORA</h3>Discover y Request en <b>difusión</b> desde <code>0.0.0.0</code>; Offer y Ack del servidor. UDP <b>67</b> (servidor) y <b>68</b> (cliente).</div>
+  <div class="card c-orange fragment"><span class="mdi mdi-timer-sync"></span><h3>Concesión</h3>La IP es <b>prestada</b>: renovación en T1 (50 %), cualquier servidor en T2 (87,5 %) y caducidad al 100 %.</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-auto-fix"></span><h3>Sin servidor</h3><code>169.254.x.y</code> es un síntoma de fallo; SLAAC es el funcionamiento normal en IPv6.</div>
+  <div class="card c-red fragment"><span class="mdi mdi-shield-lock"></span><h3>Seguridad</h3>Cualquiera puede responder: DHCP Snooping, DAI, alertas de ocupación y servidor bien acotado.</div>
+</div>
+</section>
+
+<section class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-flask big-icon"></span>
+  <div class="kicker">Y ahora…</div>
+  <h1>Al laboratorio</h1>
+  <div class="flow" style="color:var(--ink);max-width:1000px">
+    <div class="step c-gray"><span class="mdi mdi-laptop"></span><b>Cliente</b>red <code>10.0.0.0/24</code></div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-orange"><span class="mdi mdi-magnify-scan"></span><b>Wireshark</b>captura el DORA</div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-purple"><span class="mdi mdi-server-network"></span><b>Kea</b><code>10.0.0.10</code> y <code>10.0.0.20</code></div>
+  </div>
+  <div class="sub">Apuntes completos: <a href="index.html" style="color:var(--acc-bright)">UD01 · DHCP</a></div>
+</div>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<div class="sri-hud">
+  <span class="ud">UD01 · DHCP</span>
+  <span class="sec"></span>
+  <a class="apuntes" href="#" target="_blank" hidden><span class="mdi mdi-book-open-variant"></span>apuntes</a>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/sri/sri.js"></script>
 </body>
 </html>
-
-
-

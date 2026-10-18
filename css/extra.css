@@ -171,3 +171,8 @@
 .md-typeset .tabbed-set > .tabbed-content {
   padding: 0.3rem 0.8rem 0;
 }
+
+/* Tarjetas (grid cards) de los index: sin justificar, para evitar huecos */
+.md-typeset .grid.cards p {
+    text-align: left;
+}

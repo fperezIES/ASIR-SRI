@@ -5,48 +5,60 @@
 <rect x="0.5" y="0.5" width="899" height="599" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
 <rect x="225" y="28" width="432" height="112" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
 <text x="241" y="54" font-size="15" text-anchor="start" font-weight="700" fill="#263238" >Zona raíz ( . )</text>
-<rect x="241" y="72" width="170" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="326.0" y="92" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
-<rect x="421" y="72" width="80" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="461.0" y="92" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >RRSIG</text>
-<rect x="511" y="72" width="130" height="30" rx="6" fill="#ffffff" stroke="#01579b" stroke-width="1.8"/>
-<text x="576.0" y="92" font-size="12.5" text-anchor="middle" font-weight="700" fill="#01579b" >DS de es.</text>
+<rect x="241" y="72" width="160" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(256,87) scale(0.708)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#5e35b1" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#5e35b1" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="270" y="91.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
+<rect x="411" y="72" width="90" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(426,87) scale(0.708)"><path d="M-5,4 L-7,12 L-3,10 L0,13 M5,4 L7,12 L3,10 L0,13" fill="#5e35b1"/><circle cy="-2" r="8.5" fill="#5e35b1"/><path d="M-4,-2 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="440" y="91.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >RRSIG</text>
+<rect x="511" y="72" width="138" height="30" rx="6" fill="#ffffff" stroke="#01579b" stroke-width="1.8"/>
+<g transform="translate(526,87) scale(0.708)"><path d="M-4,-11 L-6,11 M4,-11 L2,11 M-10,-4 H10 M-11,4 H9" stroke="#01579b" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="540" y="91.5" font-size="12" text-anchor="start" font-weight="700" fill="#01579b" >DS de es.</text>
 <text x="241" y="124" font-size="11.5" text-anchor="start" font-weight="400" fill="#455a64" >RRSIG = firma de los registros con la clave privada</text>
-<polyline points="576,102 576,156 326,156 326,232" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<text x="445" y="174" font-size="11.5" text-anchor="middle" font-weight="700" fill="#01579b" >hash de la KSK de la hija</text>
+<polyline points="580,102 580,156 321,156 321,232" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="450" y="174" font-size="11.5" text-anchor="middle" font-weight="700" fill="#01579b" >hash de la KSK de la hija</text>
 <rect x="225" y="190" width="432" height="112" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
 <text x="241" y="216" font-size="15" text-anchor="start" font-weight="700" fill="#263238" >Zona es.</text>
-<rect x="241" y="234" width="170" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="326.0" y="254" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
-<rect x="421" y="234" width="80" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="461.0" y="254" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >RRSIG</text>
-<rect x="511" y="234" width="130" height="30" rx="6" fill="#ffffff" stroke="#01579b" stroke-width="1.8"/>
-<text x="576.0" y="254" font-size="12.5" text-anchor="middle" font-weight="700" fill="#01579b" >DS de ejemplo.es.</text>
+<rect x="241" y="234" width="160" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(256,249) scale(0.708)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#5e35b1" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#5e35b1" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="270" y="253.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
+<rect x="411" y="234" width="90" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(426,249) scale(0.708)"><path d="M-5,4 L-7,12 L-3,10 L0,13 M5,4 L7,12 L3,10 L0,13" fill="#5e35b1"/><circle cy="-2" r="8.5" fill="#5e35b1"/><path d="M-4,-2 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="440" y="253.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >RRSIG</text>
+<rect x="511" y="234" width="138" height="30" rx="6" fill="#ffffff" stroke="#01579b" stroke-width="1.8"/>
+<g transform="translate(526,249) scale(0.708)"><path d="M-4,-11 L-6,11 M4,-11 L2,11 M-10,-4 H10 M-11,4 H9" stroke="#01579b" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="540" y="253.5" font-size="12" text-anchor="start" font-weight="700" fill="#01579b" >DS de ejemplo.es.</text>
 <text x="241" y="286" font-size="11.5" text-anchor="start" font-weight="400" fill="#455a64" >RRSIG = firma de los registros con la clave privada</text>
-<polyline points="576,264 576,318 326,318 326,394" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<text x="445" y="336" font-size="11.5" text-anchor="middle" font-weight="700" fill="#01579b" >hash de la KSK de la hija</text>
+<polyline points="580,264 580,318 321,318 321,394" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="450" y="336" font-size="11.5" text-anchor="middle" font-weight="700" fill="#01579b" >hash de la KSK de la hija</text>
 <rect x="225" y="352" width="432" height="112" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
 <text x="241" y="378" font-size="15" text-anchor="start" font-weight="700" fill="#263238" >Zona ejemplo.es.</text>
-<rect x="241" y="396" width="170" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="326.0" y="416" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
-<rect x="421" y="396" width="80" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
-<text x="461.0" y="416" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >RRSIG</text>
+<rect x="241" y="396" width="160" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(256,411) scale(0.708)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#5e35b1" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#5e35b1" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="270" y="415.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >DNSKEY (KSK + ZSK)</text>
+<rect x="411" y="396" width="90" height="30" rx="6" fill="#ffffff" stroke="#5e35b1" stroke-width="1.8"/>
+<g transform="translate(426,411) scale(0.708)"><path d="M-5,4 L-7,12 L-3,10 L0,13 M5,4 L7,12 L3,10 L0,13" fill="#5e35b1"/><circle cy="-2" r="8.5" fill="#5e35b1"/><path d="M-4,-2 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="440" y="415.5" font-size="12" text-anchor="start" font-weight="700" fill="#5e35b1" >RRSIG</text>
 <text x="241" y="448" font-size="11.5" text-anchor="start" font-weight="400" fill="#455a64" >RRSIG = firma de los registros con la clave privada</text>
 <rect x="225" y="514" width="432" height="52" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
 <text x="441.0" y="544.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >www.ejemplo.es.  A  192.0.2.10  + RRSIG</text>
-<polyline points="425,464 425,512" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<text x="435" y="490" font-size="11.5" text-anchor="start" font-weight="700" fill="#5e35b1" >firmado con la ZSK de ejemplo.es.</text>
-<rect x="24" y="34" width="170" height="70" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
-<text x="109.0" y="59.224999999999994" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Ancla de confianza</text>
-<text x="109.0" y="75.725" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >clave de la raíz,</text>
-<text x="109.0" y="91.225" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >preinstalada en el resolutor</text>
-<polyline points="196,69 239,87" fill="none" stroke="#f9a825" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-amber)" stroke-dasharray="6 5"/>
+<circle cx="225" cy="540" r="17" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(225,540) scale(0.921)"><path d="M-5,4 L-7,12 L-3,10 L0,13 M5,4 L7,12 L3,10 L0,13" fill="#2e7d32"/><circle cy="-2" r="8.5" fill="#2e7d32"/><path d="M-4,-2 l3,3 l5,-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+<polyline points="456,464 456,512" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="466" y="490" font-size="11.5" text-anchor="start" font-weight="700" fill="#5e35b1" >firmado con la ZSK de ejemplo.es.</text>
+<rect x="36" y="34" width="180" height="70" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="126.0" y="59.224999999999994" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Ancla de confianza</text>
+<text x="126.0" y="75.725" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >clave de la raíz,</text>
+<text x="126.0" y="91.225" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >preinstalada en el resolutor</text>
+<circle cx="36" cy="69" r="15" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(36,69) scale(0.812)"><circle cy="-8.5" r="2.8" fill="none" stroke="#f9a825" stroke-width="2.2"/><path d="M0,-5.5 V11 M-5,-2.5 H5 M-10,3 Q-9,11 0,11 Q9,11 10,3" fill="none" stroke="#f9a825" stroke-width="2.4" stroke-linecap="round"/></g>
+<polyline points="218,69 239,87" fill="none" stroke="#f9a825" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-amber)" stroke-dasharray="6 5"/>
 <rect x="685" y="34" width="186" height="60" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
 <text x="778.0" y="61.474999999999994" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Resolutor que valida</text>
 <text x="778.0" y="77.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(Unbound, 1.1.1.1…)</text>
+<circle cx="685" cy="64" r="17" fill="#ffffff" stroke="#01579b" stroke-width="2"/><g transform="translate(685,64) scale(0.921)"><path d="M0,-12 L10,-8 V0 Q10,8 0,12 Q-10,8 -10,0 V-8 Z" fill="#01579b"/><path d="M-4.5,0 l3,3 l6,-7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></g>
 <polyline points="778,100 778,500" fill="none" stroke="#01579b" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
 <text x="761" y="300" font-size="13" text-anchor="middle" font-weight="700" fill="#01579b" transform="rotate(-90 761 300)">Valida de arriba abajo</text>
 <rect x="685" y="510" width="186" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
 <text x="778.0" y="537.475" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Todo correcto: flag AD</text>
 <text x="778.0" y="553.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Si algo falla: SERVFAIL</text>
+<circle cx="685" cy="540" r="17" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(685,540) scale(0.921)"><circle r="11" fill="#2e7d32"/><path d="M-5,0 l3.5,3.5 l6.5,-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
 </svg>

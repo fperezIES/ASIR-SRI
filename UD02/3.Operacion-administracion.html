@@ -786,9 +786,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#39-bibliografia-y-referencias" class="md-nav__link">
+  <a href="#bibliografia-y-referencias" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠3.9. Bibliografía y referencias
+      Bibliografía y referencias
     </span>
   </a>
   
@@ -943,55 +943,97 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Buenas prácticas:</strong></p>
+<h3 id="311-formato-de-un-fichero-de-zona">⁠3.1.1. Formato de un fichero de zona<a class="headerlink" href="#311-formato-de-un-fichero-de-zona" title="Permanent link">&para;</a></h3>
+<p>Los servidores como BIND guardan cada zona en un fichero de texto con el formato definido en el RFC 1035:</p>
+<div class="language-zone highlight"><span class="filename">/etc/bind/db.ejemplo.com</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">$TTL</span><span class="w"> </span><span class="mi">3600</span><span class="w">                       </span><span class="c1">; TTL por defecto de los registros</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w"> </span><span class="l">ns1.ejemplo.com.</span><span class="w"> </span><span class="l">admin.ejemplo.com.</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">            </span><span class="mi">2026101201</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="mi">900</span><span class="w"> </span><span class="mi">1209600</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1">; Servidores de nombres</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">   </span><span class="l">ns1.ejemplo.com.</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">   </span><span class="l">ns2.ejemplo.com.</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1">; Direcciones</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">ns1</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.1</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">ns2</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.2</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.10</span><span class="w">      </span><span class="c1">; ejemplo.com</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">www</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.10</span><span class="w">      </span><span class="c1">; www.ejemplo.com</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">mail</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.25</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1">; Alias y correo</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">ftp</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">CNAME</span><span class="w"> </span><span class="l">www</span><span class="w">            </span><span class="c1">; relativo: www.ejemplo.com.</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w">   </span><span class="mi">10</span><span class="w"> </span><span class="l">mail.ejemplo.com.</span>
+</span></code></pre></div>
 <ul>
-<li><strong>No usar CNAME en el vértice de la zona</strong> (<em>apex</em>, el propio dominio, p. ej. <code>ejemplo.com</code>). Un nombre con CNAME no puede tener ningún otro registro, y el apex siempre tiene SOA y NS. Algunos proveedores ofrecen alternativas propias (ALIAS, ANAME o <em>CNAME flattening</em>).</li>
-<li>Un MX o un NS deben apuntar a un nombre con registro A/AAAA, <strong>nunca a un CNAME</strong>.</li>
-<li>Usar comodines (<code>*.ejemplo.com</code>) con cautela, solo cuando la estructura lo justifique.</li>
-<li>Ajustar el <strong>TTL</strong> de forma estratégica: valores bajos para registros que van a cambiar y altos para registros estables.</li>
-<li>Planificar registros <strong>SRV</strong> coherentes con la infraestructura de correo, directorio o telefonía IP.</li>
+<li><code>@</code> representa el nombre de la zona (<code>ejemplo.com.</code>).</li>
+<li>La primera línea es el registro <strong>SOA</strong>, obligatorio en toda zona; sus cinco números se explican en el apartado siguiente.</li>
+<li>Los nombres <strong>sin punto final</strong> son <strong>relativos</strong> a la zona: <code>www</code> = <code>www.ejemplo.com.</code>.</li>
+<li>Los nombres <strong>con punto final</strong> son absolutos (FQDN).</li>
+<li>Si una línea empieza por espacio, el nombre es el mismo que el de la línea anterior.</li>
+<li><code>;</code> inicia un comentario.</li>
 </ul>
-<h3 id="311-el-registro-soa">⁠3.1.1. El registro SOA<a class="headerlink" href="#311-el-registro-soa" title="Permanent link">&para;</a></h3>
+<h3 id="312-el-registro-soa">⁠3.1.2. El registro SOA<a class="headerlink" href="#312-el-registro-soa" title="Permanent link">&para;</a></h3>
 <p>Cada zona tiene exactamente un registro <strong>SOA</strong>, al principio del fichero. Define el servidor primario, el responsable y los temporizadores que usan los servidores secundarios:</p>
-<div class="language-zone highlight"><span class="filename">Fragmento de un fichero de zona</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">@</span><span class="w">   </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w"> </span><span class="l">ns1.ejemplo.com.</span><span class="w"> </span><span class="l">admin.ejemplo.com.</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">        </span><span class="mi">2026101201</span><span class="w"> </span><span class="c1">; Serial: versión de la zona (formato habitual AAAAMMDDnn)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="mi">3600</span><span class="w">       </span><span class="c1">; Refresh: cada cuánto el secundario comprueba si hay cambios</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="mi">900</span><span class="w">        </span><span class="c1">; Retry: si falla la comprobación, cuándo reintentar</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="mi">1209600</span><span class="w">    </span><span class="c1">; Expire: si no contacta con el primario en este tiempo, deja de responder</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="mi">300</span><span class="w"> </span><span class="p">)</span><span class="w">      </span><span class="c1">; Negative TTL: tiempo de caché de las respuestas NXDOMAIN/NODATA</span>
+<div class="language-zone highlight"><span class="filename">Fragmento de un fichero de zona</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">@</span><span class="w">   </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w"> </span><span class="l">ns1.ejemplo.com.</span><span class="w"> </span><span class="l">admin.ejemplo.com.</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="mi">2026101201</span><span class="w"> </span><span class="c1">; Serial: versión de la zona (formato habitual AAAAMMDDnn)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="mi">3600</span><span class="w">       </span><span class="c1">; Refresh: cada cuánto el secundario comprueba si hay cambios</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="mi">900</span><span class="w">        </span><span class="c1">; Retry: si falla la comprobación, cuándo reintentar</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="mi">1209600</span><span class="w">    </span><span class="c1">; Expire: si no contacta con el primario en este tiempo, deja de responder</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="mi">300</span><span class="w"> </span><span class="p">)</span><span class="w">      </span><span class="c1">; Negative TTL: tiempo de caché de las respuestas NXDOMAIN/NODATA</span>
 </span></code></pre></div>
 <ul>
 <li><code>ns1.ejemplo.com.</code>: servidor primario de la zona.</li>
 <li><code>admin.ejemplo.com.</code>: correo del responsable, con el <code>@</code> sustituido por un punto (<code>admin@ejemplo.com</code>).</li>
 <li><strong>Serial</strong>: el secundario solo copia la zona si el serial del primario es <strong>mayor</strong> que el suyo. Hay que <strong>incrementarlo en cada cambio</strong>.</li>
 </ul>
-<h3 id="312-formato-de-un-fichero-de-zona">⁠3.1.2. Formato de un fichero de zona<a class="headerlink" href="#312-formato-de-un-fichero-de-zona" title="Permanent link">&para;</a></h3>
-<p>Los servidores como BIND guardan cada zona en un fichero de texto con el formato definido en el RFC 1035:</p>
-<div class="language-zone highlight"><span class="filename">/etc/bind/db.ejemplo.com</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">$TTL</span><span class="w"> </span><span class="mi">3600</span><span class="w">                       </span><span class="c1">; TTL por defecto de los registros</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w"> </span><span class="l">ns1.ejemplo.com.</span><span class="w"> </span><span class="l">admin.ejemplo.com.</span><span class="w"> </span><span class="p">(</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">            </span><span class="mi">2026101201</span><span class="w"> </span><span class="mi">3600</span><span class="w"> </span><span class="mi">900</span><span class="w"> </span><span class="mi">1209600</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">; Servidores de nombres</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">   </span><span class="l">ns1.ejemplo.com.</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">   </span><span class="l">ns2.ejemplo.com.</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1">; Direcciones</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">ns1</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.1</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">ns2</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.2</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.10</span><span class="w">      </span><span class="c1">; ejemplo.com</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">www</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.10</span><span class="w">      </span><span class="c1">; www.ejemplo.com</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">mail</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">192.0.2.25</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="c1">; Alias y correo</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">ftp</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">CNAME</span><span class="w"> </span><span class="l">www</span><span class="w">            </span><span class="c1">; relativo: www.ejemplo.com.</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="o">@</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w">   </span><span class="mi">10</span><span class="w"> </span><span class="l">mail.ejemplo.com.</span>
-</span></code></pre></div>
+<h3 id="313-buenas-practicas">⁠3.1.3. Buenas prácticas<a class="headerlink" href="#313-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>@</code> representa el nombre de la zona (<code>ejemplo.com.</code>).</li>
-<li>Los nombres <strong>sin punto final</strong> son <strong>relativos</strong> a la zona: <code>www</code> = <code>www.ejemplo.com.</code>.</li>
-<li>Los nombres <strong>con punto final</strong> son absolutos (FQDN).</li>
-<li>Si una línea empieza por espacio, el nombre es el mismo que el de la línea anterior.</li>
-<li><code>;</code> inicia un comentario.</li>
+<li>
+<p><strong>No usar CNAME en el vértice de la zona</strong> (<em>apex</em>, el propio dominio, p. ej. <code>ejemplo.com</code>). Un nombre con CNAME no puede tener ningún otro registro, y el apex siempre tiene SOA y NS. Algunos proveedores ofrecen alternativas propias (ALIAS, ANAME o <em>CNAME flattening</em>).</p>
+<div class="admonition note">
+<p class="admonition-title">¿Qué es el vértice de la zona?</p>
+<p>El <strong>vértice</strong> (<em>zone apex</em>, también <em>dominio desnudo</em> o <em>naked domain</em>) es el nombre del propio dominio que define la zona, sin ningún prefijo delante. En el fichero de zona se escribe como <code>@</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Nombre (zona <code>ejemplo.com</code>)</th>
+<th>¿Es el vértice?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ejemplo.com.</code> (<code>@</code>)</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td><code>www.ejemplo.com.</code></td>
+<td>No, es un nombre dentro de la zona</td>
+</tr>
+<tr>
+<td><code>ftp.ejemplo.com.</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Dos reglas chocan en el vértice:</p>
+<ol>
+<li>El vértice <strong>siempre</strong> tiene registros SOA y NS. Son obligatorios: sin ellos la zona no existe.</li>
+<li>Un nombre con CNAME <strong>no puede tener ningún otro registro</strong> (RFC 1034, §3.6.2). CNAME significa "este nombre es un alias: busca la respuesta en otro nombre". Si además tuviera otros registros, el resolutor no sabría si seguir el alias o usar esos registros.</li>
+</ol>
+<div class="language-zone highlight"><span class="filename">db.ejemplo.com (INCORRECTO)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">@</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w">   </span><span class="l">ns1.ejemplo.com.</span><span class="w"> </span><span class="l">admin.ejemplo.com.</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="l">...</span><span class="w"> </span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="o">@</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">    </span><span class="l">ns1.ejemplo.com.</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="o">@</span><span class="w">     </span><span class="nc">IN</span><span class="w"> </span><span class="kt">CNAME</span><span class="w"> </span><span class="l">miweb.proveedor.net.</span><span class="w">   </span><span class="c1">; ERROR: @ ya tiene SOA y NS</span>
+</span></code></pre></div>
+<p>BIND rechaza esta zona: <code>named-checkzone</code> muestra el error <em>CNAME and other data</em>.</p>
+<p>El problema aparece cuando se quiere que <code>ejemplo.com</code> (sin <code>www</code>) apunte a un servicio en la nube que solo da un nombre y no una IP fija (un balanceador de carga, GitHub Pages...). Para <code>www</code> basta un CNAME (<code>www IN CNAME miweb.proveedor.net.</code>), pero para el vértice no. Por eso algunos proveedores ofrecen ALIAS, ANAME o <em>CNAME flattening</em>: su servidor resuelve el destino internamente y responde con un registro A normal. No son tipos estándar de DNS, sino funciones de cada proveedor.</p>
+</div>
+</li>
+<li>
+<p>Un MX o un NS deben apuntar a un nombre con registro A/AAAA, <strong>nunca a un CNAME</strong>.</p>
+</li>
+<li>Usar comodines (<code>*.ejemplo.com</code>) con cautela, solo cuando la estructura lo justifique.</li>
+<li>Ajustar el <strong>TTL</strong> de forma estratégica: valores bajos para registros que van a cambiar y altos para registros estables.</li>
+<li>Planificar registros <strong>SRV</strong> coherentes con la infraestructura de correo, directorio o telefonía IP.</li>
 </ul>
 <h2 id="32-diseno-y-configuracion-del-servicio-en-redes-locales-y-publicas">⁠3.2. Diseño y configuración del servicio en redes locales y públicas<a class="headerlink" href="#32-diseno-y-configuracion-del-servicio-en-redes-locales-y-publicas" title="Permanent link">&para;</a></h2>
 <p>El diseño de un sistema DNS debe contemplar la estructura de zonas y la distribución de autoridad. Cada zona tiene su SOA y sus NS. Las <strong>delegaciones</strong> permiten repartir la gestión de subdominios entre distintos servidores: la zona padre incluye registros NS (y, si hace falta, registros A llamados <strong>glue records</strong> o registros de pegamento) que apuntan a los servidores del subdominio.</p>
@@ -1045,27 +1087,27 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Ubuntu usa <strong>systemd-resolved</strong>: un <em>stub resolver</em> local que escucha en <code>127.0.0.53</code> y reenvía a los servidores reales. <code>/etc/resolv.conf</code> apunta a ese <em>stub</em>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>resolvectl<span class="w"> </span>status<span class="w">              </span><span class="c1"># servidores DNS y dominios por interfaz</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>resolvectl<span class="w"> </span>query<span class="w"> </span>www.upv.es<span class="w">    </span><span class="c1"># resolver usando la configuración del sistema</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>cat<span class="w"> </span>/etc/resolv.conf<span class="w">           </span><span class="c1"># nameserver 127.0.0.53</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>resolvectl<span class="w"> </span>status<span class="w">              </span><span class="c1"># servidores DNS y dominios por interfaz</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>resolvectl<span class="w"> </span>query<span class="w"> </span>www.upv.es<span class="w">    </span><span class="c1"># resolver usando la configuración del sistema</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>cat<span class="w"> </span>/etc/resolv.conf<span class="w">           </span><span class="c1"># nameserver 127.0.0.53</span>
 </span></code></pre></div>
 <p>La configuración estática se hace con Netplan:</p>
-<div class="language-yaml highlight"><span class="filename">/etc/netplan/01-lan.yaml (fragmento)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">10.0.0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.1.1.1</span><span class="p p-Indicator">]</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">acme.lan</span><span class="p p-Indicator">]</span>
+<div class="language-yaml highlight"><span class="filename">/etc/netplan/01-lan.yaml (fragmento)</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">10.0.0.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.1.1.1</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">acme.lan</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">Get-DnsClientServerAddress</span>                       <span class="c"># servidores DNS por interfaz</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">Resolve-DnsName</span> <span class="n">www</span><span class="p">.</span><span class="n">upv</span><span class="p">.</span><span class="n">es</span>                       <span class="c"># resolver usando la configuración del sistema</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">Set-DnsClientServerAddress</span> <span class="n">-InterfaceAlias</span> <span class="s2">&quot;Ethernet&quot;</span> <span class="n">-ServerAddresses</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">,</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">1</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">Get-DnsClientServerAddress</span>                       <span class="c"># servidores DNS por interfaz</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">Resolve-DnsName</span> <span class="n">www</span><span class="p">.</span><span class="n">upv</span><span class="p">.</span><span class="n">es</span>                       <span class="c"># resolver usando la configuración del sistema</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">Set-DnsClientServerAddress</span> <span class="n">-InterfaceAlias</span> <span class="s2">&quot;Ethernet&quot;</span> <span class="n">-ServerAddresses</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">,</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">1</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <h3 id="322-orden-de-resolucion-en-el-cliente">⁠3.2.2. Orden de resolución en el cliente<a class="headerlink" href="#322-orden-de-resolucion-en-el-cliente" title="Permanent link">&para;</a></h3>
 <p>El sistema operativo no consulta solo el DNS. En Linux, el orden lo fija la línea <code>hosts</code> de <code>/etc/nsswitch.conf</code>:</p>
-<div class="language-text highlight"><span class="filename">/etc/nsswitch.conf (fragmento)</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>hosts: files dns
+<div class="language-text highlight"><span class="filename">/etc/nsswitch.conf (fragmento)</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>hosts: files dns
 </span></code></pre></div>
 <p><code>files</code> es <code>/etc/hosts</code> y <code>dns</code> es el resolutor configurado. Por eso <code>ping</code> o el navegador respetan <code>/etc/hosts</code>, pero <code>dig</code> y <code>nslookup</code> <strong>no</strong>: estas herramientas hablan directamente con el servidor DNS.</p>
 <h2 id="33-servidores-primarios-y-secundarios-transferencias-de-zona">⁠3.3. Servidores primarios y secundarios. Transferencias de zona<a class="headerlink" href="#33-servidores-primarios-y-secundarios-transferencias-de-zona" title="Permanent link">&para;</a></h2>
@@ -1086,19 +1128,19 @@
 <p>Un <strong>resolutor recursivo</strong> obtiene respuestas completas recorriendo la jerarquía desde los servidores raíz. Conoce sus direcciones gracias a los <strong>root hints</strong> (una lista fija incluida en el software).</p>
 <p>En muchas organizaciones se prefiere configurar <strong>reenviadores</strong> (<em>forwarders</em>): el servidor DNS interno no recorre la jerarquía, sino que <strong>reenvía</strong> las consultas a otro resolutor (del proveedor, de la sede central o uno público) y guarda las respuestas en caché.</p>
 <p>El <strong>reenvío condicional</strong> define reenviadores distintos según el dominio consultado. Es útil en organizaciones con varios dominios internos o sedes interconectadas:</p>
-<div class="language-text highlight"><span class="filename">unbound.conf (fragmento)</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>server:
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    # acme.lan no existe en Internet: no intentar validarlo con DNSSEC
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    domain-insecure: &quot;acme.lan&quot;
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a># Las consultas de acme.lan van a los servidores internos
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>stub-zone:
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    name: &quot;acme.lan&quot;
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    stub-addr: 10.0.0.10
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a># El resto se reenvía a un resolutor público
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>forward-zone:
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    name: &quot;.&quot;
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    forward-addr: 1.1.1.1
+<div class="language-text highlight"><span class="filename">unbound.conf (fragmento)</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>server:
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    # acme.lan no existe en Internet: no intentar validarlo con DNSSEC
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    domain-insecure: &quot;acme.lan&quot;
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a># Las consultas de acme.lan van a los servidores internos
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>stub-zone:
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    name: &quot;acme.lan&quot;
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    stub-addr: 10.0.0.10
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a># El resto se reenvía a un resolutor público
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>forward-zone:
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    name: &quot;.&quot;
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    forward-addr: 1.1.1.1
 </span></code></pre></div>
 <h2 id="35-resolucion-inversa">⁠3.5. Resolución inversa<a class="headerlink" href="#35-resolucion-inversa" title="Permanent link">&para;</a></h2>
 <p>La resolución inversa traduce una dirección IP en un nombre de dominio. Usa unos dominios especiales:</p>
@@ -1107,10 +1149,10 @@
 <li><strong>ip6.arpa</strong> para IPv6.</li>
 </ul>
 <p>La dirección se escribe <strong>al revés</strong>, porque en el DNS lo más general va a la derecha y en una IP lo más general va a la izquierda. Para la IP <code>192.0.2.10</code> se consulta el nombre <code>10.2.0.192.in-addr.arpa.</code> con un registro <strong>PTR</strong>:</p>
-<div class="language-zone highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">10.2.0.192.in-addr.arpa.</span><span class="w">   </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w">   </span><span class="l">servidor.ejemplo.com.</span>
+<div class="language-zone highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">10.2.0.192.in-addr.arpa.</span><span class="w">   </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w">   </span><span class="l">servidor.ejemplo.com.</span>
 </span></code></pre></div>
 <p>En IPv6 se escribe cada dígito hexadecimal (<em>nibble</em>) al revés, separado por puntos. Para <code>2001:db8::1</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.
 </span></code></pre></div>
 <p>La resolución inversa es importante en:</p>
 <ul>
@@ -1136,8 +1178,8 @@
 <li>Un pequeño cliente en la red (el router o un programa como <code>ddclient</code>) detecta la IP pública actual y la envía al proveedor cada pocos minutos mediante una petición HTTPS autenticada con un <em>token</em>.</li>
 <li>El proveedor actualiza el registro A con un <strong>TTL bajo</strong> (60–300 s) para que el cambio se note pronto.</li>
 </ol>
-<div class="language-bash highlight"><span class="filename">Ejemplo de actualización (DuckDNS)</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span><span class="s2">&quot;https://www.duckdns.org/update?domains=MINOMBRE&amp;token=MI_TOKEN&amp;ip=&quot;</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># ip= vacío: el servicio usa la IP pública desde la que llega la petición</span>
+<div class="language-bash highlight"><span class="filename">Ejemplo de actualización (DuckDNS)</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span><span class="s2">&quot;https://www.duckdns.org/update?domains=MINOMBRE&amp;token=MI_TOKEN&amp;ip=&quot;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># ip= vacío: el servicio usa la IP pública desde la que llega la petición</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Sin IP pública en el aula</p>
@@ -1195,13 +1237,13 @@
 </div>
 <details class="success">
 <summary>Solución: Ejercicio 1</summary>
-<div class="language-zone highlight"><span class="filename">Fragmento de db.ejemplo.com</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.80</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">www</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.80</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">intranet</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">CNAME</span><span class="w">  </span><span class="l">www</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">mx1</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.25</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">mx2</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.26</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">10</span><span class="w">  </span><span class="l">mx1.ejemplo.com.</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">20</span><span class="w">  </span><span class="l">mx2.ejemplo.com.</span>
+<div class="language-zone highlight"><span class="filename">Fragmento de db.ejemplo.com</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.80</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">www</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.80</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">intranet</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">CNAME</span><span class="w">  </span><span class="l">www</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">mx1</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.25</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">mx2</span><span class="w">       </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">      </span><span class="l">192.0.2.26</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">10</span><span class="w">  </span><span class="l">mx1.ejemplo.com.</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">20</span><span class="w">  </span><span class="l">mx2.ejemplo.com.</span>
 </span></code></pre></div>
 <ul>
 <li>El apex (<code>@</code>) usa un registro A, no un CNAME.</li>
@@ -1237,7 +1279,7 @@
 <summary>Solución: Ejercicio 4</summary>
 <p>Al menos 24 h (el TTL actual) antes de la migración, bajar el TTL del registro a un valor corto (p. ej. 300 s). Así, cuando llegue el momento, las cachés solo guardarán la IP antigua 5 minutos como mucho. Tras cambiar la IP y comprobar que todo funciona, volver a subir el TTL.</p>
 </details>
-<h2 id="39-bibliografia-y-referencias">⁠3.9. Bibliografía y referencias <!-- skip --><a class="headerlink" href="#39-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <p><strong>Normativa y fundamentos del DNS</strong></p>
 <ul>
 <li>RFC 1034, <em>Domain Names: Concepts and Facilities</em>: <a href="https://datatracker.ietf.org/doc/html/rfc1034">https://datatracker.ietf.org/doc/html/rfc1034</a></li>

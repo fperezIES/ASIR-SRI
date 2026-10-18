@@ -753,27 +753,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#43-integridad-y-autenticidad-de-datos-dnssec" class="md-nav__link">
+  <a href="#43-dnssec-respuestas-firmadas" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠4.3. Integridad y autenticidad de datos: DNSSEC
+      ⁠4.3. DNSSEC: respuestas firmadas
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#44-proteccion-de-transferencias-y-actualizaciones" class="md-nav__link">
+  <a href="#44-transferencias-y-actualizaciones" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠4.4. Protección de transferencias y actualizaciones
+      ⁠4.4. Transferencias y actualizaciones
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#45-proteccion-del-canal-y-politicas-de-privacidad" class="md-nav__link">
+  <a href="#45-privacidad-cifrar-el-canal" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠4.5. Protección del canal y políticas de privacidad
+      ⁠4.5. Privacidad: cifrar el canal
     </span>
   </a>
   
@@ -798,9 +798,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#48-bibliografia-y-referencias" class="md-nav__link">
+  <a href="#bibliografia-y-referencias" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠4.8. Bibliografía y referencias
+      Bibliografía y referencias
     </span>
   </a>
   
@@ -839,39 +839,129 @@
 
 
 <h1 id="4-seguridad-y-proteccion-del-sistema-de-nombres">⁠4. Seguridad y protección del sistema de nombres<a class="headerlink" href="#4-seguridad-y-proteccion-del-sistema-de-nombres" title="Permanent link">&para;</a></h1>
+<p>El DNS se diseñó para ser rápido y fiable, no seguro: las respuestas no van firmadas ni cifradas, y casi todo viaja por UDP, que no comprueba el origen de los paquetes. En esta página veremos qué puede fallar y qué medida protege cada parte:</p>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Medida</th>
+<th>Apartado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que abusen de nuestro servidor o lo tumben</td>
+<td>Endurecimiento del servicio</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>Que falsifiquen las respuestas</td>
+<td>DNSSEC</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>Que copien o modifiquen nuestras zonas</td>
+<td><code>allow-transfer</code>, TSIG</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td>Que lean nuestras consultas</td>
+<td>DoT, DoH, DoQ</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>Que el servicio deje de responder</td>
+<td>Redundancia y copias</td>
+<td>4.6</td>
+</tr>
+</tbody>
+</table>
 <h2 id="41-amenazas-dns">⁠4.1. Amenazas DNS<a class="headerlink" href="#41-amenazas-dns" title="Permanent link">&para;</a></h2>
-<p>El DNS es una infraestructura crítica de Internet. Su diseño original priorizó la eficiencia y la disponibilidad, no la seguridad, lo que lo hace especialmente vulnerable a manipulaciones y abusos. Comprender el modelo de amenazas del DNS implica analizar cómo un atacante puede alterar la resolución de nombres o aprovechar el propio protocolo como vector de ataque.</p>
-<ul>
-<li>
-<p><strong>Envenenamiento de caché</strong> (<em>cache poisoning</em>): consiste en introducir información falsa en la caché de un resolutor recursivo. Si el atacante logra que el servidor almacene un registro fraudulento, todos los usuarios de ese resolutor serán redirigidos a destinos que él controla. Este ataque explota la ausencia de autenticación en las respuestas DNS tradicionales.</p>
-</li>
-<li>
-<p><strong>Suplantación o falsificación de respuestas</strong> (<em>spoofing</em>): variante activa del anterior. El atacante envía respuestas DNS falsas antes que el servidor legítimo, aprovechando identificadores de consulta o puertos predecibles. Ambas técnicas atacan la <strong>integridad</strong> y la <strong>autenticidad</strong> de los datos.</p>
-</li>
-<li>
-<p><strong>Denegación de servicio</strong> (<strong>DDoS</strong>, <em>Distributed Denial of Service</em>): el DNS puede ser víctima o instrumento de estos ataques. En la <strong>amplificación DNS</strong>, el atacante envía consultas pequeñas con la IP de origen falsificada (la de la víctima) a resolutores abiertos o servidores autoritativos, que responden con mensajes mucho más grandes hacia la víctima. El uso de UDP, que no comprueba el origen, facilita este abuso.</p>
-</li>
-<li>
-<p><strong>Secuestro de dominios o del registrador</strong>: no se ataca el protocolo, sino la capa administrativa. El atacante accede al panel del registrador o suplanta al titular para modificar los servidores o registros del dominio y desviar el tráfico legítimo.</p>
-</li>
-<li>
-<p><strong>Túneles DNS</strong>: uso encubierto del protocolo para exfiltrar datos o establecer canales de comunicación no autorizados. Los datos se codifican dentro de las consultas o respuestas (por ejemplo, en etiquetas del nombre), lo que permite burlar cortafuegos y filtros tradicionales.</p>
-</li>
-<li>
-<p><strong>Typosquatting</strong>: explota el error humano. Se registran dominios con nombres similares a los legítimos (por ejemplo, <code>gooogle.com</code>) para atraer tráfico, robar credenciales o distribuir malware. No es un ataque técnico al protocolo, pero forma parte del ecosistema de amenazas del DNS.</p>
-</li>
-</ul>
-<p>En conjunto, estas amenazas demuestran que la seguridad del DNS no puede basarse solo en la robustez del software o en la configuración del servidor. Requiere mecanismos de validación, políticas de control y supervisión constante de las zonas y los resolutores.</p>
+<figure>
+<p><img alt="Dónde actúa cada amenaza: en el usuario, en el canal, en los servidores o en el registrador" src="img/dns-amenazas.svg" /></p>
+<figcaption>
+<p>Dónde actúa cada amenaza: en el usuario, en el canal, en los servidores o en el registrador</p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Amenaza</th>
+<th>Qué hace el atacante</th>
+<th>Qué consigue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Envenenamiento de caché</strong> (<em>cache poisoning</em>)</td>
+<td>Consigue que un resolutor guarde un registro falso</td>
+<td>Todos los usuarios de ese resolutor van a su web</td>
+</tr>
+<tr>
+<td><strong>Suplantación</strong> (<em>spoofing</em>)</td>
+<td>Envía respuestas falsas antes que el servidor legítimo</td>
+<td>Lo mismo, para un cliente o un resolutor</td>
+</tr>
+<tr>
+<td><strong>DDoS</strong> (<em>Distributed Denial of Service</em>)</td>
+<td>Inunda un servidor de consultas, o usa servidores ajenos para atacar a otro (amplificación)</td>
+<td>Que el servicio deje de responder</td>
+</tr>
+<tr>
+<td><strong>Secuestro del dominio</strong></td>
+<td>Entra en la cuenta del registrador y cambia los servidores NS</td>
+<td>Controla todo el dominio: web, correo...</td>
+</tr>
+<tr>
+<td><strong>Túneles DNS</strong></td>
+<td>Esconde datos dentro de los nombres consultados</td>
+<td>Saca información de la red saltándose el cortafuegos</td>
+</tr>
+<tr>
+<td><strong>Typosquatting</strong></td>
+<td>Registra nombres parecidos a otros (<code>gooogle.com</code>)</td>
+<td>Engaña a quien escribe mal la dirección</td>
+</tr>
+<tr>
+<td><strong>Espionaje</strong></td>
+<td>Lee las consultas, que viajan en claro</td>
+<td>Sabe qué servicios usa cada persona</td>
+</tr>
+</tbody>
+</table>
+<h3 id="411-envenenamiento-de-cache">⁠4.1.1. Envenenamiento de caché<a class="headerlink" href="#411-envenenamiento-de-cache" title="Permanent link">&para;</a></h3>
+<p>Es el ataque más característico del DNS. El resolutor acepta la <strong>primera</strong> respuesta que encaja con su consulta: misma pregunta, mismo identificador (ID) de 16 bits y mismo puerto. Si el atacante acierta antes que el servidor legítimo, el dato falso queda en la caché durante todo el TTL.</p>
+<figure>
+<p><img alt="Envenenamiento de caché: una respuesta falsa gana la carrera y queda guardada en el resolutor" src="img/dns-envenenamiento.svg" /></p>
+<figcaption>
+<p>Envenenamiento de caché: una respuesta falsa gana la carrera y queda guardada en el resolutor</p>
+</figcaption>
+</figure>
+<p>Los resolutores actuales eligen el ID y el puerto de origen al azar, así que el atacante tiene que acertar entre miles de millones de combinaciones. Eso lo dificulta, pero no lo hace imposible. La protección completa es <strong>DNSSEC</strong> (<a href="#43-dnssec-respuestas-firmadas">apartado 4.3</a>): una respuesta falsa no lleva una firma válida y el resolutor la descarta.</p>
 <h2 id="42-endurecimiento-del-servicio-hardening">⁠4.2. Endurecimiento del servicio (hardening)<a class="headerlink" href="#42-endurecimiento-del-servicio-hardening" title="Permanent link">&para;</a></h2>
-<p>El <strong>endurecimiento</strong> (<em>hardening</em>) del servicio DNS busca reducir la superficie de ataque y limitar el impacto de posibles vulnerabilidades. No se trata de añadir funciones, sino de ajustar el servidor para que haga solo lo estrictamente necesario y de forma segura. En un entorno corporativo, la configuración por defecto rara vez es suficiente.</p>
-<p>Un principio básico es <strong>restringir la recursión</strong>. Un resolutor no debe aceptar consultas de cualquier origen: un <strong>resolutor abierto</strong> es una herramienta ideal para ataques de amplificación y un objetivo para el envenenamiento. La recursión debe limitarse a las redes internas o a los clientes autorizados. <strong>Los servidores autoritativos no deben ofrecer recursión en absoluto.</strong></p>
-<p>La <strong>limitación de tasa de respuesta</strong> (<strong>RRL</strong>, <em>Response Rate Limiting</em>) es una contramedida contra la amplificación: impide que un servidor autoritativo responda de forma masiva a solicitudes idénticas hacia el mismo destino. Si una IP o un patrón de consulta genera tráfico anómalo, se ralentizan o descartan las respuestas.</p>
-<p>Las <strong>respuestas mínimas</strong> y la <strong>limitación del tipo de consulta ANY</strong> también reducen la exposición. El tipo ANY pide todos los registros de un nombre: es útil para el atacante y casi nunca necesario para el usuario legítimo. Hoy la mayoría de servidores responden a ANY con una respuesta reducida (RFC 8482).</p>
-<p>El control del <strong>tamaño máximo de las respuestas UDP</strong> y del uso de <strong>EDNS</strong> (<em>Extension Mechanisms for DNS</em>, extensiones que permiten mensajes UDP mayores de 512 bytes) es otra medida de defensa. EDNS es imprescindible para DNSSEC, pero aumenta el tamaño de los mensajes y favorece la amplificación si no se gestiona. Desde 2020 el valor recomendado es <strong>1232 bytes</strong>, que evita la fragmentación IP.</p>
-<p>Más allá del protocolo, el servidor debe ejecutarse <strong>aislado y con privilegios mínimos</strong>: bajo un usuario sin permisos administrativos (en Ubuntu, <code>bind</code> o <code>unbound</code>), enjaulado (<strong>chroot</strong>) y protegido por sistemas de control de acceso como <strong>AppArmor</strong> o <strong>SELinux</strong>. Así, si el proceso se ve comprometido, el atacante no podrá acceder al resto del sistema.</p>
-<p>La <strong>actualización periódica</strong> del software y la <strong>ocultación de su versión</strong> son esenciales. Los atacantes explotan vulnerabilidades conocidas; aplicar parches rápido y no anunciar la versión reduce el riesgo.</p>
-<p>Finalmente, la <strong>gestión de registros</strong> (<em>logs</em>) y métricas facilita la detección temprana de anomalías y la trazabilidad de incidentes. Hay que rotar los ficheros para no llenar el disco y aplicar políticas de retención acordes con la normativa de privacidad.</p>
-<p>El endurecimiento no es una medida aislada, sino una práctica continua que equilibra seguridad, rendimiento y mantenimiento.</p>
+<p><strong>Endurecer</strong> (<em>hardening</em>) un servicio es configurarlo para que haga solo lo necesario, con el menor riesgo posible. La configuración por defecto rara vez es suficiente.</p>
+<h3 id="421-nada-de-resolutores-abiertos">⁠4.2.1. Nada de resolutores abiertos<a class="headerlink" href="#421-nada-de-resolutores-abiertos" title="Permanent link">&para;</a></h3>
+<p>Un <strong>resolutor abierto</strong> acepta consultas recursivas de cualquier IP de Internet. Es el ingrediente principal de los ataques de <strong>amplificación</strong>: el atacante envía consultas pequeñas con la IP de la víctima como origen, y los resolutores le envían a ella respuestas mucho más grandes.</p>
+<figure>
+<p><img alt="Amplificación DNS: los resolutores abiertos multiplican el tráfico que recibe la víctima" src="img/dns-amplificacion.svg" /></p>
+<figcaption>
+<p>Amplificación DNS: los resolutores abiertos multiplican el tráfico que recibe la víctima</p>
+</figcaption>
+</figure>
+<p>Por eso:</p>
+<ul>
+<li>Un <strong>resolutor</strong> solo responde a su red (en Unbound, <code>access-control</code>).</li>
+<li>Un servidor <strong>autoritativo</strong> no ofrece recursión a nadie (<code>recursion no;</code> en BIND).</li>
+</ul>
+<h3 id="422-otras-medidas">⁠4.2.2. Otras medidas<a class="headerlink" href="#422-otras-medidas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Limitar la tasa de respuestas</strong> (<strong>RRL</strong>, <em>Response Rate Limiting</em>): el servidor limita cuántas respuestas iguales envía por segundo a un mismo destino. Frena la amplificación en los autoritativos.</li>
+<li><strong>Respuestas mínimas</strong>: no añadir registros que nadie ha pedido. Las consultas de tipo <code>ANY</code> (todos los registros de un nombre) reciben una respuesta reducida (RFC 8482).</li>
+<li><strong>Tamaño de los mensajes UDP</strong>: 1232 bytes como máximo con EDNS (<em>Extension Mechanisms for DNS</em>), que evita la fragmentación y limita la amplificación.</li>
+<li><strong>Mínimo privilegio</strong>: el servicio se ejecuta con un usuario sin privilegios (<code>bind</code>, <code>named</code> o <code>unbound</code>) y protegido por AppArmor o SELinux. Si alguien lo compromete, no controla el sistema.</li>
+<li><strong>Actualizar</strong> el software y <strong>ocultar la versión</strong>, para no facilitar ataques a fallos conocidos.</li>
+<li><strong>Registros</strong> (<em>logs</em>) y métricas, para detectar anomalías a tiempo.</li>
+</ul>
 <div class="language-text highlight"><span class="filename">/etc/bind/named.conf.options (ejemplo de endurecimiento)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>options {
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    directory &quot;/var/cache/bind&quot;;
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    recursion no;                 // servidor solo autoritativo
@@ -883,60 +973,69 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    };
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>};
 </span></code></pre></div>
-<h2 id="43-integridad-y-autenticidad-de-datos-dnssec">⁠4.3. Integridad y autenticidad de datos: DNSSEC<a class="headerlink" href="#43-integridad-y-autenticidad-de-datos-dnssec" title="Permanent link">&para;</a></h2>
-<p>El DNS, por diseño, no incluye mecanismos de autenticación ni de integridad: cualquier respuesta puede falsificarse sin que el cliente lo detecte. Para resolverlo se creó <strong>DNSSEC</strong> (<em>DNS Security Extensions</em>), un conjunto de extensiones que añaden <strong>firmas digitales</strong> a los datos del DNS.</p>
-<p>DNSSEC <strong>no cifra</strong> las comunicaciones (el tráfico sigue siendo visible): <strong>garantiza que los datos no se han modificado</strong> y que proceden de la fuente legítima. Protege la <em>integridad</em> y la <em>autenticidad</em>, no la <em>confidencialidad</em>.</p>
+<h2 id="43-dnssec-respuestas-firmadas">⁠4.3. DNSSEC: respuestas firmadas<a class="headerlink" href="#43-dnssec-respuestas-firmadas" title="Permanent link">&para;</a></h2>
+<p><strong>DNSSEC</strong> (<em>DNS Security Extensions</em>) añade <strong>firmas digitales</strong> a los registros. El resolutor comprueba la firma y sabe que los datos <strong>no se han modificado</strong> y que vienen de <strong>quien gestiona la zona</strong>. Protege la <strong>integridad</strong> y la <strong>autenticidad</strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title">DNSSEC firma, pero no cifra</p>
-<p>Con DNSSEC las consultas y las respuestas siguen viajando <strong>en claro</strong>, igual que sin él. Las firmas se añaden a la respuesta, pero no ocultan nada.</p>
-<p>Cualquiera que vea el tráfico (la red wifi, el router, el proveedor de Internet) puede leer <strong>qué nombres consultamos</strong> y <strong>qué IP nos devuelven</strong>. Si preguntamos por <code>www.mibanco.es</code>, sabrá que vamos a visitar nuestro banco, aunque la respuesta esté firmada.</p>
-<p>Lo que DNSSEC sí impide es que ese tercero <strong>modifique</strong> la respuesta sin que el resolutor lo detecte. Para que nadie pueda <strong>leer</strong> las consultas hay que cifrar el canal con DoT, DoH o DoQ (<a href="#45-proteccion-del-canal-y-politicas-de-privacidad">apartado 4.5</a>). Las dos medidas son complementarias.</p>
+<p>Las consultas y las respuestas siguen viajando <strong>en claro</strong>: quien vea el tráfico (la wifi, el proveedor de Internet) sabe qué nombres consultamos. DNSSEC solo impide que ese tercero <strong>modifique</strong> las respuestas sin que se note. Para que nadie pueda <strong>leerlas</strong> hay que cifrar el canal (<a href="#45-privacidad-cifrar-el-canal">apartado 4.5</a>). Las dos medidas se complementan.</p>
 </div>
-<h3 id="431-fundamentos-conceptuales">⁠4.3.1. Fundamentos conceptuales<a class="headerlink" href="#431-fundamentos-conceptuales" title="Permanent link">&para;</a></h3>
-<p>DNSSEC añade varios tipos de registro:</p>
-<ul>
-<li><strong>RRSIG</strong>: firma digital de un conjunto de registros (<em>RRset</em>). Se genera con la clave privada de la zona.</li>
-<li><strong>DNSKEY</strong>: clave pública de la zona, con la que se verifican las firmas.</li>
-<li><strong>DS</strong> (<em>Delegation Signer</em>): resumen (<em>hash</em>) de la clave de la zona hija, publicado en la <strong>zona padre</strong>. Enlaza cada zona con la superior y forma la <strong>cadena de confianza</strong>, que el resolutor valida desde la raíz hasta la zona consultada.</li>
-<li><strong>NSEC</strong> y <strong>NSEC3</strong>: demuestran que un nombre o tipo de registro <strong>no existe</strong>, sin que un atacante pueda inventar respuestas negativas falsas. Con NSEC es trivial enumerar todos los nombres de la zona; NSEC3 usa <em>hashes</em> de los nombres para dificultarlo (aunque no lo impide del todo).</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DNSKEY</strong></td>
+<td>La clave pública de la zona, para comprobar las firmas.</td>
+</tr>
+<tr>
+<td><strong>RRSIG</strong></td>
+<td>La firma de un conjunto de registros (<em>RRset</em>), hecha con la clave privada.</td>
+</tr>
+<tr>
+<td><strong>DS</strong> (<em>Delegation Signer</em>)</td>
+<td>El resumen (<em>hash</em>) de la clave de una zona hija, publicado en la zona <strong>padre</strong>.</td>
+</tr>
+<tr>
+<td><strong>NSEC</strong> / <strong>NSEC3</strong></td>
+<td>La prueba firmada de que un nombre <strong>no existe</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada zona padre publica el DS de su hija, desde la raíz hasta la zona consultada: es la <strong>cadena de confianza</strong>. El resolutor solo necesita conocer de antemano la clave de la raíz, el <strong>ancla de confianza</strong> (<em>trust anchor</em>).</p>
 <figure>
 <p><img alt="Cadena de confianza DNSSEC: cada zona padre publica el DS de la hija" src="img/dnssec-cadena-confianza.svg" /></p>
 <figcaption>
 <p>Cadena de confianza DNSSEC: cada zona padre publica el DS de la hija</p>
 </figcaption>
 </figure>
-<p>El resolutor que valida confía de antemano en la clave de la raíz (el <strong>ancla de confianza</strong>, <em>trust anchor</em>). Si toda la cadena es correcta, marca la respuesta como auténtica (<em>flag</em> <strong>AD</strong>, <em>Authenticated Data</em>). Si alguna firma falla, devuelve <strong>SERVFAIL</strong>.</p>
-<h3 id="432-operacion-y-gestion-de-claves">⁠4.3.2. Operación y gestión de claves<a class="headerlink" href="#432-operacion-y-gestion-de-claves" title="Permanent link">&para;</a></h3>
-<p>Las zonas firmadas suelen usar dos claves con propósitos diferentes:</p>
 <ul>
-<li><strong>ZSK</strong> (<em>Zone Signing Key</em>): firma los registros de la zona.</li>
-<li><strong>KSK</strong> (<em>Key Signing Key</em>): firma el conjunto DNSKEY (que contiene la ZSK). Su <em>hash</em> es el que se publica como DS en la zona padre.</li>
+<li>Si toda la cadena es correcta, el resolutor marca la respuesta como auténtica con el <em>flag</em> <strong>AD</strong> (<em>Authenticated Data</em>).</li>
+<li>Si alguna firma falla, responde <strong>SERVFAIL</strong>: prefiere no dar una respuesta antes que dar una falsa.</li>
 </ul>
-<p>Esta separación facilita la <strong>rotación</strong> (<em>rollover</em>) de claves: se puede cambiar la ZSK con frecuencia sin tocar la zona padre.</p>
-<p>El <strong>rollover seguro</strong> es crítico: una rotación mal hecha puede dejar la zona inválida y provocar errores de resolución para todos los usuarios que validan. Por eso DNSSEC exige planificación y coordinación con el <strong>registrador</strong>, que es quien publica el registro DS en la zona superior. Hoy BIND automatiza la firma y la rotación con <code>dnssec-policy</code>.</p>
-<h3 id="433-extensiones-y-aplicaciones">⁠4.3.3. Extensiones y aplicaciones<a class="headerlink" href="#433-extensiones-y-aplicaciones" title="Permanent link">&para;</a></h3>
-<p>DNSSEC sirve como base para otros mecanismos de autenticación. Uno de los más notables es <strong>DANE</strong> (<em>DNS-based Authentication of Named Entities</em>), que usa registros <strong>TLSA</strong> para asociar certificados TLS a nombres de dominio. Permite verificar la identidad de un servidor sin depender solo de las autoridades de certificación; se usa sobre todo entre servidores de correo (SMTP).</p>
-<h2 id="44-proteccion-de-transferencias-y-actualizaciones">⁠4.4. Protección de transferencias y actualizaciones<a class="headerlink" href="#44-proteccion-de-transferencias-y-actualizaciones" title="Permanent link">&para;</a></h2>
-<p>Las zonas deben replicarse entre servidores autoritativos y, en muchos entornos, actualizarse dinámicamente. Estos procesos transmiten datos de autoridad y permiten modificar registros, así que son puntos críticos de exposición.</p>
+<p>Las zonas firmadas usan dos claves: la <strong>ZSK</strong> (<em>Zone Signing Key</em>) firma los registros, y la <strong>KSK</strong> (<em>Key Signing Key</em>) firma las claves y es la que se publica como DS en la zona padre. Así se puede cambiar la ZSK a menudo sin tocar la zona padre. Cambiar la KSK exige coordinarse con el <strong>registrador</strong>, que es quien publica el DS. Un cambio mal hecho deja la zona sin resolver para todos los que validan. BIND automatiza la firma y el cambio de claves con <code>dnssec-policy</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">DNSSEC como base de otros servicios</p>
+<p>Con DNSSEC, el DNS puede publicar datos de seguridad de confianza. Por ejemplo, <strong>DANE</strong> usa registros <strong>TLSA</strong> para publicar qué certificado TLS debe presentar un servidor, sobre todo entre servidores de correo.</p>
+</div>
+<h2 id="44-transferencias-y-actualizaciones">⁠4.4. Transferencias y actualizaciones<a class="headerlink" href="#44-transferencias-y-actualizaciones" title="Permanent link">&para;</a></h2>
 <h3 id="441-transferencias-de-zona">⁠4.4.1. Transferencias de zona<a class="headerlink" href="#441-transferencias-de-zona" title="Permanent link">&para;</a></h3>
-<p>Las <strong>transferencias de zona</strong> permiten que un servidor secundario obtenga una copia exacta de la zona del primario: <strong>AXFR</strong> transfiere la zona completa e <strong>IXFR</strong> solo los cambios desde la última sincronización.</p>
-<p>Una transferencia revela todos los nombres de la zona: servidores, servicios y, a veces, direcciones internas. Por eso deben restringirse a los secundarios legítimos con directivas como <strong><code>allow-transfer</code></strong>. Dejar una zona transferible por cualquiera equivale a publicar un mapa de la red.</p>
+<p>Una <strong>transferencia de zona</strong> copia la zona del primario al secundario: <strong>AXFR</strong> la copia entera e <strong>IXFR</strong> solo los cambios. Una zona transferible por cualquiera es un mapa de la red (servidores, servicios, a veces direcciones internas), así que se limita a los secundarios con <strong><code>allow-transfer</code></strong>.</p>
 <div class="language-bash highlight"><span class="filename">Comprobar si un servidor permite transferir una zona</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>dig<span class="w"> </span>@ns1.ejemplo.com<span class="w"> </span>ejemplo.com<span class="w"> </span>AXFR
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Respuesta esperada en un servidor bien configurado: &quot;; Transfer failed.&quot;</span>
 </span></code></pre></div>
-<h3 id="442-autenticacion-mediante-tsig-y-tkey">⁠4.4.2. Autenticación mediante TSIG y TKEY<a class="headerlink" href="#442-autenticacion-mediante-tsig-y-tkey" title="Permanent link">&para;</a></h3>
-<p><strong>TSIG</strong> (<em>Transaction Signature</em>) es el mecanismo más extendido para autenticar transferencias y actualizaciones. Usa una <strong>clave secreta compartida</strong> y un algoritmo HMAC (por ejemplo, HMAC-SHA256) para firmar cada mensaje DNS. El receptor comprueba la firma con su copia de la clave. Es más seguro que filtrar solo por IP, porque las IP se pueden falsificar.</p>
-<p><strong>TKEY</strong> permite negociar claves de sesión en lugar de configurarlas a mano. En la práctica se usa con <strong>GSS-TSIG</strong> (autenticación Kerberos), que es lo que emplean Active Directory y los clientes Windows para actualizar sus registros de forma segura.</p>
-<p>TSIG no cifra el contenido, pero garantiza que las transferencias y actualizaciones no se manipulan ni se suplantan, y que solo participan los servidores autorizados.</p>
+<h3 id="442-tsig-mensajes-autenticados-entre-servidores">⁠4.4.2. TSIG: mensajes autenticados entre servidores<a class="headerlink" href="#442-tsig-mensajes-autenticados-entre-servidores" title="Permanent link">&para;</a></h3>
+<p>Filtrar por IP no basta, porque una IP se puede falsificar. <strong>TSIG</strong> (<em>Transaction Signature</em>) firma cada mensaje con una <strong>clave secreta compartida</strong> entre los dos servidores (HMAC-SHA256). Quien no tiene la clave no puede pedir la zona ni modificarla. TSIG no cifra: solo autentica.</p>
 <div class="language-bash highlight"><span class="filename">Generar una clave TSIG con BIND</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>tsig-keygen<span class="w"> </span>-a<span class="w"> </span>hmac-sha256<span class="w"> </span>ns1-ns2
 </span></code></pre></div>
-<h3 id="443-control-de-actualizaciones-dinamicas">⁠4.4.3. Control de actualizaciones dinámicas<a class="headerlink" href="#443-control-de-actualizaciones-dinamicas" title="Permanent link">&para;</a></h3>
-<p>Las <strong>actualizaciones dinámicas</strong> (DDNS) permiten modificar registros de una zona sin editar el fichero. Son útiles en redes con DHCP, pero abrir la escritura sobre la zona es un riesgo considerable si no se controla.</p>
-<p>Las políticas <strong><code>allow-update</code></strong> o <strong><code>update-policy</code></strong> deben limitar quién puede actualizar, preferiblemente exigiendo una clave TSIG. En entornos complejos, las <strong>vistas</strong> (<em>views</em>) y las <strong>ACL</strong> (<em>Access Control Lists</em>, listas de control de acceso) permiten definir qué clientes pueden consultar, transferir o modificar cada parte de la información, aplicando el principio de mínimo privilegio.</p>
-<h2 id="45-proteccion-del-canal-y-politicas-de-privacidad">⁠4.5. Protección del canal y políticas de privacidad<a class="headerlink" href="#45-proteccion-del-canal-y-politicas-de-privacidad" title="Permanent link">&para;</a></h2>
-<p>DNSSEC aporta integridad y autenticidad, pero no protege el canal. <strong>Las consultas y respuestas DNS tradicionales viajan en texto claro</strong>, de modo que cualquier intermediario (la red wifi, el proveedor) puede ver qué sitios visita cada usuario e incluso modificar las respuestas. El DNS es, por tanto, una fuente de metadatos muy sensible.</p>
-<p>Para mitigarlo existen protocolos que transportan el DNS dentro de canales cifrados:</p>
+<p>En Active Directory se usa una variante, <strong>GSS-TSIG</strong>, que negocia las claves con Kerberos (mecanismo <strong>TKEY</strong>).</p>
+<h3 id="443-actualizaciones-dinamicas">⁠4.4.3. Actualizaciones dinámicas<a class="headerlink" href="#443-actualizaciones-dinamicas" title="Permanent link">&para;</a></h3>
+<p>Las <strong>actualizaciones dinámicas</strong> (DDNS) permiten cambiar registros sin editar el fichero de zona; por ejemplo, el servidor DHCP registra los equipos que reciben una IP. Hay que limitar quién puede hacerlo, mejor con una clave TSIG que por IP (<code>allow-update</code> o <code>update-policy</code> en BIND).</p>
+<h2 id="45-privacidad-cifrar-el-canal">⁠4.5. Privacidad: cifrar el canal<a class="headerlink" href="#45-privacidad-cifrar-el-canal" title="Permanent link">&para;</a></h2>
+<p>Las consultas DNS clásicas viajan <strong>en texto claro</strong>: cualquier intermediario puede ver qué nombres consulta cada usuario e incluso cambiar las respuestas. Para evitarlo, el DNS se transporta dentro de un canal cifrado entre el cliente y el resolutor:</p>
 <table>
 <thead>
 <tr>
@@ -961,7 +1060,7 @@
 </tr>
 <tr>
 <td><strong>DoH</strong> (DNS over HTTPS)</td>
-<td>HTTPS (HTTP/2 o HTTP/3)</td>
+<td>HTTPS</td>
 <td>443</td>
 <td>8484</td>
 </tr>
@@ -973,35 +1072,29 @@
 </tr>
 </tbody>
 </table>
-<h3 id="451-dns-sobre-tls-dot">⁠4.5.1. DNS sobre TLS (DoT)<a class="headerlink" href="#451-dns-sobre-tls-dot" title="Permanent link">&para;</a></h3>
-<p><strong>DoT</strong> cifra la comunicación entre el cliente y el resolutor con TLS, el mismo protocolo que protege HTTPS. Las consultas viajan en un canal cifrado y autenticado.</p>
-<p>Usa el <strong>puerto 853</strong>, así que es fácil de identificar y controlar en los cortafuegos corporativos. El cliente verifica el certificado del resolutor, lo que añade autenticación. Android lo implementa como "DNS privado".</p>
-<h3 id="452-dns-sobre-https-doh">⁠4.5.2. DNS sobre HTTPS (DoH)<a class="headerlink" href="#452-dns-sobre-https-doh" title="Permanent link">&para;</a></h3>
-<p><strong>DoH</strong> persigue el mismo objetivo, pero encapsula el DNS dentro de conexiones HTTPS normales (puerto 443).</p>
-<p>Al confundirse con el tráfico web ordinario, <strong>DoH dificulta la censura y el filtrado</strong>, pero también reduce la visibilidad para los administradores. En entornos corporativos o educativos, donde el DNS se usa para filtrar o auditar, esto plantea un dilema: privacidad del usuario frente a supervisión institucional. Los navegadores (Firefox, Chrome, Edge) lo incluyen y se puede gestionar con políticas corporativas.</p>
-<h3 id="453-dns-sobre-quic-doq">⁠4.5.3. DNS sobre QUIC (DoQ)<a class="headerlink" href="#453-dns-sobre-quic-doq" title="Permanent link">&para;</a></h3>
-<p><strong>DoQ</strong> usa QUIC, un transporte moderno sobre UDP con cifrado TLS 1.3 obligatorio, diseñado para reducir la latencia. Combina las ventajas de DoT con más eficiencia en redes móviles o con pérdidas. Su despliegue aún es limitado.</p>
-<h3 id="454-politicas-de-privacidad-y-control">⁠4.5.4. Políticas de privacidad y control<a class="headerlink" href="#454-politicas-de-privacidad-y-control" title="Permanent link">&para;</a></h3>
-<p>No basta con cifrar: hay que decidir <strong>con quién</strong> se cifra. Usar un <strong>resolutor público</strong> (Cloudflare <code>1.1.1.1</code>, Google <code>8.8.8.8</code>, Quad9 <code>9.9.9.9</code>) mejora la privacidad frente a intermediarios locales, pero entrega la información de las consultas a un tercero global.</p>
-<p>Por eso muchas organizaciones usan resolutores internos con soporte DoT o DoH: los datos de navegación permanecen en su infraestructura. Esta decisión debe alinearse con la normativa (por ejemplo, el RGPD en Europa) y con las necesidades de visibilidad y trazabilidad.</p>
-<h3 id="455-filtrado-y-reputacion-de-dominios">⁠4.5.5. Filtrado y reputación de dominios<a class="headerlink" href="#455-filtrado-y-reputacion-de-dominios" title="Permanent link">&para;</a></h3>
-<p>Las <strong>RPZ</strong> (<em>Response Policy Zones</em>, zonas de política de respuesta) permiten aplicar políticas de seguridad sin modificar el protocolo: el resolutor reescribe las respuestas según listas de bloqueo o de reputación. Así se pueden <strong>bloquear dominios maliciosos, de <em>phishing</em> o de servidores de mando y control</strong> (<em>command and control</em>) de <em>malware</em>. Herramientas como Pi-hole o AdGuard Home aplican esta idea en redes domésticas.</p>
-<p>El filtrado por reputación debe aplicarse con cautela: depender de fuentes externas puede generar <strong>falsos positivos</strong> y afectar a la disponibilidad. Su eficacia depende de la calidad y la actualización de las listas.</p>
+<figure>
+<p><img alt="Qué ve un intermediario de la red con DNS clásico, DoT y DoH" src="img/dns-canal-cifrado.svg" /></p>
+<figcaption>
+<p>Qué ve un intermediario de la red con DNS clásico, DoT y DoH</p>
+</figcaption>
+</figure>
+<ul>
+<li><strong>DoT</strong> usa un puerto propio (853): es fácil de identificar y de controlar en un cortafuegos. Android lo llama "DNS privado".</li>
+<li><strong>DoH</strong> se mezcla con el tráfico web normal: difícil de bloquear o de censurar, pero también de supervisar. En una empresa o un centro educativo que filtra por DNS, se gestiona con políticas en los navegadores.</li>
+<li><strong>DoQ</strong> usa QUIC, más rápido en redes móviles o con pérdidas. Todavía se usa poco.</li>
+</ul>
+<h3 id="451-en-que-resolutor-confiamos">⁠4.5.1. ¿En qué resolutor confiamos?<a class="headerlink" href="#451-en-que-resolutor-confiamos" title="Permanent link">&para;</a></h3>
+<p>Cifrar el canal no oculta nada al <strong>resolutor</strong>: él ve todas las consultas. Un resolutor público (Cloudflare <code>1.1.1.1</code>, Google <code>8.8.8.8</code>, Quad9 <code>9.9.9.9</code>) protege frente a la red local, pero entrega esa información a una empresa externa. Por eso muchas organizaciones usan <strong>su propio resolutor</strong>, con DoT o DoH, para que los datos no salgan de casa (y cumplir el RGPD).</p>
+<h3 id="452-filtrado-de-dominios">⁠4.5.2. Filtrado de dominios<a class="headerlink" href="#452-filtrado-de-dominios" title="Permanent link">&para;</a></h3>
+<p>El resolutor también puede <strong>proteger</strong> a los usuarios negándose a resolver dominios peligrosos (<em>phishing</em>, <em>malware</em>, servidores de mando y control). Se hace con listas de bloqueo o de reputación: <strong>RPZ</strong> (<em>Response Policy Zones</em>) en BIND y Unbound, o Pi-hole y AdGuard Home en casa. Hay que revisar las listas, porque pueden bloquear dominios legítimos (<strong>falsos positivos</strong>).</p>
 <h2 id="46-disponibilidad-y-resiliencia">⁠4.6. Disponibilidad y resiliencia<a class="headerlink" href="#46-disponibilidad-y-resiliencia" title="Permanent link">&para;</a></h2>
-<p>Un sistema de nombres puede ser perfectamente seguro, pero si deja de responder, el efecto práctico es el mismo que si lo hubieran atacado: la comunicación se detiene.</p>
-<p>La <strong>resiliencia</strong> es la capacidad de mantener el servicio y recuperarse frente a fallos o agresiones. Implica redundancia técnica y diversidad lógica y organizativa.</p>
-<h3 id="461-multiples-servidores-autoritativos">⁠4.6.1. Múltiples servidores autoritativos<a class="headerlink" href="#461-multiples-servidores-autoritativos" title="Permanent link">&para;</a></h3>
-<p>El DNS prevé varios <strong>servidores autoritativos</strong> (NS) para cada zona: la caída de uno no afecta a la resolución. La norma exige al menos dos, idealmente en ubicaciones y redes distintas, para evitar dependencias de un único hardware, proveedor o conexión.</p>
-<p>La diversidad no se limita al número: conviene que los servidores estén en <strong>sistemas autónomos distintos</strong> (<strong>AS</strong>, redes de proveedores diferentes) y, para dominios críticos, con <strong>proveedores DNS distintos</strong>, para evitar fallos comunes.</p>
-<h3 id="462-anycast-y-distribucion-geografica">⁠4.6.2. Anycast y distribución geográfica<a class="headerlink" href="#462-anycast-y-distribucion-geografica" title="Permanent link">&para;</a></h3>
-<p>Con <strong>anycast</strong>, varias instancias comparten la misma IP y el enrutamiento dirige cada consulta a la más cercana. Los resolutores obtienen latencias bajas y los ataques DDoS se reparten entre muchas réplicas, diluyendo su impacto. Los servidores raíz, los grandes TLD y los resolutores públicos usan este enfoque.</p>
-<p>La <strong>diversidad geográfica</strong> y de <strong>proveedores de red</strong> complementa este modelo: un corte regional no debería aislar una zona completa. En las empresas se aplica replicando entre centros de datos o nubes.</p>
-<h3 id="463-gestion-de-ttl-y-mecanismos-de-failover">⁠4.6.3. Gestión de TTL y mecanismos de failover<a class="headerlink" href="#463-gestion-de-ttl-y-mecanismos-de-failover" title="Permanent link">&para;</a></h3>
-<p>El <strong>TTL</strong> define cuánto tiempo puede permanecer una respuesta en caché. Un TTL alto reduce la carga de los servidores pero ralentiza la propagación de cambios; uno muy bajo da agilidad pero aumenta el tráfico y la dependencia del autoritativo.</p>
-<p>En escenarios de conmutación por error (<strong>failover</strong>), los TTL cortos permiten redirigir el tráfico rápidamente a servidores o IP de contingencia cuando se detecta un fallo.</p>
-<h3 id="464-copias-de-seguridad-y-restauracion">⁠4.6.4. Copias de seguridad y restauración<a class="headerlink" href="#464-copias-de-seguridad-y-restauracion" title="Permanent link">&para;</a></h3>
-<p>La resiliencia también incluye la <strong>recuperación de datos</strong>. Hay que mantener <strong>copias de seguridad de las zonas</strong>, de las claves DNSSEC y de la configuración de los servidores, para restaurar rápido ante corrupción, pérdida de datos o error humano. Una buena práctica es guardar zonas y configuración en un repositorio Git.</p>
-<p>Las copias deben probarse con <strong>ensayos de restauración</strong>. Una copia no verificada equivale, en la práctica, a no tener copia.</p>
+<p>Si el DNS deja de responder, para los usuarios "no funciona Internet". Para evitarlo:</p>
+<ul>
+<li><strong>Varios servidores autoritativos</strong>: al menos dos por zona, en <strong>redes y ubicaciones distintas</strong> (y, en dominios críticos, de proveedores distintos), para que un solo fallo no los tumbe a la vez.</li>
+<li><strong>Anycast</strong>: varias copias del servidor con la misma IP en distintos lugares; cada consulta va a la más cercana y un ataque DDoS se reparte entre todas. Lo usan los servidores raíz y los resolutores públicos (ver <a href="1.Introduccion.html">Introducción</a>).</li>
+<li><strong>TTL adecuados</strong>: altos para los registros estables (menos carga) y bajos antes de un cambio o para conmutar rápido a un servidor de reserva (<em>failover</em>).</li>
+<li><strong>Copias de seguridad</strong> de las zonas, las claves DNSSEC y la configuración (mejor en un repositorio Git). Y <strong>probar la restauración</strong>: una copia que nunca se ha restaurado no garantiza nada.</li>
+</ul>
 <h2 id="47-ejercicios">⁠4.7. Ejercicios<a class="headerlink" href="#47-ejercicios" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 1: ¿Qué protege cada mecanismo?</p>
@@ -1059,7 +1152,7 @@
 <summary>Solución: Ejercicio 3</summary>
 <p>El dominio <code>dnssec-failed.org</code> está mal firmado a propósito (es un dominio de prueba). El resolutor <code>1.1.1.1</code> valida DNSSEC, detecta que la cadena de confianza está rota y devuelve <strong>SERVFAIL</strong> para proteger al usuario. El resolutor sin validación entrega la respuesta sin comprobarla. No es un fallo del resolutor: es DNSSEC funcionando. Puedes comprobarlo con <code>dig @1.1.1.1 dnssec-failed.org</code> y ver el detalle con <code>+cd</code> (<em>checking disabled</em>), que desactiva la validación.</p>
 </details>
-<h2 id="48-bibliografia-y-referencias">⁠4.8. Bibliografía y referencias <!-- skip --><a class="headerlink" href="#48-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <p><strong>Documentación técnica y guías</strong></p>
 <ul>
 <li>Cloudflare Learning Center, <em>What is DNS security?</em>: <a href="https://www.cloudflare.com/learning/dns/dns-security/">https://www.cloudflare.com/learning/dns/dns-security/</a></li>

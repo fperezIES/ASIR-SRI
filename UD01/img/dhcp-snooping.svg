@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-label="DHCP Snooping: puertos de confianza y tabla de bindings">
+<title>DHCP Snooping: puertos de confianza y tabla de bindings</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="959" height="399" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="300" y="160" width="360" height="70" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="480.0" y="193.0" font-size="15" text-anchor="middle" font-weight="700" fill="#263238" >Switch con DHCP Snooping</text>
+<text x="480.0" y="209.5" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >solo deja pasar respuestas DHCP por puertos trust</text>
+<rect x="463" y="30" width="34" height="46" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<line x1="469" y1="39" x2="491" y2="39" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="469" y1="47" x2="491" y2="47" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="469" y1="55" x2="491" y2="55" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<circle cx="488" cy="67" r="2.5" fill="#2e7d32"/>
+<text x="530" y="50" font-size="13" text-anchor="start" font-weight="700" fill="#263238" >Servidor legítimo</text>
+<polyline points="480,82 480,158" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+<text x="492" y="128" font-size="12.5" text-anchor="start" font-weight="700" fill="#2e7d32" >trust</text>
+<polyline points="360,232 360,300" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-start="url(#arr-gray)"/>
+<text x="350" y="270" font-size="12" text-anchor="end" font-weight="400" fill="#455a64" >untrust</text>
+<rect x="337" y="306" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="360.0" y1="337.28" x2="360.0" y2="345.28" stroke="#f9a825" stroke-width="2"/><line x1="348.0" y1="346.28" x2="372.0" y2="346.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="360" y="375" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<polyline points="600,232 600,300" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-start="url(#arr-gray)"/>
+<text x="590" y="270" font-size="12" text-anchor="end" font-weight="400" fill="#455a64" >untrust</text>
+<rect x="583" y="304" width="34" height="46" rx="4" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<line x1="589" y1="313" x2="611" y2="313" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<line x1="589" y1="321" x2="611" y2="321" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<line x1="589" y1="329" x2="611" y2="329" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="608" cy="341" r="2.5" fill="#b71c1c"/>
+<circle cx="552" cy="330" r="14" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(552,330) scale(0.758)"><path d="M-11,11 C-11,-1 -8,-11 0,-11 C8,-11 11,-1 11,11 Z" fill="#b71c1c"/><ellipse cx="0" cy="-1" rx="5" ry="6" fill="#ffffff"/><rect x="-5" y="-3.5" width="10" height="3" rx="1.2" fill="#b71c1c"/></g>
+<text x="600" y="375" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Atacante</text>
+<circle cx="640" cy="252" r="16" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(640,252) scale(0.867)"><circle r="11" fill="#b71c1c"/><path d="M-4.5,-4.5 l9,9 M4.5,-4.5 l-9,9" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="662" y="240" font-size="12" text-anchor="start" font-weight="700" fill="#b71c1c" >OFFER desde un puerto untrust</text>
+<text x="662" y="256" font-size="12" text-anchor="start" font-weight="400" fill="#b71c1c" >→ descartada</text>
+<circle cx="330" cy="115" r="16" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(330,115) scale(0.867)"><circle r="11" fill="#2e7d32"/><path d="M-5,0 l3.5,3.5 l6.5,-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="310" y="112" font-size="12" text-anchor="end" font-weight="400" fill="#2e7d32" >las respuestas del</text>
+<text x="310" y="128" font-size="12" text-anchor="end" font-weight="400" fill="#2e7d32" >servidor llegan al cliente</text>
+<rect x="715" y="290" width="225" height="88" rx="8" fill="#fafafa" stroke="#cfd8dc"/>
+<text x="827" y="310" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Tabla de bindings</text>
+<text x="727" y="332" font-size="10.5" text-anchor="start" font-weight="400" fill="#455a64" font-family="monospace" xml:space="preserve">MAC            IP          VLAN  Puerto</text>
+<text x="727" y="352" font-size="10.5" text-anchor="start" font-weight="400" fill="#263238" font-family="monospace" xml:space="preserve">08:00:27:5a…  10.0.0.100  1     Gi0/2</text>
+<text x="727" y="368" font-size="10.5" text-anchor="start" font-weight="400" fill="#455a64" font-style="italic" >la usan DAI e IP Source Guard</text>
+<text x="40" y="60" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >Puerto trust: hacia el servidor</text>
+<text x="40" y="78" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >Puertos untrust: hacia los usuarios</text>
+</svg>

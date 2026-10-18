@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" role="img" aria-label="Intercambio DORA entre cliente y servidor DHCP">
+<title>Intercambio DORA entre cliente y servidor DHCP</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="919" height="539" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="147" y="30" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="170.0" y1="61.28" x2="170.0" y2="69.28" stroke="#f9a825" stroke-width="2"/><line x1="158.0" y1="70.28" x2="182.0" y2="70.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="170" y="92" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Cliente pc-alumno</text>
+<text x="170" y="108" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >MAC 08:00:27:5a:1c:3e · aún sin IP</text>
+<rect x="733" y="26" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="739" y1="35" x2="761" y2="35" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="739" y1="43" x2="761" y2="43" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="739" y1="51" x2="761" y2="51" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="758" cy="63" r="2.5" fill="#5e35b1"/>
+<text x="750" y="92" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Servidor DHCP (Kea)</text>
+<text x="750" y="108" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >10.0.0.10</text>
+<line x1="170" y1="120" x2="170" y2="470" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="750" y1="120" x2="750" y2="470" stroke="#b0bec5" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="174,165 744,165" fill="none" stroke="#bf360c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<circle cx="390.0" cy="145" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="390.0" y="149.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<text x="408.0" y="150" font-size="15" text-anchor="start" font-weight="700" fill="#bf360c" >DHCPDISCOVER</text>
+<text x="460.0" y="183" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" font-family="monospace">0.0.0.0:68 → 255.255.255.255:67 · difusión</text>
+<text x="460.0" y="200" font-size="12" text-anchor="middle" font-weight="400" fill="#263238" font-style="italic" >«¿Hay algún servidor DHCP?» + lista de parámetros que quiere (opción 55)</text>
+<polyline points="746,250 176,250" fill="none" stroke="#01579b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<circle cx="390.0" cy="230" r="12" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="390.0" y="234.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<text x="408.0" y="235" font-size="15" text-anchor="start" font-weight="700" fill="#01579b" >DHCPOFFER</text>
+<text x="460.0" y="268" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" font-family="monospace">10.0.0.10:67 → 10.0.0.100:68 · a la MAC del cliente</text>
+<text x="460.0" y="285" font-size="12" text-anchor="middle" font-weight="400" fill="#263238" font-style="italic" >«Te ofrezco 10.0.0.100/24, gateway 10.0.0.1, DNS 1.1.1.1 y 8.8.8.8, 3600 s»</text>
+<polyline points="174,335 744,335" fill="none" stroke="#bf360c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<circle cx="390.0" cy="315" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="390.0" y="319.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<text x="408.0" y="320" font-size="15" text-anchor="start" font-weight="700" fill="#bf360c" >DHCPREQUEST</text>
+<text x="460.0" y="353" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" font-family="monospace">0.0.0.0:68 → 255.255.255.255:67 · difusión</text>
+<text x="460.0" y="370" font-size="12" text-anchor="middle" font-weight="400" fill="#263238" font-style="italic" >«Acepto 10.0.0.100 (opción 50) del servidor 10.0.0.10 (opción 54)»</text>
+<polyline points="746,420 176,420" fill="none" stroke="#01579b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<circle cx="390.0" cy="400" r="12" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="390.0" y="404.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<text x="408.0" y="405" font-size="15" text-anchor="start" font-weight="700" fill="#01579b" >DHCPACK</text>
+<text x="460.0" y="438" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" font-family="monospace">10.0.0.10:67 → 10.0.0.100:68 · a la MAC del cliente</text>
+<text x="460.0" y="455" font-size="12" text-anchor="middle" font-weight="400" fill="#263238" font-style="italic" >«Confirmado: 10.0.0.100 es tuya durante 3600 s»</text>
+<rect x="85" y="478" width="170" height="44" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="170.0" y="497.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >BOUND</text>
+<text x="170.0" y="514.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >10.0.0.100/24</text>
+<text x="750" y="500" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >Guarda la concesión</text>
+<text x="750" y="516" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >(MAC → IP, caducidad)</text>
+</svg>

@@ -722,7 +722,7 @@
 
 <h1 id="servidor-autoritativo-con-bind9"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Servidor autoritativo con BIND9<a class="headerlink" href="#servidor-autoritativo-con-bind9" title="Permanent link">&para;</a></h1>
 <p><img alt="Logotipo de BIND 9" src="img/BIND_9_logo.jpg" width="40%" /></p>
-<p><strong>BIND 9</strong> es el servidor DNS más extendido. En esta práctica lo usaremos solo como <strong>autoritativo</strong>: publicará la zona del laboratorio, <code>apellido.test</code>, y su zona <strong>inversa</strong>, en un servidor primario y uno secundario. La <strong>recursión</strong> estará <strong>desactivada</strong>: es la separación habitual en producción entre servidores autoritativos y resolutores, que mejora la seguridad.</p>
+<p><strong>BIND 9</strong> es el servidor DNS más extendido. En esta práctica lo usaremos solo como <strong>autoritativo</strong>: publicará la zona del laboratorio, <code>apellido.test</code>, y su zona <strong>inversa</strong>, en un servidor primario (Ubuntu) y uno secundario (AlmaLinux). La <strong>recursión</strong> estará <strong>desactivada</strong>: es la separación habitual en producción entre servidores autoritativos y resolutores, que mejora la seguridad.</p>
 <div class="admonition info">
 <p class="admonition-title">Cómo se trabaja esta práctica</p>
 <table>
@@ -760,7 +760,7 @@
 </div>
 <h2 id="1-objetivos">⁠1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Publicar una zona directa y una inversa en el primario (<code>ns1</code>) y replicarlas en el secundario (<code>ns2</code>).</li>
+<li>Publicar una zona directa y una inversa en el primario (<code>ns1</code>, Ubuntu) y replicarlas en el secundario (<code>ns2</code>, AlmaLinux).</li>
 <li>Comprobar que los dos servidores son autoritativos y no recursivos.</li>
 <li>Añadir registros para un servidor web y uno de correo (A, MX, TXT de SPF y DMARC, PTR) y alias (CNAME).</li>
 <li>Integrar los servidores autoritativos con el resolutor de la red (Unbound).</li>
@@ -787,19 +787,14 @@
 <td><strong>DNS primario</strong> (puede ser el servidor Kea primario)</td>
 </tr>
 <tr>
-<td><code>ns2-apellido</code> (Ubuntu Server)</td>
-<td><code>10.0.0.11</code></td>
-<td><strong>DNS secundario</strong> (máquina nueva o clon)</td>
-</tr>
-<tr>
-<td>Servidor web (AlmaLinux de la <a href="../../UD00/Tareas/T0.1.NAT.html">práctica de NAT</a>)</td>
+<td><code>ns2-apellido</code> (AlmaLinux de la <a href="../../UD00/Tareas/T0.1.NAT.html">práctica de NAT</a>)</td>
 <td><code>10.0.0.20</code></td>
-<td><code>www.apellido.test</code></td>
+<td><strong>DNS secundario</strong></td>
 </tr>
 <tr>
-<td>Servidor de correo (más adelante, en la unidad de correo)</td>
+<td><code>srv-apellido</code> (Ubuntu Server, se crea más adelante)</td>
 <td><code>10.0.0.25</code></td>
-<td><code>mail.apellido.test</code></td>
+<td>Servidor web (unidad 3) y de correo (unidad 5): <code>www.apellido.test</code> y <code>mail.apellido.test</code></td>
 </tr>
 <tr>
 <td>Cliente (Xubuntu)</td>
@@ -824,11 +819,12 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Reutilización de máquinas</p>
-<p><code>10.0.0.10</code> puede ser la misma máquina que el servidor DHCP primario (Kea): DHCP (puerto 67) y DNS (puerto 53) no chocan. Lo que <strong>no</strong> puede haber en ns1 ni en ns2 es otro servidor DNS (como Unbound), porque BIND necesita el puerto 53.</p>
+<p>Como en la práctica de Kea, el primario está en Ubuntu y el secundario en AlmaLinux: <code>10.0.0.10</code> puede ser el servidor DHCP primario y <code>10.0.0.20</code> el secundario. DHCP (puerto 67) y DNS (puerto 53) no chocan. Lo que <strong>no</strong> puede haber en ns1 ni en ns2 es otro servidor DNS (como Unbound), porque BIND necesita el puerto 53.</p>
+<p>Si cambias el nombre de la máquina AlmaLinux a <code>ns2-apellido</code> (<code>sudo hostnamectl set-hostname ns2-apellido</code>), recuerda que la máquina virtual debe seguir llevando tu apellido.</p>
 </div>
 <h2 id="3-parte-a-guiada-servidor-primario-ns1">⁠3. Parte A (guiada): servidor primario (ns1)<a class="headerlink" href="#3-parte-a-guiada-servidor-primario-ns1" title="Permanent link">&para;</a></h2>
 <h3 id="31-instalacion">⁠3.1. Instalación<a class="headerlink" href="#31-instalacion" title="Permanent link">&para;</a></h3>
-<p>En <strong>ns1 y ns2</strong>:</p>
+<p>En <strong>ns1</strong> (Ubuntu; ns2 se instala en el <a href="#4-parte-a-guiada-servidor-secundario-ns2-almalinux">apartado 4</a>):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>bind9<span class="w"> </span>bind9-utils<span class="w"> </span>bind9-dnsutils
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">53</span>/tcp
@@ -854,15 +850,15 @@
 <div class="language-text highlight"><span class="filename">/etc/bind/named.conf.local</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>zone &quot;apellido.test&quot; {
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    type primary;
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    file &quot;/etc/bind/db.apellido.test&quot;;
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    allow-transfer { 10.0.0.11; };
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    also-notify { 10.0.0.11; };
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    allow-transfer { 10.0.0.20; };
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    also-notify { 10.0.0.20; };
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>};
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>zone &quot;0.0.10.in-addr.arpa&quot; {
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    type primary;
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    file &quot;/etc/bind/db.10.0.0&quot;;
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    allow-transfer { 10.0.0.11; };
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    also-notify { 10.0.0.11; };
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    allow-transfer { 10.0.0.20; };
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    also-notify { 10.0.0.20; };
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>};
 </span></code></pre></div>
 <ul>
@@ -887,7 +883,7 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w">  </span><span class="l">ns2.apellido.test.</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">ns1</span><span class="w"> </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">   </span><span class="l">10.0.0.10</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">ns2</span><span class="w"> </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">   </span><span class="l">10.0.0.11</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">ns2</span><span class="w"> </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">   </span><span class="l">10.0.0.20</span>
 </span></code></pre></div>
 <div class="language-zone highlight"><span class="filename">/etc/bind/db.10.0.0</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">$TTL</span><span class="w"> </span><span class="mi">3600</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">@</span><span class="w">   </span><span class="nc">IN</span><span class="w"> </span><span class="kt">SOA</span><span class="w"> </span><span class="l">ns1.apellido.test.</span><span class="w"> </span><span class="l">admin.apellido.test.</span><span class="w"> </span><span class="p">(</span>
@@ -901,7 +897,7 @@
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">NS</span><span class="w"> </span><span class="l">ns2.apellido.test.</span>
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">10</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">ns1.apellido.test.</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">11</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">ns2.apellido.test.</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">20</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">ns2.apellido.test.</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Errores típicos en los ficheros de zona</p>
@@ -928,80 +924,157 @@
 <li>En las respuestas de <code>apellido.test</code> aparece el <em>flag</em> <strong><code>aa</code></strong> (<em>authoritative answer</em>): el servidor tiene autoridad sobre la zona.</li>
 <li>La consulta de <code>google.com</code> devuelve <code>status: REFUSED</code> y el aviso <code>recursion requested but not available</code>: ns1 no resuelve nombres ajenos.</li>
 </ul>
-<h2 id="4-parte-a-guiada-servidor-secundario-ns2">⁠4. Parte A (guiada): servidor secundario (ns2)<a class="headerlink" href="#4-parte-a-guiada-servidor-secundario-ns2" title="Permanent link">&para;</a></h2>
-<ol>
-<li>En <strong>ns2</strong>, usa el mismo <code>named.conf.options</code> que en ns1 (apartado 3.2).</li>
-<li>
-<p>Crea el directorio donde se guardarán las copias de las zonas. El proceso <code>named</code> se ejecuta con el usuario <code>bind</code> y AppArmor solo le deja escribir en ciertas rutas, como <code>/var/cache/bind</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/cache/bind/secondary
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>bind:bind<span class="w"> </span>/var/cache/bind/secondary
+<h2 id="4-parte-a-guiada-servidor-secundario-ns2-almalinux">⁠4. Parte A (guiada): servidor secundario (ns2, AlmaLinux)<a class="headerlink" href="#4-parte-a-guiada-servidor-secundario-ns2-almalinux" title="Permanent link">&para;</a></h2>
+<p>ns2 es la máquina <strong>AlmaLinux</strong> del laboratorio. BIND es el mismo programa que en ns1, pero la familia Red Hat (RHEL, AlmaLinux, Rocky Linux) lo empaqueta de otra forma. En una empresa es habitual encontrar las dos familias, y tener los servidores DNS en sistemas distintos evita que un mismo fallo los tumbe a la vez.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ns1 (Ubuntu)</th>
+<th>ns2 (AlmaLinux)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paquetes</td>
+<td><code>bind9</code>, <code>bind9-utils</code>, <code>bind9-dnsutils</code></td>
+<td><code>bind</code>, <code>bind-utils</code></td>
+</tr>
+<tr>
+<td>Configuración</td>
+<td><code>/etc/bind/named.conf</code>, repartida en <code>named.conf.options</code> y <code>named.conf.local</code></td>
+<td>Un solo fichero: <code>/etc/named.conf</code></td>
+</tr>
+<tr>
+<td>Directorio de trabajo (<code>directory</code>)</td>
+<td><code>/var/cache/bind</code></td>
+<td><code>/var/named</code></td>
+</tr>
+<tr>
+<td>Copias de las zonas secundarias</td>
+<td>—</td>
+<td><code>/var/named/slaves</code> (ya existe)</td>
+</tr>
+<tr>
+<td>Usuario del servicio</td>
+<td><code>bind</code></td>
+<td><code>named</code></td>
+</tr>
+<tr>
+<td>Servicio</td>
+<td><code>named</code> (alias <code>bind9</code>)</td>
+<td><code>named</code></td>
+</tr>
+<tr>
+<td>Cortafuegos</td>
+<td><code>ufw</code></td>
+<td><code>firewalld</code></td>
+</tr>
+<tr>
+<td>Control de acceso obligatorio</td>
+<td>AppArmor</td>
+<td>SELinux</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-instalacion-y-cortafuegos">⁠4.1. Instalación y cortafuegos<a class="headerlink" href="#41-instalacion-y-cortafuegos" title="Permanent link">&para;</a></h3>
+<p>En <strong>ns2</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>bind-utils
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--permanent<span class="w"> </span>--add-service<span class="o">=</span>dns
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--reload
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--list-services
 </span></code></pre></div>
-</li>
-<li>
-<p>Declara las zonas como secundarias en <code>/etc/bind/named.conf.local</code>:</p>
-<div class="language-text highlight"><span class="filename">/etc/bind/named.conf.local (ns2)</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>zone &quot;apellido.test&quot; {
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    type secondary;
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    primaries { 10.0.0.10; };
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    file &quot;secondary/db.apellido.test&quot;;
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>};
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>zone &quot;0.0.10.in-addr.arpa&quot; {
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    type secondary;
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    primaries { 10.0.0.10; };
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    file &quot;secondary/db.10.0.0&quot;;
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>};
+<p><strong>firewalld</strong> está activo por defecto en AlmaLinux. Sin la regla <code>dns</code> (puertos 53/udp y 53/tcp), ns2 no recibe ni las consultas de los clientes ni los avisos de ns1. <code>--permanent</code> guarda la regla y <code>--reload</code> la aplica.</p>
+<h3 id="42-opciones-globales-autoritativo-sin-recursion">⁠4.2. Opciones globales: autoritativo sin recursión<a class="headerlink" href="#42-opciones-globales-autoritativo-sin-recursion" title="Permanent link">&para;</a></h3>
+<p>Guarda una copia (<code>sudo cp /etc/named.conf{,.orig}</code>) y edita el bloque <code>options</code> de <code>/etc/named.conf</code>. <strong>Cambia solo estas líneas</strong> y deja el resto como está (rutas de <code>data/</code>, <code>pid-file</code>, <code>include</code> de las políticas criptográficas...):</p>
+<div class="language-text highlight"><span class="filename">/etc/named.conf (ns2, bloque options)</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>options {
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    listen-on port 53 { any; };        // antes: 127.0.0.1
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    listen-on-v6 port 53 { any; };     // antes: ::1
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    ...
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    allow-query     { any; };          // antes: localhost
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    ...
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    recursion no;                      // antes: yes
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    dnssec-validation no;              // antes: yes
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    allow-transfer { none; };          // nueva
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    version &quot;no disponible&quot;;           // nueva
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    ...
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>};
 </span></code></pre></div>
-<p>Las rutas relativas se interpretan a partir de <code>directory</code> (<code>/var/cache/bind</code>).</p>
-</li>
-<li>
-<p>Arranca BIND y comprueba la transferencia:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>named-checkconf
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>named
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>named
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>ls<span class="w"> </span>-l<span class="w"> </span>/var/cache/bind/secondary/
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>named<span class="w"> </span>--no-pager<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>transfer
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>dig<span class="w"> </span>@10.0.0.11<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+noall<span class="w"> </span>+answer
+<p>Son las mismas opciones que en ns1 (apartado 3.2), adaptadas al fichero de Red Hat.</p>
+<div class="admonition warning">
+<p class="admonition-title">De fábrica, BIND solo atiende a la propia máquina</p>
+<p>AlmaLinux instala BIND como <strong>resolutor para <code>localhost</code></strong>. Si te olvidas alguno de los cambios, verás uno de estos síntomas al consultar ns2 desde otra máquina:</p>
+<ul>
+<li><code>communications error to 10.0.0.20#53: connection refused</code>: BIND solo escucha en <code>127.0.0.1</code>. Falta <code>listen-on ... { any; }</code>.</li>
+<li><code>status: REFUSED</code>: BIND escucha, pero solo acepta consultas de la propia máquina. Falta <code>allow-query { any; }</code>.</li>
+<li><code>communications error to 10.0.0.20#53: host unreachable</code>: el cortafuegos rechaza los paquetes. Falta la regla de firewalld.</li>
+</ul>
+</div>
+<h3 id="43-zonas-secundarias">⁠4.3. Zonas secundarias<a class="headerlink" href="#43-zonas-secundarias" title="Permanent link">&para;</a></h3>
+<p>Añade al <strong>final</strong> de <code>/etc/named.conf</code> (con tu apellido):</p>
+<div class="language-text highlight"><span class="filename">/etc/named.conf (ns2, al final)</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>zone &quot;apellido.test&quot; IN {
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    type secondary;
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    primaries { 10.0.0.10; };
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    file &quot;slaves/db.apellido.test&quot;;
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>};
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>zone &quot;0.0.10.in-addr.arpa&quot; IN {
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    type secondary;
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    primaries { 10.0.0.10; };
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    file &quot;slaves/db.10.0.0&quot;;
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>};
 </span></code></pre></div>
-</li>
-</ol>
+<p>Las rutas relativas se interpretan a partir de <code>directory</code> (<code>/var/named</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué en <code>slaves/</code>?</p>
+<p><strong>SELinux</strong> limita qué ficheros puede modificar cada servicio, aunque los permisos Unix lo permitan. <code>named</code> puede leer <code>/var/named</code>, pero solo puede <strong>escribir</strong> en algunos subdirectorios, como <code>/var/named/slaves</code>, que está preparado para guardar las copias de las zonas secundarias. Si pones las copias en otro sitio, la transferencia falla con <code>permission denied</code>. Puedes ver las etiquetas de SELinux con <code>ls -Z /var/named</code>.</p>
+<p>El nombre <code>slaves</code> viene de la terminología antigua (<em>master/slave</em>), pero Red Hat lo mantiene.</p>
+</div>
+<h3 id="44-arranque-y-comprobacion">⁠4.4. Arranque y comprobación<a class="headerlink" href="#44-arranque-y-comprobacion" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>named-checkconf
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>named
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>/var/named/slaves/
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>named<span class="w"> </span>--no-pager<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>transfer
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+noall<span class="w"> </span>+answer
+</span></code></pre></div>
+<p>Deben aparecer los dos ficheros en <code>/var/named/slaves/</code> y, en el registro, <code>Transfer status: success</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Zonas secundarias en formato binario</p>
 <p>BIND guarda las copias en formato binario (<code>raw</code>). Para verlas como texto:
-<code>sudo named-compilezone -f raw -F text -o - apellido.test /var/cache/bind/secondary/db.apellido.test</code></p>
+<code>sudo named-compilezone -f raw -F text -o - apellido.test /var/named/slaves/db.apellido.test</code></p>
 </div>
 <h2 id="5-parte-a-guiada-registros-de-los-servicios">⁠5. Parte A (guiada): registros de los servicios<a class="headerlink" href="#5-parte-a-guiada-registros-de-los-servicios" title="Permanent link">&para;</a></h2>
 <p>En <strong>ns1</strong>, añade al final de <code>/etc/bind/db.apellido.test</code> los registros del servidor web y del de correo, y <strong>sube el serial</strong> (por ejemplo, de <code>2026101901</code> a <code>2026101902</code>):</p>
-<div class="language-zone highlight"><span class="filename">/etc/bind/db.apellido.test (añadir al final)</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">@</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.20</span><span class="w">              </span><span class="c1">; el dominio apunta al servidor web</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">www</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.20</span><span class="w">              </span><span class="c1">; servidor web</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">mail</span><span class="w"> </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.25</span><span class="w">              </span><span class="c1">; servidor de correo</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="o">@</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="l">mail.apellido.test.</span><span class="w">   </span><span class="c1">; el correo de @apellido.test va a mail</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1">; Políticas de correo</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">TXT</span><span class="w">  </span><span class="s">&quot;v=spf1 mx -all&quot;</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">_dmarc</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">TXT</span><span class="w">  </span><span class="s">&quot;v=DMARC1; p=none; rua=mailto:admin@apellido.test&quot;</span>
+<div class="language-zone highlight"><span class="filename">/etc/bind/db.apellido.test (añadir al final)</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">@</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.25</span><span class="w">              </span><span class="c1">; el dominio apunta al servidor web</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">www</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.25</span><span class="w">              </span><span class="c1">; servidor web (srv)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">mail</span><span class="w"> </span><span class="nc">IN</span><span class="w"> </span><span class="kt">A</span><span class="w">    </span><span class="l">10.0.0.25</span><span class="w">              </span><span class="c1">; servidor de correo (srv)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="o">@</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">MX</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="l">mail.apellido.test.</span><span class="w">   </span><span class="c1">; el correo de @apellido.test va a mail</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="c1">; Políticas de correo</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="o">@</span><span class="w">         </span><span class="nc">IN</span><span class="w"> </span><span class="kt">TXT</span><span class="w">  </span><span class="s">&quot;v=spf1 mx -all&quot;</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">_dmarc</span><span class="w">    </span><span class="nc">IN</span><span class="w"> </span><span class="kt">TXT</span><span class="w">  </span><span class="s">&quot;v=DMARC1; p=none; rua=mailto:admin@apellido.test&quot;</span>
 </span></code></pre></div>
 <ul>
-<li><code>@ IN A</code> y <code>www IN A</code>: tanto <code>apellido.test</code> como <code>www.apellido.test</code> llevan al servidor web. En el dominio raíz (<code>@</code>) no se puede usar un CNAME, porque ya tiene registros SOA y NS.</li>
+<li><code>@ IN A</code> y <code>www IN A</code>: tanto <code>apellido.test</code> como <code>www.apellido.test</code> llevan al servidor web. <code>srv</code> todavía no existe, pero al DNS no le importa: el registro se puede publicar antes de montar el servidor. En el dominio raíz (<code>@</code>) no se puede usar un CNAME, porque ya tiene registros SOA y NS.</li>
 <li><strong>SPF</strong>: lista de servidores autorizados a enviar correo del dominio (<code>mx</code>: los del registro MX; <code>-all</code>: ninguno más).</li>
 <li><strong>DMARC</strong>: qué hacer con los correos que no superen SPF ni DKIM (<code>p=none</code>: solo informar). Lo estudiaremos en la unidad de correo.</li>
 </ul>
-<p>En la zona inversa <code>/etc/bind/db.10.0.0</code>, añade (y <strong>sube el serial</strong>):</p>
-<div class="language-zone highlight"><span class="filename">/etc/bind/db.10.0.0 (añadir al final)</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">20</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">www.apellido.test.</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">25</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">mail.apellido.test.</span>
+<p>En la zona inversa <code>/etc/bind/db.10.0.0</code>, añade el nombre inverso de <code>10.0.0.25</code> (y <strong>sube el serial</strong>). Una IP tiene <strong>un solo</strong> nombre inverso y, en un servidor de correo, debe ser el del correo: los servidores que reciben mensajes comprueban que la IP de quien envía tenga un PTR coherente:</p>
+<div class="language-zone highlight"><span class="filename">/etc/bind/db.10.0.0 (añadir al final)</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">25</span><span class="w">  </span><span class="nc">IN</span><span class="w"> </span><span class="kt">PTR</span><span class="w"> </span><span class="l">mail.apellido.test.</span>
 </span></code></pre></div>
 <p>Comprueba y recarga. <code>rndc reload</code> relee las zonas modificadas y BIND avisa automáticamente a ns2:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span><span class="m">0</span>.0.10.in-addr.arpa<span class="w"> </span>/etc/bind/db.10.0.0
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span><span class="m">0</span>.0.10.in-addr.arpa<span class="w"> </span>/etc/bind/db.10.0.0
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload
 </span></code></pre></div>
 <p>Desde el <strong>cliente</strong>, comprueba que los dos servidores dan las mismas respuestas:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>www.apellido.test<span class="w"> </span>+short
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>dig<span class="w"> </span>@10.0.0.11<span class="w"> </span>www.apellido.test<span class="w"> </span>+short
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>dig<span class="w"> </span>@10.0.0.11<span class="w"> </span>apellido.test<span class="w"> </span>MX<span class="w"> </span>+noall<span class="w"> </span>+answer
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>dig<span class="w"> </span>@10.0.0.11<span class="w"> </span>-x<span class="w"> </span><span class="m">10</span>.0.0.25<span class="w"> </span>+short
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>dig<span class="w"> </span>@10.0.0.11<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short<span class="w">      </span><span class="c1"># mismo serial que ns1</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>www.apellido.test<span class="w"> </span>+short
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>www.apellido.test<span class="w"> </span>+short
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>apellido.test<span class="w"> </span>MX<span class="w"> </span>+noall<span class="w"> </span>+answer
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>-x<span class="w"> </span><span class="m">10</span>.0.0.25<span class="w"> </span>+short
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short<span class="w">      </span><span class="c1"># mismo serial que ns1</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Si ns2 no se actualiza</p>
@@ -1014,9 +1087,9 @@
 <p>Configura el resolutor para que las consultas de <strong><code>apellido.test</code></strong> y de la <strong>zona inversa <code>0.0.10.in-addr.arpa</code></strong> se pregunten a ns1 y ns2, sin dejar de resolver Internet.</p>
 <p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
 <ul>
-<li><code>dig @10.0.0.1 www.apellido.test +short</code> devuelva <code>10.0.0.20</code>;</li>
-<li><code>dig @10.0.0.1 -x 10.0.0.20 +short</code> devuelva <code>www.apellido.test.</code>;</li>
-<li><code>getent hosts www</code> (el nombre corto, gracias al dominio de búsqueda del reto R1 de la práctica de Unbound) devuelva <code>10.0.0.20</code>.</li>
+<li><code>dig @10.0.0.1 www.apellido.test +short</code> devuelva <code>10.0.0.25</code>;</li>
+<li><code>dig @10.0.0.1 -x 10.0.0.20 +short</code> devuelva <code>ns2.apellido.test.</code>;</li>
+<li><code>getent hosts www</code> (el nombre corto, gracias al dominio de búsqueda del reto R1 de la práctica de Unbound) devuelva <code>10.0.0.25</code>.</li>
 </ul>
 <details class="tip">
 <summary>Pistas para R1</summary>
@@ -1034,7 +1107,7 @@
 <li><strong><code>ftp.apellido.test</code></strong>: el servidor FTP de la unidad siguiente estará en <code>10.0.0.10</code>. La IP <code>10.0.0.10</code> <strong>ya tiene su nombre inverso</strong> (<code>ns1</code>) y debe seguir teniendo <strong>solo uno</strong>.</li>
 </ul>
 <p>Los cambios deben llegar también a <strong>ns2</strong>.</p>
-<p><strong>Lo habrás conseguido cuando</strong> <code>dig @10.0.0.11 intranet.apellido.test</code> muestre un registro <code>CNAME</code> hacia <code>www.apellido.test.</code>, <code>dig @10.0.0.11 ftp.apellido.test +short</code> devuelva <code>10.0.0.10</code> y <code>dig @10.0.0.11 -x 10.0.0.10 +short</code> siga devolviendo solo <code>ns1.apellido.test.</code>.</p>
+<p><strong>Lo habrás conseguido cuando</strong> <code>dig @10.0.0.20 intranet.apellido.test</code> muestre un registro <code>CNAME</code> hacia <code>www.apellido.test.</code>, <code>dig @10.0.0.20 ftp.apellido.test +short</code> devuelva <code>10.0.0.10</code> y <code>dig @10.0.0.20 -x 10.0.0.10 +short</code> siga devolviendo solo <code>ns1.apellido.test.</code>.</p>
 <details class="tip">
 <summary>Pistas para R2</summary>
 <ul>
@@ -1051,11 +1124,11 @@
 </details>
 <h2 id="7-parte-c-comprobacion-e-informe">⁠7. Parte C: comprobación e informe<a class="headerlink" href="#7-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
 <p>El <em>script</em> <code>comprobar-bind.sh</code> comprueba tu laboratorio y genera un informe de texto con los resultados y las evidencias (configuración, zonas y consultas). <strong>No cambia nada</strong>: solo consulta. Si algo falla, corrígelo y vuelve a ejecutarlo. Ejecútalo en las tres máquinas:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-bind.sh
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>ns1<span class="w">        </span><span class="c1"># en ns1</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>ns2<span class="w">        </span><span class="c1"># en ns2</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>cliente<span class="w">         </span><span class="c1"># en el cliente (necesita dig: bind9-dnsutils)</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD02/Tareas/scripts/comprobar-bind.sh
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>ns1<span class="w">        </span><span class="c1"># en ns1</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>ns2<span class="w">        </span><span class="c1"># en ns2 (AlmaLinux)</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>bash<span class="w"> </span>comprobar-bind.sh<span class="w"> </span>cliente<span class="w">         </span><span class="c1"># en el cliente (necesita dig: bind9-dnsutils)</span>
 </span></code></pre></div>
 <p>El <em>script</em> pregunta tu nombre, tu apellido (el del dominio) y las IP del escenario (con los valores de la práctica por defecto). Cada ejecución genera un fichero <code>informe-T4-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>.</p>
 <div class="admonition info">
@@ -1096,17 +1169,18 @@
 <p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
 <h2 id="11-para-saber-mas-no-obligatorio">⁠11. Para saber más (no obligatorio)<a class="headerlink" href="#11-para-saber-mas-no-obligatorio" title="Permanent link">&para;</a></h2>
 <h3 id="111-mantenimiento-ordenes-de-rndc">⁠11.1. Mantenimiento: órdenes de <code>rndc</code><a class="headerlink" href="#111-mantenimiento-ordenes-de-rndc" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>status<span class="w">                      </span><span class="c1"># estado del servidor</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>zonestatus<span class="w"> </span>apellido.test<span class="w">    </span><span class="c1"># estado de una zona (serial, tipo, fichero...)</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test<span class="w">        </span><span class="c1"># recarga una zona</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>retransfer<span class="w"> </span>apellido.test<span class="w">    </span><span class="c1"># en ns2: fuerza una transferencia completa</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>querylog<span class="w"> </span>on<span class="w">                 </span><span class="c1"># registra todas las consultas (off para desactivar)</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>named<span class="w"> </span>-e<span class="w">           </span><span class="c1"># registro del servicio</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>status<span class="w">                      </span><span class="c1"># estado del servidor</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>zonestatus<span class="w"> </span>apellido.test<span class="w">    </span><span class="c1"># estado de una zona (serial, tipo, fichero...)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test<span class="w">        </span><span class="c1"># recarga una zona</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>retransfer<span class="w"> </span>apellido.test<span class="w">    </span><span class="c1"># en ns2: fuerza una transferencia completa</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>querylog<span class="w"> </span>on<span class="w">                 </span><span class="c1"># registra todas las consultas (off para desactivar)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>named<span class="w"> </span>-e<span class="w">           </span><span class="c1"># registro del servicio</span>
 </span></code></pre></div>
 <h3 id="112-solucion-de-problemas">⁠11.2. Solución de problemas<a class="headerlink" href="#112-solucion-de-problemas" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>SERVFAIL</strong> al consultar la zona: <code>named-checkconf</code>, <code>named-checkzone</code>, serial, nombres con punto final, recarga.</li>
-<li><strong>El secundario no replica</strong>: <code>allow-transfer</code> y <code>also-notify</code> en ns1, puerto 53/tcp abierto, serial incrementado, permisos del directorio <code>secondary/</code>, registro de ns2 (<code>journalctl -u named</code>).</li>
+<li><strong>El secundario no replica</strong>: <code>allow-transfer</code> y <code>also-notify</code> en ns1 con la IP de ns2, serial incrementado, regla <code>dns</code> en firewalld, copias en <code>/var/named/slaves/</code> (SELinux) y registro de ns2 (<code>journalctl -u named</code>).</li>
+<li><strong>ns2 no responde desde otras máquinas</strong>: <code>listen-on</code>, <code>allow-query</code> y firewalld (ver el aviso del apartado 4.2).</li>
 <li><strong>El PTR no responde</strong>: comprueba que preguntas a la zona inversa correcta y que el último octeto coincide.</li>
 <li><strong><code>rndc: connect failed</code></strong>: falta la clave de control; genérala con <code>sudo rndc-confgen -a</code> y reinicia <code>named</code>.</li>
 </ul>
@@ -1115,50 +1189,54 @@
 <ol>
 <li>
 <p>En <strong>ns1</strong>, genera la clave con permisos restringidos:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>tsig-keygen<span class="w"> </span>-a<span class="w"> </span>hmac-sha256<span class="w"> </span>ns1-ns2<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/bind/ns1-ns2.key
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:bind<span class="w"> </span>/etc/bind/ns1-ns2.key
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/bind/ns1-ns2.key
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>tsig-keygen<span class="w"> </span>-a<span class="w"> </span>hmac-sha256<span class="w"> </span>ns1-ns2<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/bind/ns1-ns2.key
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:bind<span class="w"> </span>/etc/bind/ns1-ns2.key
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/bind/ns1-ns2.key
 </span></code></pre></div>
 </li>
 <li>
-<p>Copia <strong>el mismo fichero</strong> a ns2 (por ejemplo, con <code>scp</code>) con los mismos permisos.</p>
-</li>
-<li>
-<p>En <strong>ns1</strong>, incluye la clave, firma los mensajes hacia ns2 y exige la clave para transferir:</p>
-<div class="language-text highlight"><span class="filename">/etc/bind/named.conf.local (ns1)</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>include &quot;/etc/bind/ns1-ns2.key&quot;;
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>server 10.0.0.11 { keys { &quot;ns1-ns2&quot;; }; };   // firma los NOTIFY hacia ns2
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>zone &quot;apellido.test&quot; {
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    type primary;
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    file &quot;/etc/bind/db.apellido.test&quot;;
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    allow-transfer { key &quot;ns1-ns2&quot;; };     // solo con la clave
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    also-notify { 10.0.0.11; };
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>};
-</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>// Igual para la zona 0.0.10.in-addr.arpa
+<p>Copia <strong>el mismo fichero</strong> a ns2 (por ejemplo, con <code>scp</code>) y colócalo en <code>/etc/named/</code> con los permisos de AlmaLinux:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>mv<span class="w"> </span>ns1-ns2.key<span class="w"> </span>/etc/named/
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:named<span class="w"> </span>/etc/named/ns1-ns2.key
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/named/ns1-ns2.key
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>sudo<span class="w"> </span>restorecon<span class="w"> </span>-v<span class="w"> </span>/etc/named/ns1-ns2.key<span class="w">   </span><span class="c1"># etiqueta de SELinux correcta</span>
+</span></code></pre></div>
+<p><code>mv</code> conserva la etiqueta de SELinux del directorio de origen (tu carpeta personal), y <code>named</code> no podría leer el fichero. <code>restorecon</code> le pone la etiqueta que corresponde a <code>/etc/named/</code>.
+3. En <strong>ns1</strong>, incluye la clave, firma los mensajes hacia ns2 y exige la clave para transferir:</p>
+<div class="language-text highlight"><span class="filename">/etc/bind/named.conf.local (ns1)</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>include &quot;/etc/bind/ns1-ns2.key&quot;;
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>server 10.0.0.20 { keys { &quot;ns1-ns2&quot;; }; };   // firma los NOTIFY hacia ns2
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>zone &quot;apellido.test&quot; {
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    type primary;
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    file &quot;/etc/bind/db.apellido.test&quot;;
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    allow-transfer { key &quot;ns1-ns2&quot;; };     // solo con la clave
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    also-notify { 10.0.0.20; };
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>};
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>// Igual para la zona 0.0.10.in-addr.arpa
 </span></code></pre></div>
 </li>
 <li>
 <p>En <strong>ns2</strong>, incluye la clave y firma las peticiones hacia ns1:</p>
-<div class="language-text highlight"><span class="filename">/etc/bind/named.conf.local (ns2)</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>include &quot;/etc/bind/ns1-ns2.key&quot;;
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>zone &quot;apellido.test&quot; {
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    type secondary;
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    primaries { 10.0.0.10 key &quot;ns1-ns2&quot;; };
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    file &quot;secondary/db.apellido.test&quot;;
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>};
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>// Igual para la zona 0.0.10.in-addr.arpa
+<div class="language-text highlight"><span class="filename">/etc/named.conf (ns2)</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>include &quot;/etc/named/ns1-ns2.key&quot;;
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>zone &quot;apellido.test&quot; IN {
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    type secondary;
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    primaries { 10.0.0.10 key &quot;ns1-ns2&quot;; };
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    file &quot;slaves/db.apellido.test&quot;;
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>};
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>// Igual para la zona 0.0.10.in-addr.arpa
 </span></code></pre></div>
 </li>
 <li>
 <p>Comprueba (<code>sudo named-checkconf</code>), reinicia <code>named</code> en los dos y fuerza una transferencia en ns2 (<code>sudo rndc retransfer apellido.test</code>). Sin la clave, la transferencia se rechaza; con ella, funciona:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>AXFR<span class="w">                               </span><span class="c1"># ; Transfer failed.</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sudo<span class="w"> </span>dig<span class="w"> </span>-k<span class="w"> </span>/etc/bind/ns1-ns2.key<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>AXFR<span class="w">   </span><span class="c1"># zona completa</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>dig<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>AXFR<span class="w">                               </span><span class="c1"># ; Transfer failed.</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>dig<span class="w"> </span>-k<span class="w"> </span>/etc/bind/ns1-ns2.key<span class="w"> </span>@10.0.0.10<span class="w"> </span>apellido.test<span class="w"> </span>AXFR<span class="w">   </span><span class="c1"># zona completa</span>
 </span></code></pre></div>
 </li>
 </ol>
 <h3 id="114-probar-los-servicios-por-nombre">⁠11.4. Probar los servicios por nombre<a class="headerlink" href="#114-probar-los-servicios-por-nombre" title="Permanent link">&para;</a></h3>
-<p>Si tienes el servidor web de la práctica de NAT en <code>10.0.0.20</code>, cuando completes el reto R1 podrás abrirlo desde el cliente por su nombre: <code>curl -sI http://www.apellido.test | head -n1</code> debe devolver <code>HTTP/1.1 200 OK</code>.</p>
+<p>Cuando montes el servidor web en <code>srv</code> (<code>10.0.0.25</code>), en la unidad de servicio web, podrás abrirlo desde el cliente por su nombre sin tocar la zona: <code>curl -sI http://www.apellido.test | head -n1</code> debe devolver <code>HTTP/1.1 200 OK</code>.</p>
 <h3 id="115-buenas-practicas">⁠11.5. Buenas prácticas<a class="headerlink" href="#115-buenas-practicas" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Separación de roles</strong>: autoritativos sin recursión; resolutores recursivos aparte, con validación DNSSEC.</li>
@@ -1168,10 +1246,11 @@
 <li><strong>Split DNS</strong>: los nombres internos separados de los públicos.</li>
 <li><strong>Monitorización</strong>: alertas si fallan las transferencias o los seriales de los servidores no coinciden.</li>
 </ul>
-<h2 id="12-bibliografia-y-referencias">⁠12. Bibliografía y referencias<a class="headerlink" href="#12-bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Documentación de BIND 9: <a href="https://bind9.readthedocs.io/en/stable/">https://bind9.readthedocs.io/en/stable/</a></li>
 <li>Referencia de configuración de BIND 9: <a href="https://bind9.readthedocs.io/en/latest/reference.html">https://bind9.readthedocs.io/en/latest/reference.html</a></li>
+<li>Red Hat Enterprise Linux 9, <em>Configuring a BIND DNS server</em> (válido para AlmaLinux): <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_networking_infrastructure_services/assembly_setting-up-and-configuring-a-bind-dns-server_networking-infrastructure-services">https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_networking_infrastructure_services/assembly_setting-up-and-configuring-a-bind-dns-server_networking-infrastructure-services</a></li>
 <li>Ubuntu Server, <em>Install and configure DNS</em>: <a href="https://documentation.ubuntu.com/server/how-to/networking/install-dns/">https://documentation.ubuntu.com/server/how-to/networking/install-dns/</a></li>
 <li>Manual de <code>unbound.conf</code> (<code>stub-zone</code>, <code>forward-zone</code>, <code>domain-insecure</code>, <code>local-zone</code>): <a href="https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html">https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html</a></li>
 <li>RFC 2606, <em>Reserved Top Level DNS Names</em>: <a href="https://datatracker.ietf.org/doc/html/rfc2606">https://datatracker.ietf.org/doc/html/rfc2606</a></li>

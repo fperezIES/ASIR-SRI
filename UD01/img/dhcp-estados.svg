@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450" role="img" aria-label="Estados del cliente DHCP">
+<title>Estados del cliente DHCP</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="939" height="449" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="40" y="50" width="150" height="50" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="115.0" y="79.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >INIT-REBOOT</text>
+<rect x="290" y="50" width="150" height="50" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="365.0" y="79.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >REBOOTING</text>
+<rect x="40" y="200" width="150" height="50" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="115.0" y="229.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >INIT</text>
+<rect x="290" y="200" width="150" height="50" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="365.0" y="229.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >SELECTING</text>
+<rect x="520" y="200" width="150" height="50" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="595.0" y="229.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >REQUESTING</text>
+<rect x="750" y="200" width="150" height="50" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="825.0" y="229.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >BOUND</text>
+<rect x="520" y="360" width="150" height="50" rx="10" fill="#fff3e0" stroke="#bf360c" stroke-width="2"/>
+<text x="595.0" y="389.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >REBINDING</text>
+<rect x="750" y="360" width="150" height="50" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="825.0" y="389.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >RENEWING</text>
+<polyline points="190,225.0 290,225.0" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="265" y="192" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >envía DISCOVER</text>
+<polyline points="440,225.0 520,225.0" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="480" y="192" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >elige oferta</text>
+<polyline points="670,225.0 750,225.0" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="710" y="192" font-size="11.5" text-anchor="middle" font-weight="400" fill="#2e7d32" >ACK</text>
+<polyline points="802.5,250 802.5,360" fill="none" stroke="#f9a825" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<text x="795" y="335" font-size="11.5" text-anchor="end" font-weight="400" fill="#f9a825" >T1</text>
+<polyline points="847.5,360 847.5,250" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="855" y="335" font-size="11.5" text-anchor="start" font-weight="400" fill="#2e7d32" >ACK</text>
+<polyline points="750,385.0 670,385.0" fill="none" stroke="#bf360c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-orange)"/>
+<text x="710" y="377" font-size="11.5" text-anchor="middle" font-weight="400" fill="#bf360c" >T2</text>
+<polyline points="625.0,360 765.0,250" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="668" y="300" font-size="11.5" text-anchor="middle" font-weight="400" fill="#2e7d32" >ACK</text>
+<polyline points="520,385.0 115,385 115.0,250" fill="none" stroke="#b71c1c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<text x="300" y="378" font-size="11.5" text-anchor="middle" font-weight="400" fill="#b71c1c" >caduca o NAK</text>
+<polyline points="190,75.0 290,75.0" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="265" y="42" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >pide su IP anterior</text>
+<polyline points="440,75.0 825,75 825.0,200" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="600" y="67" font-size="11.5" text-anchor="middle" font-weight="400" fill="#2e7d32" >ACK: conserva la IP</text>
+<polyline points="335.0,100 160.0,200" fill="none" stroke="#b71c1c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<text x="255" y="150" font-size="11.5" text-anchor="middle" font-weight="400" fill="#b71c1c" >NAK</text>
+<text x="470.0" y="438" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >Estados simplificados de RFC 2131 (figura 5). En gris, los puntos de partida.</text>
+</svg>

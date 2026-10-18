@@ -1,0 +1,379 @@
+/* =====================================================================
+   Tema de diapositivas SRI (reveal.js 5) — coherente con los apuntes:
+   morado "deep purple" de Material + acento naranja (#c2410c).
+   Se usa desde overrides/slides-html.html. Ver la guía en Claude.md.
+   ===================================================================== */
+
+:root {
+  --p: #5e35b1;          /* morado principal (el de los SVG) */
+  --p-dark: #4527a0;
+  --p-darker: #311b92;
+  --p-light: #ede7f6;
+  --p-mid: #b39ddb;
+  --acc: #c2410c;        /* acento naranja (modo claro de los apuntes) */
+  --acc-light: #fff3e0;
+  --acc-bright: #ffab40; /* acento sobre fondos oscuros */
+  --ink: #263238;
+  --muted: #546e7a;
+  --line: #e0e0e0;
+  --bg: #ffffff;
+  --soft: #f6f4fb;
+
+  --blue: #01579b;   --blue-l: #e1f5fe;
+  --green: #2e7d32;  --green-l: #e8f5e9;
+  --red: #b71c1c;    --red-l: #ffebee;
+  --amber: #b26a00;  --amber-l: #fff8e1;
+  --teal: #00796b;   --teal-l: #e0f2f1;
+  --gray: #546e7a;   --gray-l: #eceff1;
+
+  --r-background-color: var(--bg);
+  --r-main-font: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-main-font-size: 32px;
+  --r-main-color: var(--ink);
+  --r-heading-font: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-heading-color: var(--p-darker);
+  --r-heading-font-weight: 700;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: -0.01em;
+  --r-heading-line-height: 1.15;
+  --r-code-font: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r-link-color: var(--acc);
+  --r-link-color-hover: var(--p);
+  --r-selection-background-color: var(--p-mid);
+  --r-block-margin: 16px;
+}
+
+.reveal-viewport { background: var(--bg); }
+
+.reveal { font-family: var(--r-main-font); font-size: var(--r-main-font-size); color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section,
+.reveal .slides > section > section { padding: 0; line-height: 1.35; }
+/* Cada diapositiva ocupa todo el lienzo (display: flex en sri.js): la cabecera
+   queda arriba y el contenido se centra en el espacio que sobra. */
+.reveal .slides section:not(.stack) {
+  flex-direction: column; height: 720px; box-sizing: border-box; padding-bottom: 36px;
+}
+.reveal .slides section > .hd + * { margin-top: auto; }
+.reveal .slides section > :last-child:not(.hd) { margin-bottom: auto; }
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--r-heading-font); color: var(--r-heading-color);
+  font-weight: 700; text-transform: none; letter-spacing: -0.01em;
+  line-height: 1.15; margin: 0 0 14px;
+}
+.reveal h1 { font-size: 2.3em; }
+.reveal h2 { font-size: 1.45em; }
+.reveal h3 { font-size: 1.05em; }
+.reveal h4 { font-size: 0.9em; }
+.reveal p { margin: 10px 0; }
+.reveal strong, .reveal b { color: var(--p-darker); font-weight: 700; }
+.reveal em { color: inherit; }
+.reveal a { color: var(--acc); text-decoration: none; border-bottom: 2px solid transparent; }
+.reveal a:hover { border-bottom-color: var(--acc); }
+.reveal ul, .reveal ol { margin: 6px 0 6px 1.1em; display: block; }
+.reveal li { margin: 6px 0; }
+.reveal li::marker { color: var(--acc); }
+.reveal small, .reveal .small { font-size: 0.7em; color: var(--muted); }
+.reveal .muted { color: var(--muted); }
+.reveal .acc { color: var(--acc); }
+.reveal .center { text-align: center; }
+.reveal .mt { margin-top: 24px; }
+.reveal .mdi { line-height: 1; }
+
+/* ---------- Cabecera de diapositiva de contenido ---------- */
+.reveal .slides section .hd {
+  display: flex; align-items: center; gap: 16px;
+  margin: 0 0 22px; padding-bottom: 12px;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--p) 0%, var(--p) 55%, var(--acc) 100%) 1;
+}
+.reveal .hd .num {
+  flex: none; background: var(--p); color: #fff; font-weight: 700;
+  font-size: 0.75em; padding: 6px 12px; border-radius: 10px; letter-spacing: 0.02em;
+}
+.reveal .hd h2 { margin: 0; font-size: 1.35em; flex: 1; }
+.reveal .hd > .mdi { font-size: 1.7em; color: var(--acc); }
+
+/* ---------- Portadas (unidad y bloques) ---------- */
+.reveal .cover {
+  height: 720px; display: flex; flex-direction: column; justify-content: center;
+  color: #fff; padding: 0 70px; box-sizing: border-box;
+}
+.reveal .cover h1, .reveal .cover h2, .reveal .cover h3, .reveal .cover strong { color: #fff; }
+.reveal .cover .kicker {
+  font-size: 0.75em; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--acc-bright); font-weight: 700; margin-bottom: 12px;
+}
+.reveal .cover .big-icon { font-size: 150px; line-height: 1; color: rgba(255,255,255,0.92); margin-bottom: 10px; }
+.reveal .cover .sub { font-size: 1em; color: #d1c4e9; margin-top: 6px; }
+.reveal .cover .hint { position: absolute; bottom: 36px; left: 70px; font-size: 0.6em; color: #b39ddb; }
+.reveal .cover .hint kbd { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+.reveal .cover .bloque-num {
+  font-size: 220px; font-weight: 900; line-height: 0.8; color: rgba(255,255,255,0.12);
+  position: absolute; right: 60px; bottom: 40px;
+}
+.reveal .cover .toc { list-style: none; margin: 18px 0 0; padding: 0; columns: 2; column-gap: 40px; }
+.reveal .cover .toc li { margin: 10px 0; font-size: 0.9em; break-inside: avoid; }
+.reveal .cover .toc li a { color: #fff; border-bottom: 1px dashed rgba(255,255,255,0.35); }
+.reveal .cover .toc li a:hover { color: var(--acc-bright); border-bottom-color: var(--acc-bright); }
+.reveal .cover .toc .n { display: inline-block; min-width: 2.6em; color: var(--acc-bright); font-weight: 700; }
+
+/* Primera diapositiva de cada apartado: pregunta guía */
+.reveal .intro {
+  height: 720px; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 60px; box-sizing: border-box;
+}
+.reveal .intro .num {
+  display: inline-block; align-self: flex-start; background: var(--p); color: #fff;
+  font-weight: 700; padding: 6px 16px; border-radius: 12px; font-size: 0.8em; margin-bottom: 14px;
+}
+.reveal .intro h2 { font-size: 2em; margin-bottom: 18px; }
+.reveal .intro .big-icon { font-size: 120px; color: var(--p-mid); line-height: 1; position: absolute; right: 70px; top: 50%; transform: translateY(-50%); }
+.reveal .intro .q {
+  font-size: 1.1em; color: var(--acc); font-weight: 500; border-left: 6px solid var(--acc);
+  padding: 6px 0 6px 18px; max-width: 900px;
+}
+.reveal .intro .q::before { content: "\F02D7"; font-family: "Material Design Icons"; margin-right: 10px; }
+.reveal .intro .lead { color: var(--muted); max-width: 900px; font-size: 0.85em; }
+
+/* ---------- Rejillas y tarjetas ---------- */
+.reveal .grid { display: grid; gap: 18px; }
+.reveal .g2 { grid-template-columns: repeat(2, 1fr); }
+.reveal .g3 { grid-template-columns: repeat(3, 1fr); }
+.reveal .g4 { grid-template-columns: repeat(4, 1fr); }
+.reveal .g5 { grid-template-columns: repeat(5, 1fr); }
+.reveal .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.reveal .grid > *, .reveal .cols > *, .reveal .vs > * { min-width: 0; } /* el código largo no ensancha la columna */
+.reveal .cols.c64 { grid-template-columns: 6fr 4fr; }
+.reveal .cols.c46 { grid-template-columns: 4fr 6fr; }
+.reveal .cols.mid { align-items: center; }
+
+.reveal .card {
+  background: var(--soft); border: 2px solid var(--p-light); border-radius: 16px;
+  padding: 18px 20px; font-size: 0.84em; line-height: 1.35; box-sizing: border-box;
+}
+.reveal .card > .mdi:first-child {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 14px; font-size: 32px;
+  background: var(--p); color: #fff; margin-bottom: 10px;
+}
+.reveal .card h3 { font-size: 1.2em; margin: 0 0 6px; color: var(--p-darker); }
+.reveal .card p { margin: 4px 0; }
+.reveal .card ul { margin: 4px 0 0 1em; }
+.reveal .card li { margin: 3px 0; }
+.reveal .card.row { display: flex; gap: 16px; align-items: flex-start; }
+.reveal .card.row > .mdi:first-child { flex: none; margin-bottom: 0; }
+
+/* Tarjeta compacta para listas de medidas */
+.reveal .card.mini { padding: 8px 14px; font-size: 0.74em; margin-bottom: 8px; align-items: center; }
+.reveal .card.mini > .mdi:first-child { width: 40px; height: 40px; font-size: 24px; border-radius: 10px; }
+
+/* Variantes de color (tarjetas, chips, iconos) */
+.reveal .c-blue  { --cc: var(--blue);  --cl: var(--blue-l); }
+.reveal .c-green { --cc: var(--green); --cl: var(--green-l); }
+.reveal .c-red   { --cc: var(--red);   --cl: var(--red-l); }
+.reveal .c-amber { --cc: var(--amber); --cl: var(--amber-l); }
+.reveal .c-orange{ --cc: var(--acc);   --cl: var(--acc-light); }
+.reveal .c-teal  { --cc: var(--teal);  --cl: var(--teal-l); }
+.reveal .c-gray  { --cc: var(--gray);  --cl: var(--gray-l); }
+.reveal .c-purple{ --cc: var(--p);     --cl: var(--p-light); }
+.reveal .card[class*="c-"] { background: var(--cl); border-color: color-mix(in srgb, var(--cc) 35%, transparent); }
+.reveal .card[class*="c-"] > .mdi:first-child { background: var(--cc); }
+.reveal .card[class*="c-"] h3 { color: var(--cc); }
+
+/* ---------- Avisos (como las admonitions de los apuntes) ---------- */
+.reveal .box {
+  border-left: 6px solid var(--cc, var(--p)); background: var(--cl, var(--p-light));
+  border-radius: 10px; padding: 14px 20px 14px 64px; position: relative;
+  font-size: 0.82em; margin: 14px 0; line-height: 1.4;
+}
+.reveal .box::before {
+  font-family: "Material Design Icons"; position: absolute; left: 16px; top: 10px;
+  font-size: 30px; color: var(--cc, var(--p)); line-height: 1;
+}
+.reveal .box strong.t { display: block; color: var(--cc, var(--p)); margin-bottom: 2px; }
+.reveal .box.note    { --cc: var(--blue);  --cl: var(--blue-l); }
+.reveal .box.note::before    { content: "\F02FC"; }  /* information */
+.reveal .box.warning { --cc: var(--acc);   --cl: var(--acc-light); }
+.reveal .box.warning::before { content: "\F0026"; }  /* alert */
+.reveal .box.tip     { --cc: var(--teal);  --cl: var(--teal-l); }
+.reveal .box.tip::before     { content: "\F0335"; }  /* lightbulb */
+.reveal .box.danger  { --cc: var(--red);   --cl: var(--red-l); }
+.reveal .box.danger::before  { content: "\F0159"; }  /* close-circle */
+.reveal .box.example { --cc: var(--p);     --cl: var(--p-light); }
+.reveal .box.example::before { content: "\F09A8"; }  /* text */
+
+/* ---------- Chips / etiquetas ---------- */
+.reveal .chip {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--cl, var(--p-light)); color: var(--cc, var(--p-darker));
+  border: 2px solid color-mix(in srgb, var(--cc, var(--p)) 40%, transparent);
+  font-weight: 600; font-size: 0.8em; margin: 3px 2px; white-space: nowrap;
+}
+.reveal .chip.mono, .reveal .mono { font-family: var(--r-code-font); }
+.reveal .chip.no { text-decoration: line-through; opacity: .85; }
+
+/* Código en línea */
+.reveal code {
+  font-family: var(--r-code-font); font-size: 0.88em; background: var(--p-light);
+  color: var(--p-darker); padding: 1px 6px; border-radius: 6px;
+}
+
+/* Bloques de código (tema monokai) con título opcional */
+.reveal pre {
+  width: 100%; margin: 10px 0; font-size: 0.6em; line-height: 1.45;
+  box-shadow: 0 6px 20px rgba(49, 27, 146, 0.18); border-radius: 12px;
+  overflow: hidden; background: #272822;
+  position: relative; /* los pasos de data-line-numbers se superponen dentro del bloque */
+}
+.reveal pre code {
+  background: #272822; color: #f8f8f2; padding: 14px 18px; border-radius: 0;
+  max-height: 520px; font-size: 1em; display: block;
+}
+.reveal pre[data-title]::before {
+  content: attr(data-title); display: block; background: var(--p-dark); color: #fff;
+  font-family: var(--r-code-font); font-size: 0.95em; padding: 6px 16px;
+}
+/* Pasos de data-line-numbers: dejar visible la barra de título */
+.reveal pre[data-title] .hljs:not(:first-child).fragment { top: calc(0.95em * 1.45 + 12px); }
+.reveal pre.term code { background: #1e1b2e; color: #e8e6f0; }
+.reveal pre.term { background: #1e1b2e; }
+.reveal pre .hl { background: rgba(255, 171, 64, 0.28); color: #ffd180; font-weight: 700; border-radius: 3px; padding: 0 2px; }
+.reveal pre .dim { color: #8f8aa6; }
+.reveal pre .ok { color: #9ccc65; font-weight: 700; }
+.reveal pre .bad { color: #ff8a80; font-weight: 700; }
+.reveal .hljs-comment { color: #a6a18a; }
+
+/* ---------- Tablas (no se aplica a la numeración de líneas del código) ---------- */
+.reveal table:not(.hljs-ln) { border-collapse: separate; border-spacing: 0; font-size: 0.78em; margin: 10px auto; width: 100%; }
+.reveal table:not(.hljs-ln) th {
+  background: var(--p); color: #fff; font-weight: 700; padding: 10px 14px; text-align: left; border: none;
+}
+.reveal table:not(.hljs-ln) th:first-child { border-top-left-radius: 10px; }
+.reveal table:not(.hljs-ln) th:last-child { border-top-right-radius: 10px; }
+.reveal table:not(.hljs-ln) td { padding: 9px 14px; border: none; border-bottom: 1px solid var(--line); vertical-align: top; }
+.reveal table:not(.hljs-ln) tr:nth-child(even) td { background: var(--soft); }
+.reveal .hljs-ln td { padding: 0 8px 0 0; border: none; background: none; }
+.reveal .hljs-ln-numbers { color: #75715e; }
+
+/* ---------- Diagramas (SVG de los apuntes) ---------- */
+.reveal img { border: none; box-shadow: none; }
+.reveal .fig { text-align: center; margin: 0; }
+.reveal .fig img { width: 100%; height: auto; max-height: 540px; object-fit: contain; }
+.reveal .fig.tall img { max-height: 590px; }
+.reveal .fig.short img { max-height: 400px; }
+.reveal .fig figcaption { font-size: 0.62em; color: var(--muted); margin-top: 6px; }
+
+/* ---------- Flujo de pasos ---------- */
+.reveal .flow { display: flex; align-items: stretch; gap: 0; margin: 16px 0; }
+.reveal .flow .step {
+  flex: 1; background: var(--soft); border: 2px solid var(--p-light); border-radius: 14px;
+  padding: 16px 14px; font-size: 0.78em; text-align: center; position: relative;
+}
+.reveal .flow .step .mdi { font-size: 40px; color: var(--p); display: block; margin-bottom: 6px; }
+.reveal .flow .step b, .reveal .flow .step strong { display: block; font-size: 1.1em; margin-bottom: 4px; }
+.reveal .flow .arrow { flex: none; align-self: center; font-size: 38px; color: var(--acc); padding: 0 6px; }
+.reveal .flow .arrow::before { font-family: "Material Design Icons"; content: "\F0734"; } /* arrow-right-bold */
+.reveal .flow .step[class*="c-"] { background: var(--cl); border-color: color-mix(in srgb, var(--cc) 35%, transparent); }
+.reveal .flow .step[class*="c-"] .mdi { color: var(--cc); }
+
+.reveal .card .flow .step { font-size: 0.85em; padding: 8px 6px; }
+.reveal .card .flow .arrow { font-size: 26px; padding: 0 3px; }
+
+/* Pasos numerados en vertical */
+.reveal .steps { list-style: none; counter-reset: st; margin: 0; padding: 0; }
+.reveal .steps > li {
+  counter-increment: st; position: relative; padding: 8px 0 8px 58px; margin: 8px 0; font-size: 0.9em;
+}
+.reveal .steps > li::before {
+  content: counter(st); position: absolute; left: 0; top: 4px; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--p); color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 0.9em;
+}
+
+/* ---------- Cifras destacadas ---------- */
+.reveal .stat {
+  text-align: center; background: var(--soft); border-radius: 18px; padding: 22px 12px;
+  border: 2px solid var(--p-light);
+}
+.reveal .stat .n { font-size: 2.6em; font-weight: 900; color: var(--p); line-height: 1; display: block; }
+.reveal .stat .l { font-size: 0.76em; color: var(--muted); display: block; margin-top: 8px; }
+.reveal .stat[class*="c-"] { background: var(--cl); border-color: color-mix(in srgb, var(--cc) 35%, transparent); }
+.reveal .stat[class*="c-"] .n { color: var(--cc); }
+
+/* ---------- Anatomía de un nombre / registro ---------- */
+.reveal .anat { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 26px 0 10px; }
+.reveal .anat .seg { text-align: center; }
+.reveal .anat .seg .v {
+  display: block; font-family: var(--r-code-font); font-size: 1.05em; font-weight: 700;
+  padding: 10px 14px; border-radius: 12px; background: var(--cl, var(--p-light)); color: var(--cc, var(--p-darker));
+  border: 2px solid color-mix(in srgb, var(--cc, var(--p)) 45%, transparent);
+}
+.reveal .anat .seg .k { display: block; font-size: 0.62em; color: var(--muted); margin-top: 8px; font-weight: 600; line-height: 1.25; }
+.reveal .anat .dot { font-family: var(--r-code-font); font-size: 1.3em; font-weight: 900; align-self: flex-start; padding-top: 6px; color: var(--muted); }
+
+/* ---------- Comparación A / B ---------- */
+.reveal .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; }
+.reveal .vs .mid {
+  align-self: center; font-weight: 900; color: #fff; background: var(--acc);
+  width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7em;
+}
+
+/* Lista sí / no */
+.reveal .yes, .reveal .no-list { list-style: none; margin: 0; padding: 0; }
+.reveal .yes li, .reveal .no-list li { padding-left: 44px; position: relative; margin: 12px 0; font-size: 0.92em; }
+.reveal .yes li::before, .reveal .no-list li::before {
+  font-family: "Material Design Icons"; position: absolute; left: 0; top: -2px; font-size: 1.3em;
+}
+.reveal .yes li::before { content: "\F05E0"; color: var(--green); }       /* check-circle */
+.reveal .no-list li::before { content: "\F0159"; color: var(--red); }     /* close-circle */
+
+/* Pregunta para la clase (ejercicios) */
+.reveal .quiz {
+  background: linear-gradient(135deg, var(--p-light), #fff); border: 2px solid var(--p-mid);
+  border-radius: 18px; padding: 20px 26px 20px 92px; position: relative; font-size: 0.92em;
+}
+.reveal .quiz::before {
+  content: "\F02D7"; font-family: "Material Design Icons"; position: absolute; left: 20px; top: 14px;
+  font-size: 52px; color: var(--p); line-height: 1;
+}
+.reveal .answer {
+  margin-top: 16px; background: var(--green-l); border-left: 6px solid var(--green);
+  border-radius: 10px; padding: 14px 20px; font-size: 0.84em;
+}
+.reveal .answer::before {
+  content: "\F05E0  Solución"; font-family: "Material Design Icons", var(--r-main-font);
+  display: block; font-weight: 700; color: var(--green); margin-bottom: 4px;
+}
+
+/* Teclas */
+.reveal kbd {
+  font-family: var(--r-code-font); font-size: 0.85em; background: var(--soft); border: 1px solid var(--p-mid);
+  border-bottom-width: 3px; border-radius: 6px; padding: 0 7px; color: var(--p-darker);
+}
+
+/* Fragmentos: resaltar */
+.reveal .fragment.glow.visible { box-shadow: 0 0 0 4px var(--acc); border-radius: 12px; }
+
+/* ---------- HUD: unidad, apartado y enlace a los apuntes ---------- */
+.sri-hud {
+  position: fixed; left: 18px; bottom: 12px; z-index: 30; display: flex; gap: 14px; align-items: center;
+  font-family: "Roboto", sans-serif; font-size: 13px; color: var(--muted); transition: opacity .3s;
+}
+.sri-hud .ud { background: var(--p); color: #fff; padding: 2px 10px; border-radius: 8px; font-weight: 700; }
+.sri-hud a { color: var(--acc); text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }
+.sri-hud a:hover { text-decoration: underline; }
+.sri-hud a[hidden] { display: none; }
+.sri-dark .sri-hud { opacity: 0; pointer-events: none; }
+
+.reveal .progress { color: var(--acc); height: 5px; }
+.reveal .slide-number { background: transparent; color: var(--muted); font-family: "Roboto", sans-serif; font-size: 13px; right: 16px; bottom: 12px; }
+.sri-dark .reveal .slide-number { color: #d1c4e9; }
+.reveal .controls { color: var(--p); }
+.sri-dark .reveal .controls { color: #fff; }
+
+/* Vista general (Esc): miniaturas más legibles */
+.reveal.overview .slides section { border-radius: 8px; }
+.reveal.overview .slides > section > section.intro-slide,
+.reveal.overview .slides > section.cover-slide { outline: 3px solid var(--acc); }

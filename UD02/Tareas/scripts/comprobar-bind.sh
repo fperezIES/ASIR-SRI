@@ -5,7 +5,7 @@
 #
 # Uso:
 #   En el primario:           sudo bash comprobar-bind.sh ns1
-#   En el secundario:         sudo bash comprobar-bind.sh ns2
+#   En el secundario:         sudo bash comprobar-bind.sh ns2   (AlmaLinux o Ubuntu)
 #   En un cliente de la LAN:  bash comprobar-bind.sh cliente
 #
 # Genera un informe de texto (informe-T4-...txt) que se entrega en Aules.
@@ -25,7 +25,11 @@ if [[ "$MODO" != "cliente" && $EUID -ne 0 ]]; then
     echo "En los modos ns1 y ns2 hay que ejecutar el script con sudo."; exit 1
 fi
 if ! command -v dig >/dev/null 2>&1; then
-    echo "Falta la orden dig. Instálala con: sudo apt install -y bind9-dnsutils"
+    if command -v dnf >/dev/null 2>&1; then
+        echo "Falta la orden dig. Instálala con: sudo dnf install -y bind-utils"
+    else
+        echo "Falta la orden dig. Instálala con: sudo apt install -y bind9-dnsutils"
+    fi
     exit 1
 fi
 
@@ -47,9 +51,9 @@ until [[ "$APELLIDO" =~ ^[a-z0-9-]+$ ]]; do
     APELLIDO="${APELLIDO,,}"
 done
 pedir NS1      "IP de ns1" "10.0.0.10"
-pedir NS2      "IP de ns2" "10.0.0.11"
-pedir WWW      "IP del servidor web" "10.0.0.20"
-pedir MAIL     "IP del servidor de correo" "10.0.0.25"
+pedir NS2      "IP de ns2" "10.0.0.20"
+pedir SRV      "IP de srv (servidor web y de correo)" "10.0.0.25"
+WWW="$SRV"; MAIL="$SRV"
 [[ "$MODO" == "cliente" ]] && pedir ROUTER "IP del router (resolutor Unbound)" "10.0.0.1"
 
 D="${APELLIDO}.test"
@@ -74,7 +78,7 @@ comprobar() {
 evidencia() {
     local titulo="$1"; shift
     printf '\n--- %s ---\n$ %s\n' "$titulo" "$*"
-    "$@" 2>&1 | head -n 60
+    "$@" 2>&1 | head -n 80
 }
 
 q()        { dig +tries=1 +time=3 "$@" 2>/dev/null; }
@@ -89,6 +93,32 @@ sin_axfr() { ! q "@$1" "$2" AXFR | grep -qE '[[:space:]]IN[[:space:]]+SOA[[:spac
 no_version() { ! q "@$1" version.bind chaos txt +short | grep -qE '9\.[0-9]+'; }
 servicio() { systemctl is-active --quiet named || systemctl is-active --quiet bind9; }
 recursion_no() { named-checkconf -p 2>/dev/null | grep -qE 'recursion[[:space:]]+no;'; }
+# Configuración completa en una sola línea, para buscar bloques como "allow-query { ... };"
+conf_plana() { named-checkconf -p 2>/dev/null | tr -s ' \t\n' ' '; }
+query_abierta() { ! conf_plana | grep -qE 'allow-query \{ "?localhost"?; \};'; }
+# BIND escucha en el puerto 53 de alguna dirección que no es la de loopback
+escucha_red() { ss -lnu 2>/dev/null | awk '$4 ~ /:53$/ {print $4}' | grep -qvE '^(127\.|\[::1\])'; }
+# Fichero de configuración sin comentarios (// # y /* ... */ de una o varias líneas) ni líneas vacías
+sin_comentarios() {
+    awk '{
+        while (1) {
+            if (dentro) { i = index($0, "*/"); if (!i) { $0 = ""; break }; $0 = substr($0, i + 2); dentro = 0 }
+            i = index($0, "/*"); if (!i) break
+            resto = substr($0, i + 2); j = index(resto, "*/")
+            if (j) { $0 = substr($0, 1, i - 1) substr(resto, j + 2) } else { $0 = substr($0, 1, i - 1); dentro = 1; break }
+        }
+        print
+    }' "$1" | grep -vE '^[[:space:]]*(//|#|$)'
+}
+firewalld_dns() { firewall-cmd --state && firewall-cmd --query-service=dns; }
+selinux_enforcing() { [[ "$(getenforce 2>/dev/null)" == "Enforcing" ]]; }
+
+# Familia de la distribución en los servidores: Red Hat (AlmaLinux) o Debian (Ubuntu)
+if [[ -f /etc/named.conf && -d /var/named ]]; then
+    FAMILIA="rhel"; SECDIR="/var/named/slaves"
+else
+    FAMILIA="debian"; SECDIR="/var/cache/bind/secondary"
+fi
 
 # >>> huella-laboratorio v1 >>>
 # Bloque común a TODOS los scripts de comprobación (copia de programación/herramientas/huella.sh).
@@ -166,14 +196,28 @@ if [[ "$MODO" == "ns2" ]]; then
     comprobar "BIND está en marcha" servicio
     comprobar "La configuración no tiene errores (named-checkconf)" named-checkconf
     comprobar "La recursión está desactivada en la configuración" recursion_no
-    comprobar "Se ha transferido la zona $D" test -s "/var/cache/bind/secondary/db.$D"
-    comprobar "Se ha transferido la zona $INV" test -s /var/cache/bind/secondary/db.10.0.0
+    comprobar "BIND escucha en la red, no solo en 127.0.0.1 (listen-on)" escucha_red
+    comprobar "Acepta consultas de otras máquinas (allow-query)" query_abierta
+    comprobar "Se ha transferido la zona $D" test -s "$SECDIR/db.$D"
+    comprobar "Se ha transferido la zona $INV" test -s "$SECDIR/db.10.0.0"
+    if [[ "$FAMILIA" == "rhel" ]]; then
+        comprobar "firewalld está activo y permite el servicio dns" firewalld_dns
+        comprobar "SELinux está en modo Enforcing" selinux_enforcing
+    fi
 
     seccion "Evidencias"
-    evidencia "named.conf.local" grep -vE '^\s*(//|$)' /etc/bind/named.conf.local
-    evidencia "Zonas transferidas" ls -l /var/cache/bind/secondary/
-    evidencia "Contenido de la zona transferida" named-compilezone -f raw -F text -o - "$D" "/var/cache/bind/secondary/db.$D"
+    if [[ "$FAMILIA" == "rhel" ]]; then
+        evidencia "named.conf (sin comentarios)" sin_comentarios /etc/named.conf
+    else
+        evidencia "named.conf.local" grep -vE '^\s*(//|$)' /etc/bind/named.conf.local
+    fi
+    evidencia "Zonas transferidas" ls -lZ "$SECDIR/"
+    evidencia "Contenido de la zona transferida" named-compilezone -f raw -F text -o - "$D" "$SECDIR/db.$D"
     evidencia "Transferencias en el registro" bash -c "journalctl -u named --no-pager 2>/dev/null | grep -iE 'transfer of|notify' | tail -n 10"
+    if [[ "$FAMILIA" == "rhel" ]]; then
+        evidencia "Cortafuegos" firewall-cmd --list-services
+        evidencia "SELinux" getenforce
+    fi
 fi
 
 # =============================================================================
@@ -198,8 +242,8 @@ if [[ "$MODO" == "cliente" ]]; then
         comprobar "[$S] SPF (TXT v=spf1)" contiene "$(corto "@$S" "$D" TXT)" "v=spf1"
         comprobar "[$S] DMARC (_dmarc TXT v=DMARC1)" contiene "$(corto "@$S" "_dmarc.$D" TXT)" "v=DMARC1"
         comprobar "[$S] PTR $NS1 -> ns1.$D" igual "$(corto "@$S" -x "$NS1")" "ns1.$D."
-        comprobar "[$S] PTR $WWW -> www.$D" igual "$(corto "@$S" -x "$WWW")" "www.$D."
-        comprobar "[$S] PTR $MAIL -> mail.$D" igual "$(corto "@$S" -x "$MAIL")" "mail.$D."
+        comprobar "[$S] PTR $NS2 -> ns2.$D" igual "$(corto "@$S" -x "$NS2")" "ns2.$D."
+        comprobar "[$S] PTR $MAIL -> mail.$D (un único PTR)" igual "$(corto "@$S" -x "$MAIL")" "mail.$D."
     done
 
     seccion "Parte guiada: seguridad"
@@ -211,7 +255,7 @@ if [[ "$MODO" == "cliente" ]]; then
 
     seccion "Reto"
     comprobar "R1: el router ($ROUTER) resuelve www.$D" igual "$(corto "@$ROUTER" "www.$D")" "$WWW"
-    comprobar "R1: el router resuelve la inversa de $WWW" igual "$(corto "@$ROUTER" -x "$WWW")" "www.$D."
+    comprobar "R1: el router resuelve la inversa de $NS2" igual "$(corto "@$ROUTER" -x "$NS2")" "ns2.$D."
     comprobar "R1: el router sigue resolviendo Internet (www.upv.es)" test -n "$(corto "@$ROUTER" www.upv.es)"
     comprobar "R1: el sistema resuelve el nombre corto 'www' (dominio de búsqueda)" bash -c "getent hosts www | grep -qF '$WWW'"
     for S in "$NS1" "$NS2"; do

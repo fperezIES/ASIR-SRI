@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-label="Dónde actúa cada amenaza DNS">
+<title>Dónde actúa cada amenaza DNS</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="959" height="409" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="87" y="146" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="110.0" y1="177.28" x2="110.0" y2="185.28" stroke="#f9a825" stroke-width="2"/><line x1="98.0" y1="186.28" x2="122.0" y2="186.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="110" y="206" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Usuario</text>
+<rect x="325" y="138" width="190" height="64" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="420.0" y="167.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Resolutor</text>
+<text x="420.0" y="184.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(caché)</text>
+<rect x="337" y="147" width="34" height="46" rx="4" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<line x1="343" y1="156" x2="365" y2="156" stroke="#01579b" stroke-width="2" stroke-linecap="round"/>
+<line x1="343" y1="164" x2="365" y2="164" stroke="#01579b" stroke-width="2" stroke-linecap="round"/>
+<line x1="343" y1="172" x2="365" y2="172" stroke="#01579b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="362" cy="184" r="2.5" fill="#01579b"/>
+<rect x="665" y="138" width="190" height="64" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="760.0" y="167.65" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Autoritativo</text>
+<text x="760.0" y="184.15" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >(zona del dominio)</text>
+<rect x="677" y="147" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="683" y1="156" x2="705" y2="156" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="683" y1="164" x2="705" y2="164" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="683" y1="172" x2="705" y2="172" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="702" cy="184" r="2.5" fill="#5e35b1"/>
+<rect x="665" y="24" width="190" height="54" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="760.0" y="48.475" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Registrador</text>
+<text x="760.0" y="64.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >cuenta del dominio</text>
+<g transform="translate(690,51) scale(1.083)"><path d="M-12,-4 L0,-12 L12,-4 Z" fill="#546e7a"/><path d="M-8,-2 V7 M-2.7,-2 V7 M2.7,-2 V7 M8,-2 V7" stroke="#546e7a" stroke-width="2.6"/><rect x="-12" y="8" width="24" height="3" fill="#546e7a"/></g>
+<polyline points="142,170 323,170" fill="none" stroke="#f9a825" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<polyline points="517,170 663,170" fill="none" stroke="#5e35b1" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)" marker-start="url(#arr-purple)"/>
+<polyline points="760,80 760,136" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)" stroke-dasharray="6 5"/>
+<text x="770" y="112" font-size="11" text-anchor="start" font-weight="400" fill="#455a64" >publica los NS</text>
+<rect x="25" y="285" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="120" y="306" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Typosquatting</text>
+<text x="120" y="321" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >gooogle.com en vez</text>
+<text x="120" y="334" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >de google.com</text>
+<polyline points="110,285 108,216" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="25" cy="313" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(25,313) scale(0.921)"><rect x="-11" y="-10" width="22" height="20" rx="4" fill="#ffffff" stroke="#b71c1c" stroke-width="2.2"/><text x="0" y="5" font-size="12" font-weight="700" text-anchor="middle" fill="#b71c1c" font-family="Roboto Mono, Consolas, monospace">oO</text></g>
+<rect x="210" y="285" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="305" y="306" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Túneles DNS</text>
+<text x="305" y="321" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >datos escondidos</text>
+<text x="305" y="334" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >en las consultas</text>
+<polyline points="295,285 240,176" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="210" cy="313" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(210,313) scale(0.921)"><path d="M-11,10 V0 a11,11 0 0 1 22,0 V10" fill="none" stroke="#b71c1c" stroke-width="2.4"/><path d="M-6,10 V2 a6,6 0 0 1 12,0 V10 Z" fill="#b71c1c"/><path d="M-13,10.5 H13" stroke="#b71c1c" stroke-width="2"/></g>
+<rect x="395" y="285" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="490" y="306" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Envenenamiento</text>
+<text x="490" y="321" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >respuestas falsas</text>
+<text x="490" y="334" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >guardadas en la caché</text>
+<polyline points="480,285 430,206" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="395" cy="313" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(395,313) scale(0.921)"><path d="M-9,1 a9,9 0 1 1 18,0 v3 h-3 v5 h-12 v-5 h-3 z" fill="#b71c1c"/><circle cx="-3.6" cy="0" r="2.6" fill="#ffffff"/><circle cx="3.6" cy="0" r="2.6" fill="#ffffff"/><path d="M0,3.5 l-1.4,2.4 h2.8 z" fill="#ffffff"/><path d="M-3,9 v-2.5 M0,9 v-2.5 M3,9 v-2.5" stroke="#ffffff" stroke-width="1.3"/></g>
+<rect x="580" y="285" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="675" y="306" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Suplantación</text>
+<text x="675" y="321" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >respuestas falsas</text>
+<text x="675" y="334" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >más rápidas que la real</text>
+<polyline points="665,285 590,176" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="580" cy="313" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(580,313) scale(0.921)"><path d="M-12,-3 Q-12,-8 -6,-7 L0,-5 L6,-7 Q12,-8 12,-3 Q12,6 4,5 L0,2 L-4,5 Q-12,6 -12,-3 Z" fill="#b71c1c"/><ellipse cx="-5.5" cy="-1" rx="3" ry="2" fill="#ffffff"/><ellipse cx="5.5" cy="-1" rx="3" ry="2" fill="#ffffff"/></g>
+<rect x="765" y="285" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="860" y="306" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >DDoS</text>
+<text x="860" y="321" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >inundar de consultas</text>
+<text x="860" y="334" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >resolutores y autoritativos</text>
+<polyline points="850,285 800,206" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="765" cy="313" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(765,313) scale(0.921)"><polygon points="0.0,-12.0 2.1,-5.1 8.5,-8.5 5.1,-2.1 12.0,-0.0 5.1,2.1 8.5,8.5 2.1,5.1 0.0,12.0 -2.1,5.1 -8.5,8.5 -5.1,2.1 -12.0,0.0 -5.1,-2.1 -8.5,-8.5 -2.1,-5.1" fill="#b71c1c"/></g>
+<rect x="147" y="24" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="242" y="45" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Espionaje</text>
+<text x="242" y="60" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >consultas en</text>
+<text x="242" y="73" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >texto claro</text>
+<polyline points="232,80 232,164" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="147" cy="52" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(147,52) scale(0.921)"><path d="M-11,0 Q0,-10 11,0 Q0,10 -11,0 Z" fill="#ffffff" stroke="#b71c1c" stroke-width="2.2"/><circle r="4" fill="#b71c1c"/><circle cx="1.3" cy="-1.3" r="1.2" fill="#ffffff"/></g>
+<rect x="395" y="24" width="170" height="56" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="490" y="45" font-size="13" text-anchor="middle" font-weight="700" fill="#b71c1c" >Secuestro</text>
+<text x="490" y="60" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >robo de la cuenta</text>
+<text x="490" y="73" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >del registrador</text>
+<polyline points="565,52 663,51" fill="none" stroke="#b71c1c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="395" cy="52" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(395,52) scale(0.921)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#b71c1c" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#b71c1c" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="480.0" y="390" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >Cada amenaza ataca un punto distinto: ninguna medida aislada las cubre todas.</text>
+</svg>
