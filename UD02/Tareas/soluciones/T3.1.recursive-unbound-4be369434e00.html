@@ -726,7 +726,7 @@
 <p>Soluciones de la práctica <a href="../T3.1.recursive-unbound.html">DNS Resolver recursivo con <strong>Unbound</strong></a>. Esta página no aparece en la navegación ni en el buscador del sitio.</p>
 </div>
 <h2 id="1-reto">⁠1. Reto<a class="headerlink" href="#1-reto" title="Permanent link">&para;</a></h2>
-<p>Las soluciones se han probado en un laboratorio con Ubuntu 24.04 (Unbound 1.19) y el <em>script</em> de comprobación da 17/17 en el router.</p>
+<p>Las soluciones se han probado en el laboratorio de VirtualBox del curso (2026-10-21) con el dominio <code>garcia.test</code>: router con Ubuntu 26.04 (Unbound 1.24) y Kea 3.0 en ns1 y ns2. El <em>script</em> de comprobación da 17/17 en el router y 3/3 en el cliente.</p>
 <h3 id="11-r1-el-dhcp-reparte-el-resolutor">⁠1.1. R1: el DHCP reparte el resolutor<a class="headerlink" href="#11-r1-el-dhcp-reparte-el-resolutor" title="Permanent link">&para;</a></h3>
 <p>En la configuración de Kea de <strong>los dos</strong> servidores (<code>/etc/kea/kea-dhcp4.conf</code>), dentro de la subred, se cambian los valores de dos opciones que ya existían:</p>
 <div class="language-json highlight"><span class="filename">/etc/kea/kea-dhcp4.conf (fragmento de la subred)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">&quot;option-data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -757,15 +757,15 @@
 </ul>
 <h2 id="2-ejercicios">⁠2. Ejercicios<a class="headerlink" href="#2-ejercicios" title="Permanent link">&para;</a></h2>
 <h3 id="21-ejercicio-1-el-recorrido-de-una-consulta">⁠2.1. Ejercicio 1: El recorrido de una consulta<a class="headerlink" href="#21-ejercicio-1-el-recorrido-de-una-consulta" title="Permanent link">&para;</a></h3>
-<p>Ejemplo real (en el laboratorio de pruebas, con la caché vacía):</p>
-<div class="language-text highlight"><span class="filename">captura-resolucion.txt (fragmento)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>IP 172.20.0.2.27006 &gt; 193.0.14.129.53: NS? .          ; actualiza la lista de servidores raíz
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>IP 172.20.0.2.52577 &gt; 199.7.83.42.53: A? es.          ; a un servidor raíz: solo &quot;es.&quot;
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>IP 172.20.0.2.62518 &gt; 194.0.34.53.53: A? uv.es.       ; a un servidor de .es: solo &quot;uv.es.&quot;
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>IP 172.20.0.2.xxxxx &gt; (autoritativo de uv.es).53: A? www.uv.es.
+<p>Ejemplo real (en el laboratorio de VirtualBox, con la caché vacía; <code>10.0.2.15</code> es la IP externa del router en la NAT de VirtualBox):</p>
+<div class="language-text highlight"><span class="filename">captura-resolucion.txt (fragmento)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>IP 10.0.2.15.53646 &gt; 192.203.230.10.53: NS? .        ; actualiza la lista de servidores raíz
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>IP 10.0.2.15.45273 &gt; 199.7.91.13.53: A? es.          ; a un servidor raíz: solo &quot;es.&quot;
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>IP 10.0.2.15.49082 &gt; 204.61.217.1.53: A? uv.es.      ; a un servidor de .es: solo &quot;uv.es.&quot;
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>IP 10.0.2.15.36969 &gt; 199.184.182.1.53: A? www.uv.es. ; al autoritativo de uv.es: el nombre completo
 </span></code></pre></div>
 <ol>
-<li>Unbound pregunta a un <strong>servidor raíz</strong> (por ejemplo, <code>199.7.83.42</code>, <code>l.root-servers.net</code>), que le remite a los servidores de <strong><code>.es</code></strong>.</li>
-<li>Pregunta a un servidor de <strong><code>.es</code></strong> (por ejemplo, <code>194.0.34.53</code>), que le remite a los servidores <strong>autoritativos de <code>uv.es</code></strong>.</li>
+<li>Unbound pregunta a un <strong>servidor raíz</strong> (por ejemplo, <code>199.7.91.13</code>, <code>d.root-servers.net</code>), que le remite a los servidores de <strong><code>.es</code></strong>.</li>
+<li>Pregunta a un servidor de <strong><code>.es</code></strong> (por ejemplo, <code>204.61.217.1</code>), que le remite a los servidores <strong>autoritativos de <code>uv.es</code></strong>.</li>
 <li>Pregunta al <strong>autoritativo de <code>uv.es</code></strong>, que le da la respuesta.</li>
 </ol>
 <p>Por la <strong>minimización de QNAME</strong>, a cada servidor solo le pregunta la parte del nombre que necesita: <code>es.</code> a la raíz, <code>uv.es.</code> a <code>.es</code>, y el nombre completo solo al autoritativo. También pueden aparecer consultas adicionales para validar DNSSEC (<code>DNSKEY</code>, <code>DS</code>) o para averiguar las IP de los servidores de nombres.</p>

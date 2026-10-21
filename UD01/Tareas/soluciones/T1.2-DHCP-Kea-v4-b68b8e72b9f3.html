@@ -738,6 +738,7 @@
 <li>Permite gestionar los secretos con herramientas específicas.</li>
 </ul>
 <p>Además, en producción la API debería ir sobre <strong>HTTPS</strong> (Kea admite TLS en el agente de control) o escuchar solo en una red de administración, porque la autenticación básica sobre HTTP envía la contraseña sin cifrar.</p>
+<p>Ojo con el puerto de alta disponibilidad: en Kea 3.0 el <em>hook</em> de HA abre su propio servidor HTTP en el <code>8000</code> y, con la configuración de la práctica, <strong>acepta órdenes sin credenciales</strong> (comprobado: <code>status-get</code> responde sin <code>-u</code>). La autenticación de los <code>peers</code> (<code>basic-auth-user</code>) solo la usa cada servidor al hablar con el otro. En producción hay que limitar ese puerto en el cortafuegos a la IP del compañero, o configurar TLS con certificados de cliente entre los dos servidores.</p>
 <h2 id="2-cuestion-2-parametros-de-high-availability">⁠2. Cuestión 2: parámetros de high-availability<a class="headerlink" href="#2-cuestion-2-parametros-de-high-availability" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

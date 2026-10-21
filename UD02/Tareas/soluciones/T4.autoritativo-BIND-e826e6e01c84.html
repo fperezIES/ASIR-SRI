@@ -726,7 +726,7 @@
 <p>Soluciones de la práctica <a href="../T4.autoritativo-BIND.html">Servidor autoritativo con BIND9</a>. Esta página no aparece en la navegación ni en el buscador del sitio.</p>
 </div>
 <h2 id="1-reto">⁠1. Reto<a class="headerlink" href="#1-reto" title="Permanent link">&para;</a></h2>
-<p>Las soluciones se han probado en un laboratorio con la zona <code>garcia.test</code>: ns1, router y cliente con Ubuntu 24.04 (BIND 9.18 y Unbound 1.19) y ns2 con AlmaLinux 10 (BIND 9.18). El <em>script</em> de comprobación da 5/5 en ns1 y 45/45 en el cliente. En ns2 da 9/9 en una máquina virtual; el laboratorio de pruebas usaba contenedores, sin firewalld ni SELinux, y ahí da 7/9.</p>
+<p>Las soluciones se han probado en el laboratorio de VirtualBox del curso (2026-10-21) con el dominio <code>garcia.test</code>: router y ns1 con Ubuntu 26.04 (Unbound 1.24 y BIND 9.20), ns2 con AlmaLinux 10.2 (BIND 9.18, firewalld y SELinux en <code>Enforcing</code>) y cliente con Ubuntu 26.04. El <em>script</em> de comprobación da 5/5 en ns1, 9/9 en ns2 y 45/45 en el cliente.</p>
 <h3 id="11-r1-que-toda-la-red-resuelva-la-zona">⁠1.1. R1: que toda la red resuelva la zona<a class="headerlink" href="#11-r1-que-toda-la-red-resuelva-la-zona" title="Permanent link">&para;</a></h3>
 <p>En el <strong>router</strong>:</p>
 <div class="language-yaml highlight"><span class="filename">/etc/unbound/unbound.conf.d/garcia.conf</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">server</span><span class="p">:</span>
