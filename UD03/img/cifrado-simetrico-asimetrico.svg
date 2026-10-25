@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="Cifrado simétrico y asimétrico">
+<title>Cifrado simétrico y asimétrico</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="979" height="469" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<text x="235" y="36" font-size="16" text-anchor="middle" font-weight="700" fill="#263238" >Simétrico</text>
+<text x="235" y="56" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" >una sola clave, la misma en los dos extremos</text>
+<rect x="52" y="98" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="75.0" y1="129.28" x2="75.0" y2="137.28" stroke="#f9a825" stroke-width="2"/><line x1="63.0" y1="138.28" x2="87.0" y2="138.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="75" y="156" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<rect x="378" y="94" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="384" y1="103" x2="406" y2="103" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="384" y1="111" x2="406" y2="111" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="384" y1="119" x2="406" y2="119" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="403" cy="131" r="2.5" fill="#5e35b1"/>
+<text x="395" y="156" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Servidor</text>
+<circle cx="141" cy="120" r="15" fill="#ffffff" stroke="#546e7a" stroke-width="2"/><g transform="translate(141,120) scale(0.812)"><path d="M-8,-11 H3 L9,-5 V11 H-8 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3,-11 V-5 H9" fill="none" stroke="#546e7a" stroke-width="2"/><path d="M-4,0 H5 M-4,4 H5 M-4,8 H2" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/></g>
+<polyline points="159,120 213.0,120" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="215.0" y="100" width="40" height="40" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="1.5"/>
+<g transform="translate(235.0,120) scale(1.000)"><path d="M-5,-2 v-3.5 a5,5 0 0 1 10,0 v3.5" fill="none" stroke="#b71c1c" stroke-width="2.4"/><rect x="-8" y="-2" width="16" height="12" rx="2.5" fill="#b71c1c"/><circle cy="3" r="1.8" fill="#ffffff"/></g>
+<polyline points="257.0,120 311,120" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<circle cx="329" cy="120" r="15" fill="#ffffff" stroke="#546e7a" stroke-width="2"/><g transform="translate(329,120) scale(0.812)"><path d="M-8,-11 H3 L9,-5 V11 H-8 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3,-11 V-5 H9" fill="none" stroke="#546e7a" stroke-width="2"/><path d="M-4,0 H5 M-4,4 H5 M-4,8 H2" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/></g>
+<text x="235.0" y="158" font-size="11.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >mensaje cifrado</text>
+<text x="141" y="96" font-size="11.5" text-anchor="middle" font-weight="700" fill="#455a64" >cifra</text>
+<text x="329" y="96" font-size="11.5" text-anchor="middle" font-weight="700" fill="#455a64" >descifra</text>
+<circle cx="75" cy="205" r="16" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(75,205) scale(0.867)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#f9a825" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#f9a825" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="75" y="239" font-size="11.5" text-anchor="middle" font-weight="700" fill="#f9a825" >clave</text>
+<circle cx="395" cy="205" r="16" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(395,205) scale(0.867)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#f9a825" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#f9a825" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="395" y="239" font-size="11.5" text-anchor="middle" font-weight="700" fill="#f9a825" >la misma clave</text>
+<rect x="30" y="280" width="410" height="54" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="235.0" y="304.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Muy rápido (AES, ChaCha20)</text>
+<text x="235.0" y="320.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Problema: ¿cómo se acuerda la clave sin que nadie la vea?</text>
+<text x="725" y="36" font-size="16" text-anchor="middle" font-weight="700" fill="#263238" >Asimétrico</text>
+<text x="725" y="56" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" >pareja de claves: pública y privada</text>
+<rect x="542" y="98" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="565.0" y1="129.28" x2="565.0" y2="137.28" stroke="#f9a825" stroke-width="2"/><line x1="553.0" y1="138.28" x2="577.0" y2="138.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="565" y="156" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<rect x="868" y="94" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="874" y1="103" x2="896" y2="103" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="874" y1="111" x2="896" y2="111" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="874" y1="119" x2="896" y2="119" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="893" cy="131" r="2.5" fill="#5e35b1"/>
+<text x="885" y="156" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Servidor</text>
+<circle cx="631" cy="120" r="15" fill="#ffffff" stroke="#546e7a" stroke-width="2"/><g transform="translate(631,120) scale(0.812)"><path d="M-8,-11 H3 L9,-5 V11 H-8 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3,-11 V-5 H9" fill="none" stroke="#546e7a" stroke-width="2"/><path d="M-4,0 H5 M-4,4 H5 M-4,8 H2" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/></g>
+<polyline points="649,120 703.0,120" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="705.0" y="100" width="40" height="40" rx="8" fill="#ffebee" stroke="#b71c1c" stroke-width="1.5"/>
+<g transform="translate(725.0,120) scale(1.000)"><path d="M-5,-2 v-3.5 a5,5 0 0 1 10,0 v3.5" fill="none" stroke="#b71c1c" stroke-width="2.4"/><rect x="-8" y="-2" width="16" height="12" rx="2.5" fill="#b71c1c"/><circle cy="3" r="1.8" fill="#ffffff"/></g>
+<polyline points="747.0,120 801,120" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<circle cx="819" cy="120" r="15" fill="#ffffff" stroke="#546e7a" stroke-width="2"/><g transform="translate(819,120) scale(0.812)"><path d="M-8,-11 H3 L9,-5 V11 H-8 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M3,-11 V-5 H9" fill="none" stroke="#546e7a" stroke-width="2"/><path d="M-4,0 H5 M-4,4 H5 M-4,8 H2" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/></g>
+<text x="725.0" y="158" font-size="11.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >mensaje cifrado</text>
+<text x="631" y="96" font-size="11.5" text-anchor="middle" font-weight="700" fill="#455a64" >cifra</text>
+<text x="819" y="96" font-size="11.5" text-anchor="middle" font-weight="700" fill="#455a64" >descifra</text>
+<circle cx="565" cy="205" r="16" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(565,205) scale(0.867)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#2e7d32" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="565" y="239" font-size="11.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >pública</text>
+<text x="565" y="256" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >(la conoce todo el mundo)</text>
+<circle cx="853" cy="205" r="16" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(853,205) scale(0.867)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#2e7d32" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="853" y="239" font-size="11.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >pública</text>
+<circle cx="917" cy="205" r="16" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(917,205) scale(0.867)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#b71c1c" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#b71c1c" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="917" y="239" font-size="11.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >privada</text>
+<text x="885" y="256" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >(la privada nunca sale de aquí)</text>
+<rect x="520" y="280" width="410" height="54" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="725.0" y="304.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Lento: solo se usa al principio</text>
+<text x="725.0" y="320.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Lo cifrado con la pública solo se descifra con la privada</text>
+<line x1="490" y1="30" x2="490" y2="350" stroke="#eceff1" stroke-width="2"/>
+<text x="40" y="376" font-size="13.5" text-anchor="start" font-weight="700" fill="#263238" >TLS combina los dos:</text>
+<rect x="40" y="400" width="430" height="50" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="255.0" y="422.375" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >1. Asimétrico: certificado y acuerdo de clave</text>
+<text x="255.0" y="438.375" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >autentica al servidor y crea una clave de sesión</text><circle cx="56" cy="402" r="15" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(56,402) scale(0.812)"><circle cx="-5" cy="0" r="5" fill="none" stroke="#2e7d32" stroke-width="2.6"/><path d="M0,0 H11 M8,0 v4 M4.5,0 v3" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"/></g>
+<polyline points="478,425 506,425" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="512" y="400" width="430" height="50" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="727.0" y="422.375" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >2. Simétrico con la clave de sesión</text>
+<text x="727.0" y="438.375" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >cifra todas las peticiones y respuestas HTTP</text><circle cx="528" cy="402" r="15" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(528,402) scale(0.812)"><path d="M-5,-2 v-3.5 a5,5 0 0 1 10,0 v3.5" fill="none" stroke="#f9a825" stroke-width="2.4"/><rect x="-8" y="-2" width="16" height="12" rx="2.5" fill="#f9a825"/><circle cy="3" r="1.8" fill="#ffffff"/></g>
+</svg>

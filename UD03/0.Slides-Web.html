@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="es">
+<!-- Plantilla de presentaciones visuales (reveal.js + tema SRI).
+     El cuerpo del .md son <section> en HTML; se insertan tal cual.
+     Guía de uso en Claude.md («Presentaciones (reveal.js)»). -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Diapositivas: Servicio web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/plugin/highlight/monokai.css">
+<link rel="stylesheet" href="../reveal/vendor/mdi/css/materialdesignicons.min.css">
+<link rel="stylesheet" href="../reveal/sri/sri.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<!-- =====================================================================
+     Presentación de la UD03 (servicio web). Formato: ver Claude.md, apartado
+     «Presentaciones (reveal.js)». Cada <section> de primer nivel es una
+     columna (un apartado); sus <section> internas se apilan en vertical.
+     Las salidas de terminal son reales (laboratorio de VirtualBox, 2026-10-21).
+     ===================================================================== -->
+
+<!-- ============================ PORTADA ============================ -->
+<section data-seccion="Portada">
+
+<section id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-web big-icon"></span>
+  <div class="kicker">Servicios de Red e Internet · UD03</div>
+  <h1>Servicio web</h1>
+  <div class="sub">De <code style="background:rgba(255,255,255,.15);color:#fff">GET / HTTP/1.1</code> a un servidor con varios sitios, HTTPS, caché y registros bajo control</div>
+  <div class="hint"><kbd>→</kbd> <kbd>←</kbd> avanzar y retroceder · <kbd>Esc</kbd> mapa de diapositivas · <kbd>S</kbd> notas · <kbd>Alt</kbd>+clic zoom</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD03</span><h2>Mapa de la unidad</h2><span class="mdi mdi-map-legend"></span></div>
+<div class="grid g4">
+  <a class="card c-purple" href="#/b1" style="border-bottom:none">
+    <span class="mdi mdi-swap-horizontal"></span><h3>1 · HTTP</h3>
+    <p>URL, peticiones y respuestas, métodos, códigos, cabeceras, cookies, caché y versiones.</p>
+  </a>
+  <a class="card c-blue" href="#/b2" style="border-bottom:none">
+    <span class="mdi mdi-server"></span><h3>2 · Servidores</h3>
+    <p>Apache en Ubuntu, módulos, tipos MIME y <i>virtual hosts</i>.</p>
+  </a>
+  <a class="card c-red" href="#/b3" style="border-bottom:none">
+    <span class="mdi mdi-shield-lock"></span><h3>3 · Seguridad</h3>
+    <p>Acceso, autenticación, TLS, certificados y cabeceras.</p>
+  </a>
+  <a class="card c-green" href="#/b4" style="border-bottom:none">
+    <span class="mdi mdi-layers-triple"></span><h3>4 · Arquitecturas</h3>
+    <p>Contenido dinámico, caché, proxy inverso, CDN y registros.</p>
+  </a>
+</div>
+<div class="box tip mt"><strong class="t">Cómo moverse</strong>Cada bloque es una columna de diapositivas. Con <kbd>→</kbd> se recorren todas en orden; con <kbd>Esc</kbd> se ve el mapa completo y se salta a cualquier apartado.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD03</span><h2>Al terminar la unidad sabrás…</h2><span class="mdi mdi-target"></span></div>
+<ul class="yes">
+  <li class="fragment">Leer una conversación <b>HTTP</b>: métodos, códigos de estado, cabeceras y cookies.</li>
+  <li class="fragment">Instalar y configurar <b>Apache</b>, con módulos y varios sitios en una sola máquina.</li>
+  <li class="fragment">Proteger un sitio con <b>contraseña</b>, <b>HTTPS</b> y certificados de una <b>CA</b>.</li>
+  <li class="fragment">Acelerar una aplicación dinámica con un <b>proxy caché</b> y medir la mejora.</li>
+  <li class="fragment">Encontrar la causa de una avería en los <b>registros</b> del servidor.</li>
+</ul>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD03</span><h2>Teoría y laboratorio van de la mano</h2><span class="mdi mdi-flask"></span></div>
+<div class="flow">
+  <div class="step c-orange"><span class="mdi mdi-server"></span><b>T3.1 Apache</b>instalar, cortafuegos, DevTools y Telnet<br><small>obligatoria</small></div>
+  <div class="arrow"></div>
+  <div class="step c-teal"><span class="mdi mdi-human-male-board"></span><b>Explorar HTTP</b>MIME, compresión, conexiones<br><small>ejercicio de clase</small></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-domain"></span><b>T3.2 Virtual hosts</b>contraseña, HTTPS y registros<br><small>obligatoria</small></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-wordpress"></span><b>T3.3 WordPress</b>Nginx caché y CA propia<br><small>obligatoria</small></div>
+</div>
+<div class="box note"><strong class="t">El mismo laboratorio de siempre</strong>Router <code>10.0.0.1</code> con Unbound, ns1 y ns2 con BIND y Kea, y ahora <code>srv-apellido</code> (<code>10.0.0.25</code>) y <code>wp-apellido</code> (<code>10.0.0.30</code>). Los nombres los resuelve tu zona <code>apellido.test</code>.</div>
+</section>
+
+</section>
+
+<!-- =========================== BLOQUE 1: HTTP =========================== -->
+<section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.http.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 1</div>
+  <h1>El protocolo HTTP</h1>
+  <ul class="toc">
+    <li><a href="#/s1-1"><span class="n">1.1</span>Breve historia</a></li>
+    <li><a href="#/s1-2"><span class="n">1.2</span>URI, URL y URN</a></li>
+    <li><a href="#/s1-3"><span class="n">1.3</span>Qué ocurre al abrir una URL</a></li>
+    <li><a href="#/s1-4"><span class="n">1.4</span>Petición y respuesta</a></li>
+    <li><a href="#/s1-5"><span class="n">1.5</span>Métodos</a></li>
+    <li><a href="#/s1-6"><span class="n">1.6</span>Códigos de estado</a></li>
+    <li><a href="#/s1-7"><span class="n">1.7</span>Cabeceras</a></li>
+    <li><a href="#/s1-8"><span class="n">1.8</span>Cookies y sesiones</a></li>
+    <li><a href="#/s1-9"><span class="n">1.9</span>Caché</a></li>
+    <li><a href="#/s1-10"><span class="n">1.10</span>Versiones de HTTP</a></li>
+    <li><a href="#/s1-12"><span class="n">1.12</span>Ejercicios</a></li>
+  </ul>
+  <div class="bloque-num">1</div>
+</div>
+</section>
+
+<!-- 1.1 -->
+<section data-seccion="1.1 Breve historia" data-apuntes="1.http.html#11-breve-historia">
+
+<section id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.1</span>
+  <h2>Breve historia</h2>
+  <div class="q">¿Cómo pasó un protocolo de una sola orden a mover casi todo Internet?</div>
+  <span class="mdi mdi-history big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Cada versión resuelve un problema de la anterior</h2><span class="mdi mdi-timeline-clock"></span></div>
+<div class="grid g5">
+  <div class="card mini c-gray"><h3>HTTP/0.9 · 1991</h3>Solo <code>GET</code> y solo HTML. Sin cabeceras.</div>
+  <div class="card mini c-blue fragment"><h3>HTTP/1.0 · 1996</h3>Cabeceras, códigos, <code>POST</code>. Una conexión por recurso.</div>
+  <div class="card mini c-purple fragment"><h3>HTTP/1.1 · 1997</h3>Conexiones <b>persistentes</b> y <code>Host</code> obligatoria.</div>
+  <div class="card mini c-orange fragment"><h3>HTTP/2 · 2015</h3>Binario y <b>multiplexación</b>.</div>
+  <div class="card mini c-green fragment"><h3>HTTP/3 · 2022</h3><b>QUIC</b> sobre UDP, cifrado siempre.</div>
+</div>
+<div class="box note fragment mt"><strong class="t">Lo que no cambia</strong>Métodos, códigos de estado y cabeceras son los mismos en todas las versiones: cambia cómo <b>viajan</b> los mensajes.</div>
+</section>
+
+</section>
+
+<!-- 1.2 -->
+<section data-seccion="1.2 URI, URL y URN" data-apuntes="1.http.html#12-identificar-recursos-uri-url-y-urn">
+
+<section id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.2</span>
+  <h2>Identificar recursos</h2>
+  <div class="q">¿Qué parte de la URL nunca llega al servidor?</div>
+  <span class="mdi mdi-link-variant big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.2</span><h2>URL y URN</h2><span class="mdi mdi-card-account-details"></span></div>
+<div class="vs">
+  <div class="card c-blue"><span class="mdi mdi-map-marker"></span><h3>URL</h3>Dice <b>dónde</b> está y <b>cómo</b> llegar.<br><code>https://www.ejemplo.com/</code><br><small>Como la dirección de una casa.</small></div>
+  <div class="mid">URI</div>
+  <div class="card c-gray"><span class="mdi mdi-barcode"></span><h3>URN</h3>Un <b>nombre</b> único y permanente.<br><code>urn:isbn:0-486-27557-4</code><br><small>Como un DNI.</small></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.2</span><h2>Anatomía de una URL</h2><span class="mdi mdi-magnify-scan"></span></div>
+<figure class="fig"><img src="img/url-partes.svg" alt="Partes de una URL"><figcaption>El fragmento (<code>#seccion2</code>) lo usa solo el navegador: no viaja en la petición.</figcaption></figure>
+</section>
+
+</section>
+
+<!-- 1.3 -->
+<section data-seccion="1.3 Qué ocurre al abrir una URL" data-apuntes="1.http.html#13-que-ocurre-al-abrir-una-url">
+
+<section id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.3</span>
+  <h2>Qué ocurre al abrir una URL</h2>
+  <div class="q">¿Cuántos servicios del curso intervienen antes de ver una página?</div>
+  <span class="mdi mdi-routes big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Del nombre a la página</h2><span class="mdi mdi-routes"></span></div>
+<figure class="fig"><img src="img/url-recorrido.svg" alt="Pasos al abrir una URL"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Una herramienta de diagnóstico</h2><span class="mdi mdi-stethoscope"></span></div>
+<div class="grid g4">
+  <div class="card c-gray fragment"><span class="mdi mdi-ip-network"></span><h3>¿Tengo red?</h3><code>ip a</code></div>
+  <div class="card c-amber fragment"><span class="mdi mdi-dns"></span><h3>¿Resuelve?</h3><code>dig www.ejemplo.com</code></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-lan-connect"></span><h3>¿Conecta?</h3><code>nc -zv servidor 443</code></div>
+  <div class="card c-purple fragment"><span class="mdi mdi-web"></span><h3>¿Qué responde?</h3><code>curl -v https://…</code></div>
+</div>
+<div class="box tip fragment mt"><strong class="t">En orden</strong>El primer paso que falla indica dónde está la avería. Si falla el DNS, Apache ni se entera.</div>
+</section>
+
+</section>
+
+<!-- 1.4 -->
+<section data-seccion="1.4 Petición y respuesta" data-apuntes="1.http.html#14-funcionamiento-basico">
+
+<section id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.4</span>
+  <h2>Petición y respuesta</h2>
+  <div class="q">¿Qué se dicen exactamente el navegador y el servidor?</div>
+  <span class="mdi mdi-message-text-outline big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>La petición</h2><span class="mdi mdi-arrow-right-bold"></span></div>
+<figure class="fig"><img src="img/http-peticion.svg" alt="Formato de una petición HTTP"><figcaption>Línea de petición, cabeceras, línea en blanco y cuerpo (opcional).</figcaption></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>La respuesta</h2><span class="mdi mdi-arrow-left-bold"></span></div>
+<figure class="fig"><img src="img/http-respuesta.svg" alt="Formato de una respuesta HTTP"><figcaption>La línea de estado lleva la versión, el código y una frase.</figcaption></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>Una conversación real</h2><span class="mdi mdi-console"></span></div>
+<pre data-title="curl -v http://www.garcia.test/  (salida real, recortada)" class="term"><code class="nohighlight" data-noescape><span class="dim">* IPv4: 10.0.0.25</span>
+<span class="dim">* Established connection to www.garcia.test (10.0.0.25 port 80)</span>
+<span class="hl">&gt; GET / HTTP/1.1</span>
+&gt; Host: www.garcia.test
+&gt; User-Agent: curl/8.18.0
+&gt; Accept: */*
+&gt;
+<span class="ok">&lt; HTTP/1.1 200 OK</span>
+&lt; Server: Apache/2.4.66 (Ubuntu)
+&lt; ETag: "fd-65e5a08d5b323"
+&lt; Content-Length: 253
+&lt; Content-Type: text/html
+<span class="dim">(línea en blanco y los 253 bytes del HTML)</span></code></pre>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>Un protocolo sin estado</h2><span class="mdi mdi-head-question"></span></div>
+<div class="vs">
+  <div class="card c-blue"><span class="mdi mdi-numeric-1-circle"></span><h3>Petición 1</h3><code>GET /carrito</code><br>El servidor responde…</div>
+  <div class="mid">≠</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-numeric-2-circle"></span><h3>Petición 2</h3><code>GET /pagar</code><br>…y no recuerda la anterior.</div>
+</div>
+<div class="box note fragment mt"><strong class="t">Sin estado</strong>Cada petición es independiente. Para "recordar" quién es el cliente se usan las <b>cookies</b> (apartado 1.8).</div>
+</section>
+
+</section>
+
+<!-- 1.5 -->
+<section data-seccion="1.5 Métodos" data-apuntes="1.http.html#15-metodos-http">
+
+<section id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.5</span>
+  <h2>Métodos HTTP</h2>
+  <div class="q">¿Por qué el navegador avisa antes de reenviar un formulario?</div>
+  <span class="mdi mdi-gesture-tap big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>Qué quiere hacer el cliente</h2><span class="mdi mdi-gesture-tap"></span></div>
+<table>
+  <tr><th>Método</th><th>Uso</th><th>Seguro</th><th>Idempotente</th></tr>
+  <tr><td><code>GET</code></td><td>Obtener un recurso</td><td>Sí</td><td>Sí</td></tr>
+  <tr><td><code>HEAD</code></td><td>Solo las cabeceras (<code>curl -I</code>)</td><td>Sí</td><td>Sí</td></tr>
+  <tr><td><code>POST</code></td><td>Enviar datos para procesar</td><td>No</td><td><b>No</b></td></tr>
+  <tr><td><code>PUT</code> / <code>DELETE</code></td><td>Reemplazar / borrar un recurso</td><td>No</td><td>Sí</td></tr>
+</table>
+<div class="grid g2 mt">
+  <div class="card mini c-green fragment"><h3>Seguro</h3>No cambia nada en el servidor.</div>
+  <div class="card mini c-orange fragment"><h3>Idempotente</h3>Repetirlo tiene el mismo efecto que hacerlo una vez. <code>POST</code> no: dos pedidos.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.6 -->
+<section data-seccion="1.6 Códigos de estado" data-apuntes="1.http.html#16-codigos-de-estado">
+
+<section id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.6</span>
+  <h2>Códigos de estado</h2>
+  <div class="q">¿El fallo es tuyo o del servidor?</div>
+  <span class="mdi mdi-numeric big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>La primera cifra lo dice todo</h2><span class="mdi mdi-numeric"></span></div>
+<figure class="fig"><img src="img/http-codigos.svg" alt="Clases de códigos de estado"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>Parejas que se confunden</h2><span class="mdi mdi-compare-horizontal"></span></div>
+<div class="grid g3">
+  <div class="card c-blue fragment"><h3>301 / 302</h3>Movido <b>para siempre</b> (se recuerda) / de forma temporal.</div>
+  <div class="card c-amber fragment"><h3>401 / 403</h3>"<b>Identifícate</b>" / "sé quién eres, pero <b>no puedes</b>".</div>
+  <div class="card c-red fragment"><h3>502 / 504</h3>Los da un <b>proxy</b>: el servidor de detrás falla / no responde a tiempo.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.7 -->
+<section data-seccion="1.7 Cabeceras" data-apuntes="1.http.html#17-cabeceras">
+
+<section id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.7</span>
+  <h2>Cabeceras</h2>
+  <div class="q">¿Cómo sabe el navegador si recibe una imagen, una página o un PDF?</div>
+  <span class="mdi mdi-tag-text-outline big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.7</span><h2>Las que más vas a leer</h2><span class="mdi mdi-tag-text-outline"></span></div>
+<div class="vs">
+  <div class="card c-blue"><span class="mdi mdi-arrow-right-bold"></span><h3>Petición</h3>
+    <ul>
+      <li><code>Host</code>: el sitio (virtual hosts)</li>
+      <li><code>Accept-Encoding</code>: compresiones</li>
+      <li><code>Authorization</code>: credenciales</li>
+      <li><code>Cookie</code>: la sesión</li>
+      <li><code>If-None-Match</code>: caché</li>
+    </ul>
+  </div>
+  <div class="mid">↔</div>
+  <div class="card c-green fragment"><span class="mdi mdi-arrow-left-bold"></span><h3>Respuesta</h3>
+    <ul>
+      <li><code>Content-Type</code>: tipo MIME</li>
+      <li><code>Content-Length</code>: tamaño</li>
+      <li><code>Location</code>: a dónde redirige</li>
+      <li><code>Set-Cookie</code>: guarda una cookie</li>
+      <li><code>Cache-Control</code>, <code>ETag</code>: caché</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.8 -->
+<section data-seccion="1.8 Cookies y sesiones" data-apuntes="1.http.html#18-cookies-y-sesiones">
+
+<section id="s1-8" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.8</span>
+  <h2>Cookies y sesiones</h2>
+  <div class="q">Si HTTP no recuerda nada, ¿cómo sigues con la sesión iniciada?</div>
+  <span class="mdi mdi-cookie big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.8</span><h2>Set-Cookie y Cookie</h2><span class="mdi mdi-cookie"></span></div>
+<figure class="fig"><img src="img/http-cookies.svg" alt="Cookies y sesiones"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.8</span><h2>Quien tiene la cookie, tiene la sesión</h2><span class="mdi mdi-incognito"></span></div>
+<div class="grid g3">
+  <div class="card c-green fragment"><span class="mdi mdi-lock"></span><h3>Secure</h3>Solo viaja por HTTPS.</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-code-braces"></span><h3>HttpOnly</h3>Los <i>scripts</i> no la pueden leer.</div>
+  <div class="card c-purple fragment"><span class="mdi mdi-web-cancel"></span><h3>SameSite</h3>No se envía desde otras webs.</div>
+</div>
+<div class="box warning fragment mt"><strong class="t">El valor, aleatorio</strong>La cookie lleva un identificador de sesión; los datos se quedan en el servidor. Una cookie <code>usuario=ana</code> se falsifica cambiando el texto.</div>
+</section>
+
+</section>
+
+<!-- 1.9 -->
+<section data-seccion="1.9 Caché" data-apuntes="1.http.html#19-mecanismos-de-cache">
+
+<section id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.9</span>
+  <h2>Caché</h2>
+  <div class="q">¿Por qué al pulsar F5 la página no se descarga entera?</div>
+  <span class="mdi mdi-cached big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.9</span><h2>Reutilizar en lugar de repetir</h2><span class="mdi mdi-cached"></span></div>
+<figure class="fig short"><img src="img/http-proxy-cache.svg" alt="Proxy caché: HIT y MISS"></figure>
+<div class="flow">
+  <div class="step c-blue fragment"><b><code>Cache-Control: max-age=3600</code></b>úsala una hora sin preguntar</div>
+  <div class="arrow fragment"></div>
+  <div class="step c-amber fragment"><b><code>If-None-Match: "fd-…"</code></b>¿ha cambiado?</div>
+  <div class="arrow fragment"></div>
+  <div class="step c-green fragment"><b><code>304 Not Modified</code></b>tu copia vale, sin cuerpo</div>
+</div>
+</section>
+
+</section>
+
+<!-- 1.10 -->
+<section data-seccion="1.10 Versiones de HTTP" data-apuntes="1.http.html#110-evolucion-de-las-versiones-de-http">
+
+<section id="s1-10" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.10</span>
+  <h2>Evolución de HTTP</h2>
+  <div class="q">¿Por qué HTTP/3 abandona TCP?</div>
+  <span class="mdi mdi-rocket-launch big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.10</span><h2>Conexiones persistentes</h2><span class="mdi mdi-connection"></span></div>
+<figure class="fig"><img src="img/http-conexiones.svg" alt="Conexiones no persistentes y persistentes"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.10</span><h2>Multiplexación y bloqueo de cabeza de línea</h2><span class="mdi mdi-call-split"></span></div>
+<figure class="fig"><img src="img/http2-multiplexacion.svg" alt="Multiplexación en HTTP/2 y HTTP/3"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.10</span><h2>Mismo HTTP, distinto transporte</h2><span class="mdi mdi-layers"></span></div>
+<figure class="fig short"><img src="img/http-versiones.svg" alt="Pila de protocolos de cada versión"></figure>
+<div class="box note fragment"><strong class="t">¿Cuál se usa?</strong>HTTP/2 se negocia en el saludo TLS (ALPN); HTTP/3 se anuncia con <code>Alt-Svc: h3=":443"</code>. Por HTTP sin cifrar, los navegadores solo usan HTTP/1.1.</div>
+</section>
+
+</section>
+
+<!-- 1.12 -->
+<section data-seccion="1.12 Ejercicios" data-apuntes="1.http.html#112-ejercicios">
+
+<section id="s1-12">
+<div class="hd"><span class="num">1.12</span><h2>Ejercicio: ¿qué código devolverías?</h2><span class="mdi mdi-pencil"></span></div>
+<table>
+  <tr><th>Situación</th><th>Código</th></tr>
+  <tr><td>Piden <code>/informe.pdf</code> y no existe</td><td class="fragment"><code>404</code></td></tr>
+  <tr><td>Intranet sin haber iniciado sesión</td><td class="fragment"><code>401</code></td></tr>
+  <tr><td>Usuario identificado, pero no es administrador</td><td class="fragment"><code>403</code></td></tr>
+  <tr><td>El sitio pasa de <code>http://</code> a <code>https://</code> para siempre</td><td class="fragment"><code>301</code> (o <code>308</code>)</td></tr>
+  <tr><td>El logo no ha cambiado desde la última visita</td><td class="fragment"><code>304</code></td></tr>
+  <tr><td>Nginx es el proxy y el Apache de detrás está apagado</td><td class="fragment"><code>502</code></td></tr>
+</table>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.12</span><h2>Ejercicio: leer cabeceras reales</h2><span class="mdi mdi-pencil"></span></div>
+<pre data-title="curl -I https://blog.garcia.test/  (salida real)" class="term"><code class="nohighlight" data-noescape><span class="ok">HTTP/1.1 200 OK</span>
+<span class="hl">Server: nginx/1.28.3 (Ubuntu)</span>
+Content-Type: text/html; charset=UTF-8
+Connection: keep-alive
+Vary: Accept-Encoding
+<span class="hl">X-Proxy-Cache: HIT</span></code></pre>
+<div class="quiz">¿Qué servidor responde? ¿Da demasiada información? ¿Qué indicará <code>X-Proxy-Cache: HIT</code>?</div>
+<div class="answer fragment">Responde <b>Nginx</b> y anuncia su versión exacta y el sistema: pistas para un atacante. <code>X-Proxy-Cache</code> es una cabecera propia del administrador: <code>HIT</code> significa que la respuesta salió de la <b>caché</b> del proxy, sin molestar al servidor de detrás.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.12</span><h2>Ejercicio: conexiones persistentes</h2><span class="mdi mdi-pencil"></span></div>
+<div class="quiz">Una página tiene un HTML, una hoja de estilos y 8 imágenes. Con un RTT de 50 ms, ¿cuánto se tarda con HTTP/1.0 y con HTTP/1.1 (una conexión, una petición tras otra)?</div>
+<div class="grid g2 mt">
+  <div class="stat c-red fragment"><span class="n">1000 ms</span><span class="l">HTTP/1.0: 10 × 2 RTT</span></div>
+  <div class="stat c-green fragment"><span class="n">550 ms</span><span class="l">HTTP/1.1: 1 + 10 RTT</span></div>
+</div>
+</section>
+
+</section>
+
+<!-- ===================== BLOQUE 2: SERVIDORES WEB ===================== -->
+<section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.servidores-virtual-hosts.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 2</div>
+  <h1>Servidores web y <i>virtual hosts</i></h1>
+  <ul class="toc">
+    <li><a href="#/s2-1"><span class="n">2.1</span>Qué hace un servidor web</a></li>
+    <li><a href="#/s2-3"><span class="n">2.3</span>Los más usados</a></li>
+    <li><a href="#/s2-4"><span class="n">2.4</span>Apache en Ubuntu</a></li>
+    <li><a href="#/s2-5"><span class="n">2.5</span>Virtual hosts</a></li>
+    <li><a href="#/s2-6"><span class="n">2.6</span>Ejercicios</a></li>
+  </ul>
+  <div class="bloque-num">2</div>
+</div>
+</section>
+
+<!-- 2.1 -->
+<section data-seccion="2.1 Qué hace un servidor web" data-apuntes="2.servidores-virtual-hosts.html#21-que-es-un-servidor-web">
+
+<section id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.1</span>
+  <h2>¿Qué hace un servidor web?</h2>
+  <div class="q">¿Solo sirve ficheros?</div>
+  <span class="mdi mdi-server big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.1</span><h2>Mucho más que servir ficheros</h2><span class="mdi mdi-server"></span></div>
+<div class="grid g4">
+  <div class="card mini c-blue"><span class="mdi mdi-file-document"></span><h3>Estático</h3>Entrega ficheros tal cual.</div>
+  <div class="card mini c-purple fragment"><span class="mdi mdi-cog"></span><h3>Dinámico</h3>Pasa el PHP a PHP-FPM.</div>
+  <div class="card mini c-green fragment"><span class="mdi mdi-lock"></span><h3>TLS</h3>Cifra con HTTPS.</div>
+  <div class="card mini c-red fragment"><span class="mdi mdi-account-key"></span><h3>Acceso</h3>Contraseñas e IP.</div>
+  <div class="card mini c-amber fragment"><span class="mdi mdi-text-box-search"></span><h3>Registros</h3>Quién, qué y cómo acabó.</div>
+  <div class="card mini c-teal fragment"><span class="mdi mdi-domain"></span><h3>Virtual hosts</h3>Muchos sitios, una IP.</div>
+  <div class="card mini c-orange fragment"><span class="mdi mdi-directions-fork"></span><h3>Redirecciones</h3><code>http</code> → <code>https</code>.</div>
+  <div class="card mini c-gray fragment"><span class="mdi mdi-scale-balance"></span><h3>Proxy</h3>Reparte entre servidores.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 2.3 -->
+<section data-seccion="2.3 Servidores más usados" data-apuntes="2.servidores-virtual-hosts.html#23-servidores-web-mas-usados">
+
+<section id="s2-3">
+<div class="hd"><span class="num">2.3</span><h2>Quién sirve la web</h2><span class="mdi mdi-chart-bar"></span></div>
+<div class="grid g4">
+  <div class="stat c-orange"><span class="n">31,6 %</span><span class="l">Cloudflare<br><small>CDN delante de otros</small></span></div>
+  <div class="stat c-green"><span class="n">30,7 %</span><span class="l">Nginx<br><small>proxy y alto rendimiento</small></span></div>
+  <div class="stat c-purple"><span class="n">21,8 %</span><span class="l">Apache<br><small>módulos y <code>.htaccess</code></small></span></div>
+  <div class="stat c-blue"><span class="n">14,2 %</span><span class="l">LiteSpeed<br><small><i>hosting</i></small></span></div>
+</div>
+<p class="fragment">W3Techs, octubre de 2026. Un sitio puede usar varios (Cloudflare delante de Apache): la suma supera el 100 %.</p>
+</section>
+
+</section>
+
+<!-- 2.4 -->
+<section data-seccion="2.4 Apache en Ubuntu" data-apuntes="2.servidores-virtual-hosts.html#24-apache-en-debian-y-ubuntu">
+
+<section id="s2-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.4</span>
+  <h2>Apache en Ubuntu</h2>
+  <div class="q">¿Cómo se activa un sitio sin tocar el fichero principal?</div>
+  <span class="mdi mdi-folder-cog big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.4</span><h2>available y enabled</h2><span class="mdi mdi-folder-cog"></span></div>
+<figure class="fig"><img src="img/apache-available-enabled.svg" alt="Directorios available y enabled"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.4</span><h2>Primero configtest, después reload</h2><span class="mdi mdi-check-decagram"></span></div>
+<pre data-title="sudo apache2ctl configtest  (salida real)" class="term"><code class="nohighlight" data-noescape><span class="bad">AH00526: Syntax error on line 3 of</span>
+<span class="bad">/etc/apache2/sites-enabled/intranet.garcia.test.conf:</span>
+Invalid command 'DocumentRot', perhaps misspelled or defined
+by a module not included in the server configuration</code></pre>
+<div class="grid g2">
+  <div class="card c-green fragment"><span class="mdi mdi-refresh"></span><h3>reload con errores</h3>Falla, pero Apache <b>sigue</b> con la configuración anterior.</div>
+  <div class="card c-red fragment"><span class="mdi mdi-power"></span><h3>restart con errores</h3>Apache <b>no arranca</b>: todos los sitios caídos.</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.4</span><h2>Módulos y tipos MIME</h2><span class="mdi mdi-puzzle"></span></div>
+<div class="cols c64">
+  <table>
+    <tr><th>Módulo</th><th>Para qué</th></tr>
+    <tr><td><code>ssl</code></td><td>HTTPS</td></tr>
+    <tr><td><code>rewrite</code></td><td>URL amigables</td></tr>
+    <tr><td><code>headers</code></td><td>Cabeceras de seguridad</td></tr>
+    <tr><td><code>deflate</code></td><td>Compresión gzip</td></tr>
+    <tr><td><code>proxy_fcgi</code></td><td>PHP-FPM</td></tr>
+    <tr><td><code>status</code></td><td>Estado del servidor</td></tr>
+  </table>
+  <div class="box note fragment"><strong class="t">Content-Type</strong>Apache elige el tipo MIME por la <b>extensión</b> (<code>/etc/mime.types</code>). Un <code>.css</code> servido como <code>text/plain</code> deja la página sin estilos.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 2.5 -->
+<section data-seccion="2.5 Virtual hosts" data-apuntes="2.servidores-virtual-hosts.html#25-virtual-hosts-alojamiento-virtual">
+
+<section id="s2-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.5</span>
+  <h2>Virtual hosts</h2>
+  <div class="q">Una IP, un puerto y tres webs distintas: ¿cómo sabe Apache cuál quieres?</div>
+  <span class="mdi mdi-domain big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.5</span><h2>La clave: la cabecera Host</h2><span class="mdi mdi-domain"></span></div>
+<figure class="fig"><img src="img/vhosts.svg" alt="Virtual hosts basados en nombre"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.5</span><h2>Un sitio en un fichero</h2><span class="mdi mdi-file-code"></span></div>
+<pre data-title="/etc/apache2/sites-available/empresa-a.test.conf"><code class="language-apache" data-line-numbers="2-4|7|10-11">&lt;VirtualHost *:80&gt;
+    # Nombre principal: se compara con la cabecera Host
+    ServerName empresa-a.test
+    ServerAlias www.empresa-a.test
+
+    # Directorio con los ficheros del sitio
+    DocumentRoot /var/www/empresa-a
+
+    # Registros propios de este sitio
+    ErrorLog ${APACHE_LOG_DIR}/empresa-a_error.log
+    CustomLog ${APACHE_LOG_DIR}/empresa-a_access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+<div class="box warning fragment"><strong class="t">Comentarios en su propia línea</strong>En Apache, <code>ServerTokens Prod  # sin versión</code> no es un comentario: da error.</div>
+</section>
+
+</section>
+
+<!-- 2.6 -->
+<section data-seccion="2.6 Ejercicios" data-apuntes="2.servidores-virtual-hosts.html#26-ejercicios">
+
+<section id="s2-6">
+<div class="hd"><span class="num">2.6</span><h2>Ejercicio: ¿qué sitio responde?</h2><span class="mdi mdi-pencil"></span></div>
+<div class="quiz">Activos: <code>000-default.conf</code>, <code>empresa-a.test.conf</code> (con <code>ServerAlias www.empresa-a.test</code>) y <code>empresa-b.test.conf</code>, en <code>10.0.0.25</code>.</div>
+<table>
+  <tr><th>URL</th><th>Responde</th></tr>
+  <tr><td><code>http://www.empresa-a.test</code></td><td class="fragment">empresa-a (alias)</td></tr>
+  <tr><td><code>http://empresa-b.test</code></td><td class="fragment">empresa-b</td></tr>
+  <tr><td><code>http://10.0.0.25</code></td><td class="fragment"><code>000-default</code>: ningún nombre coincide</td></tr>
+  <tr><td><code>http://intranet.empresa-a.test</code></td><td class="fragment"><code>000-default</code>: no está en ningún alias</td></tr>
+</table>
+</section>
+
+</section>
+
+<!-- ======================= BLOQUE 3: SEGURIDAD ======================= -->
+<section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.Seguridad-web.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 3</div>
+  <h1>Seguridad del servidor web</h1>
+  <ul class="toc">
+    <li><a href="#/s3-1"><span class="n">3.1</span>Control de acceso por origen</a></li>
+    <li><a href="#/s3-2"><span class="n">3.2</span>Autenticación HTTP</a></li>
+    <li><a href="#/s3-3"><span class="n">3.3</span>HTTPS y TLS</a></li>
+    <li><a href="#/s3-4"><span class="n">3.4</span>Certificados</a></li>
+    <li><a href="#/s3-5"><span class="n">3.5</span>HTTPS en Apache</a></li>
+    <li><a href="#/s3-6"><span class="n">3.6</span>Otras medidas</a></li>
+    <li><a href="#/s3-7"><span class="n">3.7</span>Ejercicios</a></li>
+  </ul>
+  <div class="bloque-num">3</div>
+</div>
+</section>
+
+<!-- 3.1 -->
+<section data-seccion="3.1 Control de acceso" data-apuntes="3.Seguridad-web.html#31-control-de-acceso-por-origen">
+
+<section id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">3.1</span>
+  <h2>Tres preguntas de seguridad</h2>
+  <div class="q">¿Desde dónde? ¿Quién? ¿Puede alguien leerlo por el camino?</div>
+  <span class="mdi mdi-shield-lock big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>Desde dónde, quién y cómo viaja</h2><span class="mdi mdi-shield-lock"></span></div>
+<div class="grid g3">
+  <div class="card c-amber"><span class="mdi mdi-map-marker-radius"></span><h3>¿Desde dónde?</h3><code>Require ip 10.0.0.0/24</code><br>Si no: <b>403</b></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-account-key"></span><h3>¿Quién?</h3><code>AuthType Basic</code><br>Si no: <b>401</b></div>
+  <div class="card c-green fragment"><span class="mdi mdi-lock"></span><h3>¿Por el camino?</h3><code>SSLEngine on</code><br>Si no: aviso del navegador</div>
+</div>
+<div class="box warning fragment mt"><strong class="t">Sintaxis antigua</strong><code>Order allow,deny</code> y <code>Allow from</code> son de Apache 2.2. En 2.4: <code>Require</code>.</div>
+</section>
+
+</section>
+
+<!-- 3.2 -->
+<section data-seccion="3.2 Autenticación HTTP" data-apuntes="3.Seguridad-web.html#32-autenticacion-http">
+
+<section id="s3-2">
+<div class="hd"><span class="num">3.2</span><h2>Autenticación básica</h2><span class="mdi mdi-account-key"></span></div>
+<figure class="fig short"><img src="img/auth-basic.svg" alt="Autenticación HTTP básica"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.2</span><h2>Base64 no es cifrado</h2><span class="mdi mdi-eye"></span></div>
+<pre data-title="tshark -Y http.authorization  (salida real, laboratorio)" class="term"><code class="nohighlight" data-noescape>Basic YW5hOkludHJhbmV0MjAyNg==    <span class="bad">ana:Intranet2026</span></code></pre>
+<div class="box danger fragment"><strong class="t">Solo sobre HTTPS</strong>Cualquiera que capture el tráfico lee la contraseña. Lo verás con Wireshark en la T3.2.</div>
+<div class="box tip fragment"><strong class="t">Contraseñas en el servidor</strong><code>htpasswd -B</code> las guarda con <b>bcrypt</b> (<code>$2y$…</code>), no en claro.</div>
+</section>
+
+</section>
+
+<!-- 3.3 -->
+<section data-seccion="3.3 HTTPS y TLS" data-apuntes="3.Seguridad-web.html#33-https-http-sobre-tls">
+
+<section id="s3-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">3.3</span>
+  <h2>HTTPS: HTTP sobre TLS</h2>
+  <div class="q">¿Qué ve de tu navegación quien comparte tu wifi?</div>
+  <span class="mdi mdi-lock big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>Tres garantías</h2><span class="mdi mdi-lock"></span></div>
+<div class="grid g3">
+  <div class="card c-purple"><span class="mdi mdi-eye-off"></span><h3>Confidencialidad</h3>Nadie lee URL, cookies ni contraseñas.</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-check-decagram"></span><h3>Integridad</h3>Nadie cambia los datos sin que se note.</div>
+  <div class="card c-green fragment"><span class="mdi mdi-certificate"></span><h3>Autenticidad</h3>Hablas con el servidor legítimo.</div>
+</div>
+<figure class="fig short fragment mt"><img src="img/cifrado-simetrico-asimetrico.svg" alt="Cifrado simétrico y asimétrico"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>El saludo TLS 1.3</h2><span class="mdi mdi-handshake"></span></div>
+<figure class="fig"><img src="img/tls-handshake.svg" alt="Negociación TLS 1.3"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>Lo que se ve en Wireshark</h2><span class="mdi mdi-eye"></span></div>
+<pre data-title="tshark -Y tls  (salida real, laboratorio)" class="term"><code class="nohighlight" data-noescape>10.0.0.100 → 10.0.0.25  TLSv1.2  Client Hello (<span class="hl">SNI=garcia.test</span>)
+10.0.0.25 → 10.0.0.100  TLSv1.3  Server Hello, Change Cipher Spec, <span class="dim">Application Data…</span>
+10.0.0.100 → 10.0.0.25  TLSv1.3  <span class="dim">Application Data</span>
+10.0.0.25 → 10.0.0.100  TLSv1.3  <span class="dim">Application Data</span></code></pre>
+<div class="grid g2">
+  <div class="card mini c-red fragment"><h3>Se ve</h3>La IP y el <b>nombre del sitio</b> (SNI).</div>
+  <div class="card mini c-green fragment"><h3>No se ve</h3>La ruta, las cabeceras, las cookies… ni el certificado.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 3.4 -->
+<section data-seccion="3.4 Certificados" data-apuntes="3.Seguridad-web.html#34-certificados-digitales">
+
+<section id="s3-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">3.4</span>
+  <h2>Certificados digitales</h2>
+  <div class="q">¿Por qué tu navegador se fía de un servidor que nunca ha visto?</div>
+  <span class="mdi mdi-certificate big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.4</span><h2>La cadena de confianza</h2><span class="mdi mdi-link-lock"></span></div>
+<figure class="fig"><img src="img/tls-cadena.svg" alt="Cadena de confianza"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.4</span><h2>Tres tipos según quién firma</h2><span class="mdi mdi-draw"></span></div>
+<div class="grid g3">
+  <div class="card c-gray"><span class="mdi mdi-alert"></span><h3>Autofirmado</h3>Nadie lo avala: aviso del navegador. Para pruebas.</div>
+  <div class="card c-purple fragment"><span class="mdi mdi-office-building"></span><h3>CA privada</h3>Se instala la raíz en los equipos de la empresa. Servicios internos.</div>
+  <div class="card c-green fragment"><span class="mdi mdi-earth"></span><h3>CA pública</h3>Let's Encrypt (ACME). Para Internet.</div>
+</div>
+<div class="box note fragment mt"><strong class="t">Cada vez más cortos</strong>Desde marzo de 2026, máximo 200 días; 47 días en 2029. La renovación <b>automática</b> ya no es opcional.</div>
+</section>
+
+</section>
+
+<!-- 3.5 -->
+<section data-seccion="3.5 HTTPS en Apache" data-apuntes="3.Seguridad-web.html#35-https-en-apache">
+
+<section id="s3-5">
+<div class="hd"><span class="num">3.5</span><h2>HTTPS en Apache, paso a paso</h2><span class="mdi mdi-format-list-numbered"></span></div>
+<ol class="steps">
+  <li class="fragment"><code>a2enmod ssl</code> y <b>reiniciar</b> Apache.</li>
+  <li class="fragment">Clave y certificado, con el nombre en el <b>SAN</b>.</li>
+  <li class="fragment"><i>Virtual host</i> <code>*:443</code> con <code>SSLEngine on</code>.</li>
+  <li class="fragment">El del <code>*:80</code> solo redirige: <code>Redirect permanent / https://…</code></li>
+  <li class="fragment">Cuando todo funcione, y con un certificado de verdad: <b>HSTS</b>.</li>
+</ol>
+<div class="box warning fragment"><strong class="t">La clave privada</strong>Solo en el servidor, de <code>root</code> y con permisos <code>600</code>.</div>
+</section>
+
+</section>
+
+<!-- 3.6 -->
+<section data-seccion="3.6 Otras medidas" data-apuntes="3.Seguridad-web.html#36-otras-medidas-de-seguridad">
+
+<section id="s3-6">
+<div class="hd"><span class="num">3.6</span><h2>No dar pistas</h2><span class="mdi mdi-incognito"></span></div>
+<div class="vs">
+  <div class="card c-red"><h3>Antes</h3><code>Server: Apache/2.4.66 (Ubuntu)</code><br>y la firma en las páginas de error</div>
+  <div class="mid">→</div>
+  <div class="card c-green fragment"><h3>Después</h3><code>Server: Apache</code><br><code>ServerTokens Prod</code> · <code>ServerSignature Off</code> · <code>Options -Indexes</code></div>
+</div>
+<div class="grid g3 mt">
+  <div class="card mini c-blue fragment"><h3>HSTS</h3>Solo HTTPS con este dominio.</div>
+  <div class="card mini c-purple fragment"><h3>CSP</h3>De dónde se cargan los <i>scripts</i>.</div>
+  <div class="card mini c-amber fragment"><h3>nosniff</h3>No adivinar el tipo MIME.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 3.7 -->
+<section data-seccion="3.7 Ejercicios" data-apuntes="3.Seguridad-web.html#37-ejercicios">
+
+<section id="s3-7">
+<div class="hd"><span class="num">3.7</span><h2>Ejercicio: avisos del navegador</h2><span class="mdi mdi-pencil"></span></div>
+<table>
+  <tr><th>Aviso</th><th>Causa probable</th></tr>
+  <tr><td><code>ERR_CERT_AUTHORITY_INVALID</code></td><td class="fragment">Autofirmado, CA privada no instalada o falta la intermedia</td></tr>
+  <tr><td><code>ERR_CERT_COMMON_NAME_INVALID</code></td><td class="fragment">El nombre de la URL no está en el SAN</td></tr>
+  <tr><td><code>ERR_CERT_DATE_INVALID</code></td><td class="fragment">Caducado (falló la renovación) o reloj del cliente mal</td></tr>
+</table>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.7</span><h2>Ejercicio: 401 o 403</h2><span class="mdi mdi-pencil"></span></div>
+<div class="quiz">La intranet tiene <code>&lt;RequireAny&gt;</code> con <code>Require ip 10.0.0.0/24</code> y <code>Require valid-user</code>. ¿Qué recibe cada uno?</div>
+<div class="grid g3 mt">
+  <div class="card c-green fragment"><h3>Aula, sin usuario</h3><b>200</b>: cumple la IP.</div>
+  <div class="card c-amber fragment"><h3>Casa, sin usuario</h3><b>401</b>: se le piden credenciales.</div>
+  <div class="card c-green fragment"><h3>Casa, con usuario</h3><b>200</b>. Con <code>RequireAll</code>: <b>403</b>.</div>
+</div>
+</section>
+
+</section>
+
+<!-- ==================== BLOQUE 4: ARQUITECTURAS WEB ==================== -->
+<section id="b4" class="cover-slide dark" data-seccion="Bloque 4" data-apuntes="4.Arquitecturas-web.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 4</div>
+  <h1>Arquitecturas web</h1>
+  <ul class="toc">
+    <li><a href="#/s4-1"><span class="n">4.1</span>Estático y dinámico</a></li>
+    <li><a href="#/s4-3"><span class="n">4.3</span>Caché HTTP</a></li>
+    <li><a href="#/s4-4"><span class="n">4.4</span>Proxy inverso y CDN</a></li>
+    <li><a href="#/s4-5"><span class="n">4.5</span>Arquitecturas en capas</a></li>
+    <li><a href="#/s4-6"><span class="n">4.6</span>Registros y monitorización</a></li>
+    <li><a href="#/s4-7"><span class="n">4.7</span>Ejercicios</a></li>
+  </ul>
+  <div class="bloque-num">4</div>
+</div>
+</section>
+
+<!-- 4.1 -->
+<section data-seccion="4.1 Estático y dinámico" data-apuntes="4.Arquitecturas-web.html#41-contenido-estatico-y-dinamico">
+
+<section id="s4-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">4.1</span>
+  <h2>Contenido estático y dinámico</h2>
+  <div class="q">¿Por qué WordPress atiende 40 peticiones por segundo y Nginx 2000?</div>
+  <span class="mdi mdi-speedometer big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.1</span><h2>Leer un fichero o ejecutar un programa</h2><span class="mdi mdi-cog"></span></div>
+<figure class="fig short"><img src="img/contenido-estatico-dinamico.svg" alt="Contenido estático y dinámico"></figure>
+<div class="box note fragment"><strong class="t">PHP-FPM</strong>Apache no ejecuta PHP: se lo pasa a PHP-FPM (<code>mod_proxy_fcgi</code>), que permite el MPM <code>event</code>.</div>
+</section>
+
+</section>
+
+<!-- 4.3 -->
+<section data-seccion="4.3 Caché HTTP" data-apuntes="4.Arquitecturas-web.html#43-fundamentos-de-la-cache-http">
+
+<section id="s4-3">
+<div class="hd"><span class="num">4.3</span><h2>Cache-Control: quién guarda y cuánto</h2><span class="mdi mdi-cached"></span></div>
+<table>
+  <tr><th>Directiva</th><th>Significado</th></tr>
+  <tr><td><code>public</code> / <code>private</code></td><td>Cualquier caché / solo el navegador del usuario</td></tr>
+  <tr><td><code>no-cache</code></td><td>Se guarda, pero se <b>revalida</b> antes de usarla</td></tr>
+  <tr><td><code>no-store</code></td><td>No se guarda en ningún sitio</td></tr>
+  <tr><td><code>max-age=N</code></td><td>Fresca durante N segundos</td></tr>
+</table>
+<div class="box warning fragment"><strong class="t">Nunca en una caché compartida</strong>Páginas con datos personales: <code>private</code> o <code>no-store</code>, y el proxy debe saltarse la caché si hay cookie de sesión.</div>
+</section>
+
+</section>
+
+<!-- 4.4 -->
+<section data-seccion="4.4 Proxy inverso y CDN" data-apuntes="4.Arquitecturas-web.html#44-arquitecturas-de-optimizacion">
+
+<section id="s4-4">
+<div class="hd"><span class="num">4.4</span><h2>Proxy directo y proxy inverso</h2><span class="mdi mdi-swap-horizontal-bold"></span></div>
+<figure class="fig"><img src="img/proxy-directo-inverso.svg" alt="Proxy directo y proxy inverso"></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.4</span><h2>Lo medirás en la T3.3</h2><span class="mdi mdi-speedometer"></span></div>
+<pre data-title="ab -n 100 -c 10 http://blog.garcia.test/  (salidas reales)" class="term"><code class="nohighlight" data-noescape><span class="dim">Server Software:        Apache/2.4.66</span>
+Requests per second:    <span class="bad">38.80</span> [#/sec] (mean)
+
+<span class="dim">Server Software:        nginx/1.28.3</span>
+Requests per second:    <span class="ok">2090.52</span> [#/sec] (mean)</code></pre>
+<div class="grid g3">
+  <div class="stat c-orange fragment"><span class="n">× 50</span><span class="l">con Nginx como proxy caché</span></div>
+  <div class="card mini c-blue fragment"><h3>Además</h3>Terminación TLS, balanceo y protección.</div>
+  <div class="card mini c-green fragment"><h3>CDN</h3>La caché, repartida por el mundo: menos latencia.</div>
+</div>
+</section>
+
+</section>
+
+<!-- 4.5 -->
+<section data-seccion="4.5 Arquitecturas en capas" data-apuntes="4.Arquitecturas-web.html#45-ejemplos-de-arquitecturas-de-alto-rendimiento">
+
+<section id="s4-5">
+<div class="hd"><span class="num">4.5</span><h2>Cada capa, una sola tarea</h2><span class="mdi mdi-layers-triple"></span></div>
+<figure class="fig"><img src="img/arquitectura-capas.svg" alt="Arquitectura web en capas"></figure>
+</section>
+
+</section>
+
+<!-- 4.6 -->
+<section data-seccion="4.6 Registros y monitorización" data-apuntes="4.Arquitecturas-web.html#46-registros-y-monitorizacion">
+
+<section id="s4-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">4.6</span>
+  <h2>Registros y monitorización</h2>
+  <div class="q">El navegador dice «403». ¿Dónde está el porqué?</div>
+  <span class="mdi mdi-text-box-search big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.6</span><h2>Tres registros, tres preguntas</h2><span class="mdi mdi-text-box-search"></span></div>
+<div class="grid g3">
+  <div class="card c-blue"><span class="mdi mdi-format-list-bulleted"></span><h3>Acceso</h3>¿<b>Qué</b> se pidió y cómo acabó?<br><code>*_access.log</code></div>
+  <div class="card c-red fragment"><span class="mdi mdi-alert-circle"></span><h3>Errores</h3>¿<b>Por qué</b> falló?<br><code>*_error.log</code></div>
+  <div class="card c-gray fragment"><span class="mdi mdi-power"></span><h3>Servicio</h3>¿Por qué no <b>arranca</b>?<br><code>journalctl -u apache2</code></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.6</span><h2>Leer una línea del registro de errores</h2><span class="mdi mdi-magnify"></span></div>
+<pre data-title="apellido.test_ssl_error.log  (salida real, T3.2 §7.2)" class="term"><code class="nohighlight" data-noescape><span class="dim">[Wed Oct 21 13:58:42.152754 2026]</span> <span class="hl">[core:error]</span> (13)Permission denied: <span class="dim">[client 10.0.0.100:38982]</span>
+<span class="bad">AH00035</span>: access to /index.htm denied (filesystem path '/var/www/garcia.test/public_html/index.htm')
+because search permissions are missing on a component of the path</code></pre>
+<div class="anat fragment">
+  <div class="seg c-gray"><span class="v">fecha</span><span class="k">cuándo</span></div>
+  <div class="seg c-purple"><span class="v">core:error</span><span class="k">módulo y gravedad</span></div>
+  <div class="seg c-blue"><span class="v">client</span><span class="k">quién</span></div>
+  <div class="seg c-red"><span class="v">AH00035</span><span class="k">código para buscar</span></div>
+</div>
+<div class="box tip fragment"><strong class="t">La causa</strong><code>www-data</code> no puede atravesar el directorio: le falta el permiso <code>x</code>.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.6</span><h2>Estadísticas y estado</h2><span class="mdi mdi-chart-line"></span></div>
+<div class="grid g3">
+  <div class="card c-purple"><span class="mdi mdi-console"></span><h3><code>awk</code></h3>Las IP que más piden, los 404 más frecuentes.</div>
+  <div class="card c-green fragment"><span class="mdi mdi-chart-box"></span><h3>GoAccess</h3>Informe de visitas, páginas, errores y navegadores.</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-heart-pulse"></span><h3><code>mod_status</code></h3><code>/server-status</code>, solo para administración.</div>
+</div>
+<div class="box warning fragment mt"><strong class="t">Datos personales</strong>Una IP es un dato personal (RGPD): registros protegidos y solo el tiempo necesario.</div>
+</section>
+
+</section>
+
+<!-- 4.7 -->
+<section data-seccion="4.7 Ejercicios" data-apuntes="4.Arquitecturas-web.html#47-ejercicios">
+
+<section id="s4-7">
+<div class="hd"><span class="num">4.7</span><h2>Ejercicio: cabeceras de caché de una tienda</h2><span class="mdi mdi-pencil"></span></div>
+<table>
+  <tr><th>Recurso</th><th><code>Cache-Control</code></th></tr>
+  <tr><td><code>logo.8c1f.svg</code> (cambia de nombre con cada versión)</td><td class="fragment"><code>public, max-age=31536000, immutable</code></td></tr>
+  <tr><td>Portada, varias veces al día</td><td class="fragment"><code>public, max-age=60</code></td></tr>
+  <tr><td>"Mi carrito"</td><td class="fragment"><code>private, no-cache</code></td></tr>
+  <tr><td>Confirmación de pago</td><td class="fragment"><code>no-store</code></td></tr>
+</table>
+</section>
+
+<section>
+<div class="hd"><span class="num">4.7</span><h2>Ejercicio: ¿quién es?</h2><span class="mdi mdi-pencil"></span></div>
+<pre data-title="access.log" class="term"><code class="nohighlight" data-noescape>203.0.113.7 - - [12/Nov/2026:03:12:09 +0100] "GET <span class="hl">/wp-login.php</span> HTTP/1.1" <span class="bad">404</span> 196 "-" "<span class="hl">python-requests/2.32</span>"</code></pre>
+<div class="answer fragment">Un <b>escaneo automático</b> de madrugada que busca WordPress para probar contraseñas. No existe (<code>404</code>): no hay riesgo inmediato, pero si se repite conviene bloquearlo (<b>fail2ban</b>).</div>
+</section>
+
+</section>
+
+<!-- ============================ CIERRE ============================ -->
+<section data-seccion="Resumen">
+
+<section id="resumen">
+<div class="hd"><span class="num">UD03</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
+<div class="grid g2">
+  <div class="card c-purple fragment"><span class="mdi mdi-swap-horizontal"></span><h3>HTTP</h3>Petición y respuesta sin estado: método, código, cabeceras y cuerpo. Las cookies mantienen la sesión.</div>
+  <div class="card c-blue fragment"><span class="mdi mdi-server"></span><h3>Servidor</h3>Sitios en <code>sites-available</code>, se distinguen por <code>Host</code>. <code>configtest</code> antes de <code>reload</code>.</div>
+  <div class="card c-red fragment"><span class="mdi mdi-shield-lock"></span><h3>Seguridad</h3>Acceso (403), autenticación (401) y HTTPS con certificados de una CA en la que confían los clientes.</div>
+  <div class="card c-green fragment"><span class="mdi mdi-layers-triple"></span><h3>Arquitectura</h3>Caché sin datos personales, proxy inverso delante y registros para encontrar el porqué.</div>
+</div>
+</section>
+
+<section class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-flask big-icon"></span>
+  <div class="kicker">Y ahora…</div>
+  <h1>Al laboratorio</h1>
+  <div class="flow" style="color:var(--ink);max-width:1000px">
+    <div class="step c-gray"><span class="mdi mdi-laptop"></span><b>Cliente</b>navegador y <code>curl</code></div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-orange"><span class="mdi mdi-dns"></span><b>DNS</b>tu zona <code>apellido.test</code></div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-purple"><span class="mdi mdi-server"></span><b>srv</b>Apache, <code>10.0.0.25</code></div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-green"><span class="mdi mdi-wordpress"></span><b>wp</b>Nginx + WordPress</div>
+  </div>
+  <div class="sub">Apuntes completos: <a href="index.html" style="color:var(--acc-bright)">UD03 · Servicio web</a></div>
+</div>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<div class="sri-hud">
+  <span class="ud">UD03 · Servicio web</span>
+  <span class="sec"></span>
+  <a class="apuntes" href="#" target="_blank" hidden><span class="mdi mdi-book-open-variant"></span>apuntes</a>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/sri/sri.js"></script>
+</body>
+</html>

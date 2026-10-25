@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="Cookies y sesiones: Set-Cookie y Cookie">
+<title>Cookies y sesiones: Set-Cookie y Cookie</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="899" height="519" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="167" y="24" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="190.0" y1="55.28" x2="190.0" y2="63.28" stroke="#f9a825" stroke-width="2"/><line x1="178.0" y1="64.28" x2="202.0" y2="64.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="623" y="20" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="629" y1="29" x2="651" y2="29" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="629" y1="37" x2="651" y2="37" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="629" y1="45" x2="651" y2="45" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="648" cy="57" r="2.5" fill="#5e35b1"/>
+<text x="190" y="84" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Navegador</text>
+<text x="640" y="84" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor web</text>
+<line x1="190" y1="96" x2="190" y2="460" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<line x1="640" y1="96" x2="640" y2="460" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<polyline points="192,110 638,136" fill="none" stroke="#01579b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="415.0" y="112" font-size="13.5" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">POST /login</text>
+<text x="415.0" y="154" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">usuario=ana&amp;clave=········</text>
+<circle cx="174" cy="123" r="12" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="174" y="127.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<polyline points="638,186 192,212" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="415.0" y="188" font-size="13.5" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK</text>
+<text x="415.0" y="230" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Set-Cookie: sesion=a3f9; HttpOnly; Secure</text>
+<circle cx="656" cy="199" r="12" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="656" y="203.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<polyline points="192,300 638,326" fill="none" stroke="#01579b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="415.0" y="302" font-size="13.5" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET /carrito</text>
+<text x="415.0" y="344" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Cookie: sesion=a3f9</text>
+<circle cx="174" cy="313" r="12" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="174" y="317.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<polyline points="638,376 192,402" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="415.0" y="378" font-size="13.5" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK: el carrito de ana</text>
+<text x="415.0" y="420" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">(cada petición siguiente lleva la cookie)</text>
+<circle cx="656" cy="389" r="12" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="656" y="393.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<rect x="18" y="238" width="150" height="50" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="93.0" y="260.125" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Guarda la cookie</text>
+<text x="93.0" y="276.625" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >para ese dominio</text>
+<circle cx="30" cy="238" r="15" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(30,238) scale(0.812)"><path d="M0,-11 A11,11 0 1 0 11,1 A4,4 0 0 1 5,-4 A4,4 0 0 1 0,-11 Z" fill="#f9a825"/><circle cx="-4" cy="-3" r="1.8" fill="#ffffff"/><circle cx="2" cy="4" r="1.8" fill="#ffffff"/><circle cx="-5" cy="5" r="1.4" fill="#ffffff"/><circle cx="6" cy="6" r="1.2" fill="#ffffff"/></g>
+<path d="M 710 159 L 710 203 A 30.0 9 0 0 0 770 203 L 770 159" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><ellipse cx="740.0" cy="159" rx="30.0" ry="9" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><path d="M 710 175 A 30.0 9 0 0 0 770 175" fill="none" stroke="#5e35b1" stroke-width="1.5"/>
+<text x="740" y="230" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Sesiones</text>
+<text x="740" y="248" font-size="12" text-anchor="middle" font-weight="400" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">a3f9 → ana</text>
+<text x="810" y="300" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >busca a3f9</text>
+<text x="810" y="315" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >y sabe que es ana</text>
+<text x="810" y="180" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >crea la sesión</text>
+<text x="450.0" y="486" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >HTTP no recuerda nada entre peticiones: el navegador repite la cookie en cada una</text>
+<text x="450.0" y="504" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >y el servidor la busca en su tabla de sesiones. Quien robe la cookie, se hace pasar por ana.</text>
+</svg>

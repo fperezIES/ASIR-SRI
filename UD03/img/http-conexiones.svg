@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Conexiones no persistentes (HTTP/1.0) y persistentes (HTTP/1.1)">
+<title>Conexiones no persistentes (HTTP/1.0) y persistentes (HTTP/1.1)</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="959" height="639" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<text x="250.0" y="34" font-size="15.5" text-anchor="middle" font-weight="700" fill="#263238" >HTTP/1.0: una conexión TCP por objeto</text>
+<rect x="107" y="50" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="130.0" y1="81.28" x2="130.0" y2="89.28" stroke="#f9a825" stroke-width="2"/><line x1="118.0" y1="90.28" x2="142.0" y2="90.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="353" y="46" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="359" y1="55" x2="381" y2="55" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="359" y1="63" x2="381" y2="63" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="359" y1="71" x2="381" y2="71" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="378" cy="83" r="2.5" fill="#5e35b1"/>
+<text x="130" y="112" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<text x="370" y="112" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor</text>
+<line x1="130" y1="126" x2="130" y2="504" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<line x1="370" y1="126" x2="370" y2="504" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<polyline points="132,132 368,170" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="250.0" y="144.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN</text>
+<polyline points="368,176 132,214" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="250.0" y="188.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN-ACK</text>
+<polyline points="132,220 368,258" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="250.0" y="232.0" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET /index.html</text>
+<polyline points="368,264 132,302" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="250.0" y="276.0" font-size="12" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK + HTML</text>
+<polyline points="132,308 368,346" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="250.0" y="320.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN</text>
+<polyline points="368,352 132,390" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="250.0" y="364.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN-ACK</text>
+<polyline points="132,396 368,434" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="250.0" y="408.0" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET /logo.png</text>
+<polyline points="368,440 132,478" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="250.0" y="452.0" font-size="12" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK + imagen</text>
+<path d="M 116 132 L 110 132 L 110 214 L 116 214" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="104" y="177.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<path d="M 116 220 L 110 220 L 110 302 L 116 302" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="104" y="265.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<path d="M 116 308 L 110 308 L 110 390 L 116 390" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="104" y="353.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<path d="M 116 396 L 110 396 L 110 478 L 116 478" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="104" y="441.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<rect x="70" y="518" width="360" height="40" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="250.0" y="542.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >2 objetos = 4 RTT</text>
+<g transform="translate(98,538) scale(0.917)"><circle r="11" fill="#ffffff" stroke="#f9a825" stroke-width="2.4"/><path d="M0,-6.5 V0 L4.5,3" fill="none" stroke="#f9a825" stroke-width="2.4" stroke-linecap="round"/></g>
+<g transform="translate(402,538) scale(0.917)"><circle r="11" fill="#b71c1c"/><path d="M-4.5,-4.5 l9,9 M4.5,-4.5 l-9,9" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="730.0" y="34" font-size="15.5" text-anchor="middle" font-weight="700" fill="#263238" >HTTP/1.1: conexión persistente</text>
+<rect x="587" y="50" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="610.0" y1="81.28" x2="610.0" y2="89.28" stroke="#f9a825" stroke-width="2"/><line x1="598.0" y1="90.28" x2="622.0" y2="90.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="833" y="46" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="839" y1="55" x2="861" y2="55" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="839" y1="63" x2="861" y2="63" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="839" y1="71" x2="861" y2="71" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="858" cy="83" r="2.5" fill="#5e35b1"/>
+<text x="610" y="112" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Cliente</text>
+<text x="850" y="112" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor</text>
+<line x1="610" y1="126" x2="610" y2="416" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<line x1="850" y1="126" x2="850" y2="416" stroke="#b0bec5" stroke-width="2" stroke-dasharray="3 5"/>
+<polyline points="612,132 848,170" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="730.0" y="144.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN</text>
+<polyline points="848,176 612,214" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="730.0" y="188.0" font-size="12" text-anchor="middle" font-weight="700" fill="#546e7a" paint-order="stroke" stroke="#ffffff" stroke-width="4">SYN-ACK</text>
+<polyline points="612,220 848,258" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="730.0" y="232.0" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET /index.html</text>
+<polyline points="848,264 612,302" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="730.0" y="276.0" font-size="12" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK + HTML</text>
+<polyline points="612,308 848,346" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="730.0" y="320.0" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" paint-order="stroke" stroke="#ffffff" stroke-width="4">GET /logo.png</text>
+<polyline points="848,352 612,390" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="730.0" y="364.0" font-size="12" text-anchor="middle" font-weight="700" fill="#2e7d32" paint-order="stroke" stroke="#ffffff" stroke-width="4">200 OK + imagen</text>
+<path d="M 596 132 L 590 132 L 590 214 L 596 214" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="584" y="177.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<path d="M 596 220 L 590 220 L 590 302 L 596 302" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="584" y="265.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<path d="M 596 308 L 590 308 L 590 390 L 596 390" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<text x="584" y="353.0" font-size="12" text-anchor="end" font-weight="700" fill="#455a64" >1 RTT</text>
+<rect x="550" y="430" width="360" height="40" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="730.0" y="454.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >2 objetos = 3 RTT</text>
+<g transform="translate(578,450) scale(0.917)"><circle r="11" fill="#ffffff" stroke="#f9a825" stroke-width="2.4"/><path d="M0,-6.5 V0 L4.5,3" fill="none" stroke="#f9a825" stroke-width="2.4" stroke-linecap="round"/></g>
+<g transform="translate(882,450) scale(0.917)"><circle r="11" fill="#2e7d32"/><path d="M-5,0 l3.5,3.5 l6.5,-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="730" y="500" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >La conexión sigue abierta para más</text>
+<text x="730" y="518" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >peticiones (Keep-Alive)</text>
+<text x="480.0" y="626" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >RTT (Round-Trip Time): tiempo de ida y vuelta de un mensaje. Con N objetos: 2N RTT frente a N + 1 RTT.</text>
+</svg>

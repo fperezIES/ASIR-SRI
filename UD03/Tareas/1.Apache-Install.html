@@ -1,0 +1,1391 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD03/Tareas/1.Apache-Install.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Instalación y configuración básica de Apache2 en Ubuntu - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instalacion-y-configuracion-basica-de-apache2-en-ubuntu" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Instalación y configuración básica de Apache2 en Ubuntu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Historia de Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Registro y gestión de un dominio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="instalacion-y-configuracion-basica-de-apache2-en-ubuntu"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Instalación y configuración básica de Apache2 en Ubuntu<a class="headerlink" href="#instalacion-y-configuracion-basica-de-apache2-en-ubuntu" title="Permanent link">&para;</a></h1>
+<p><img alt="Logotipo de Apache" src="img/apache-logo.svg" width="60%" /></p>
+<p>En esta práctica añades al laboratorio del curso el <strong>servidor web</strong>: una máquina nueva, <code>srv-apellido</code>, con <strong>Apache</strong>. Usará la red de la práctica de NAT, recibirá las consultas DNS a través del resolutor del router y será accesible por su nombre, <code>www.apellido.test</code>, gracias a la zona que publicaste con BIND.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>Creas <code>srv</code>, instalas Apache, configuras el cortafuegos, publicas tu página y observas la conversación HTTP.</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues tres objetivos <strong>sin instrucciones paso a paso</strong>, con la teoría, la documentación y las pistas.</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en <code>srv</code> y en el cliente, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta hacer capturas de pantalla: los informes recogen la configuración y los resultados de las pruebas. Puedes ejecutar el <em>script</em> tantas veces como quieras para ver qué te falta.</p>
+</div>
+<h2 id="1-objetivos">⁠1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
+<p>Al terminar esta práctica serás capaz de:</p>
+<ul>
+<li>Integrar un servidor nuevo en una red existente: IP fija, DNS y nombre.</li>
+<li>Instalar un servicio de red (Apache2) con <code>apt</code> y gestionarlo con <code>systemctl</code>.</li>
+<li>Configurar el cortafuegos <code>ufw</code> para permitir solo el tráfico necesario.</li>
+<li>Comprobar el servicio en local y desde otra máquina de la red, por IP y por nombre.</li>
+<li>Localizar y modificar la configuración, el contenido y los registros de Apache.</li>
+<li>Observar una conversación HTTP con las herramientas de desarrollador del navegador y escribir peticiones a mano con Telnet.</li>
+</ul>
+<h2 id="2-escenario">⁠2. Escenario<a class="headerlink" href="#2-escenario" title="Permanent link">&para;</a></h2>
+<p>Seguimos con el laboratorio del curso. El dominio es <strong><code>apellido.test</code></strong>, con <strong>tu apellido</strong> en minúsculas, sin tildes ni <code>ñ</code> (por ejemplo, <code>garcia.test</code>). <strong>En toda la práctica, sustituye <code>apellido</code> por el tuyo</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>IP</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router NAT</td>
+<td><code>10.0.0.1</code></td>
+<td>Salida a Internet y resolutor Unbound de la LAN (<a href="../../UD02/Tareas/T3.1.recursive-unbound.html">T2.3.1</a>)</td>
+</tr>
+<tr>
+<td><code>ns1-apellido</code> (Ubuntu Server)</td>
+<td><code>10.0.0.10</code></td>
+<td>DNS primario (BIND) y DHCP (Kea)</td>
+</tr>
+<tr>
+<td><code>ns2-apellido</code> (AlmaLinux)</td>
+<td><code>10.0.0.20</code></td>
+<td>DNS secundario (BIND) y DHCP (Kea)</td>
+</tr>
+<tr>
+<td><strong><code>srv-apellido</code> (Ubuntu Server)</strong></td>
+<td><strong><code>10.0.0.25</code></strong> (fija)</td>
+<td><strong>Servidor web (esta unidad)</strong> y de correo (unidad 5)</td>
+</tr>
+<tr>
+<td>Cliente (Xubuntu)</td>
+<td>por DHCP</td>
+<td>Pruebas con el navegador y <code>curl</code></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><img alt="Escenario de la práctica de Apache" src="img/apache.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de la práctica de Apache: el laboratorio de la práctica de BIND con <code>srv-apellido</code> en marcha</p>
+</figcaption>
+</figure>
+<p>Cuando el cliente abre <code>http://www.apellido.test</code>, primero pregunta el nombre al router (Unbound), que lo pregunta a ns1 o ns2 (BIND); con la respuesta, <code>10.0.0.25</code>, pide la página a <code>srv</code>.</p>
+<p>El nombre del servidor ya está en el DNS: en la <a href="../../UD02/Tareas/T4.autoritativo-BIND.html">práctica de BIND</a>, <code>www.apellido.test</code>, <code>apellido.test</code> y <code>mail.apellido.test</code> apuntan a <code>10.0.0.25</code>, y en su reto R1 el router aprendió a preguntar por <code>apellido.test</code> a ns1 y ns2.</p>
+<div class="admonition warning">
+<p class="admonition-title">Antes de empezar: comprueba el DNS desde el cliente</p>
+<p><code>dig @10.0.0.1 www.apellido.test +short</code> debe devolver <code>10.0.0.25</code>. Si no es así, termina el reto R1 de la práctica de BIND: sin él, el cliente no podrá abrir la web por su nombre.</p>
+</div>
+<h2 id="3-parte-a-guiada-instalacion-y-configuracion-basica">⁠3. Parte A (guiada): instalación y configuración básica<a class="headerlink" href="#3-parte-a-guiada-instalacion-y-configuracion-basica" title="Permanent link">&para;</a></h2>
+<h3 id="31-la-maquina-srv">⁠3.1. La máquina srv<a class="headerlink" href="#31-la-maquina-srv" title="Permanent link">&para;</a></h3>
+<p>Crea una máquina virtual nueva con <strong>Ubuntu Server</strong>, con un adaptador de red conectado a la <strong>red interna</strong> del laboratorio (la misma que el cliente y los servidores DNS). Dale tu apellido en el nombre de la máquina virtual y en el del sistema:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>srv-apellido
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Si clonas una máquina que ya tienes</p>
+<p>Una máquina clonada conserva la identidad de la original. Regenera su identificador y las claves SSH, o el informe la confundirá con la otra:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/machine-id<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemd-machine-id-setup
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/ssh/ssh_host_*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>dpkg-reconfigure<span class="w"> </span>openssh-server
+</span></code></pre></div>
+<p>En VirtualBox, al clonar, elige <strong>generar nuevas direcciones MAC</strong> para todos los adaptadores.</p>
+</div>
+<p>Configura la IP fija. Como DNS usa el <strong>resolutor del router</strong>, que ya conoce la zona <code>apellido.test</code>, y como dominio de búsqueda <code>apellido.test</code> (así <code>www</code> se resuelve como <code>www.apellido.test</code>):</p>
+<div class="language-yaml highlight"><span class="filename">/etc/netplan/01-lan.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">network</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">enp0s3</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">10.0.0.25/24</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">routes</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">10.0.0.1</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">apellido.test</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/netplan/01-lan.yaml
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Otros ficheros de netplan</p>
+<p>Si el instalador creó otro fichero en <code>/etc/netplan/</code> (por ejemplo, <code>50-cloud-init.yaml</code> o <code>00-installer-config.yaml</code>) que configura la misma interfaz por DHCP, bórralo o desactívalo: si no, la máquina puede acabar con dos IP. En una máquina <strong>clonada</strong>, ese fichero puede incluir <code>match: macaddress</code> con la MAC de la original: como la MAC cambia al clonar, no se aplica y la interfaz se queda sin configurar.</p>
+</div>
+<p>Comprueba la red antes de seguir:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w">                     </span><span class="c1"># enp0s3 ... 10.0.0.25/24</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>getent<span class="w"> </span>hosts<span class="w"> </span>www.apellido.test<span class="w">  </span><span class="c1"># 10.0.0.25  www.apellido.test</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>www.google.com<span class="w">        </span><span class="c1"># salida a Internet a través del router</span>
+</span></code></pre></div>
+<h3 id="32-instalacion">⁠3.2. Instalación<a class="headerlink" href="#32-instalacion" title="Permanent link">&para;</a></h3>
+<p>Actualiza la lista de paquetes e instala Apache:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">apt update no actualiza el software</p>
+<p><code>apt update</code> solo descarga el índice de paquetes disponibles en los repositorios. Para actualizar los programas instalados se usa <code>apt upgrade</code>.</p>
+</div>
+<h3 id="33-el-servicio">⁠3.3. El servicio<a class="headerlink" href="#33-el-servicio" title="Permanent link">&para;</a></h3>
+<p>Usamos <code>systemctl</code>, la herramienta estándar de Linux para gestionar servicios (demonios):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>apache2
+</span></code></pre></div>
+<p>Busca en la salida dos palabras clave:</p>
+<ul>
+<li><strong><code>active (running)</code></strong>: el servidor está funcionando.</li>
+<li><strong><code>enabled</code></strong>: el servicio arrancará automáticamente al iniciar la máquina.</li>
+</ul>
+<p>Comprueba en qué puertos escucha y con qué usuario trabajan sus procesos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>apache2
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ps<span class="w"> </span>-o<span class="w"> </span>user,pid,cmd<span class="w"> </span>-C<span class="w"> </span>apache2
+</span></code></pre></div>
+<p>En la salida de <code>ss</code>, <code>*:80</code> significa que Apache escucha en el puerto 80 de <strong>todas</strong> las direcciones, IPv4 e IPv6. Verás un proceso de <code>root</code> (el principal, que abre el puerto) y varios de <code>www-data</code> (los que atienden las peticiones).</p>
+<div class="admonition info">
+<p class="admonition-title">Chuleta de systemctl</p>
+<ul>
+<li><code>sudo systemctl stop apache2</code>: detiene el servicio.</li>
+<li><code>sudo systemctl start apache2</code>: lo inicia.</li>
+<li><code>sudo systemctl restart apache2</code>: lo detiene y lo vuelve a iniciar (necesario al activar módulos).</li>
+<li><code>sudo systemctl reload apache2</code>: recarga la configuración sin cortar conexiones (lo preferible para cambios de configuración).</li>
+<li><code>sudo systemctl enable apache2</code> / <code>disable apache2</code>: activa / desactiva el arranque automático.</li>
+</ul>
+</div>
+<h3 id="34-cortafuegos-ufw">⁠3.4. Cortafuegos (UFW)<a class="headerlink" href="#34-cortafuegos-ufw" title="Permanent link">&para;</a></h3>
+<p><strong>UFW</strong> (<em>Uncomplicated Firewall</em>) es una interfaz sencilla para el cortafuegos de Linux (nftables/iptables). Cuando está activo, por defecto <strong>bloquea todo el tráfico entrante</strong> y permite todo el saliente.</p>
+<p><code>ufw</code> conoce los puertos de las aplicaciones más comunes (<strong>perfiles</strong>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>app<span class="w"> </span>list
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>app<span class="w"> </span>info<span class="w"> </span><span class="s2">&quot;Apache Full&quot;</span>
+</span></code></pre></div>
+<p>El perfil <strong>"Apache Full"</strong> abre los dos puertos de la web: <strong>80/tcp</strong> (HTTP) y <strong>443/tcp</strong> (HTTPS, que configurarás en la práctica siguiente).</p>
+<div class="admonition warning">
+<p class="admonition-title">Si te conectas por SSH</p>
+<p>Si administras la máquina por SSH, permite antes el acceso SSH. Si no, al activar <code>ufw</code> perderás la conexión. (En el reto R1 lo limitarás a la LAN).</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">&quot;Apache Full&quot;</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</span></code></pre></div>
+<p>Debes ver <code>Default: deny (incoming)</code> y las reglas <code>OpenSSH</code> y <code>Apache Full</code> con la acción <code>ALLOW</code>.</p>
+<h3 id="35-primera-prueba-en-el-propio-servidor">⁠3.5. Primera prueba en el propio servidor<a class="headerlink" href="#35-primera-prueba-en-el-propio-servidor" title="Permanent link">&para;</a></h3>
+<p><code>localhost</code> (<code>127.0.0.1</code>) significa "esta misma máquina":</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://localhost<span class="w">      </span><span class="c1"># solo las cabeceras: debe responder &quot;HTTP/1.1 200 OK&quot;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</span></code></pre></div>
+<h3 id="36-el-nombre-del-servidor-servername">⁠3.6. El nombre del servidor (ServerName)<a class="headerlink" href="#36-el-nombre-del-servidor-servername" title="Permanent link">&para;</a></h3>
+<p>Comprueba la configuración:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span></code></pre></div>
+<p>Es probable que veas este aviso:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>AH00558: apache2: Could not reliably determine the server&#39;s fully qualified domain name, using 127.0.1.1. Set the &#39;ServerName&#39; directive globally to suppress this message
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Syntax OK
+</span></code></pre></div>
+<p>Apache no sabe cuál es su nombre completo (<strong>FQDN</strong>, <em>Fully Qualified Domain Name</em>). No es un error, pero conviene resolverlo. En Debian y Ubuntu, en lugar de editar <code>apache2.conf</code> (el fichero principal), se crea un <strong>fragmento de configuración</strong> aparte:</p>
+<ol>
+<li>
+<p>Crea el fichero con el nombre del servidor en el DNS del laboratorio:</p>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/conf-available/servername.conf</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">ServerName</span><span class="w"> </span>www.apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p>Actívalo y recarga Apache:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>a2enconf<span class="w"> </span>servername
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba que el aviso ha desaparecido (salida esperada: solo <code>Syntax OK</code>) y mira qué nombre muestra ahora el sitio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>-S
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="37-tu-pagina-de-inicio">⁠3.7. Tu página de inicio<a class="headerlink" href="#37-tu-pagina-de-inicio" title="Permanent link">&para;</a></h3>
+<p>El contenido que Apache sirve por defecto está en <code>/var/www/html</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>/var/www/html
+</span></code></pre></div>
+<p>Sustituye la página de bienvenida de Apache por la tuya. El fichero pertenece a <code>root</code>, por eso se usa <code>sudo</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/var/www/html/index.html
+</span></code></pre></div>
+<div class="language-html highlight"><span class="filename">/var/www/html/index.html</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="cp">&lt;!DOCTYPE html&gt;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>www.apellido.test<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Servidor web de apellido.test<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Máquina: srv-apellido (10.0.0.25)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Realizado por: [Tu nombre y apellidos]<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">El dominio tiene que aparecer en la página</p>
+<p>El <em>script</em> de comprobación busca tu dominio (<code>apellido.test</code>) en la página de inicio. Escríbelo tal cual, en minúsculas.</p>
+</div>
+<h3 id="38-prueba-desde-el-cliente">⁠3.8. Prueba desde el cliente<a class="headerlink" href="#38-prueba-desde-el-cliente" title="Permanent link">&para;</a></h3>
+<p>En el <strong>cliente</strong> de la LAN, abre el navegador y prueba las tres formas de llegar al servidor. En las tres debes ver tu página:</p>
+<ul>
+<li>por IP: <code>http://10.0.0.25</code>;</li>
+<li>por el nombre del servidor web: <code>http://www.apellido.test</code>;</li>
+<li>por el nombre del dominio: <code>http://apellido.test</code> (el registro <code>A</code> del vértice de la zona).</li>
+</ul>
+<p>Desde la terminal del cliente:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>-I<span class="w"> </span>http://www.apellido.test
+</span></code></pre></div>
+<figure>
+<p><img alt="Página de bienvenida de Apache en Ubuntu" src="img/apache.default.page.ubuntu.png" width="70%" /></p>
+<figcaption>
+<p>Si ves esta página en lugar de la tuya, el navegador muestra una copia antigua: recarga sin caché (<code>Ctrl+Mayús+R</code>)</p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Si el nombre no funciona y la IP sí</p>
+<p>El problema está en el DNS, no en Apache. Prueba <code>dig @10.0.0.1 www.apellido.test +short</code> en el cliente: debe devolver <code>10.0.0.25</code>. Si no lo hace, revisa el reto R1 de la práctica de BIND.</p>
+</div>
+<p>Por último, mira el <strong>registro de acceso</strong> en <code>srv</code> mientras recargas la página en el cliente:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/access.log
+</span></code></pre></div>
+<p>Cada recarga añade una línea con la IP del cliente, la fecha, la petición (<code>GET / HTTP/1.1</code>), el código de estado (<code>200</code>) y el navegador. Sal con <code>Ctrl+C</code>.</p>
+<h3 id="39-observa-la-conversacion-http-en-el-navegador">⁠3.9. Observa la conversación HTTP en el navegador<a class="headerlink" href="#39-observa-la-conversacion-http-en-el-navegador" title="Permanent link">&para;</a></h3>
+<p>Las <strong>herramientas de desarrollador</strong> (<em>DevTools</em>) del navegador muestran cada petición que hace una página y la respuesta del servidor. En el <strong>cliente</strong>, con Firefox:</p>
+<ol>
+<li>Pulsa <code>Ctrl+Mayús+I</code> (o <code>F12</code>) y elige la pestaña <strong>Red</strong> (<em>Network</em>).</li>
+<li>Carga <code>http://www.apellido.test</code>. Aparece una petición <code>GET /</code> con el estado <code>200</code>. Púlsala y mira la pestaña <strong>Cabeceras</strong>: en la respuesta, <code>Server</code>, <code>Content-Type</code>, <code>ETag</code> y <code>Last-Modified</code>.</li>
+<li>Pulsa <code>F5</code> (recarga normal). Ahora el estado es <strong><code>304</code></strong>: el navegador ya tenía la página y ha preguntado si había cambiado. Busca en las cabeceras de la <strong>petición</strong> la que lleva el valor del <code>ETag</code>.</li>
+<li>Pulsa <code>Ctrl+Mayús+R</code> (recarga forzada). Vuelve el <code>200</code>: el navegador no usa su copia y pide la página completa.</li>
+<li>Carga <code>http://www.apellido.test/no-existe.html</code> y mira el estado y la cabecera <code>Server</code>. Vuelve a mirarlos cuando termines los retos R2 y R3.</li>
+</ol>
+<figure>
+<p><img alt="Peticiones HTTP en las herramientas de desarrollador de Firefox" src="img/firefox.devtools.png" width="80%" /></p>
+<figcaption>
+<p>La pestaña Red muestra el método, el estado, el tipo y el tamaño de cada petición</p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Las mismas cabeceras desde la terminal</p>
+<p><code>curl -I http://www.apellido.test</code> muestra las cabeceras de la respuesta. Para provocar el <code>304</code> con <code>curl</code>, envía el <code>ETag</code> que has visto: <code>curl -I -H 'If-None-Match: "&lt;ETag&gt;"' http://www.apellido.test</code>.</p>
+</div>
+<h3 id="310-habla-http-a-mano-con-telnet">⁠3.10. Habla HTTP a mano con Telnet<a class="headerlink" href="#310-habla-http-a-mano-con-telnet" title="Permanent link">&para;</a></h3>
+<p>Ahora vas a hacer de navegador. <code>telnet</code> abre una conexión TCP y envía lo que escribes, así que puedes escribir las peticiones HTTP tal como viajan. En el <strong>cliente</strong> (si no está instalado: <code>sudo apt install telnet</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>telnet<span class="w"> </span><span class="m">10</span>.0.0.25<span class="w"> </span><span class="m">80</span>
+</span></code></pre></div>
+<p>Cuando veas <code>Connected to 10.0.0.25</code>, escribe la petición y pulsa <code>Intro</code> <strong>dos veces</strong> (la línea en blanco marca el final de las cabeceras):</p>
+<div class="language-http highlight"><span class="filename">1. HTTP/1.0, sin cabeceras</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nf">GET</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.0</span>
+</span></code></pre></div>
+<p>Recibes las cabeceras y tu página, y Apache <strong>cierra la conexión</strong> (<code>Connection closed by foreign host</code>). Vuelve a conectarte para cada petición:</p>
+<div class="language-http highlight"><span class="filename">2. HEAD: solo las cabeceras</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nf">HEAD</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.0</span>
+</span></code></pre></div>
+<div class="language-http highlight"><span class="filename">3. HTTP/1.1, sin Host</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nf">GET</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span></code></pre></div>
+<div class="language-http highlight"><span class="filename">4. HTTP/1.1, con Host</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nf">GET</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="na">Host</span><span class="o">:</span> <span class="l">www.apellido.test</span>
+</span></code></pre></div>
+<p>Compara las respuestas: la petición 3 da <strong><code>400 Bad Request</code></strong>, y con la 4 la conexión <strong>no se cierra</strong> al terminar la respuesta, sino unos segundos después. Para salir antes, pulsa <code>Ctrl+]</code> y escribe <code>quit</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">La línea en blanco y los tiempos de espera</p>
+<p>Apache espera unos 20 segundos a que llegue la petición completa (si no, responde <code>408 Request Timeout</code>) y, en HTTP/1.1, cierra la conexión tras 5 segundos sin actividad. Escribe rápido, o prepara el texto y <strong>pégalo</strong>.</p>
+</div>
+<h2 id="4-parte-b-reto">⁠4. Parte B: reto<a class="headerlink" href="#4-parte-b-reto" title="Permanent link">&para;</a></h2>
+<p>Ahora tienes que conseguir tres objetivos <strong>sin instrucciones paso a paso</strong>. Usa la teoría de la unidad (<a href="../2.servidores-virtual-hosts.html">servidores web</a> y <a href="../3.Seguridad-web.html">seguridad del servidor web</a>), la documentación de Apache y de <code>ufw</code>, y las pistas si te atascas.</p>
+<h3 id="41-r1-ssh-solo-para-la-administracion-interna">⁠4.1. R1: SSH solo para la administración interna<a class="headerlink" href="#41-r1-ssh-solo-para-la-administracion-interna" title="Permanent link">&para;</a></h3>
+<p>Tal como está, cualquiera que llegue a <code>srv</code> puede intentar entrar por SSH probando contraseñas. Limita el acceso:</p>
+<ul>
+<li>SSH solo se permite desde la <strong>LAN <code>10.0.0.0/24</code></strong>: ni desde cualquier origen ni por IPv6.</li>
+<li>Además, <code>ufw</code> debe <strong>limitar los intentos</strong> de conexión SSH (frena los ataques de fuerza bruta).</li>
+<li>La web debe seguir abierta a todo el mundo.</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong> <code>sudo ufw status</code> muestre la regla de SSH (puerto <code>22/tcp</code> o perfil <code>OpenSSH</code>) con la acción <code>LIMIT</code> y el origen <code>10.0.0.0/24</code>, no quede ninguna regla de SSH con origen <code>Anywhere</code> (ni <code>Anywhere (v6)</code>), y sigas pudiendo entrar por SSH desde el cliente.</p>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>Las reglas se borran con <code>ufw delete</code> seguido de la regla tal como la creaste (o con <code>ufw status numbered</code> y <code>ufw delete &lt;número&gt;</code>). Al borrar una regla de un perfil se borran sus dos versiones, IPv4 e IPv6.</li>
+<li>Busca en <code>man ufw</code> la acción <code>limit</code> y cómo indicar el origen de una regla (<code>from ... to any port ...</code>).</li>
+</ul>
+</details>
+<h3 id="42-r2-una-pagina-de-error-propia">⁠4.2. R2: una página de error propia<a class="headerlink" href="#42-r2-una-pagina-de-error-propia" title="Permanent link">&para;</a></h3>
+<p>Cuando alguien pide una página que no existe, Apache muestra su página de error genérica, en inglés y con información del servidor. Crea una página de error <strong>propia</strong> para el error 404:</p>
+<ul>
+<li>Debe mostrar tu dominio (<code>apellido.test</code>) y un enlace a la página de inicio (<code>&lt;a href="/"&gt;</code>).</li>
+<li>El navegador debe seguir recibiendo el código <strong><code>404</code></strong>: no un <code>200</code> ni una redirección.</li>
+<li>Hazlo con un <strong>fragmento de configuración</strong> propio, como el de <code>ServerName</code>.</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente, <code>curl -i http://www.apellido.test/no-existe.html</code> muestre <code>HTTP/1.1 404 Not Found</code> y, debajo, el HTML de tu página.</p>
+<details class="tip">
+<summary>Pistas para R2</summary>
+<ul>
+<li>Busca la directiva <code>ErrorDocument</code> en la documentación del núcleo de Apache (<code>core</code>).</li>
+<li>Fíjate en la diferencia entre poner una <strong>ruta local</strong> (<code>/404.html</code>) y una <strong>URL completa</strong> (<code>http://...</code>): una de ellas convierte el error en una redirección (<code>302</code>).</li>
+</ul>
+</details>
+<h3 id="43-r3-no-dar-pistas-a-un-atacante">⁠4.3. R3: no dar pistas a un atacante<a class="headerlink" href="#43-r3-no-dar-pistas-a-un-atacante" title="Permanent link">&para;</a></h3>
+<p>Un atacante empieza por averiguar qué versión de software usas y qué ficheros tienes. Configura Apache para que:</p>
+<ul>
+<li>La cabecera <code>Server</code> diga solo <strong><code>Apache</code></strong>, sin versión ni sistema operativo.</li>
+<li>Las páginas de error generadas por Apache <strong>no muestren la firma</strong> del servidor (la línea <code>Apache/2.4... Server at ... Port 80</code>).</li>
+<li>Crea el directorio <code>/var/www/html/descargas/</code> con algún fichero y <strong>sin</strong> <code>index.html</code>. Pedirlo no debe mostrar el <strong>listado</strong> de sus ficheros, sino un <strong><code>403 Forbidden</code></strong>.</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente, <code>curl -I http://www.apellido.test/</code> muestre <code>Server: Apache</code> y <code>curl -i http://www.apellido.test/descargas/</code> devuelva <code>403 Forbidden</code> sin la firma del servidor.</p>
+<details class="tip">
+<summary>Pistas para R3</summary>
+<ul>
+<li>La teoría lo explica en <a href="../3.Seguridad-web.html#362-no-revelar-informacion">No revelar información</a>.</li>
+<li>Ubuntu ya trae un fragmento con esas dos directivas, activado por defecto: búscalo en <code>conf-available/</code>. Si las escribes en otro fichero, recuerda que Apache lee los de <code>conf-enabled/</code> <strong>por orden alfabético</strong> y que gana la <strong>última</strong> vez que aparece una directiva.</li>
+<li>El listado de directorios lo controla la directiva <code>Options</code> (busca el valor <code>Indexes</code>). Mira cómo está el bloque <code>&lt;Directory /var/www/&gt;</code> de <code>apache2.conf</code>.</li>
+</ul>
+</details>
+<h2 id="5-parte-c-comprobacion-e-informe">⁠5. Parte C: comprobación e informe<a class="headerlink" href="#5-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-apache.sh</code> comprueba tu laboratorio y genera un informe de texto con los resultados y las evidencias (configuración, cortafuegos, registros y respuestas HTTP). <strong>No cambia nada</strong>: solo consulta. Si algo falla, corrígelo y vuelve a ejecutarlo. Ejecútalo en las dos máquinas:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD03/Tareas/scripts/comprobar-apache.sh
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-apache.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>bash<span class="w"> </span>comprobar-apache.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita curl y dig)</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido (el del dominio) y las IP del escenario (con los valores de la práctica por defecto). Cada ejecución genera un fichero <code>informe-T3.1-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecútalo en srv después de abrir la web desde el cliente</p>
+<p>Una de las comprobaciones de <code>srv</code> busca en el registro de acceso visitas desde otra máquina de la LAN. Si ejecutas el <em>script</em> en <code>srv</code> antes de abrir la web desde el cliente, saldrá <code>[FALLO]</code>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+<p>Si tienes que reinstalar o cambiar alguna máquina virtual, avísalo al entregar. Si clonas una máquina, regenera su identificador: <code>sudo rm /etc/machine-id &amp;&amp; sudo systemd-machine-id-setup</code> (y reinicia).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="6-parte-d-cuestionario">⁠6. Parte D: cuestionario<a class="headerlink" href="#6-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar consultando tu servidor: tenlo en marcha mientras lo haces.</p>
+<h2 id="7-cuestiones">⁠7. Cuestiones<a class="headerlink" href="#7-cuestiones" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Fragmentos de configuración</p>
+<p>¿Por qué en Ubuntu se crea <code>conf-available/servername.conf</code> y se activa con <code>a2enconf</code> en lugar de añadir la línea a <code>apache2.conf</code>? ¿Qué hace exactamente <code>a2enconf</code>? ¿Bastó con <code>reload</code> o hizo falta <code>restart</code>? ¿Por qué?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: El cortafuegos</p>
+<p>¿Por qué hay que permitir SSH <strong>antes</strong> de ejecutar <code>ufw enable</code>? ¿Qué hace la acción <code>limit</code> que usaste en el reto R1? El perfil <code>Apache Full</code> abre el puerto 443, pero <code>ss -tlnp</code> muestra que Apache no escucha en él: ¿es un problema? ¿Por qué?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: La página de error</p>
+<p>En el reto R2, ¿qué ocurre si en <code>ErrorDocument</code> pones la URL completa (<code>http://www.apellido.test/404.html</code>) en lugar de la ruta? ¿Qué código recibe el navegador y por qué es un problema (por ejemplo, para un buscador o para un programa que comprueba enlaces)?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: La conversación HTTP</p>
+<p>En el apartado 3.9, ¿por qué la recarga normal da <code>304</code> y la forzada <code>200</code>? ¿Qué cabecera de la petición lleva el <code>ETag</code>? En el apartado 3.10, ¿por qué la petición HTTP/1.1 sin <code>Host</code> da <code>400</code> y la HTTP/1.0 no? ¿Qué cabecera de la respuesta HTTP/1.0 indica que la conexión se cierra?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: El registro de acceso</p>
+<p>Copia una línea de tu <code>access.log</code> generada por una visita desde el cliente e indica qué es cada campo. ¿Qué IP aparece: la del cliente o la del router? ¿Por qué? ¿Qué código y qué tamaño aparecen al pedir <code>/descargas</code> sin la barra final?</p>
+</div>
+<h2 id="8-entrega">⁠8. Entrega<a class="headerlink" href="#8-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>srv</code> y <code>cliente</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 5.</li>
+</ol>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="9-para-saber-mas-no-obligatorio-acceder-desde-el-equipo-anfitrion">⁠9. Para saber más (no obligatorio): acceder desde el equipo anfitrión<a class="headerlink" href="#9-para-saber-mas-no-obligatorio-acceder-desde-el-equipo-anfitrion" title="Permanent link">&para;</a></h2>
+<p>El servidor está en la red interna, detrás del router NAT: tu equipo anfitrión no lo ve directamente. Si quieres abrir la web desde el anfitrión:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Reenvío de puertos en el router</label><label for="__tabbed_1_2">Adaptador solo-anfitrión</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Añade en el router una regla DNAT, como en la práctica <a href="../../UD00/Tareas/T0.1.NAT.html">T0.1 NAT</a> (el puerto <code>8080</code> ya lo usa ns2):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>PREROUTING<span class="w"> </span>-i<span class="w"> </span>enp0s3<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">8081</span><span class="w"> </span>-j<span class="w"> </span>DNAT<span class="w"> </span>--to-destination<span class="w"> </span><span class="m">10</span>.0.0.25:80
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>sudo<span class="w"> </span>netfilter-persistent<span class="w"> </span>save
+</span></code></pre></div>
+<p>Abre <code>http://&lt;IP_EXTERNA_DEL_ROUTER&gt;:8081</code>. Si la red externa del router es de tipo NAT de VirtualBox, añade también allí el reenvío de puertos.</p>
+</div>
+<div class="tabbed-block">
+<p>Añade a <code>srv</code> un segundo adaptador de red de tipo <strong>"Solo-anfitrión"</strong> (<em>Host-only</em>) en VirtualBox. Tu equipo anfitrión podrá acceder directamente a la IP de ese adaptador (normalmente <code>192.168.56.x</code>). Recuerda que <code>ufw</code> deja pasar la web desde cualquier origen, pero SSH solo desde la LAN.</p>
+</div>
+</div>
+</div>
+<p>En los dos casos, el anfitrión no usa el DNS del laboratorio: tendrás que entrar por IP o añadir el nombre a su fichero <code>hosts</code>.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Firefox, monitor de red: <a href="https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/">https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/</a></li>
+<li>MDN, peticiones condicionales: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Conditional_requests">https://developer.mozilla.org/es/docs/Web/HTTP/Conditional_requests</a></li>
+<li>Ubuntu Server, instalar Apache: <a href="https://documentation.ubuntu.com/server/how-to/web-services/install-apache2/">https://documentation.ubuntu.com/server/how-to/web-services/install-apache2/</a></li>
+<li>Apache, inicio rápido: <a href="https://httpd.apache.org/docs/2.4/getting-started.html">https://httpd.apache.org/docs/2.4/getting-started.html</a></li>
+<li>Apache, directivas del núcleo (<code>ServerName</code>, <code>ErrorDocument</code>, <code>Options</code>, <code>ServerTokens</code>, <code>ServerSignature</code>): <a href="https://httpd.apache.org/docs/2.4/mod/core.html">https://httpd.apache.org/docs/2.4/mod/core.html</a></li>
+<li>Apache, respuestas de error personalizadas: <a href="https://httpd.apache.org/docs/2.4/custom-error.html">https://httpd.apache.org/docs/2.4/custom-error.html</a></li>
+<li>Ubuntu, cortafuegos (UFW): <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/">https://documentation.ubuntu.com/server/how-to/security/firewalls/</a></li>
+<li>Manual de <code>ufw</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html">https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

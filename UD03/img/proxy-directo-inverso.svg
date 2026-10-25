@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Proxy directo y proxy inverso">
+<title>Proxy directo y proxy inverso</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="999" height="429" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<text x="250" y="36" font-size="16" text-anchor="middle" font-weight="700" fill="#263238" >Proxy directo (forward proxy)</text>
+<rect x="20" y="56" width="300" height="280" rx="14" fill="#fff8e1" fill-opacity="0.45" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="7 5"/><text x="34" y="78" font-size="13" text-anchor="start" font-weight="700" fill="#f9a825" >Red del instituto</text>
+<rect x="40" y="92" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="60.0" y1="119.2" x2="60.0" y2="127.2" stroke="#f9a825" stroke-width="2"/><line x1="48.0" y1="128.2" x2="72.0" y2="128.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="40" y="172" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="60.0" y1="199.2" x2="60.0" y2="207.2" stroke="#f9a825" stroke-width="2"/><line x1="48.0" y1="208.2" x2="72.0" y2="208.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="40" y="252" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="60.0" y1="279.2" x2="60.0" y2="287.2" stroke="#f9a825" stroke-width="2"/><line x1="48.0" y1="288.2" x2="72.0" y2="288.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="170" y="160" width="130" height="70" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="235.0" y="192.475" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Proxy</text>
+<text x="235.0" y="208.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >filtra y registra</text><circle cx="186" cy="162" r="15" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(186,162) scale(0.812)"><path d="M0,-12 L10,-8 V0 Q10,8 0,12 Q-10,8 -10,0 V-8 Z" fill="#f9a825"/><path d="M-4.5,0 l3,3 l6,-7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></g>
+<polyline points="86,110 166,175.0" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<polyline points="86,190 166,195.0" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<polyline points="86,270 166,215.0" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<circle cx="380" cy="195" r="26" fill="#ffffff" stroke="#01579b" stroke-width="2"/><g transform="translate(380,195) scale(1.408)"><circle r="11" fill="#ffffff" stroke="#01579b" stroke-width="2.2"/><ellipse rx="4.8" ry="11" fill="none" stroke="#01579b" stroke-width="2"/><path d="M-11,0 H11 M-9.5,-5.5 H9.5 M-9.5,5.5 H9.5" stroke="#01579b" stroke-width="1.8"/></g>
+<text x="380" y="238" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Internet</text>
+<polyline points="304,195 350,195" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="448" y="107" width="28" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="454" y1="116" x2="470" y2="116" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="454" y1="124" x2="470" y2="124" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="454" y1="132" x2="470" y2="132" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="467" cy="136" r="2.5" fill="#5e35b1"/>
+<polyline points="408,175.5 444,130" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="448" y="237" width="28" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="454" y1="246" x2="470" y2="246" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="454" y1="254" x2="470" y2="254" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="454" y1="262" x2="470" y2="262" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="467" cy="266" r="2.5" fill="#5e35b1"/>
+<polyline points="408,214.5 444,260" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="462" y="300" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >webs</text>
+<text x="250" y="366" font-size="12.5" text-anchor="middle" font-weight="700" fill="#f9a825" >Está del lado de los clientes.</text>
+<text x="250" y="384" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >Controla y acelera su salida a Internet.</text>
+<line x1="510" y1="30" x2="510" y2="410" stroke="#eceff1" stroke-width="2"/>
+<text x="760" y="36" font-size="16" text-anchor="middle" font-weight="700" fill="#263238" >Proxy inverso (reverse proxy)</text>
+<circle cx="560" cy="195" r="24" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><g transform="translate(560,195) scale(1.300)"><circle cx="-5" cy="-5" r="4" fill="#f9a825"/><circle cx="5" cy="-5" r="4" fill="#f9a825"/><path d="M-12,9 Q-12,0 -5,0 Q2,0 2,9 Z M-2,9 Q-2,0 5,0 Q12,0 12,9 Z" fill="#f9a825"/></g>
+<text x="560" y="236" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Usuarios</text>
+<circle cx="640" cy="195" r="22" fill="#ffffff" stroke="#01579b" stroke-width="2"/><g transform="translate(640,195) scale(1.192)"><circle r="11" fill="#ffffff" stroke="#01579b" stroke-width="2.2"/><ellipse rx="4.8" ry="11" fill="none" stroke="#01579b" stroke-width="2"/><path d="M-11,0 H11 M-9.5,-5.5 H9.5 M-9.5,5.5 H9.5" stroke="#01579b" stroke-width="1.8"/></g>
+<text x="640" y="236" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >Internet</text>
+<rect x="690" y="56" width="290" height="280" rx="14" fill="#ede7f6" fill-opacity="0.45" stroke="#5e35b1" stroke-width="1.5" stroke-dasharray="7 5"/><text x="704" y="78" font-size="13" text-anchor="start" font-weight="700" fill="#5e35b1" >Red de la empresa</text>
+<rect x="710" y="160" width="120" height="70" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="770.0" y="192.475" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >Proxy</text>
+<text x="770.0" y="208.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >inverso</text><circle cx="726" cy="162" r="15" fill="#ffffff" stroke="#01579b" stroke-width="2"/><g transform="translate(726,162) scale(0.812)"><path d="M3,-12 L-8,2 H-1 L-3,12 L8,-2 H1 Z" fill="#01579b" stroke-linejoin="round"/></g>
+<polyline points="664,195 706,195" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="900" y="87" width="28" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="906" y1="96" x2="922" y2="96" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="104" x2="922" y2="104" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="112" x2="922" y2="112" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="919" cy="116" r="2.5" fill="#5e35b1"/>
+<polyline points="834,178.0 896,110" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="900" y="172" width="28" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="906" y1="181" x2="922" y2="181" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="189" x2="922" y2="189" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="197" x2="922" y2="197" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="919" cy="201" r="2.5" fill="#5e35b1"/>
+<polyline points="834,195.0 896,195" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="900" y="257" width="28" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="906" y1="266" x2="922" y2="266" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="274" x2="922" y2="274" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="906" y1="282" x2="922" y2="282" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="919" cy="286" r="2.5" fill="#5e35b1"/>
+<polyline points="834,212.0 896,280" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<text x="914" y="320" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >backend</text>
+<text x="760" y="366" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >Está del lado de los servidores.</text>
+<text x="760" y="384" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >El cliente cree que el proxy es el servidor web.</text>
+<text x="760" y="402" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >Caché, TLS, balanceo y protección.</text>
+</svg>
