@@ -24,15 +24,17 @@
 <!-- =====================================================================
      Presentación de la UD01 (DHCP). Formato: ver Claude.md, apartado
      «Presentaciones (reveal.js)». Cada <section> de primer nivel es una
-     columna (un apartado); sus <section> internas se apilan en vertical.
+     columna (un bloque:
+     una página de apuntes); sus <section> internas se apilan en vertical y cada
+     apartado empieza en la diapositiva con data-seccion y data-apuntes.
      Salidas reales: laboratorio Docker (imagen sri-dns-lab + kea-dhcp4-server
      e isc-dhcp-client), red 10.0.0.0/24, Kea en 10.0.0.10, 2026-10-18.
      ===================================================================== -->
 
 <!-- ============================ PORTADA ============================ -->
-<section data-seccion="Portada">
+<section>
 
-<section id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<section data-seccion="Portada" id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <span class="mdi mdi-lan-connect big-icon"></span>
   <div class="kicker">Servicios de Red e Internet · UD01</div>
@@ -87,6 +89,8 @@
 </section>
 
 <!-- ======================= BLOQUE 1: PROTOCOLO ======================= -->
+<section>
+
 <section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.DHCP.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 1</div>
@@ -108,9 +112,7 @@
 </section>
 
 <!-- 1.1 -->
-<section data-seccion="1.1 Introducción y motivación" data-apuntes="1.DHCP.html#11-introduccion-y-motivacion">
-
-<section id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.1 Introducción y motivación" data-apuntes="1.DHCP.html#11-introduccion-y-motivacion" id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.1</span>
   <h2>Introducción<br>y motivación</h2>
@@ -165,12 +167,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.2 -->
-<section data-seccion="1.2 Historia y arranque IP" data-apuntes="1.DHCP.html#12-historia-y-fundamentos-del-arranque-ip">
-
-<section id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.2 Historia y arranque IP" data-apuntes="1.DHCP.html#12-historia-y-fundamentos-del-arranque-ip" id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.2</span>
   <h2>Historia y<br>arranque IP</h2>
@@ -204,12 +202,8 @@
 <div class="box tip fragment" data-fragment-index="6"><strong class="t">¿Y la respuesta?</strong>El servidor no puede usar ARP con una IP que el cliente aún no tiene. Dos opciones: responder por <b>difusión</b> o enviar la trama directamente a la <b>MAC</b> del cliente. Kea hace lo segundo (lo verás en la captura de 1.4).</div>
 </section>
 
-</section>
-
 <!-- 1.3 -->
-<section data-seccion="1.3 Arquitectura y topologías" data-apuntes="1.DHCP.html#13-arquitectura-y-topologias">
-
-<section id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.3 Arquitectura y topologías" data-apuntes="1.DHCP.html#13-arquitectura-y-topologias" id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.3</span>
   <h2>Arquitectura<br>y topologías</h2>
@@ -244,12 +238,8 @@
 <div class="box tip fragment"><strong class="t">En un router Cisco</strong><code>ip helper-address 10.0.0.10</code> en la interfaz de cada VLAN.</div>
 </section>
 
-</section>
-
 <!-- 1.4 -->
-<section data-seccion="1.4 Funcionamiento y mensajes" data-apuntes="1.DHCP.html#14-funcionamiento-y-mensajes">
-
-<section id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.4 Funcionamiento y mensajes" data-apuntes="1.DHCP.html#14-funcionamiento-y-mensajes" id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.4</span>
   <h2>Funcionamiento<br>y mensajes</h2>
@@ -392,12 +382,8 @@ DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 2
 <p class="center small fragment">DHCPv6 tiene su propio «DORA» (SARR) e identifica al cliente por el <b>DUID</b>, no por la MAC.</p>
 </section>
 
-</section>
-
 <!-- 1.5 -->
-<section data-seccion="1.5 Estados y concesión" data-apuntes="1.DHCP.html#15-estados-del-cliente-y-ciclo-de-vida-de-la-concesion">
-
-<section id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.5 Estados y concesión" data-apuntes="1.DHCP.html#15-estados-del-cliente-y-ciclo-de-vida-de-la-concesion" id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.5</span>
   <h2>Estados del cliente<br>y concesión</h2>
@@ -470,12 +456,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 1.6 -->
-<section data-seccion="1.6 Asignaciones y reservas" data-apuntes="1.DHCP.html#16-asignaciones-reservas-y-politicas">
-
-<section id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.6 Asignaciones y reservas" data-apuntes="1.DHCP.html#16-asignaciones-reservas-y-politicas" id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.6</span>
   <h2>Asignaciones,<br>reservas y políticas</h2>
@@ -510,12 +492,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 <div class="box warning fragment"><strong class="t">Concesiones «infinitas»</strong>Solo para equipos críticos y con cuidado: una IP que nunca caduca nunca vuelve al rango.</div>
 </section>
 
-</section>
-
 <!-- 1.7 -->
-<section data-seccion="1.7 Opciones" data-apuntes="1.DHCP.html#17-opciones-de-configuracion-comunes">
-
-<section id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.7 Opciones" data-apuntes="1.DHCP.html#17-opciones-de-configuracion-comunes" id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.7</span>
   <h2>Opciones de<br>configuración</h2>
@@ -571,11 +549,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 1.8 -->
-<section data-seccion="1.8 Alta disponibilidad" data-apuntes="1.DHCP.html#18-alta-disponibilidad-integracion-y-escalado">
-<section id="s1-8">
+<section data-seccion="1.8 Alta disponibilidad" data-apuntes="1.DHCP.html#18-alta-disponibilidad-integracion-y-escalado" id="s1-8">
 <div class="hd"><span class="num">1.8</span><h2>Alta disponibilidad, integración y escalado</h2><span class="mdi mdi-server-plus"></span></div>
 <div class="grid g4">
   <div class="card c-green fragment"><span class="mdi mdi-server-plus"></span><h3><i>Failover</i></h3><p>Dos servidores que se reparten la carga y <b>sincronizan</b> las concesiones (T1.2: primario <code>10.0.0.10</code>, secundario <code>10.0.0.20</code>).</p></div>
@@ -584,12 +559,9 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
   <div class="card c-orange fragment"><span class="mdi mdi-lan"></span><h3>Ámbitos por VLAN</h3><p>Con la opción 82, se sabe de qué puerto y sede viene cada petición.</p></div>
 </div>
 </section>
-</section>
 
 <!-- 1.9 -->
-<section data-seccion="1.9 Diagnóstico" data-apuntes="1.DHCP.html#19-diagnostico-y-problemas-tipicos">
-
-<section id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.9 Diagnóstico" data-apuntes="1.DHCP.html#19-diagnostico-y-problemas-tipicos" id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.9</span>
   <h2>Diagnóstico y<br>problemas típicos</h2>
@@ -621,11 +593,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 <div class="box tip fragment"><strong class="t">Primer paso en el cliente</strong><code>ip -4 addr</code> · <code>ip route</code> · <code>sudo dhclient -v</code> (Linux) &nbsp;|&nbsp; <code>ipconfig /all</code> · <code>ipconfig /renew</code> (Windows).</div>
 </section>
 
-</section>
-
 <!-- 1.10 -->
-<section data-seccion="1.10 Resumen operativo" data-apuntes="1.DHCP.html#110-resumen-operativo">
-<section id="s1-10">
+<section data-seccion="1.10 Resumen operativo" data-apuntes="1.DHCP.html#110-resumen-operativo" id="s1-10">
 <div class="hd"><span class="num">1.10</span><h2>Resumen operativo</h2><span class="mdi mdi-clipboard-check"></span></div>
 <ul class="yes">
   <li class="fragment">Planificar ámbitos por VLAN con <b>20-30 % libre</b> y concesiones acordes al uso.</li>
@@ -635,12 +604,9 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
   <li class="fragment"><b>Monitorizar</b> DORA, caducidades y ocupación del rango para dimensionar.</li>
 </ul>
 </section>
-</section>
 
 <!-- Repaso del bloque 1 -->
-<section data-seccion="Repaso del bloque 1">
-
-<section id="r1">
+<section data-seccion="Repaso del bloque 1" id="r1">
 <div class="hd"><span class="num">1</span><h2>Repaso: lee la captura</h2><span class="mdi mdi-pencil"></span></div>
 <pre class="term" data-title="tcpdump (salida real, recortada)"><code class="nohighlight" data-noescape>0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request from 08:00:27:5a:1c:3e
     DHCP-Message (53): Request
@@ -669,6 +635,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 </section>
 
 <!-- ======================= BLOQUE 2: SIN SERVIDOR ======================= -->
+<section>
+
 <section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.APIPA-SLAAC.html" data-background-gradient="linear-gradient(135deg, #0d47a1 0%, #4527a0 60%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 2</div>
@@ -683,9 +651,7 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 </section>
 
 <!-- 2.1 -->
-<section data-seccion="2.1 APIPA" data-apuntes="2.APIPA-SLAAC.html#21-apipa-ipv4">
-
-<section id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.1 APIPA" data-apuntes="2.APIPA-SLAAC.html#21-apipa-ipv4" id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.1</span>
   <h2>APIPA (IPv4)</h2>
@@ -717,12 +683,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 <div class="box warning fragment"><strong class="t">En una empresa, APIPA es un síntoma</strong>Si ves <code>169.254.x.y</code>, algo falla: el servidor DHCP, la VLAN, el <i>relay</i> o el cable. Conviene <b>monitorizar</b> la aparición de estas direcciones.</div>
 </section>
 
-</section>
-
 <!-- 2.2 -->
-<section data-seccion="2.2 IPv6 sin servidor" data-apuntes="2.APIPA-SLAAC.html#22-ipv6-sin-servidor">
-
-<section id="s2-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.2 IPv6 sin servidor" data-apuntes="2.APIPA-SLAAC.html#22-ipv6-sin-servidor" id="s2-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.2</span>
   <h2>IPv6 sin servidor</h2>
@@ -767,11 +729,8 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 <div class="box tip fragment"><strong class="t">Lo habitual en una empresa</strong><b>RA para los prefijos</b> y <b>DHCPv6 para las opciones</b> (bandera O=1). Decidirlo y <b>documentarlo</b>.</div>
 </section>
 
-</section>
-
 <!-- 2.3 -->
-<section data-seccion="2.3 Conclusión" data-apuntes="2.APIPA-SLAAC.html#23-conclusion">
-<section id="s2-3">
+<section data-seccion="2.3 Conclusión" data-apuntes="2.APIPA-SLAAC.html#23-conclusion" id="s2-3">
 <div class="hd"><span class="num">2.3</span><h2>Dos ideas parecidas, dos papeles distintos</h2><span class="mdi mdi-scale-balance"></span></div>
 <div class="vs">
   <div class="card c-orange">
@@ -787,9 +746,12 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 <div class="quiz fragment mt">Un equipo con IPv4 <code>169.254.20.7</code> y una IPv6 global <code>2001:db8:1::…</code>. ¿Qué funciona y qué falla?</div>
 <div class="answer fragment">IPv4 no recibe respuesta DHCP (APIPA), pero el router IPv6 sí envía RA: el equipo tiene <b>conectividad IPv6</b> y sin IPv4. Hay que revisar el DHCPv4 o su <i>relay</i>.</div>
 </section>
+
 </section>
 
 <!-- ======================= BLOQUE 3: SEGURIDAD ======================= -->
+<section>
+
 <section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.DHCP-seguidad.html" data-background-gradient="linear-gradient(135deg, #7f0000 0%, #4527a0 60%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 3</div>
@@ -807,9 +769,7 @@ bound to 10.0.0.100 -- renewal in 1696 seconds.</code></pre>
 </section>
 
 <!-- 3.1 -->
-<section data-seccion="3.1 Amenazas frecuentes" data-apuntes="3.DHCP-seguidad.html#31-amenazas-frecuentes">
-
-<section id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<section data-seccion="3.1 Amenazas frecuentes" data-apuntes="3.DHCP-seguidad.html#31-amenazas-frecuentes" id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">3.1</span>
   <h2>Amenazas frecuentes</h2>
@@ -906,12 +866,8 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
 <div class="box note fragment"><strong class="t">Herramientas de auditoría</strong>Yersinia, Ettercap, Responder o Scapy automatizan estos ataques. Se usan en pruebas de intrusión <b>autorizadas</b> para validar las contramedidas.</div>
 </section>
 
-</section>
-
 <!-- 3.2 -->
-<section data-seccion="3.2 Contramedidas en la red" data-apuntes="3.DHCP-seguidad.html#32-contramedidas-habituales-en-la-infraestructura">
-
-<section id="s3-2">
+<section data-seccion="3.2 Contramedidas en la red" data-apuntes="3.DHCP-seguidad.html#32-contramedidas-habituales-en-la-infraestructura" id="s3-2">
 <div class="hd"><span class="num">3.2</span><h2>DHCP Snooping</h2><span class="mdi mdi-shield-check"></span></div>
 <figure class="fig"><img src="img/dhcp-snooping.svg" alt="DHCP Snooping: puertos trust y untrust"><figcaption>Solo los puertos <b>trust</b> pueden enviar respuestas DHCP. El <i>switch</i> anota cada concesión en la tabla de bindings.</figcaption></figure>
 </section>
@@ -926,11 +882,8 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
 <div class="box tip fragment"><strong class="t">Sigla a sigla</strong><b>DAI</b>: <i>Dynamic ARP Inspection</i>. <b>MAB</b>: <i>MAC Authentication Bypass</i>, autenticación por MAC para equipos sin 802.1X (impresoras, cámaras).</div>
 </section>
 
-</section>
-
 <!-- 3.3 -->
-<section data-seccion="3.3 Buenas prácticas en el servidor" data-apuntes="3.DHCP-seguidad.html#33-buenas-practicas-en-el-servidor">
-<section id="s3-3">
+<section data-seccion="3.3 Buenas prácticas en el servidor" data-apuntes="3.DHCP-seguidad.html#33-buenas-practicas-en-el-servidor" id="s3-3">
 <div class="hd"><span class="num">3.3</span><h2>Buenas prácticas en el servidor</h2><span class="mdi mdi-server-security"></span></div>
 <div class="grid g3">
   <div class="card c-purple fragment"><span class="mdi mdi-bell-alert"></span><h3>Registro y alertas</h3><p>Avisar si el rango pasa del 70 % o 90 %, o si hay ráfagas de peticiones.</p></div>
@@ -941,11 +894,9 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
   <div class="card c-gray fragment"><span class="mdi mdi-backup-restore"></span><h3>Copias</h3><p>De <code>/etc/kea/</code> y de las concesiones. Y probar la restauración.</p></div>
 </div>
 </section>
-</section>
 
 <!-- 3.4 -->
-<section data-seccion="3.4 Prácticas corporativas" data-apuntes="3.DHCP-seguidad.html#34-seguridad-y-buenas-practicas-corporativas">
-<section id="s3-4">
+<section data-seccion="3.4 Prácticas corporativas" data-apuntes="3.DHCP-seguidad.html#34-seguridad-y-buenas-practicas-corporativas" id="s3-4">
 <div class="hd"><span class="num">3.4</span><h2>Seguridad en una empresa</h2><span class="mdi mdi-domain"></span></div>
 <div class="cols">
   <div>
@@ -965,11 +916,9 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
   </ul>
 </div>
 </section>
-</section>
 
 <!-- 3.5 -->
-<section data-seccion="3.5 Diseño" data-apuntes="3.DHCP-seguidad.html#35-buenas-practicas-de-diseno">
-<section id="s3-5">
+<section data-seccion="3.5 Diseño" data-apuntes="3.DHCP-seguidad.html#35-buenas-practicas-de-diseno" id="s3-5">
 <div class="hd"><span class="num">3.5</span><h2>Buenas prácticas de diseño</h2><span class="mdi mdi-floor-plan"></span></div>
 <div class="grid g2">
   <div class="card row c-purple fragment"><span class="mdi mdi-chart-donut"></span><div><h3>Margen y monitorización</h3>Rangos más amplios de lo que se usa hoy, vigilando su ocupación.</div></div>
@@ -978,11 +927,9 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
   <div class="card row c-green fragment"><span class="mdi mdi-file-document-edit"></span><div><h3>Documentar IPv6</h3>SLAAC, DHCPv6 o mixto: decidirlo antes y dejarlo por escrito.</div></div>
 </div>
 </section>
-</section>
 
 <!-- 3.6 -->
-<section data-seccion="3.6 Glosario" data-apuntes="3.DHCP-seguidad.html#36-glosario">
-<section id="s3-6">
+<section data-seccion="3.6 Glosario" data-apuntes="3.DHCP-seguidad.html#36-glosario" id="s3-6">
 <div class="hd"><span class="num">3.6</span><h2>Glosario</h2><span class="mdi mdi-book-alphabet"></span></div>
 <div class="grid g3">
   <div class="card mini c-purple"><h3>Ámbito (<i>scope</i>)</h3>Rango de IP de una subred que el servidor puede asignar, con sus opciones.</div>
@@ -993,12 +940,9 @@ DHCPDISCOVER on eth0 <span class="dim">… interval 4</span>
   <div class="card mini c-teal"><h3>DHCP Snooping</h3>Filtro del <i>switch</i> que solo admite respuestas DHCP por puertos de confianza y guarda los bindings.</div>
 </div>
 </section>
-</section>
 
 <!-- Repaso del bloque 3 -->
-<section data-seccion="Repaso del bloque 3">
-
-<section id="r3">
+<section data-seccion="Repaso del bloque 3" id="r3">
 <div class="hd"><span class="num">3</span><h2>Repaso: algo no cuadra</h2><span class="mdi mdi-pencil"></span></div>
 <pre data-title="Equipo de un usuario que dice que «Internet va rara» (salida real, recortada)" class="term" style="font-size:.55em"><code class="nohighlight" data-noescape>$ ip -4 -br addr show eth0
 eth0@if25        UP             10.0.0.150/24
@@ -1026,9 +970,9 @@ default via 10.0.0.66 dev eth0
 </section>
 
 <!-- ============================ CIERRE ============================ -->
-<section data-seccion="Resumen">
+<section>
 
-<section id="resumen">
+<section data-seccion="Resumen" id="resumen">
 <div class="hd"><span class="num">UD01</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
 <div class="grid g2">
   <div class="card c-purple fragment"><span class="mdi mdi-handshake"></span><h3>DORA</h3>Discover y Request en <b>difusión</b> desde <code>0.0.0.0</code>; Offer y Ack del servidor. UDP <b>67</b> (servidor) y <b>68</b> (cliente).</div>

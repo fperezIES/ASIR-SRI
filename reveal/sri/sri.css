@@ -375,5 +375,5 @@
 
 /* Vista general (Esc): miniaturas más legibles */
 .reveal.overview .slides section { border-radius: 8px; }
-.reveal.overview .slides > section > section.intro-slide,
-.reveal.overview .slides > section.cover-slide { outline: 3px solid var(--acc); }
+.reveal.overview .slides section.intro-slide,
+.reveal.overview .slides section.cover-slide { outline: 3px solid var(--acc); }

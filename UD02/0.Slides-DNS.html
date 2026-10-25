@@ -24,13 +24,15 @@
 <!-- =====================================================================
      Presentación de la UD02 (DNS). Formato: ver Claude.md, apartado
      «Presentaciones (reveal.js)». Cada <section> de primer nivel es una
-     columna (un apartado); sus <section> internas se apilan en vertical.
+     columna (un bloque:
+     una página de apuntes); sus <section> internas se apilan en vertical y cada
+     apartado empieza en la diapositiva con data-seccion y data-apuntes.
      ===================================================================== -->
 
 <!-- ============================ PORTADA ============================ -->
-<section data-seccion="Portada">
+<section>
 
-<section id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<section data-seccion="Portada" id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <span class="mdi mdi-dns big-icon"></span>
   <div class="kicker">Servicios de Red e Internet · UD02</div>
@@ -91,6 +93,8 @@
 </section>
 
 <!-- ======================= BLOQUE 1: INTRODUCCIÓN ======================= -->
+<section>
+
 <section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.Introduccion.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 1</div>
@@ -110,9 +114,7 @@
 </section>
 
 <!-- 1.1 -->
-<section data-seccion="1.1 ¿Qué es el DNS?" data-apuntes="1.Introduccion.html#11-que-es-el-dns-y-por-que-existe">
-
-<section id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.1 ¿Qué es el DNS?" data-apuntes="1.Introduccion.html#11-que-es-el-dns-y-por-que-existe" id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.1</span>
   <h2>¿Qué es el DNS<br>y por qué existe?</h2>
@@ -187,12 +189,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.2 -->
-<section data-seccion="1.2 Estructura del DNS" data-apuntes="1.Introduccion.html#12-estructura-del-dns">
-
-<section id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.2 Estructura del DNS" data-apuntes="1.Introduccion.html#12-estructura-del-dns" id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.2</span>
   <h2>Estructura del DNS</h2>
@@ -293,12 +291,8 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 <div class="box tip fragment"><strong class="t">En este curso</strong>Ejemplos de los apuntes: <code>acme.lan</code>. Prácticas: <code>apellido.test</code>. En una empresa: <code>acme.internal</code> o un subdominio del dominio propio.</div>
 </section>
 
-</section>
-
 <!-- 1.3 -->
-<section data-seccion="1.3 Autoridad y delegación" data-apuntes="1.Introduccion.html#13-autoridad-y-delegacion">
-
-<section id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.3 Autoridad y delegación" data-apuntes="1.Introduccion.html#13-autoridad-y-delegacion" id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.3</span>
   <h2>Autoridad y delegación</h2>
@@ -338,12 +332,8 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 <figure class="fig fragment mt"><img src="img/dns-servidores-autoritativos.svg" alt="Servidores autoritativos en cada nivel" style="max-height:280px"><figcaption>Hay servidores autoritativos en cada nivel: el espacio de nombres queda repartido.</figcaption></figure>
 </section>
 
-</section>
-
 <!-- 1.4 -->
-<section data-seccion="1.4 Servidores raíz" data-apuntes="1.Introduccion.html#14-servidores-raiz">
-
-<section id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.4 Servidores raíz" data-apuntes="1.Introduccion.html#14-servidores-raiz" id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.4</span>
   <h2>Servidores raíz</h2>
@@ -372,12 +362,8 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 </ul>
 </section>
 
-</section>
-
 <!-- 1.5 -->
-<section data-seccion="1.5 Resolución de nombres" data-apuntes="1.Introduccion.html#15-resolucion-de-nombres">
-
-<section id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.5 Resolución de nombres" data-apuntes="1.Introduccion.html#15-resolucion-de-nombres" id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.5</span>
   <h2>Resolución de nombres</h2>
@@ -429,12 +415,8 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 <div class="box note fragment"><strong class="t">TTL (<i>Time To Live</i>)</strong>Segundos que una respuesta puede guardarse en caché. Lo fija el dueño de la zona. Al caducar, hay que volver a preguntar.</div>
 </section>
 
-</section>
-
 <!-- 1.6 -->
-<section data-seccion="1.6 Protocolo DNS y consultas" data-apuntes="1.Introduccion.html#16-protocolo-dns-y-consultas">
-
-<section id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.6 Protocolo DNS y consultas" data-apuntes="1.Introduccion.html#16-protocolo-dns-y-consultas" id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.6</span>
   <h2>Protocolo DNS y consultas</h2>
@@ -617,12 +599,8 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </div>
 </section>
 
-</section>
-
 <!-- 1.7 -->
-<section data-seccion="1.7 Organismos y roles" data-apuntes="1.Introduccion.html#17-organismos-y-roles-del-ecosistema">
-
-<section id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.7 Organismos y roles" data-apuntes="1.Introduccion.html#17-organismos-y-roles-del-ecosistema" id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.7</span>
   <h2>Organismos y roles</h2>
@@ -658,12 +636,8 @@ g.nic.es.  172800  IN  A     204.61.217.1
 <p class="fragment mt center">Cómo se compra y mantiene un dominio: <a href="#/b2">bloque 2</a>.</p>
 </section>
 
-</section>
-
 <!-- 1.8 -->
-<section data-seccion="1.8 Ejercicios" data-apuntes="1.Introduccion.html#18-ejercicios">
-
-<section id="s1-8">
+<section data-seccion="1.8 Ejercicios" data-apuntes="1.Introduccion.html#18-ejercicios" id="s1-8">
 <div class="hd"><span class="num">1.8</span><h2>Ejercicio: partes de un FQDN</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Para <code>aules.edu.gva.es.</code> indica el TLD, el SLD y el resto de etiquetas. ¿Cuántas consultas iterativas haría como máximo un resolutor con la caché vacía?</div>
 <div class="answer fragment">
@@ -709,6 +683,8 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </section>
 
 <!-- ======================= BLOQUE 2: REGISTRO ======================= -->
+<section>
+
 <section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.Registro-dominios.html" data-background-gradient="linear-gradient(135deg, #0d47a1 0%, #4527a0 60%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 2</div>
@@ -726,9 +702,7 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </section>
 
 <!-- 2.1 -->
-<section data-seccion="2.1 Quién es quién" data-apuntes="2.Registro-dominios.html#21-quien-es-quien-en-el-registro-de-un-dominio">
-
-<section id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.1 Quién es quién" data-apuntes="2.Registro-dominios.html#21-quien-es-quien-en-el-registro-de-un-dominio" id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.1</span>
   <h2>Quién es quién en el registro</h2>
@@ -761,12 +735,8 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </div>
 </section>
 
-</section>
-
 <!-- 2.2 -->
-<section data-seccion="2.2 Antes de comprar" data-apuntes="2.Registro-dominios.html#22-antes-de-comprar-elegir-el-nombre-y-el-tld">
-
-<section id="s2-2">
+<section data-seccion="2.2 Antes de comprar" data-apuntes="2.Registro-dominios.html#22-antes-de-comprar-elegir-el-nombre-y-el-tld" id="s2-2">
 <div class="hd"><span class="num">2.2</span><h2>Antes de comprar: ¿está libre?</h2><span class="mdi mdi-magnify"></span></div>
 <div class="cols">
   <div>
@@ -804,12 +774,8 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <p class="fragment mt center small">Ojo también a los dominios <i>premium</i> y a los extras que se cobran aparte (privacidad, DNS gestionado).</p>
 </section>
 
-</section>
-
 <!-- 2.3 -->
-<section data-seccion="2.3 Proceso de compra" data-apuntes="2.Registro-dominios.html#23-proceso-de-compra-en-el-panel">
-
-<section id="s2-3">
+<section data-seccion="2.3 Proceso de compra" data-apuntes="2.Registro-dominios.html#23-proceso-de-compra-en-el-panel" id="s2-3">
 <div class="hd"><span class="num">2.3</span><h2>Comprar un dominio en el panel</h2><span class="mdi mdi-cart"></span></div>
 <div class="flow" style="font-size:.95em">
   <div class="step"><span class="mdi mdi-two-factor-authentication"></span><b>1 · Cuenta</b>con 2FA desde el primer día</div>
@@ -839,12 +805,8 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <div class="box warning fragment"><strong class="t">Ocultos, pero reales</strong>Los datos deben ser verdaderos y estar actualizados. Si son falsos, el dominio puede ser cancelado.</div>
 </section>
 
-</section>
-
 <!-- 2.4 -->
-<section data-seccion="2.4 Configurar el DNS del dominio" data-apuntes="2.Registro-dominios.html#24-configurar-el-dns-del-dominio">
-
-<section id="s2-4">
+<section data-seccion="2.4 Configurar el DNS del dominio" data-apuntes="2.Registro-dominios.html#24-configurar-el-dns-del-dominio" id="s2-4">
 <div class="hd"><span class="num">2.4</span><h2>¿Quién sirve la zona de mi dominio?</h2><span class="mdi mdi-server-network"></span></div>
 <p>El registro del TLD publica los <b>NS</b> de tu dominio: la <b>delegación</b>. Tres opciones:</p>
 <div class="grid g3">
@@ -894,12 +856,8 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <div class="box tip fragment"><strong class="t">Antes de un cambio importante</strong>Baja el TTL (p. ej. a 300 s) uno o dos días antes. El día del cambio se propagará en minutos.</div>
 </section>
 
-</section>
-
 <!-- 2.5 -->
-<section data-seccion="2.5 Mantenimiento del dominio" data-apuntes="2.Registro-dominios.html#25-mantenimiento-del-dominio">
-
-<section id="s2-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #fff3e0 0%, #ffffff 60%)">
+<section data-seccion="2.5 Mantenimiento del dominio" data-apuntes="2.Registro-dominios.html#25-mantenimiento-del-dominio" id="s2-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #fff3e0 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.5</span>
   <h2>Mantenimiento del dominio</h2>
@@ -974,11 +932,8 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 2.6 -->
-<section data-seccion="2.6 Practicar gratis" data-apuntes="2.Registro-dominios.html#26-alternativas-gratuitas-para-practicar">
-<section id="s2-6">
+<section data-seccion="2.6 Practicar gratis" data-apuntes="2.Registro-dominios.html#26-alternativas-gratuitas-para-practicar" id="s2-6">
 <div class="hd"><span class="num">2.6</span><h2>Practicar sin comprar un dominio</h2><span class="mdi mdi-school"></span></div>
 <div class="grid g3">
   <div class="card c-blue"><span class="mdi mdi-console"></span><h3>Consultar dominios reales</h3><code>whois</code>, <code>dig</code> y RDAP: registrador, fechas, estado EPP, NS, correo…</div>
@@ -987,9 +942,12 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </div>
 <div class="box note fragment"><strong class="t">Sin IP pública</strong>El nombre resolverá, pero nadie podrá conectarse desde Internet a tus servicios del aula.</div>
 </section>
+
 </section>
 
 <!-- ======================= BLOQUE 3: OPERACIÓN ======================= -->
+<section>
+
 <section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.Operacion-administracion.html" data-background-gradient="linear-gradient(135deg, #1b5e20 0%, #4527a0 60%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 3</div>
@@ -1009,9 +967,7 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </section>
 
 <!-- 3.1 -->
-<section data-seccion="3.1 Tipos de registros" data-apuntes="3.Operacion-administracion.html#31-tipos-de-registros-y-su-utilidad">
-
-<section id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<section data-seccion="3.1 Tipos de registros" data-apuntes="3.Operacion-administracion.html#31-tipos-de-registros-y-su-utilidad" id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">3.1</span>
   <h2>Tipos de registros<br>y ficheros de zona</h2>
@@ -1113,12 +1069,8 @@ ftp     IN CNAME www            ; www.ejemplo.com.
 </div>
 </section>
 
-</section>
-
 <!-- 3.2 -->
-<section data-seccion="3.2 Diseño y cliente DNS" data-apuntes="3.Operacion-administracion.html#32-diseno-y-configuracion-del-servicio-en-redes-locales-y-publicas">
-
-<section id="s3-2">
+<section data-seccion="3.2 Diseño y cliente DNS" data-apuntes="3.Operacion-administracion.html#32-diseno-y-configuracion-del-servicio-en-redes-locales-y-publicas" id="s3-2">
 <div class="hd"><span class="num">3.2</span><h2>Split-DNS: una respuesta para dentro y otra para fuera</h2><span class="mdi mdi-call-split"></span></div>
 <div class="cols mid">
   <div>
@@ -1197,12 +1149,8 @@ Set-DnsClientServerAddress `
 <div class="box tip fragment"><strong class="t">Pista de diagnóstico</strong>Si <code>ping</code> y <code>dig</code> dan IP distintas, mira <code>/etc/hosts</code>.</div>
 </section>
 
-</section>
-
 <!-- 3.3 -->
-<section data-seccion="3.3 Primarios y secundarios" data-apuntes="3.Operacion-administracion.html#33-servidores-primarios-y-secundarios-transferencias-de-zona">
-
-<section id="s3-3">
+<section data-seccion="3.3 Primarios y secundarios" data-apuntes="3.Operacion-administracion.html#33-servidores-primarios-y-secundarios-transferencias-de-zona" id="s3-3">
 <div class="hd"><span class="num">3.3</span><h2>Primario y secundarios</h2><span class="mdi mdi-content-duplicate"></span></div>
 <div class="cols c46 mid">
   <div>
@@ -1225,12 +1173,8 @@ Set-DnsClientServerAddress `
 <div class="box note fragment"><strong class="t">Seguridad</strong>Solo los secundarios autorizados deben poder pedir transferencias: ACL por IP o claves TSIG (<a href="#/s4-4">bloque 4</a>).</div>
 </section>
 
-</section>
-
 <!-- 3.4 -->
-<section data-seccion="3.4 Reenvío de consultas" data-apuntes="3.Operacion-administracion.html#34-reenvio-de-consultas">
-
-<section id="s3-4">
+<section data-seccion="3.4 Reenvío de consultas" data-apuntes="3.Operacion-administracion.html#34-reenvio-de-consultas" id="s3-4">
 <div class="hd"><span class="num">3.4</span><h2>Resolutor recursivo frente a reenviador</h2><span class="mdi mdi-share"></span></div>
 <div class="card c-purple" style="margin-bottom:14px">
   <h3><span class="mdi mdi-stairs-down"></span> Recursivo: recorre la jerarquía él mismo</h3>
@@ -1272,12 +1216,8 @@ forward-zone:
 </div>
 </section>
 
-</section>
-
 <!-- 3.5 -->
-<section data-seccion="3.5 Resolución inversa" data-apuntes="3.Operacion-administracion.html#35-resolucion-inversa">
-
-<section id="s3-5">
+<section data-seccion="3.5 Resolución inversa" data-apuntes="3.Operacion-administracion.html#35-resolucion-inversa" id="s3-5">
 <div class="hd"><span class="num">3.5</span><h2>Resolución inversa: de IP a nombre</h2><span class="mdi mdi-swap-horizontal-bold"></span></div>
 <p class="center">En una IP lo general va a la <b>izquierda</b>; en el DNS, a la <b>derecha</b>. Por eso se <b>da la vuelta</b>:</p>
 <div class="anat">
@@ -1309,12 +1249,8 @@ forward-zone:
 <p class="small fragment">Las zonas inversas se delegan con los bloques de IP (RIR → proveedor → tú).</p>
 </section>
 
-</section>
-
 <!-- 3.6 -->
-<section data-seccion="3.6 IP dinámicas" data-apuntes="3.Operacion-administracion.html#36-integracion-con-direcciones-ip-dinamicas">
-
-<section id="s3-6">
+<section data-seccion="3.6 IP dinámicas" data-apuntes="3.Operacion-administracion.html#36-integracion-con-direcciones-ip-dinamicas" id="s3-6">
 <div class="hd"><span class="num">3.6</span><h2>DDNS en la red local</h2><span class="mdi mdi-update"></span></div>
 <p>Con DHCP las IP cambian. El <b>DNS dinámico</b> (DDNS) actualiza la zona sin editar el fichero:</p>
 <div class="flow">
@@ -1349,12 +1285,8 @@ forward-zone:
 <div class="box note fragment"><strong class="t">En el aula</strong>Estamos tras NAT: el registro se actualiza con la IP del centro, pero nadie podrá entrar desde Internet.</div>
 </section>
 
-</section>
-
 <!-- 3.7 -->
-<section data-seccion="3.7 Diagnóstico" data-apuntes="3.Operacion-administracion.html#37-diagnostico-comprobacion-y-documentacion-del-servicio">
-
-<section id="s3-7">
+<section data-seccion="3.7 Diagnóstico" data-apuntes="3.Operacion-administracion.html#37-diagnostico-comprobacion-y-documentacion-del-servicio" id="s3-7">
 <div class="hd"><span class="num">3.7</span><h2>La caja de herramientas</h2><span class="mdi mdi-toolbox"></span></div>
 <div class="grid g3" style="gap:14px">
   <div class="card c-purple"><span class="mdi mdi-console"></span><h3><code>dig</code> · <code>kdig</code></h3>Consultas detalladas: la herramienta principal.</div>
@@ -1387,12 +1319,8 @@ forward-zone:
 </div>
 </section>
 
-</section>
-
 <!-- 3.8 -->
-<section data-seccion="3.8 Ejercicios" data-apuntes="3.Operacion-administracion.html#38-ejercicios">
-
-<section id="s3-8">
+<section data-seccion="3.8 Ejercicios" data-apuntes="3.Operacion-administracion.html#38-ejercicios" id="s3-8">
 <div class="hd"><span class="num">3.8</span><h2>Ejercicio: el serial olvidado</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Un administrador añade un registro en el primario y recarga BIND. El primario responde bien, pero horas después el secundario sigue sin conocer el registro. ¿Por qué?</div>
 <div class="answer fragment">No ha incrementado el <b>serial</b> del SOA: el secundario solo transfiere si el del primario es mayor.<br>
@@ -1424,9 +1352,9 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </section>
 
 <!-- ======================= BLOQUE 4: SEGURIDAD ======================= -->
-<section data-seccion="Bloque 4" data-apuntes="4.Seguridad.html">
+<section>
 
-<section id="b4" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #b71c1c 0%, #4527a0 60%, #7e57c2 100%)">
+<section data-seccion="Bloque 4" data-apuntes="4.Seguridad.html" id="b4" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #b71c1c 0%, #4527a0 60%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 4</div>
   <h1>Seguridad del sistema de nombres</h1>
@@ -1456,12 +1384,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </table>
 </section>
 
-</section>
-
 <!-- 4.1 -->
-<section data-seccion="4.1 Amenazas DNS" data-apuntes="4.Seguridad.html#41-amenazas-dns">
-
-<section id="s4-1">
+<section data-seccion="4.1 Amenazas DNS" data-apuntes="4.Seguridad.html#41-amenazas-dns" id="s4-1">
 <div class="hd"><span class="num">4.1</span><h2>Dónde actúa cada amenaza</h2><span class="mdi mdi-target-account"></span></div>
 <figure class="fig"><img src="img/dns-amenazas.svg" alt="Dónde actúa cada amenaza"></figure>
 </section>
@@ -1490,12 +1414,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-</section>
-
 <!-- 4.2 -->
-<section data-seccion="4.2 Endurecimiento" data-apuntes="4.Seguridad.html#42-endurecimiento-del-servicio-hardening">
-
-<section id="s4-2">
+<section data-seccion="4.2 Endurecimiento" data-apuntes="4.Seguridad.html#42-endurecimiento-del-servicio-hardening" id="s4-2">
 <div class="hd"><span class="num">4.2</span><h2>Nada de resolutores abiertos</h2><span class="mdi mdi-door-open"></span></div>
 <figure class="fig short"><img src="img/dns-amplificacion.svg" alt="Amplificación DNS"></figure>
 <div class="cols">
@@ -1528,12 +1448,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-</section>
-
 <!-- 4.3 -->
-<section data-seccion="4.3 DNSSEC" data-apuntes="4.Seguridad.html#43-dnssec-respuestas-firmadas">
-
-<section id="s4-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<section data-seccion="4.3 DNSSEC" data-apuntes="4.Seguridad.html#43-dnssec-respuestas-firmadas" id="s4-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">4.3</span>
   <h2>DNSSEC: respuestas firmadas</h2>
@@ -1590,12 +1506,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="answer fragment">No: es <b>DNSSEC funcionando</b>. <code>dnssec-failed.org</code> está mal firmado a propósito: la clave no coincide con el DS del padre. <code>1.1.1.1</code> valida y protege al usuario. Con <code>+cd</code> (<i>checking disabled</i>) se desactiva la validación.</div>
 </section>
 
-</section>
-
 <!-- 4.4 -->
-<section data-seccion="4.4 Transferencias y actualizaciones" data-apuntes="4.Seguridad.html#44-transferencias-y-actualizaciones">
-
-<section id="s4-4">
+<section data-seccion="4.4 Transferencias y actualizaciones" data-apuntes="4.Seguridad.html#44-transferencias-y-actualizaciones" id="s4-4">
 <div class="hd"><span class="num">4.4</span><h2>Proteger las transferencias de zona</h2><span class="mdi mdi-map-search"></span></div>
 <div class="cols mid">
   <div>
@@ -1611,12 +1523,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-</section>
-
 <!-- 4.5 -->
-<section data-seccion="4.5 Privacidad: DNS cifrado" data-apuntes="4.Seguridad.html#45-privacidad-cifrar-el-canal">
-
-<section id="s4-5">
+<section data-seccion="4.5 Privacidad: DNS cifrado" data-apuntes="4.Seguridad.html#45-privacidad-cifrar-el-canal" id="s4-5">
 <div class="hd"><span class="num">4.5</span><h2>Cifrar el canal</h2><span class="mdi mdi-lock"></span></div>
 <div class="grid g4">
   <div class="stat c-gray"><span class="n">53</span><span class="l"><b>DNS clásico</b><br>UDP/TCP · en claro</span></div>
@@ -1647,11 +1555,8 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-</section>
-
 <!-- 4.6 -->
-<section data-seccion="4.6 Disponibilidad" data-apuntes="4.Seguridad.html#46-disponibilidad-y-resiliencia">
-<section id="s4-6">
+<section data-seccion="4.6 Disponibilidad" data-apuntes="4.Seguridad.html#46-disponibilidad-y-resiliencia" id="s4-6">
 <div class="hd"><span class="num">4.6</span><h2>Si cae el DNS, «no funciona Internet»</h2><span class="mdi mdi-lifebuoy"></span></div>
 <div class="grid g4">
   <div class="card c-purple fragment"><span class="mdi mdi-server-network"></span><h3>Varios autoritativos</h3>Al menos dos, en redes y ubicaciones distintas (y proveedores, si es crítico).</div>
@@ -1660,12 +1565,9 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
   <div class="card c-green fragment"><span class="mdi mdi-backup-restore"></span><h3>Copias</h3>Zonas, claves y configuración (en Git). Y <b>probar la restauración</b>.</div>
 </div>
 </section>
-</section>
 
 <!-- 4.7 -->
-<section data-seccion="4.7 Ejercicios" data-apuntes="4.Seguridad.html#47-ejercicios">
-
-<section id="s4-7">
+<section data-seccion="4.7 Ejercicios" data-apuntes="4.Seguridad.html#47-ejercicios" id="s4-7">
 <div class="hd"><span class="num">4.7</span><h2>Ejercicio: ¿qué protege cada mecanismo?</h2><span class="mdi mdi-pencil"></span></div>
 <table>
   <tr><th>Mecanismo</th><th>Protege</th><th>Entre quién</th></tr>
@@ -1690,9 +1592,9 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </section>
 
 <!-- ============================ CIERRE ============================ -->
-<section data-seccion="Resumen">
+<section>
 
-<section id="resumen">
+<section data-seccion="Resumen" id="resumen">
 <div class="hd"><span class="num">UD02</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
 <div class="grid g2">
   <div class="card c-purple fragment"><span class="mdi mdi-sitemap"></span><h3>Estructura</h3>Árbol jerárquico y distribuido. Cada zona recibe la autoridad por <b>delegación</b> de su padre.</div>

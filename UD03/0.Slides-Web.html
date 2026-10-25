@@ -24,14 +24,16 @@
 <!-- =====================================================================
      Presentación de la UD03 (servicio web). Formato: ver Claude.md, apartado
      «Presentaciones (reveal.js)». Cada <section> de primer nivel es una
-     columna (un apartado); sus <section> internas se apilan en vertical.
+     columna (un bloque:
+     una página de apuntes); sus <section> internas se apilan en vertical y cada
+     apartado empieza en la diapositiva con data-seccion y data-apuntes.
      Las salidas de terminal son reales (laboratorio de VirtualBox, 2026-10-21).
      ===================================================================== -->
 
 <!-- ============================ PORTADA ============================ -->
-<section data-seccion="Portada">
+<section>
 
-<section id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<section data-seccion="Portada" id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <span class="mdi mdi-web big-icon"></span>
   <div class="kicker">Servicios de Red e Internet · UD03</div>
@@ -92,6 +94,8 @@
 </section>
 
 <!-- =========================== BLOQUE 1: HTTP =========================== -->
+<section>
+
 <section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.http.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 1</div>
@@ -114,9 +118,7 @@
 </section>
 
 <!-- 1.1 -->
-<section data-seccion="1.1 Breve historia" data-apuntes="1.http.html#11-breve-historia">
-
-<section id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.1 Breve historia" data-apuntes="1.http.html#11-breve-historia" id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.1</span>
   <h2>Breve historia</h2>
@@ -137,12 +139,8 @@
 <div class="box note fragment mt"><strong class="t">Lo que no cambia</strong>Métodos, códigos de estado y cabeceras son los mismos en todas las versiones: cambia cómo <b>viajan</b> los mensajes.</div>
 </section>
 
-</section>
-
 <!-- 1.2 -->
-<section data-seccion="1.2 URI, URL y URN" data-apuntes="1.http.html#12-identificar-recursos-uri-url-y-urn">
-
-<section id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.2 URI, URL y URN" data-apuntes="1.http.html#12-identificar-recursos-uri-url-y-urn" id="s1-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.2</span>
   <h2>Identificar recursos</h2>
@@ -165,12 +163,8 @@
 <figure class="fig"><img src="img/url-partes.svg" alt="Partes de una URL"><figcaption>El fragmento (<code>#seccion2</code>) lo usa solo el navegador: no viaja en la petición.</figcaption></figure>
 </section>
 
-</section>
-
 <!-- 1.3 -->
-<section data-seccion="1.3 Qué ocurre al abrir una URL" data-apuntes="1.http.html#13-que-ocurre-al-abrir-una-url">
-
-<section id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.3 Qué ocurre al abrir una URL" data-apuntes="1.http.html#13-que-ocurre-al-abrir-una-url" id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.3</span>
   <h2>Qué ocurre al abrir una URL</h2>
@@ -195,12 +189,8 @@
 <div class="box tip fragment mt"><strong class="t">En orden</strong>El primer paso que falla indica dónde está la avería. Si falla el DNS, Apache ni se entera.</div>
 </section>
 
-</section>
-
 <!-- 1.4 -->
-<section data-seccion="1.4 Petición y respuesta" data-apuntes="1.http.html#14-funcionamiento-basico">
-
-<section id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.4 Petición y respuesta" data-apuntes="1.http.html#14-funcionamiento-basico" id="s1-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.4</span>
   <h2>Petición y respuesta</h2>
@@ -246,12 +236,8 @@
 <div class="box note fragment mt"><strong class="t">Sin estado</strong>Cada petición es independiente. Para "recordar" quién es el cliente se usan las <b>cookies</b> (apartado 1.8).</div>
 </section>
 
-</section>
-
 <!-- 1.5 -->
-<section data-seccion="1.5 Métodos" data-apuntes="1.http.html#15-metodos-http">
-
-<section id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.5 Métodos" data-apuntes="1.http.html#15-metodos-http" id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.5</span>
   <h2>Métodos HTTP</h2>
@@ -275,12 +261,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.6 -->
-<section data-seccion="1.6 Códigos de estado" data-apuntes="1.http.html#16-codigos-de-estado">
-
-<section id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.6 Códigos de estado" data-apuntes="1.http.html#16-codigos-de-estado" id="s1-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.6</span>
   <h2>Códigos de estado</h2>
@@ -303,12 +285,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.7 -->
-<section data-seccion="1.7 Cabeceras" data-apuntes="1.http.html#17-cabeceras">
-
-<section id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.7 Cabeceras" data-apuntes="1.http.html#17-cabeceras" id="s1-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.7</span>
   <h2>Cabeceras</h2>
@@ -342,12 +320,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.8 -->
-<section data-seccion="1.8 Cookies y sesiones" data-apuntes="1.http.html#18-cookies-y-sesiones">
-
-<section id="s1-8" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.8 Cookies y sesiones" data-apuntes="1.http.html#18-cookies-y-sesiones" id="s1-8" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.8</span>
   <h2>Cookies y sesiones</h2>
@@ -371,12 +345,8 @@
 <div class="box warning fragment mt"><strong class="t">El valor, aleatorio</strong>La cookie lleva un identificador de sesión; los datos se quedan en el servidor. Una cookie <code>usuario=ana</code> se falsifica cambiando el texto.</div>
 </section>
 
-</section>
-
 <!-- 1.9 -->
-<section data-seccion="1.9 Caché" data-apuntes="1.http.html#19-mecanismos-de-cache">
-
-<section id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.9 Caché" data-apuntes="1.http.html#19-mecanismos-de-cache" id="s1-9" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.9</span>
   <h2>Caché</h2>
@@ -397,12 +367,8 @@
 </div>
 </section>
 
-</section>
-
 <!-- 1.10 -->
-<section data-seccion="1.10 Versiones de HTTP" data-apuntes="1.http.html#110-evolucion-de-las-versiones-de-http">
-
-<section id="s1-10" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<section data-seccion="1.10 Versiones de HTTP" data-apuntes="1.http.html#110-evolucion-de-las-versiones-de-http" id="s1-10" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">1.10</span>
   <h2>Evolución de HTTP</h2>
@@ -427,12 +393,8 @@
 <div class="box note fragment"><strong class="t">¿Cuál se usa?</strong>HTTP/2 se negocia en el saludo TLS (ALPN); HTTP/3 se anuncia con <code>Alt-Svc: h3=":443"</code>. Por HTTP sin cifrar, los navegadores solo usan HTTP/1.1.</div>
 </section>
 
-</section>
-
 <!-- 1.12 -->
-<section data-seccion="1.12 Ejercicios" data-apuntes="1.http.html#112-ejercicios">
-
-<section id="s1-12">
+<section data-seccion="1.12 Ejercicios" data-apuntes="1.http.html#112-ejercicios" id="s1-12">
 <div class="hd"><span class="num">1.12</span><h2>Ejercicio: ¿qué código devolverías?</h2><span class="mdi mdi-pencil"></span></div>
 <table>
   <tr><th>Situación</th><th>Código</th></tr>
@@ -469,6 +431,8 @@ Vary: Accept-Encoding
 </section>
 
 <!-- ===================== BLOQUE 2: SERVIDORES WEB ===================== -->
+<section>
+
 <section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.servidores-virtual-hosts.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 2</div>
@@ -485,9 +449,7 @@ Vary: Accept-Encoding
 </section>
 
 <!-- 2.1 -->
-<section data-seccion="2.1 Qué hace un servidor web" data-apuntes="2.servidores-virtual-hosts.html#21-que-es-un-servidor-web">
-
-<section id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.1 Qué hace un servidor web" data-apuntes="2.servidores-virtual-hosts.html#21-que-es-un-servidor-web" id="s2-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.1</span>
   <h2>¿Qué hace un servidor web?</h2>
@@ -510,12 +472,8 @@ Vary: Accept-Encoding
 </div>
 </section>
 
-</section>
-
 <!-- 2.3 -->
-<section data-seccion="2.3 Servidores más usados" data-apuntes="2.servidores-virtual-hosts.html#23-servidores-web-mas-usados">
-
-<section id="s2-3">
+<section data-seccion="2.3 Servidores más usados" data-apuntes="2.servidores-virtual-hosts.html#23-servidores-web-mas-usados" id="s2-3">
 <div class="hd"><span class="num">2.3</span><h2>Quién sirve la web</h2><span class="mdi mdi-chart-bar"></span></div>
 <div class="grid g4">
   <div class="stat c-orange"><span class="n">31,6 %</span><span class="l">Cloudflare<br><small>CDN delante de otros</small></span></div>
@@ -526,12 +484,8 @@ Vary: Accept-Encoding
 <p class="fragment">W3Techs, octubre de 2026. Un sitio puede usar varios (Cloudflare delante de Apache): la suma supera el 100 %.</p>
 </section>
 
-</section>
-
 <!-- 2.4 -->
-<section data-seccion="2.4 Apache en Ubuntu" data-apuntes="2.servidores-virtual-hosts.html#24-apache-en-debian-y-ubuntu">
-
-<section id="s2-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.4 Apache en Ubuntu" data-apuntes="2.servidores-virtual-hosts.html#24-apache-en-debian-y-ubuntu" id="s2-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.4</span>
   <h2>Apache en Ubuntu</h2>
@@ -573,12 +527,8 @@ by a module not included in the server configuration</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 2.5 -->
-<section data-seccion="2.5 Virtual hosts" data-apuntes="2.servidores-virtual-hosts.html#25-virtual-hosts-alojamiento-virtual">
-
-<section id="s2-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
+<section data-seccion="2.5 Virtual hosts" data-apuntes="2.servidores-virtual-hosts.html#25-virtual-hosts-alojamiento-virtual" id="s2-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e1f5fe 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">2.5</span>
   <h2>Virtual hosts</h2>
@@ -609,12 +559,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box warning fragment"><strong class="t">Comentarios en su propia línea</strong>En Apache, <code>ServerTokens Prod  # sin versión</code> no es un comentario: da error.</div>
 </section>
 
-</section>
-
 <!-- 2.6 -->
-<section data-seccion="2.6 Ejercicios" data-apuntes="2.servidores-virtual-hosts.html#26-ejercicios">
-
-<section id="s2-6">
+<section data-seccion="2.6 Ejercicios" data-apuntes="2.servidores-virtual-hosts.html#26-ejercicios" id="s2-6">
 <div class="hd"><span class="num">2.6</span><h2>Ejercicio: ¿qué sitio responde?</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Activos: <code>000-default.conf</code>, <code>empresa-a.test.conf</code> (con <code>ServerAlias www.empresa-a.test</code>) y <code>empresa-b.test.conf</code>, en <code>10.0.0.25</code>.</div>
 <table>
@@ -629,6 +575,8 @@ by a module not included in the server configuration</code></pre>
 </section>
 
 <!-- ======================= BLOQUE 3: SEGURIDAD ======================= -->
+<section>
+
 <section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.Seguridad-web.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 3</div>
@@ -647,9 +595,7 @@ by a module not included in the server configuration</code></pre>
 </section>
 
 <!-- 3.1 -->
-<section data-seccion="3.1 Control de acceso" data-apuntes="3.Seguridad-web.html#31-control-de-acceso-por-origen">
-
-<section id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<section data-seccion="3.1 Control de acceso" data-apuntes="3.Seguridad-web.html#31-control-de-acceso-por-origen" id="s3-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">3.1</span>
   <h2>Tres preguntas de seguridad</h2>
@@ -668,12 +614,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box warning fragment mt"><strong class="t">Sintaxis antigua</strong><code>Order allow,deny</code> y <code>Allow from</code> son de Apache 2.2. En 2.4: <code>Require</code>.</div>
 </section>
 
-</section>
-
 <!-- 3.2 -->
-<section data-seccion="3.2 Autenticación HTTP" data-apuntes="3.Seguridad-web.html#32-autenticacion-http">
-
-<section id="s3-2">
+<section data-seccion="3.2 Autenticación HTTP" data-apuntes="3.Seguridad-web.html#32-autenticacion-http" id="s3-2">
 <div class="hd"><span class="num">3.2</span><h2>Autenticación básica</h2><span class="mdi mdi-account-key"></span></div>
 <figure class="fig short"><img src="img/auth-basic.svg" alt="Autenticación HTTP básica"></figure>
 </section>
@@ -685,12 +627,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box tip fragment"><strong class="t">Contraseñas en el servidor</strong><code>htpasswd -B</code> las guarda con <b>bcrypt</b> (<code>$2y$…</code>), no en claro.</div>
 </section>
 
-</section>
-
 <!-- 3.3 -->
-<section data-seccion="3.3 HTTPS y TLS" data-apuntes="3.Seguridad-web.html#33-https-http-sobre-tls">
-
-<section id="s3-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<section data-seccion="3.3 HTTPS y TLS" data-apuntes="3.Seguridad-web.html#33-https-http-sobre-tls" id="s3-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">3.3</span>
   <h2>HTTPS: HTTP sobre TLS</h2>
@@ -726,12 +664,8 @@ by a module not included in the server configuration</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 3.4 -->
-<section data-seccion="3.4 Certificados" data-apuntes="3.Seguridad-web.html#34-certificados-digitales">
-
-<section id="s3-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
+<section data-seccion="3.4 Certificados" data-apuntes="3.Seguridad-web.html#34-certificados-digitales" id="s3-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">3.4</span>
   <h2>Certificados digitales</h2>
@@ -755,12 +689,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box note fragment mt"><strong class="t">Cada vez más cortos</strong>Desde marzo de 2026, máximo 200 días; 47 días en 2029. La renovación <b>automática</b> ya no es opcional.</div>
 </section>
 
-</section>
-
 <!-- 3.5 -->
-<section data-seccion="3.5 HTTPS en Apache" data-apuntes="3.Seguridad-web.html#35-https-en-apache">
-
-<section id="s3-5">
+<section data-seccion="3.5 HTTPS en Apache" data-apuntes="3.Seguridad-web.html#35-https-en-apache" id="s3-5">
 <div class="hd"><span class="num">3.5</span><h2>HTTPS en Apache, paso a paso</h2><span class="mdi mdi-format-list-numbered"></span></div>
 <ol class="steps">
   <li class="fragment"><code>a2enmod ssl</code> y <b>reiniciar</b> Apache.</li>
@@ -772,12 +702,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box warning fragment"><strong class="t">La clave privada</strong>Solo en el servidor, de <code>root</code> y con permisos <code>600</code>.</div>
 </section>
 
-</section>
-
 <!-- 3.6 -->
-<section data-seccion="3.6 Otras medidas" data-apuntes="3.Seguridad-web.html#36-otras-medidas-de-seguridad">
-
-<section id="s3-6">
+<section data-seccion="3.6 Otras medidas" data-apuntes="3.Seguridad-web.html#36-otras-medidas-de-seguridad" id="s3-6">
 <div class="hd"><span class="num">3.6</span><h2>No dar pistas</h2><span class="mdi mdi-incognito"></span></div>
 <div class="vs">
   <div class="card c-red"><h3>Antes</h3><code>Server: Apache/2.4.66 (Ubuntu)</code><br>y la firma en las páginas de error</div>
@@ -791,12 +717,8 @@ by a module not included in the server configuration</code></pre>
 </div>
 </section>
 
-</section>
-
 <!-- 3.7 -->
-<section data-seccion="3.7 Ejercicios" data-apuntes="3.Seguridad-web.html#37-ejercicios">
-
-<section id="s3-7">
+<section data-seccion="3.7 Ejercicios" data-apuntes="3.Seguridad-web.html#37-ejercicios" id="s3-7">
 <div class="hd"><span class="num">3.7</span><h2>Ejercicio: avisos del navegador</h2><span class="mdi mdi-pencil"></span></div>
 <table>
   <tr><th>Aviso</th><th>Causa probable</th></tr>
@@ -819,6 +741,8 @@ by a module not included in the server configuration</code></pre>
 </section>
 
 <!-- ==================== BLOQUE 4: ARQUITECTURAS WEB ==================== -->
+<section>
+
 <section id="b4" class="cover-slide dark" data-seccion="Bloque 4" data-apuntes="4.Arquitecturas-web.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
 <div class="cover">
   <div class="kicker">Bloque 4</div>
@@ -836,9 +760,7 @@ by a module not included in the server configuration</code></pre>
 </section>
 
 <!-- 4.1 -->
-<section data-seccion="4.1 Estático y dinámico" data-apuntes="4.Arquitecturas-web.html#41-contenido-estatico-y-dinamico">
-
-<section id="s4-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<section data-seccion="4.1 Estático y dinámico" data-apuntes="4.Arquitecturas-web.html#41-contenido-estatico-y-dinamico" id="s4-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">4.1</span>
   <h2>Contenido estático y dinámico</h2>
@@ -853,12 +775,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box note fragment"><strong class="t">PHP-FPM</strong>Apache no ejecuta PHP: se lo pasa a PHP-FPM (<code>mod_proxy_fcgi</code>), que permite el MPM <code>event</code>.</div>
 </section>
 
-</section>
-
 <!-- 4.3 -->
-<section data-seccion="4.3 Caché HTTP" data-apuntes="4.Arquitecturas-web.html#43-fundamentos-de-la-cache-http">
-
-<section id="s4-3">
+<section data-seccion="4.3 Caché HTTP" data-apuntes="4.Arquitecturas-web.html#43-fundamentos-de-la-cache-http" id="s4-3">
 <div class="hd"><span class="num">4.3</span><h2>Cache-Control: quién guarda y cuánto</h2><span class="mdi mdi-cached"></span></div>
 <table>
   <tr><th>Directiva</th><th>Significado</th></tr>
@@ -870,12 +788,8 @@ by a module not included in the server configuration</code></pre>
 <div class="box warning fragment"><strong class="t">Nunca en una caché compartida</strong>Páginas con datos personales: <code>private</code> o <code>no-store</code>, y el proxy debe saltarse la caché si hay cookie de sesión.</div>
 </section>
 
-</section>
-
 <!-- 4.4 -->
-<section data-seccion="4.4 Proxy inverso y CDN" data-apuntes="4.Arquitecturas-web.html#44-arquitecturas-de-optimizacion">
-
-<section id="s4-4">
+<section data-seccion="4.4 Proxy inverso y CDN" data-apuntes="4.Arquitecturas-web.html#44-arquitecturas-de-optimizacion" id="s4-4">
 <div class="hd"><span class="num">4.4</span><h2>Proxy directo y proxy inverso</h2><span class="mdi mdi-swap-horizontal-bold"></span></div>
 <figure class="fig"><img src="img/proxy-directo-inverso.svg" alt="Proxy directo y proxy inverso"></figure>
 </section>
@@ -894,22 +808,14 @@ Requests per second:    <span class="ok">2090.52</span> [#/sec] (mean)</code></p
 </div>
 </section>
 
-</section>
-
 <!-- 4.5 -->
-<section data-seccion="4.5 Arquitecturas en capas" data-apuntes="4.Arquitecturas-web.html#45-ejemplos-de-arquitecturas-de-alto-rendimiento">
-
-<section id="s4-5">
+<section data-seccion="4.5 Arquitecturas en capas" data-apuntes="4.Arquitecturas-web.html#45-ejemplos-de-arquitecturas-de-alto-rendimiento" id="s4-5">
 <div class="hd"><span class="num">4.5</span><h2>Cada capa, una sola tarea</h2><span class="mdi mdi-layers-triple"></span></div>
 <figure class="fig"><img src="img/arquitectura-capas.svg" alt="Arquitectura web en capas"></figure>
 </section>
 
-</section>
-
 <!-- 4.6 -->
-<section data-seccion="4.6 Registros y monitorización" data-apuntes="4.Arquitecturas-web.html#46-registros-y-monitorizacion">
-
-<section id="s4-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
+<section data-seccion="4.6 Registros y monitorización" data-apuntes="4.Arquitecturas-web.html#46-registros-y-monitorizacion" id="s4-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #e8f5e9 0%, #ffffff 60%)">
 <div class="intro">
   <span class="num">4.6</span>
   <h2>Registros y monitorización</h2>
@@ -951,12 +857,8 @@ because search permissions are missing on a component of the path</code></pre>
 <div class="box warning fragment mt"><strong class="t">Datos personales</strong>Una IP es un dato personal (RGPD): registros protegidos y solo el tiempo necesario.</div>
 </section>
 
-</section>
-
 <!-- 4.7 -->
-<section data-seccion="4.7 Ejercicios" data-apuntes="4.Arquitecturas-web.html#47-ejercicios">
-
-<section id="s4-7">
+<section data-seccion="4.7 Ejercicios" data-apuntes="4.Arquitecturas-web.html#47-ejercicios" id="s4-7">
 <div class="hd"><span class="num">4.7</span><h2>Ejercicio: cabeceras de caché de una tienda</h2><span class="mdi mdi-pencil"></span></div>
 <table>
   <tr><th>Recurso</th><th><code>Cache-Control</code></th></tr>
@@ -976,9 +878,9 @@ because search permissions are missing on a component of the path</code></pre>
 </section>
 
 <!-- ============================ CIERRE ============================ -->
-<section data-seccion="Resumen">
+<section>
 
-<section id="resumen">
+<section data-seccion="Resumen" id="resumen">
 <div class="hd"><span class="num">UD03</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
 <div class="grid g2">
   <div class="card c-purple fragment"><span class="mdi mdi-swap-horizontal"></span><h3>HTTP</h3>Petición y respuesta sin estado: método, código, cabeceras y cuerpo. Las cookies mantienen la sesión.</div>
