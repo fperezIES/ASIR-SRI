@@ -978,6 +978,41 @@
 <p class="admonition-title">Antes de empezar: comprueba el DNS desde el cliente</p>
 <p><code>dig @10.0.0.1 www.apellido.test +short</code> debe devolver <code>10.0.0.25</code>. Si no es así, termina el reto R1 de la práctica de BIND: sin él, el cliente no podrá abrir la web por su nombre.</p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Si tu equipo va justo de memoria RAM</p>
+<p>A partir de ahora el laboratorio tiene cada vez más máquinas. Los servidores de la red consumen muy poco, así que puedes <strong>bajarles la RAM</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>RAM recomendada</th>
+<th>Consumo real medido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router NAT</td>
+<td><strong>512 MB</strong></td>
+<td>unos 220 MB</td>
+</tr>
+<tr>
+<td><code>ns1-apellido</code> (Ubuntu)</td>
+<td><strong>1 GB</strong> (seguramente funciona con 512 MB)</td>
+<td>unos 380 MB</td>
+</tr>
+<tr>
+<td><code>ns2-apellido</code> (AlmaLinux)</td>
+<td><strong>1 GB</strong> (seguramente funciona con 512 MB)</td>
+<td>unos 340 MB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cómo cambiarla</strong>: con la máquina <strong>apagada</strong>, en VirtualBox, <em>Configuración</em> → <em>Sistema</em> → <em>Memoria base</em>, o con <code>VBoxManage modifyvm ns1-apellido --memory 1024</code>. Al arrancar, comprueba con <code>free -h</code> que queda memoria disponible. Si una máquina va muy lenta o un servicio se cierra solo, súbele la RAM otra vez.</li>
+<li><strong>En AlmaLinux (ns2)</strong>, con menos de 2 GB el servicio <code>kdump</code> (guarda un volcado si el sistema se cuelga) falla al arrancar porque no tiene memoria reservada. Es inofensivo; puedes desactivarlo con <code>sudo systemctl disable --now kdump</code>.</li>
+<li><strong>Si aun así no te llega, apaga ns2</strong>. La red sigue funcionando: el router pregunta los nombres de tu zona a ns1, y Kea en ns1 detecta que su pareja no está y reparte las direcciones él solo. Enciéndela cuando una práctica te pida comprobar que <strong>ns2</strong> tiene un cambio de la zona (<code>dig @10.0.0.20 ...</code>) y antes de entregar: al arrancar, ns2 pide a ns1 la zona actualizada.</li>
+</ul>
+</div>
 <h2 id="3-parte-a-guiada-instalacion-y-configuracion-basica">⁠3. Parte A (guiada): instalación y configuración básica<a class="headerlink" href="#3-parte-a-guiada-instalacion-y-configuracion-basica" title="Permanent link">&para;</a></h2>
 <h3 id="31-la-maquina-srv">⁠3.1. La máquina srv<a class="headerlink" href="#31-la-maquina-srv" title="Permanent link">&para;</a></h3>
 <p>Crea una máquina virtual nueva con <strong>Ubuntu Server</strong>, con un adaptador de red conectado a la <strong>red interna</strong> del laboratorio (la misma que el cliente y los servidores DNS). Dale tu apellido en el nombre de la máquina virtual y en el del sistema:</p>

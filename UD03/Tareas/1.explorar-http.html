@@ -951,7 +951,7 @@
 <p class="admonition-title">Comprobación 1: La compresión ahorra</p>
 <p><strong>Esperado</strong> (Ubuntu 26.04): <code>10673 bytes</code> sin compresión y unos <code>3100 bytes</code> con ella. Con <code>--compressed</code>, las cabeceras de la respuesta incluyen <code>Content-Encoding: gzip</code>.</p>
 </div>
-<p>Ahora, con Wireshark capturando, ejecuta otra vez las dos primeras órdenes. Detén la captura, filtra con <code>http</code>, haz clic derecho en cada <code>GET</code> y elige <strong>Seguir → Flujo TCP</strong>: en rojo, lo que envió el cliente; en azul, lo que respondió Apache.</p>
+<p>Ahora, con Wireshark capturando, ejecuta otra vez las dos primeras órdenes. Detén la captura, filtra con <code>http</code>, haz clic derecho en cada <code>GET</code> y elige <strong>Seguir → TCP Stream</strong> (<em>flujo TCP</em>): en rojo, lo que envió el cliente; en azul, lo que respondió Apache.</p>
 <figure>
 <p><img alt="Menú contextual para seguir el flujo TCP" src="img/wireshart-tcp-follow.png" width="80%" /></p>
 <figcaption>

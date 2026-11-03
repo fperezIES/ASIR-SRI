@@ -1189,7 +1189,7 @@
 </span></code></pre></div>
 </li>
 <li>
-<p><strong>Servidor local</strong>: necesitas Python instalado (desde <a href="https://www.python.org/downloads/">python.org</a> o con <code>winget install Python.Python.3.13</code>).</p>
+<p><strong>Servidor local</strong>: necesitas Python instalado (desde <a href="https://www.python.org/downloads/">python.org</a> o con <code>winget install -e --id Python.Python.3.13 --source winget</code>; sin <code>--source winget</code>, si falla la tienda de Microsoft, <code>winget</code> se detiene y pide elegir el origen).</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">http</span><span class="p">.</span><span class="n">server</span> <span class="n">8000</span> <span class="p">-</span><span class="n">-bind</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span>
 </span></code></pre></div>
 </li>
@@ -1232,9 +1232,9 @@
 <p>Ejecuta:</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">Resolve-DnsName</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span> <span class="n">-Type</span> <span class="n">A</span>
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nb">Resolve-DnsName</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span> <span class="n">-Type</span> <span class="n">AAAA</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-I</span> <span class="n">http</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-I</span> <span class="n">-m</span> <span class="n">5</span> <span class="n">http</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span>
 </span></code></pre></div>
-<p><strong>Esperado</strong>: A → <code>0.0.0.0</code>, AAAA → <code>::</code> y <code>curl.exe</code> falla con un error de conexión.</p>
+<p><strong>Esperado</strong>: A → <code>0.0.0.0</code>, AAAA → <code>::</code> y <code>curl.exe</code> falla. En Windows 11 25H2 no da un error de conexión inmediato: se queda resolviendo hasta el tiempo límite (<code>curl: (28) Resolving timed out after 5009 milliseconds</code>, salida real). Por eso conviene <code>-m 5</code>; sin él, <code>curl.exe</code> puede quedarse esperando mucho más.</p>
 </div>
 <h3 id="55-vaciar-caches-dns">⁠5.5. Vaciar cachés DNS<a class="headerlink" href="#55-vaciar-caches-dns" title="Permanent link">&para;</a></h3>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">ipconfig</span> <span class="p">/</span><span class="n">flushdns</span>

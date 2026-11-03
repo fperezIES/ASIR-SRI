@@ -989,6 +989,10 @@
 <p class="admonition-title">¿Por qué una máquina nueva?</p>
 <p>Nginx necesita los puertos 80 y 443, que en <code>srv</code> ya usa Apache para la web y la intranet. En una empresa también es lo habitual: cada aplicación en su servidor (o su contenedor), para que un fallo o una actualización de una no afecte a las demás. <code>wp</code> necesita unos 2 GB de RAM y 10 GB de disco.</p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Si te falta memoria RAM</p>
+<p>Baja la RAM del router a 512 MB y la de ns1 y ns2 a 1 GB, o apaga ns2 mientras no la necesites: lo tienes explicado en el <a href="1.Apache-Install.html#2-escenario">escenario de la T3.1</a>.</p>
+</div>
 <h2 id="3-parte-a-guiada-la-maquina-y-su-nombre">⁠3. Parte A (guiada): la máquina y su nombre<a class="headerlink" href="#3-parte-a-guiada-la-maquina-y-su-nombre" title="Permanent link">&para;</a></h2>
 <h3 id="31-la-maquina-wp">⁠3.1. La máquina wp<a class="headerlink" href="#31-la-maquina-wp" title="Permanent link">&para;</a></h3>
 <p>Crea una máquina virtual con <strong>Ubuntu Server</strong>, conectada a la <strong>red interna</strong> del laboratorio, con tu apellido en el nombre. Como en <code>srv</code> (<a href="1.Apache-Install.html">T3.1</a>):</p>
