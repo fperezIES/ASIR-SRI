@@ -723,11 +723,13 @@ by a module not included in the server configuration</code></pre>
 <!-- 3.6 -->
 <section data-seccion="3.6 Otras medidas" data-apuntes="3.Seguridad-web.html#36-otras-medidas-de-seguridad" id="s3-6">
 <div class="hd"><span class="num">3.6</span><h2>No dar pistas</h2><span class="mdi mdi-incognito"></span></div>
-<div class="vs">
-  <div class="card c-red"><h3>Antes</h3><code>Server: Apache/2.4.66 (Ubuntu)</code><br>y la firma en las páginas de error</div>
-  <div class="mid">→</div>
-  <div class="card c-green fragment"><h3>Después</h3><code>Server: Apache</code><br><code>ServerTokens Prod</code> · <code>ServerSignature Off</code> · <code>Options -Indexes</code></div>
-</div>
+<div class="box danger"><strong class="t">¿Por qué?</strong>Con la versión exacta, el atacante busca sus fallos conocidos.</div>
+<table>
+  <tr><th>Directiva</th><th>Qué deja de mostrar</th><th>Antes</th><th>Después</th></tr>
+  <tr class="fragment"><td><code>ServerTokens Prod</code></td><td>Versión y sistema en la cabecera <code>Server</code></td><td><code>Server: Apache/2.4.66 (Ubuntu)</code></td><td><code>Server: Apache</code></td></tr>
+  <tr class="fragment"><td><code>ServerSignature Off</code></td><td>La firma al pie de las páginas de error (403, 404…)</td><td><i>Apache/2.4.66 (Ubuntu) Server at www.garcia.test Port 80</i></td><td>Sin firma</td></tr>
+  <tr class="fragment"><td><code>Options -Indexes</code></td><td>La lista de ficheros de un directorio sin <code>index.html</code></td><td><i>Index of /descargas/</i> con todos los ficheros</td><td><code>403 Forbidden</code></td></tr>
+</table>
 </section>
 
 <section data-apuntes="3.Seguridad-web.html#361-cabeceras-de-seguridad">
