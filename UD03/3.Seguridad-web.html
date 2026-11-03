@@ -1154,10 +1154,26 @@
 <h2 id="33-https-http-sobre-tls">⁠3.3. HTTPS: HTTP sobre TLS<a class="headerlink" href="#33-https-http-sobre-tls" title="Permanent link">&para;</a></h2>
 <p><strong>HTTPS</strong> es HTTP transportado dentro de una conexión cifrada con <strong>TLS</strong> (<em>Transport Layer Security</em>, el sucesor de SSL). Usa el puerto <strong>443</strong> y aporta tres garantías:</p>
 <ul>
-<li><strong>Confidencialidad</strong>: nadie en el camino (la wifi, el proveedor) puede leer el contenido, ni las URL, ni las cookies, ni las contraseñas.</li>
+<li><strong>Confidencialidad</strong>: nadie en el camino (la wifi, el proveedor) puede leer el contenido, ni la ruta de las URL, ni las cookies, ni las contraseñas.</li>
 <li><strong>Integridad</strong>: nadie puede modificar los datos sin que se detecte.</li>
 <li><strong>Autenticidad</strong>: el <strong>certificado</strong> demuestra que hablas con el servidor legítimo de ese dominio y no con un impostor.</li>
 </ul>
+<p>HTTPS <strong>no oculta toda la URL</strong>. El nombre del sitio y la IP se tienen que ver para llegar al servidor; lo que va dentro de la petición HTTP, en cambio, viaja cifrado:</p>
+<figure>
+<p><img alt="Qué parte de la URL se ve con HTTPS" src="img/url-tls-visible.svg" /></p>
+<figcaption>
+<p>Con HTTPS, quien espía sabe <strong>a qué sitio</strong> te conectas, pero no <strong>qué páginas</strong> visitas ni qué envías</p>
+</figcaption>
+</figure>
+<ul>
+<li><strong>Se ve el nombre del sitio</strong> (<code>www.banco.example</code>): el navegador lo pregunta al DNS (normalmente sin cifrar) y lo envía en claro en el campo <strong>SNI</strong> (<em>Server Name Indication</em>) del primer mensaje de TLS, para que el servidor sepa qué certificado presentar si aloja varios sitios. También se ven la <strong>IP</strong> y el <strong>puerto</strong> del servidor, que van en las cabeceras IP y TCP.</li>
+<li><strong>Va cifrado todo lo demás</strong>: la ruta (<code>/cuenta/movimientos</code>), la consulta (<code>?mes=10</code>), las cabeceras, las cookies y el contenido viajan dentro de la petición HTTP, que ya va cifrada.</li>
+<li><strong>El fragmento</strong> (<code>#saldo</code>) no sale nunca del navegador, ni con HTTP ni con HTTPS.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Error típico: «con HTTPS nadie sabe qué webs visito»</p>
+<p>El administrador de la red de un centro o una empresa puede saber a qué <strong>sitios</strong> se conecta cada equipo (por el DNS y el SNI) y bloquearlos, aunque no vea las páginas concretas. Para ocultar también el nombre existen el <strong>DNS cifrado</strong> (DoH, DoT; ver UD02) y <strong>ECH</strong> (<em>Encrypted Client Hello</em>), que cifra el SNI. ECH lo admiten ya Chrome, Edge y Firefox, pero solo funciona si el sitio también lo admite.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">SSL y TLS</p>
 <p>Por costumbre se sigue hablando de "certificados SSL" o de <code>mod_ssl</code>, pero SSL está obsoleto e inseguro desde hace años. Hoy solo deben usarse <strong>TLS 1.2</strong> y <strong>TLS 1.3</strong>. TLS 1.0 y 1.1 están prohibidos desde 2021 (RFC 8996).</p>
@@ -1174,6 +1190,48 @@
 <p>La criptografía asimétrica resuelve el reparto de la clave; la simétrica cifra el tráfico</p>
 </figcaption>
 </figure>
+<p><strong>¿Cómo se acuerda la clave sin enviarla?</strong> TLS 1.3 usa el intercambio <strong>Diffie-Hellman</strong> (DH): la clave de sesión <strong>no viaja por la red</strong>, sino que cada lado la calcula por su cuenta.</p>
+<ol>
+<li>Cada lado inventa, solo para esta conexión, una pareja de claves <strong>efímera</strong> (se tira al terminar): guarda la privada y envía la pública. El navegador la envía en el <em>ClientHello</em> y el servidor, en el <em>ServerHello</em>.</li>
+<li>Cada uno combina <strong>su clave privada</strong> con <strong>la pública del otro</strong>. Las matemáticas garantizan que los dos obtienen <strong>el mismo secreto</strong>. Quien espía ve las dos claves públicas, pero sin ninguna de las privadas no puede calcularlo.</li>
+<li>De ese secreto se derivan las <strong>claves simétricas</strong> (AES o ChaCha20) que cifran el resto de la sesión.</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Diffie-Hellman con números pequeños</p>
+<p>Los dos lados conocen dos números públicos: p = 23 y g = 5. <em>mod</em> es el resto de la división (25 mod 23 = 2). En la realidad se usan curvas elípticas (X25519) y números enormes.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Navegador</th>
+<th>Servidor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clave privada (no se envía)</td>
+<td>a = 6</td>
+<td>b = 15</td>
+</tr>
+<tr>
+<td>Clave pública (se envía): g^privada mod p</td>
+<td>A = 5⁶ mod 23 = <strong>8</strong></td>
+<td>B = 5¹⁵ mod 23 = <strong>19</strong></td>
+</tr>
+<tr>
+<td>Secreto: pública del otro^privada propia mod p</td>
+<td>19⁶ mod 23 = <strong>2</strong></td>
+<td>8¹⁵ mod 23 = <strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Por la red solo han pasado 8 y 19. Para obtener el 2, un espía tendría que averiguar a o b a partir de ellos, y con números grandes eso es inviable.</p>
+</div>
+<p>El intercambio DH no dice <strong>con quién</strong> se ha acordado la clave: un atacante en medio podría hacer un intercambio con cada lado. Por eso el servidor <strong>firma</strong> el saludo con la clave privada de su <strong>certificado</strong> (paso 3 de la negociación, en el siguiente apartado). Así, la criptografía asimétrica hace dos trabajos distintos: <strong>acordar</strong> la clave (DH, con claves efímeras) y <strong>autenticar</strong> al servidor (firma, con la clave del certificado).</p>
+<div class="admonition note">
+<p class="admonition-title">El método antiguo: cifrar la clave con RSA</p>
+<p>Hasta TLS 1.2 también se podía hacer así: el navegador inventaba la clave de sesión, la <strong>cifraba con la clave pública del certificado</strong> y el servidor la descifraba con su privada. TLS 1.3 lo eliminó porque, si alguien robaba un día la clave privada del servidor, podía descifrar todo el tráfico grabado antes. Con claves efímeras eso no ocurre: es el <strong>secreto hacia adelante</strong> (<em>forward secrecy</em>).</p>
+</div>
 <h3 id="332-la-negociacion-tls">⁠3.3.2. La negociación TLS<a class="headerlink" href="#332-la-negociacion-tls" title="Permanent link">&para;</a></h3>
 <p>Antes de enviar ninguna petición HTTP, cliente y servidor hacen un <strong>saludo TLS</strong> (<em>TLS handshake</em>). Empieza en cuanto se abre la conexión TCP. Los números de la figura corresponden a los pasos de la lista que la sigue:</p>
 <figure>
@@ -1363,47 +1421,71 @@
 <p>Herramientas como el <a href="https://ssl-config.mozilla.org/">generador de configuración de Mozilla</a> proponen configuraciones seguras actualizadas para cada servidor.</p>
 <h2 id="36-otras-medidas-de-seguridad">⁠3.6. Otras medidas de seguridad<a class="headerlink" href="#36-otras-medidas-de-seguridad" title="Permanent link">&para;</a></h2>
 <h3 id="361-cabeceras-de-seguridad">⁠3.6.1. Cabeceras de seguridad<a class="headerlink" href="#361-cabeceras-de-seguridad" title="Permanent link">&para;</a></h3>
-<p>El servidor puede pedir al navegador que aplique protecciones adicionales mediante cabeceras (módulo <code>mod_headers</code>):</p>
+<p>El servidor puede pedir al navegador que aplique protecciones adicionales mediante cabeceras de la respuesta (módulo <code>mod_headers</code>). Antes, dos ataques que conviene conocer:</p>
+<ul>
+<li><strong>XSS</strong> (<em>Cross-Site Scripting</em>): el atacante consigue meter su propio código JavaScript en una página legítima, por ejemplo escribiendo <code>&lt;script&gt;…&lt;/script&gt;</code> en un comentario de un blog que no filtra lo que recibe. El navegador de cada visitante ejecuta ese código como si fuera de la web, y puede robar sus cookies o hacer acciones en su nombre.</li>
+<li><strong><em>Clickjacking</em></strong> ("secuestro del clic"): otra web carga la tuya dentro de un marco (<code>&lt;iframe&gt;</code>) invisible, encima de un botón señuelo. El usuario cree que pulsa "Ver vídeo", pero en realidad pulsa "Borrar cuenta" en tu web, en la que tiene la sesión iniciada.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>Cabecera</th>
+<th>Qué pide al navegador</th>
 <th>Protege contra</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Strict-Transport-Security</code></td>
-<td>Conexiones por HTTP (ver HSTS).</td>
+<td><code>Strict-Transport-Security</code> (<strong>HSTS</strong>, <em>HTTP Strict Transport Security</em>)</td>
+<td>Usar solo HTTPS con este dominio (ver 3.5.2).</td>
+<td>Conexiones por HTTP que se pueden interceptar.</td>
+</tr>
+<tr>
+<td><strong>CSP</strong> (<code>Content-Security-Policy</code>, <em>política de seguridad del contenido</em>)</td>
+<td>Cargar <em>scripts</em>, estilos, imágenes y marcos solo desde los orígenes de una lista.</td>
+<td>XSS y, con <code>frame-ancestors</code>, <em>clickjacking</em>.</td>
 </tr>
 <tr>
 <td><code>X-Content-Type-Options: nosniff</code></td>
-<td>Que el navegador "adivine" el tipo MIME y ejecute como <em>script</em> algo que no lo es.</td>
-</tr>
-<tr>
-<td><code>Content-Security-Policy</code></td>
-<td>Inyección de <em>scripts</em> (XSS): indica de qué orígenes se pueden cargar <em>scripts</em>, estilos, imágenes... Con <code>frame-ancestors</code> impide que otra web incruste la tuya (<em>clickjacking</em>).</td>
+<td>Respetar el tipo MIME de <code>Content-Type</code> y no "adivinarlo" mirando el contenido (<em>sniffing</em>).</td>
+<td>Que un fichero subido como imagen o texto se ejecute como <em>script</em>.</td>
 </tr>
 <tr>
 <td><code>X-Frame-Options: DENY</code></td>
-<td><em>Clickjacking</em> (versión antigua de <code>frame-ancestors</code>).</td>
+<td>No mostrar la página dentro de un marco.</td>
+<td><em>Clickjacking</em> (es la versión antigua de <code>frame-ancestors</code>).</td>
 </tr>
 <tr>
 <td><code>Referrer-Policy</code></td>
-<td>Que se filtre la URL de origen a otras webs.</td>
+<td>Qué parte de la URL de origen se envía en la cabecera <code>Referer</code> al pulsar un enlace a otra web.</td>
+<td>Que se filtren a otros sitios rutas o parámetros privados de la URL.</td>
 </tr>
 </tbody>
 </table>
-<div class="language-apache highlight"><span class="filename">Ejemplo de cabeceras de seguridad</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>X-Content-Type-Options<span class="w"> </span><span class="s2">&quot;nosniff&quot;</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Referrer-Policy<span class="w"> </span><span class="s2">&quot;strict-origin-when-cross-origin&quot;</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Content-Security-Policy<span class="w"> </span><span class="s2">&quot;frame-ancestors &#39;self&#39;&quot;</span>
+<p><strong>Cómo funciona la CSP.</strong> La cabecera es una lista de <strong>directivas</strong>, cada una con los orígenes permitidos para un tipo de recurso. <code>'self'</code> significa "el mismo origen que la página" (mismo esquema, nombre y puerto):</p>
+<div class="language-text highlight"><span class="filename">Una CSP sencilla</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39; https://cdn.ejemplo.com; frame-ancestors &#39;self&#39;
 </span></code></pre></div>
+<ul>
+<li><code>default-src 'self'</code>: por defecto, todo (imágenes, estilos, fuentes...) solo desde la propia web.</li>
+<li><code>script-src</code>: los <em>scripts</em>, desde la propia web y desde <code>cdn.ejemplo.com</code>. Un <code>&lt;script&gt;</code> escrito dentro de la página (en línea) también se bloquea: justo lo que suele inyectar un ataque XSS.</li>
+<li><code>frame-ancestors 'self'</code>: solo la propia web puede mostrar esta página en un marco.</li>
+</ul>
+<p>Si un atacante consigue inyectar <code>&lt;script src="https://malo.example/robo.js"&gt;</code>, el navegador <strong>no lo descarga</strong> y anota el bloqueo en la consola de las DevTools (<code>Refused to load the script… because it violates the Content Security Policy directive</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Una CSP estricta puede romper la web</p>
+<p>Muchas aplicaciones (WordPress y sus <em>plugins</em>, por ejemplo) usan <em>scripts</em> en línea o de otros dominios, y una CSP estricta los bloquea. Por eso el ejemplo de Apache solo pone <code>frame-ancestors</code>, que no rompe nada. Para probar una política completa sin bloquear nada existe <code>Content-Security-Policy-Report-Only</code>: el navegador solo avisa en la consola de lo que bloquearía.</p>
+</div>
+<div class="language-apache highlight"><span class="filename">Ejemplo de cabeceras de seguridad</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>X-Content-Type-Options<span class="w"> </span><span class="s2">&quot;nosniff&quot;</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Referrer-Policy<span class="w"> </span><span class="s2">&quot;strict-origin-when-cross-origin&quot;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Content-Security-Policy<span class="w"> </span><span class="s2">&quot;frame-ancestors &#39;self&#39;&quot;</span>
+</span></code></pre></div>
+<p><code>strict-origin-when-cross-origin</code> envía la URL completa dentro de la propia web, pero a otros sitios solo el origen (<code>https://www.ejemplo.com/</code>), y nada si se pasa de HTTPS a HTTP.</p>
 <h3 id="362-no-revelar-informacion">⁠3.6.2. No revelar información<a class="headerlink" href="#362-no-revelar-informacion" title="Permanent link">&para;</a></h3>
 <p>Por defecto, Apache anuncia su versión y el sistema operativo en la cabecera <code>Server</code> y en las páginas de error. Esa información facilita al atacante buscar vulnerabilidades conocidas:</p>
-<div class="language-apache highlight"><span class="filename">/etc/apache2/conf-available/security.conf (fragmento)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c"># Cabecera &quot;Server: Apache&quot;, sin versión</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">ServerTokens</span><span class="w"> </span>Prod
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="c"># Sin firma en las páginas de error</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nb">ServerSignature</span><span class="w"> </span><span class="k">Off</span>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/conf-available/security.conf (fragmento)</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c"># Cabecera &quot;Server: Apache&quot;, sin versión</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nb">ServerTokens</span><span class="w"> </span>Prod
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c"># Sin firma en las páginas de error</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nb">ServerSignature</span><span class="w"> </span><span class="k">Off</span>
 </span></code></pre></div>
 <p>Otras medidas básicas: desactivar el listado de directorios (<code>Options -Indexes</code>), mantener el sistema actualizado, eliminar módulos que no se usan y limitar el tamaño de las peticiones.</p>
 <h2 id="37-ejercicios">⁠3.7. Ejercicios<a class="headerlink" href="#37-ejercicios" title="Permanent link">&para;</a></h2>
@@ -1480,6 +1562,8 @@
 <li>Apache, <code>mod_ssl</code>: <a href="https://httpd.apache.org/docs/2.4/mod/mod_ssl.html">https://httpd.apache.org/docs/2.4/mod/mod_ssl.html</a></li>
 <li>MDN, autenticación HTTP: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Authentication">https://developer.mozilla.org/es/docs/Web/HTTP/Authentication</a></li>
 <li>MDN, HSTS: <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Headers/Strict-Transport-Security">https://developer.mozilla.org/es/docs/Web/HTTP/Headers/Strict-Transport-Security</a></li>
+<li>MDN, política de seguridad de contenido (CSP): <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CSP">https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CSP</a></li>
+<li>OWASP Secure Headers Project: <a href="https://owasp.org/www-project-secure-headers/">https://owasp.org/www-project-secure-headers/</a></li>
 <li>Mozilla SSL Configuration Generator: <a href="https://ssl-config.mozilla.org/">https://ssl-config.mozilla.org/</a></li>
 <li>Let's Encrypt, cómo funciona: <a href="https://letsencrypt.org/es/how-it-works/">https://letsencrypt.org/es/how-it-works/</a></li>
 <li>Let's Encrypt, tipos de reto: <a href="https://letsencrypt.org/es/docs/challenge-types/">https://letsencrypt.org/es/docs/challenge-types/</a></li>

@@ -677,6 +677,11 @@ by a module not included in the server configuration</code></pre>
 </div>
 </section>
 
+<section>
+<div class="hd"><span class="num">3.3</span><h2>¿Qué parte de la URL se ve?</h2><span class="mdi mdi-link-lock"></span></div>
+<figure class="fig tall"><img src="img/url-tls-visible.svg" alt="Qué parte de la URL se ve con HTTPS"><figcaption>Se sabe <b>a qué sitio</b> te conectas, no <b>qué páginas</b> visitas. ECH y el DNS cifrado ocultan también el nombre.</figcaption></figure>
+</section>
+
 <!-- 3.4 -->
 <section data-seccion="3.4 Certificados" data-apuntes="3.Seguridad-web.html#34-certificados-digitales" id="s3-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ffebee 0%, #ffffff 60%)">
 <div class="intro">
@@ -707,7 +712,7 @@ by a module not included in the server configuration</code></pre>
 <div class="hd"><span class="num">3.5</span><h2>HTTPS en Apache, paso a paso</h2><span class="mdi mdi-format-list-numbered"></span></div>
 <ol class="steps">
   <li class="fragment"><code>a2enmod ssl</code> y <b>reiniciar</b> Apache.</li>
-  <li class="fragment">Clave y certificado, con el nombre en el <b>SAN</b>.</li>
+  <li class="fragment">Clave y certificado, con el nombre en el <b>SAN</b> (<i>Subject Alternative Name</i>: los nombres para los que vale).</li>
   <li class="fragment"><i>Virtual host</i> <code>*:443</code> con <code>SSLEngine on</code>.</li>
   <li class="fragment">El del <code>*:80</code> solo redirige: <code>Redirect permanent / https://…</code></li>
   <li class="fragment">Cuando todo funcione, y con un certificado de verdad: <b>HSTS</b>.</li>
@@ -723,11 +728,37 @@ by a module not included in the server configuration</code></pre>
   <div class="mid">→</div>
   <div class="card c-green fragment"><h3>Después</h3><code>Server: Apache</code><br><code>ServerTokens Prod</code> · <code>ServerSignature Off</code> · <code>Options -Indexes</code></div>
 </div>
-<div class="grid g3 mt">
-  <div class="card mini c-blue fragment"><h3>HSTS</h3>Solo HTTPS con este dominio.</div>
-  <div class="card mini c-purple fragment"><h3>CSP</h3>De dónde se cargan los <i>scripts</i>.</div>
-  <div class="card mini c-amber fragment"><h3>nosniff</h3>No adivinar el tipo MIME.</div>
+</section>
+
+<section data-apuntes="3.Seguridad-web.html#361-cabeceras-de-seguridad">
+<div class="hd"><span class="num">3.6</span><h2>Dos ataques que hay que conocer</h2><span class="mdi mdi-bug"></span></div>
+<div class="grid g2">
+  <div class="card c-red"><span class="mdi mdi-code-tags"></span><h3>XSS</h3><i>Cross-Site Scripting</i>: el atacante mete <b>su JavaScript</b> en tu página (p. ej., en un comentario sin filtrar). Se ejecuta en el navegador de cada visitante: roba cookies, actúa en su nombre.</div>
+  <div class="card c-orange fragment"><span class="mdi mdi-cursor-default-click"></span><h3>Clickjacking</h3>«Secuestro del clic»: otra web carga la tuya en un <code>&lt;iframe&gt;</code> <b>invisible</b> sobre un botón señuelo. Crees pulsar «Ver vídeo» y pulsas «Borrar cuenta».</div>
 </div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.6</span><h2>Cabeceras de seguridad</h2><span class="mdi mdi-shield-check"></span></div>
+<div class="grid g2">
+  <div class="card mini c-blue fragment"><h3>HSTS</h3><i>HTTP Strict Transport Security</i>: con este dominio, <b>solo HTTPS</b>.</div>
+  <div class="card mini c-purple fragment"><h3>CSP</h3><i>Content Security Policy</i>: <b>desde dónde</b> se pueden cargar <i>scripts</i>, estilos, imágenes y marcos. Frena XSS.</div>
+  <div class="card mini c-amber fragment"><h3>nosniff</h3><code>X-Content-Type-Options</code>: respetar el tipo <b>MIME</b> (<code>Content-Type</code>), no adivinarlo.</div>
+  <div class="card mini c-orange fragment"><h3>frame-ancestors</h3>Directiva de CSP: quién puede mostrar tu web en un marco. Frena el <i>clickjacking</i>.</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.6</span><h2>CSP: una lista de orígenes permitidos</h2><span class="mdi mdi-format-list-checks"></span></div>
+<pre data-title="Cabecera de respuesta (en la realidad, en una sola línea)"><code class="language-plaintext">Content-Security-Policy: default-src 'self';
+                         script-src 'self' https://cdn.ejemplo.com;
+                         frame-ancestors 'self'</code></pre>
+<div class="grid g3 mt">
+  <div class="card mini c-gray fragment"><h3>default-src 'self'</h3>Todo, por defecto, solo desde tu web (<code>'self'</code> = mismo origen).</div>
+  <div class="card mini c-purple fragment"><h3>script-src</h3><i>Scripts</i> de tu web y del CDN. Los inyectados en la página, bloqueados.</div>
+  <div class="card mini c-orange fragment"><h3>frame-ancestors 'self'</h3>Solo tu web puede meter esta página en un marco.</div>
+</div>
+<div class="box warning fragment"><strong class="t">Puede romper la web</strong>WordPress y sus <i>plugins</i> usan <i>scripts</i> en línea. Prueba antes con <code>Content-Security-Policy-Report-Only</code>: solo avisa en la consola.</div>
 </section>
 
 <!-- 3.7 -->

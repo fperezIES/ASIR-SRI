@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="395" viewBox="0 0 960 395" role="img" aria-label="Qué parte de la URL se ve con HTTPS">
+<title>Qué parte de la URL se ve con HTTPS</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="959" height="394" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="95.69999999999999" y="40" width="63.0" height="44" rx="6" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="127.19999999999999" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="59.0" lengthAdjust="spacingAndGlyphs">https</text>
+<text x="177.6" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="33.8" lengthAdjust="spacingAndGlyphs">://</text>
+<rect x="196.5" y="40" width="214.2" height="44" rx="6" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="303.6" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="210.2" lengthAdjust="spacingAndGlyphs">www.banco.example</text>
+<rect x="410.7" y="40" width="50.4" height="44" rx="6" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="435.9" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="46.4" lengthAdjust="spacingAndGlyphs">:443</text>
+<rect x="461.09999999999997" y="40" width="239.4" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="580.8" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="235.4" lengthAdjust="spacingAndGlyphs">/cuenta/movimientos</text>
+<rect x="700.5" y="40" width="88.2" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="744.6" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="84.2" lengthAdjust="spacingAndGlyphs">?mes=10</text>
+<rect x="788.7" y="40" width="75.6" height="44" rx="6" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="826.5" y="69" font-size="21" text-anchor="middle" font-weight="700" fill="#546e7a" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace" textLength="71.6" lengthAdjust="spacingAndGlyphs">#saldo</text>
+<path d="M97.69999999999999,96 v8 H459.09999999999997 v-8" fill="none" stroke="#b71c1c" stroke-width="2"/>
+<line x1="278.4" y1="104" x2="278.4" y2="122" stroke="#b71c1c" stroke-width="2"/>
+<circle cx="278.4" cy="142" r="17" fill="#ffffff" stroke="#b71c1c" stroke-width="2"/><g transform="translate(278.4,142) scale(0.921)"><path d="M-11,0 Q0,-10 11,0 Q0,10 -11,0 Z" fill="#ffffff" stroke="#b71c1c" stroke-width="2.2"/><circle r="4" fill="#b71c1c"/><circle cx="1.3" cy="-1.3" r="1.2" fill="#ffffff"/></g>
+<text x="278.4" y="180" font-size="14" text-anchor="middle" font-weight="700" fill="#b71c1c" >Se ve</text>
+<text x="278.4" y="198" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >el nombre del sitio va en la consulta DNS</text>
+<text x="278.4" y="214" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >y en el SNI del ClientHello;</text>
+<text x="278.4" y="230" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >el puerto y la IP, en la cabecera TCP</text>
+<path d="M463.09999999999997,96 v8 H786.7 v-8" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<line x1="624.9" y1="104" x2="624.9" y2="122" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="624.9" cy="142" r="17" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/><g transform="translate(624.9,142) scale(0.921)"><path d="M-5,-2 v-3.5 a5,5 0 0 1 10,0 v3.5" fill="none" stroke="#2e7d32" stroke-width="2.4"/><rect x="-8" y="-2" width="16" height="12" rx="2.5" fill="#2e7d32"/><circle cy="3" r="1.8" fill="#ffffff"/></g>
+<text x="624.9" y="180" font-size="14" text-anchor="middle" font-weight="700" fill="#2e7d32" >Va cifrado</text>
+<text x="624.9" y="198" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >la ruta y la consulta viajan</text>
+<text x="624.9" y="214" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >dentro de la petición HTTP,</text>
+<text x="624.9" y="230" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >igual que cabeceras y cookies</text>
+<path d="M790.7,96 v8 H862.3000000000001 v-8" fill="none" stroke="#546e7a" stroke-width="2"/>
+<line x1="826.5" y1="104" x2="826.5" y2="122" stroke="#546e7a" stroke-width="2"/>
+<circle cx="826.5" cy="142" r="17" fill="#ffffff" stroke="#546e7a" stroke-width="2"/><g transform="translate(826.5,142) scale(0.921)"><circle r="11" fill="#546e7a"/><path d="M-4.5,-4.5 l9,9 M4.5,-4.5 l-9,9" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="826.5" y="180" font-size="14" text-anchor="middle" font-weight="700" fill="#546e7a" >No se envía</text>
+<text x="826.5" y="198" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >lo usa solo</text>
+<text x="826.5" y="214" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >el navegador</text>
+<rect x="60" y="262" width="840" height="112" rx="10" fill="#f5f5f5" stroke="#e0e0e0"/>
+<text x="80" y="286" font-size="12.5" text-anchor="start" font-weight="700" fill="#263238" >Lo que captura quien espía la wifi:</text>
+<text x="80" y="308" font-size="12.5" text-anchor="start" font-weight="700" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">DNS</text>
+<text x="124" y="308" font-size="12.5" text-anchor="start" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">consulta A www.banco.example → 203.0.113.10</text>
+<text x="80" y="326" font-size="12.5" text-anchor="start" font-weight="700" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">TCP</text>
+<text x="124" y="326" font-size="12.5" text-anchor="start" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">10.0.0.100:51234 → 203.0.113.10:443</text>
+<text x="80" y="344" font-size="12.5" text-anchor="start" font-weight="700" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">TLS</text>
+<text x="124" y="344" font-size="12.5" text-anchor="start" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Client Hello (SNI=www.banco.example)</text>
+<text x="80" y="362" font-size="12.5" text-anchor="start" font-weight="700" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">TLS</text>
+<text x="124" y="362" font-size="12.5" text-anchor="start" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">Application Data: bytes cifrados (dentro van la ruta, la consulta y las cookies)</text>
+</svg>
