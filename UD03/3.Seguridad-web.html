@@ -1175,7 +1175,7 @@
 </figcaption>
 </figure>
 <h3 id="332-la-negociacion-tls">⁠3.3.2. La negociación TLS<a class="headerlink" href="#332-la-negociacion-tls" title="Permanent link">&para;</a></h3>
-<p>Antes de enviar ninguna petición HTTP, cliente y servidor hacen un <strong>saludo TLS</strong> (<em>TLS handshake</em>). En TLS 1.3:</p>
+<p>Antes de enviar ninguna petición HTTP, cliente y servidor hacen un <strong>saludo TLS</strong> (<em>TLS handshake</em>). Empieza en cuanto se abre la conexión TCP. Los números de la figura corresponden a los pasos de la lista que la sigue:</p>
 <figure>
 <p><img alt="Negociación TLS 1.3 simplificada" src="img/tls-handshake.svg" /></p>
 <figcaption>
@@ -1184,10 +1184,10 @@
 </figure>
 <ol>
 <li><strong>ClientHello</strong>: el navegador indica las versiones y algoritmos que admite, envía su parte del intercambio de claves y el nombre del sitio (<strong>SNI</strong>).</li>
-<li><strong>ServerHello</strong>: el servidor elige versión y algoritmo y envía su parte del intercambio de claves. Con las dos partes, cada lado calcula la <strong>misma clave de sesión</strong> sin que viaje por la red. Desde aquí, todo va cifrado.</li>
-<li>Ya cifrados, el servidor envía su <strong>certificado</strong> y una <strong>firma</strong> del saludo hecha con su clave privada (<em>CertificateVerify</em>).</li>
-<li>El navegador <strong>verifica el certificado</strong> (cadena de confianza, nombre, fechas) y la firma. Si algo falla, muestra un aviso.</li>
-<li>Ambos confirman el saludo (<em>Finished</em>) y empieza la conversación HTTP.</li>
+<li><strong>ServerHello</strong>: el servidor elige versión y algoritmo y envía su parte del intercambio de claves. Con las dos partes, cada lado calcula la <strong>misma clave de sesión</strong> sin que viaje por la red (recuadro amarillo). Desde aquí, todo va cifrado (zona verde).</li>
+<li><strong>Certificado + firma + Finished</strong>: ya cifrados, el servidor envía su <strong>certificado</strong> y una <strong>firma</strong> del saludo hecha con su clave privada (<em>CertificateVerify</em>).</li>
+<li><strong>Verificación</strong>: el navegador <strong>verifica el certificado</strong> (cadena de confianza, nombre, fechas) y la firma. Si algo falla, muestra un aviso.</li>
+<li><strong>Finished + GET</strong>: el navegador confirma el saludo (<em>Finished</em>) y, en el mismo envío, hace su primera petición HTTP. La respuesta (<code>200 OK</code>) ya no es parte del saludo.</li>
 </ol>
 <div class="admonition info">
 <p class="admonition-title">Intercambio de claves poscuántico</p>

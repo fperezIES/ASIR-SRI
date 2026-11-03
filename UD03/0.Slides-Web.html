@@ -644,12 +644,25 @@ by a module not included in the server configuration</code></pre>
   <div class="card c-blue fragment"><span class="mdi mdi-check-decagram"></span><h3>Integridad</h3>Nadie cambia los datos sin que se note.</div>
   <div class="card c-green fragment"><span class="mdi mdi-certificate"></span><h3>Autenticidad</h3>Hablas con el servidor legítimo.</div>
 </div>
-<figure class="fig short fragment mt"><img src="img/cifrado-simetrico-asimetrico.svg" alt="Cifrado simétrico y asimétrico"></figure>
+</section>
+
+<section data-apuntes="3.Seguridad-web.html#331-cifrado-simetrico-y-asimetrico">
+<div class="hd"><span class="num">3.3</span><h2>Cifrado simétrico y asimétrico</h2><span class="mdi mdi-key-chain"></span></div>
+<figure class="fig tall"><img src="img/cifrado-simetrico-asimetrico.svg" alt="Cifrado simétrico y asimétrico"></figure>
 </section>
 
 <section>
 <div class="hd"><span class="num">3.3</span><h2>El saludo TLS 1.3</h2><span class="mdi mdi-handshake"></span></div>
-<figure class="fig"><img src="img/tls-handshake.svg" alt="Negociación TLS 1.3"></figure>
+<div class="cols c64 mid">
+<figure class="fig tall"><img src="img/tls-handshake.svg" alt="Negociación TLS 1.3"></figure>
+<ol class="steps">
+  <li class="fragment"><b>ClientHello</b>: algoritmos, su parte de la clave y el nombre (SNI).</li>
+  <li class="fragment"><b>ServerHello</b>: los dos calculan la <b>clave de sesión</b>.</li>
+  <li class="fragment">Ya cifrado: <b>certificado</b> y <b>firma</b> con la clave privada.</li>
+  <li class="fragment">El navegador <b>verifica</b> certificado y firma.</li>
+  <li class="fragment"><b>Finished</b> y la primera petición HTTP.</li>
+</ol>
+</div>
 </section>
 
 <section>
@@ -771,8 +784,17 @@ by a module not included in the server configuration</code></pre>
 
 <section>
 <div class="hd"><span class="num">4.1</span><h2>Leer un fichero o ejecutar un programa</h2><span class="mdi mdi-cog"></span></div>
-<figure class="fig short"><img src="img/contenido-estatico-dinamico.svg" alt="Contenido estático y dinámico"></figure>
-<div class="box note fragment"><strong class="t">PHP-FPM</strong>Apache no ejecuta PHP: se lo pasa a PHP-FPM (<code>mod_proxy_fcgi</code>), que permite el MPM <code>event</code>.</div>
+<figure class="fig tall"><img src="img/contenido-estatico-dinamico.svg" alt="Contenido estático y dinámico"></figure>
+</section>
+
+<section data-apuntes="4.Arquitecturas-web.html#411-como-ejecuta-el-servidor-web-el-codigo">
+<div class="hd"><span class="num">4.1</span><h2>Cómo ejecuta Apache el PHP</h2><span class="mdi mdi-language-php"></span></div>
+<div class="vs">
+  <div class="card c-gray"><span class="mdi mdi-package-variant-closed"></span><h3>mod_php</h3>PHP <b>dentro</b> de cada proceso de Apache.<br>Exige el MPM <code>prefork</code>.<br><small>Antiguo: mucha memoria, aunque sirva una imagen.</small></div>
+  <div class="mid">vs</div>
+  <div class="card c-green fragment"><span class="mdi mdi-server-network"></span><h3>PHP-FPM</h3>Servicio <b>aparte</b> con su <i>pool</i> de procesos.<br>Apache le pasa los <code>.php</code> (<code>mod_proxy_fcgi</code>).<br><small>Recomendado: permite el MPM <code>event</code>.</small></div>
+</div>
+<div class="box note fragment"><strong class="t">Nginx</strong>No puede ejecutar PHP de otra forma: siempre usa PHP-FPM.</div>
 </section>
 
 <!-- 4.3 -->
