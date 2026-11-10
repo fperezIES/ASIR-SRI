@@ -905,9 +905,9 @@ because search permissions are missing on a component of the path</code></pre>
 <section>
 <div class="hd"><span class="num">4.6</span><h2>Estadísticas y estado</h2><span class="mdi mdi-chart-line"></span></div>
 <div class="grid g3">
-  <div class="card c-purple"><span class="mdi mdi-console"></span><h3><code>awk</code></h3>Las IP que más piden, los 404 más frecuentes.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-chart-box"></span><h3>GoAccess</h3>Informe de visitas, páginas, errores y navegadores.</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-heart-pulse"></span><h3><code>mod_status</code></h3><code>/server-status</code>, solo para administración.</div>
+  <div class="card c-purple"><span class="mdi mdi-console"></span><h3><code>awk</code></h3><p>Orden de la terminal que separa cada línea del registro en campos: <code>$1</code> es la IP, <code>$7</code> la URL y <code>$9</code> el código.</p><p>Con <code>sort</code> y <code>uniq -c</code> responde al momento: ¿qué IP piden más? ¿qué URL dan 404?</p></div>
+  <div class="card c-green fragment"><span class="mdi mdi-chart-box"></span><h3>GoAccess</h3><p>Analizador de registros: lee el <code>access.log</code> y genera un informe en la terminal o en una página HTML.</p><p>Muestra visitantes, páginas más pedidas, errores, navegadores y sistemas. Sin instalar nada en las páginas.</p></div>
+  <div class="card c-blue fragment"><span class="mdi mdi-heart-pulse"></span><h3><code>mod_status</code></h3><p>Módulo de Apache que publica <code>/server-status</code>: el estado <b>en este momento</b>.</p><p>Peticiones en curso, procesos ocupados y libres, tráfico. Da pistas internas: solo para administración (<code>Require ip</code>).</p></div>
 </div>
 <div class="box warning fragment mt"><strong class="t">Datos personales</strong>Una IP es un dato personal (RGPD): registros protegidos y solo el tiempo necesario.</div>
 </section>
