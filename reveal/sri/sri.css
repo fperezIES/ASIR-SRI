@@ -158,6 +158,8 @@
   width: 54px; height: 54px; border-radius: 14px; font-size: 32px;
   background: var(--p); color: #fff; margin-bottom: 10px;
 }
+/* Logotipo real en lugar del icono: <img class="logo" src="img/…"> como primer hijo */
+.reveal .card > img.logo:first-child { display: block; width: 54px; height: 54px; object-fit: contain; margin: 0 0 10px; }
 .reveal .card h3 { font-size: 1.2em; margin: 0 0 6px; color: var(--p-darker); }
 .reveal .card p { margin: 4px 0; }
 .reveal .card ul { margin: 4px 0 0 1em; }
