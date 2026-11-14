@@ -1443,7 +1443,7 @@
 </span></code></pre></div>
 <div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>500 OOPS: bad bool value in config file for: anonymous_enable
 </span></code></pre></div>
-<p>Quita el comentario y arranca el servicio con <code>sudo systemctl start vsftpd</code>. Si <code>sudo vsftpd</code> no muestra ningún error, es que la configuración es correcta y se ha quedado en marcha: párala con ++ctrl+c++. Con el servicio ya funcionando, <code>sudo vsftpd</code> responde <code>could not bind listening IPv6 socket</code>, porque el puerto 21 está ocupado.</p>
+<p>Quita el comentario y arranca el servicio con <code>sudo systemctl start vsftpd</code>. Si <code>sudo vsftpd</code> no muestra ningún error, es que la configuración es correcta y se ha quedado en marcha: párala con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>. Con el servicio ya funcionando, <code>sudo vsftpd</code> responde <code>could not bind listening IPv6 socket</code>, porque el puerto 21 está ocupado.</p>
 <div class="admonition note">
 <p class="admonition-title">No siempre falla al arrancar</p>
 <p>Con una directiva <strong>numérica</strong> (<code>max_per_ip=3   # tres por IP</code>), vsftpd lee el número y descarta el resto, así que funciona. Con una <strong>ruta</strong> (<code>anon_root=/srv/ftp   # área pública</code>), arranca, pero la ruta no existe y los anónimos reciben <code>500 OOPS: cannot change directory:/srv/ftp   # área pública</code>. La regla segura es la misma: comentarios siempre en su propia línea.</p>
@@ -1499,7 +1499,7 @@
 <ul>
 <li>en <code>srv</code>, <code>findmnt /srv/ftp-usuarios</code> muestre un dispositivo <code>loop</code> con la opción <code>usrquota</code>, también después de reiniciar;</li>
 <li><code>sudo quota -s -u editor</code> muestre los límites de 20 MB y 25 MB;</li>
-<li>desde el cliente, al subir ficheros que sumen más de 25 MB a <code>web/</code>, la subida se corte: en <code>srv</code>, <code>/var/log/vsftpd.log</code> registra <code>FAIL UPLOAD</code> y <code>sudo quota -s -u editor</code> marca el espacio usado con un <code>*</code> (límite alcanzado). Si <code>lftp</code> se queda reintentando la subida, páralo con ++ctrl+c++: el servidor responde con un código <code>4xx</code>, que en FTP indica un error temporal, y <code>lftp</code> lo vuelve a intentar.</li>
+<li>desde el cliente, al subir ficheros que sumen más de 25 MB a <code>web/</code>, la subida se corte: en <code>srv</code>, <code>/var/log/vsftpd.log</code> registra <code>FAIL UPLOAD</code> y <code>sudo quota -s -u editor</code> marca el espacio usado con un <code>*</code> (límite alcanzado). Si <code>lftp</code> se queda reintentando la subida, páralo con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>: el servidor responde con un código <code>4xx</code>, que en FTP indica un error temporal, y <code>lftp</code> lo vuelve a intentar.</li>
 </ul>
 <details class="tip">
 <summary>Pistas para A2</summary>

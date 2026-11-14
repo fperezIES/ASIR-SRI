@@ -1652,7 +1652,7 @@
 <p>Con un error en <code>vsftpd.conf</code>, <code>systemctl status vsftpd</code> solo muestra <code>status=2/INVALIDARGUMENT</code>. Para ver el motivo, ejecuta el servidor a mano en la terminal: <code>sudo vsftpd</code>. Escribe el error y termina, por ejemplo:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>500 OOPS: bad bool value in config file for: anonymous_enable
 </span></code></pre></div>
-<p>Si la configuración es correcta, se queda en marcha: párala con ++ctrl+c++. Si el servicio ya estaba funcionando, el mensaje es <code>500 OOPS: could not bind listening IPv6 socket</code> (el puerto 21 ya está ocupado): no indica un error de configuración.</p>
+<p>Si la configuración es correcta, se queda en marcha: párala con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>. Si el servicio ya estaba funcionando, el mensaje es <code>500 OOPS: could not bind listening IPv6 socket</code> (el puerto 21 ya está ocupado): no indica un error de configuración.</p>
 </div>
 <h2 id="46-problemas-de-seguridad-de-ftp">⁠4.6. Problemas de seguridad de FTP<a class="headerlink" href="#46-problemas-de-seguridad-de-ftp" title="Permanent link">&para;</a></h2>
 <p>El diseño de FTP refleja la ingenuidad de su época, lo que lo hace inseguro para los estándares actuales:</p>

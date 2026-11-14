@@ -1080,6 +1080,12 @@
 </ul>
 <h2 id="2-preparacion">⁠2. Preparación<a class="headerlink" href="#2-preparacion" title="Permanent link">&para;</a></h2>
 <p>Necesitas <code>srv-apellido</code> y el cliente del laboratorio. <strong>Sustituye <code>apellido</code> por el tuyo</strong>.</p>
+<figure>
+<p><img alt="Escenario del ejercicio de S3" src="img/s3.drawio.svg" /></p>
+<figcaption>
+<p>Escenario del ejercicio: servidor S3 con <code>rclone serve s3</code> en <code>srv-apellido</code> (puerto 9000) y el cliente con <code>aws</code> y <code>curl</code></p>
+</figcaption>
+</figure>
 <h3 id="21-un-servidor-s3-en-srv">⁠2.1. Un servidor S3 en srv<a class="headerlink" href="#21-un-servidor-s3-en-srv" title="Permanent link">&para;</a></h3>
 <p>Usarás <code>rclone serve s3</code>, que convierte una carpeta en un servidor S3 con una sola orden. Ubuntu 26.04 trae <code>rclone</code> 1.60, que <strong>no</strong> tiene esta función (llegó en la 1.65), así que en <code>srv</code> instala el paquete oficial de <a href="https://rclone.org/downloads/">rclone.org</a>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>wget<span class="w"> </span>https://downloads.rclone.org/rclone-current-linux-amd64.deb
@@ -1262,7 +1268,7 @@
 </ol>
 </details>
 <h2 id="6-para-terminar">⁠6. Para terminar<a class="headerlink" href="#6-para-terminar" title="Permanent link">&para;</a></h2>
-<p>Para el servidor con ++ctrl+c++ en su terminal y cierra el puerto:</p>
+<p>Para el servidor con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> en su terminal y cierra el puerto:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>delete<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">9000</span><span class="w"> </span>proto<span class="w"> </span>tcp
 </span></code></pre></div>
 <p>Si quieres dejar <code>srv</code> como estaba, borra los datos (<code>sudo rm -r /srv/s3</code>) y desinstala <code>rclone</code> (<code>sudo apt remove -y rclone</code>). No afecta a las prácticas: el <code>rclone</code> de la ampliación de la T4.3 (optativa) se instala en el <strong>cliente</strong>.</p>
