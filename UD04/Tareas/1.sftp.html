@@ -1,0 +1,1526 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD04/Tareas/1.sftp.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Gestión segura de ficheros con SFTP (OpenSSH) - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gestion-segura-de-ficheros-con-sftp-openssh" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Gestión segura de ficheros con SFTP (OpenSSH)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Historia de Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01. DHCP
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01. DHCP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02. DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02. DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Registro y gestión de un dominio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Servicio web
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Servicio web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD04. Transferencia de ficheros
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            UD04. Transferencia de ficheros
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. La evolución de la transferencia de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.sftp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. SFTP: transferencia segura sobre SSH
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.alternativas-webdav-s3-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Alternativas modernas: WebDAV, S3, P2P y la nube
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.ftp-ftps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. El protocolo clásico: FTP y FTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.clientes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gestion-segura-de-ficheros-con-sftp-openssh"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Gestión segura de ficheros con SFTP (OpenSSH)<a class="headerlink" href="#gestion-segura-de-ficheros-con-sftp-openssh" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>En la <a href="../1.introduccion.html#15-los-problemas-de-ftp">teoría</a> has visto que FTP envía la contraseña en claro y que sus dos canales chocan con los cortafuegos. La alternativa que se usa hoy en la administración de sistemas es <strong>SFTP</strong> (<em>SSH File Transfer Protocol</em>): funciona dentro del túnel cifrado de <strong>SSH</strong>, por un único puerto, y permite entrar con <strong>claves</strong> en lugar de contraseñas. No hay que instalar nada: tu servidor ya tiene OpenSSH desde el principio del curso.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>Te conectas a <code>srv</code> por SFTP con FileZilla y con la terminal, compruebas con Wireshark que todo va cifrado, entras con clave pública, desactivas las contraseñas y aprendes a diagnosticar los fallos de acceso.</td>
+<td>2 h 30 min</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues un objetivo <strong>sin instrucciones paso a paso</strong>, con la teoría, la documentación y las pistas.</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Dos objetivos más, también sin instrucciones: una copia de seguridad automática y limitar quién entra por SSH. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta hacer capturas de pantalla: los informes recogen la configuración y los resultados de las pruebas.</p>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Usar el servidor <strong>OpenSSH</strong> como servidor de transferencia de ficheros (CE b).</li>
+<li>Conectarse por SFTP con un cliente <strong>gráfico</strong> (FileZilla) y con clientes de <strong>terminal</strong> (<code>sftp</code>, <code>scp</code>, <code>rsync</code>) (CE g).</li>
+<li>Comprobar con <strong>Wireshark</strong> que el tráfico va cifrado.</li>
+<li>Comprobar la <strong>huella</strong> del servidor y entender para qué sirve <code>known_hosts</code>.</li>
+<li>Configurar la autenticación con <strong>clave pública</strong> y desactivar las contraseñas.</li>
+<li>Crear <strong>usuarios y grupos</strong> con acceso limitado: solo SFTP y enjaulados (CE c).</li>
+<li><strong>Diagnosticar</strong> los fallos de acceso.</li>
+<li><em>Ampliación</em>: <strong>automatizar</strong> una copia de seguridad con una clave restringida y un temporizador de systemd, y <strong>limitar</strong> quién puede entrar por SSH (CE e).</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Trabajas en <code>srv-apellido</code> (<code>10.0.0.25</code>), el servidor de las prácticas de Apache, y te conectas con el nombre <strong><code>ftp.apellido.test</code></strong>: es habitual que el "servidor de ficheros" de una empresa ofrezca SFTP y FTPS a la vez (el FTP lo instalarás en la T4.2, en la misma máquina). Pruebas desde el cliente Xubuntu. <strong>Sustituye <code>apellido</code> por el tuyo y <code>&lt;tu_usuario&gt;</code> por tu usuario de administración de <code>srv</code>.</strong></p>
+<figure>
+<p><img alt="Escenario de la práctica de SFTP" src="img/sftp.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de la práctica: OpenSSH en <code>srv-apellido</code>, con el nombre <code>ftp.apellido.test</code></p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Antes de empezar: el límite de conexiones SSH de la T3.1</p>
+<p>En el reto R1 de la <a href="../../UD03/Tareas/1.Apache-Install.html">T3.1</a> limitaste SSH con <code>ufw limit</code>: más de <strong>6 conexiones en 30 segundos</strong> desde la misma IP se rechazan. En esta práctica harás muchas conexiones seguidas (<code>ssh</code>, <code>sftp</code>, <code>scp</code>, <code>rsync</code>...). Si alguna orden responde <code>Connection refused</code>, no es un error de tu configuración: <strong>espera 30 segundos</strong> y repítela. En el apartado 9 verás cómo detectarlo, y en la pista del apartado 7 cómo evitarlo.</p>
+</div>
+<h2 id="4-parte-a-guiada-el-nombre-y-el-servicio-ssh">⁠4. Parte A (guiada): el nombre y el servicio SSH<a class="headerlink" href="#4-parte-a-guiada-el-nombre-y-el-servicio-ssh" title="Permanent link">&para;</a></h2>
+<h3 id="41-el-nombre-del-servidor-de-ficheros">⁠4.1. El nombre del servidor de ficheros<a class="headerlink" href="#41-el-nombre-del-servidor-de-ficheros" title="Permanent link">&para;</a></h3>
+<p>En el reto R2 de la <a href="../../UD02/Tareas/T4.autoritativo-BIND.html">práctica de BIND</a> creaste <code>ftp.apellido.test</code> apuntando a <code>10.0.0.10</code>, que es <strong>ns1</strong>. Finalmente, el servidor de ficheros no estará ahí: un servidor DNS y DHCP es crítico para toda la red y no conviene añadirle más servicios. Estará en <code>srv</code>, el servidor de servicios. Así que lo primero es actualizar el DNS.</p>
+<ol>
+<li>
+<p><strong>En ns1</strong>, edita la zona y cambia la IP del registro <code>ftp</code>. Como cambias la zona, <strong>incrementa el número de serie</strong> del SOA:</p>
+<div class="language-text highlight"><span class="filename">/etc/bind/db.apellido.test (fragmento)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ftp      IN A     10.0.0.25              ; el servidor de ficheros está en srv
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba la zona y recárgala:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba que <strong>ns2</strong> tiene el cambio (el mismo serial y la IP nueva). Si no lo tiene, pide a ns1 que le avise otra vez con <code>sudo rndc notify apellido.test</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>ftp.apellido.test<span class="w"> </span>+short
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En el router</strong>, borra de la caché de Unbound la respuesta antigua: <code>sudo unbound-control flush ftp.apellido.test</code>.</p>
+</li>
+<li><strong>En el cliente</strong>, <code>dig @10.0.0.1 ftp.apellido.test +short</code> debe devolver <code>10.0.0.25</code>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">¿Y el registro inverso?</p>
+<p>No hace falta tocar la zona inversa: <code>10.0.0.25</code> ya tiene su nombre inverso (<code>mail</code>), y cada IP debe tener <strong>un único</strong> PTR. <code>ftp</code> es un nombre más de la máquina <code>srv</code>.</p>
+</div>
+<h3 id="42-el-servicio-ssh">⁠4.2. El servicio SSH<a class="headerlink" href="#42-el-servicio-ssh" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>, comprueba el estado del servidor SSH:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>ssh.socket<span class="w"> </span>ssh
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;:22 &#39;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Activación por <em>socket</em> en Ubuntu</p>
+<p>En Ubuntu Server (desde la 24.04), quien escucha en el puerto 22 es <code>ssh.socket</code> (habilitado), y el servicio <code>ssh.service</code> (deshabilitado) arranca con la primera conexión. Por eso <code>ssh.service</code> puede aparecer como <code>inactive</code> hasta que alguien se conecta. Cuando cambies la configuración, reinícialo con <code>sudo systemctl restart ssh</code>.</p>
+</div>
+<p>SFTP no es un servicio aparte: es un <strong>subsistema</strong> de SSH. Compruébalo en la configuración efectiva del servidor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>subsystem<span class="w">      </span><span class="c1"># subsystem sftp /usr/lib/openssh/sftp-server</span>
+</span></code></pre></div>
+<h2 id="5-parte-a-guiada-filezilla-la-huella-del-servidor-y-wireshark">⁠5. Parte A (guiada): FileZilla, la huella del servidor y Wireshark<a class="headerlink" href="#5-parte-a-guiada-filezilla-la-huella-del-servidor-y-wireshark" title="Permanent link">&para;</a></h2>
+<p>Primero te conectarás con contraseña, para ver que, aun así, todo viaja cifrado.</p>
+<ol>
+<li><strong>En el cliente</strong>, abre Wireshark y captura con el filtro de visualización <code>ssh</code>.</li>
+<li>En FileZilla, <em>Archivo → Gestor de sitios → Nuevo sitio</em> "Servidor SFTP":<ul>
+<li><strong>Protocolo</strong>: <code>SFTP - SSH File Transfer Protocol</code>.</li>
+<li><strong>Servidor</strong>: <code>ftp.apellido.test</code> (puerto 22 o vacío).</li>
+<li><strong>Modo de acceso</strong>: "Preguntar la contraseña". <strong>Usuario</strong>: <code>&lt;tu_usuario&gt;</code>.</li>
+</ul>
+</li>
+<li>
+<p>Al conectar, FileZilla avisa con el diálogo "Clave de sitio desconocida" y muestra la <strong>huella</strong> (<em>fingerprint</em>) de la clave del servidor. Antes de aceptarla, compárala con la del servidor. <strong>En <code>srv</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+</span></code></pre></div>
+<p>Si coincide, marca "Confiar siempre en este sitio, añadir su clave a la caché" y acepta. Repasa en la <a href="../2.sftp.html#23-la-clave-del-servidor-known_hosts">teoría</a> por qué esta comprobación es la importante.</p>
+</li>
+<li>
+<p>Sube un fichero cualquiera.</p>
+</li>
+<li>En Wireshark, detén la captura y sigue el flujo TCP de la conexión (clic derecho → <strong>Seguir → TCP Stream</strong>). Lo único legible es el principio: el saludo, en el que cliente y servidor anuncian su versión de SSH (<code>SSH-2.0-FileZilla_...</code>, <code>SSH-2.0-OpenSSH_...</code>), y la lista de algoritmos que cada uno propone para negociar el cifrado (<code>curve25519-sha256</code>, <code>mlkem768x25519-sha256</code>...). Después, todo va cifrado: ni el usuario, ni la contraseña, ni el nombre del fichero aparecen.</li>
+</ol>
+<h2 id="6-parte-a-guiada-autenticacion-con-clave-publica">⁠6. Parte A (guiada): autenticación con clave pública<a class="headerlink" href="#6-parte-a-guiada-autenticacion-con-clave-publica" title="Permanent link">&para;</a></h2>
+<p>Vas a sustituir la contraseña por un <strong>par de claves</strong>: la <strong>pública</strong> se instala en el servidor y la <strong>privada</strong> se queda en el cliente.</p>
+<h3 id="61-generar-las-claves-en-el-cliente">⁠6.1. Generar las claves (en el cliente)<a class="headerlink" href="#61-generar-las-claves-en-el-cliente" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">&quot;&lt;tu_usuario&gt;@cliente&quot;</span>
+</span></code></pre></div>
+<ul>
+<li>Pulsa ++enter++ para guardarla en la ruta por defecto (<code>~/.ssh/id_ed25519</code>).</li>
+<li>Escribe una <strong>frase de paso</strong> (<em>passphrase</em>): protege la clave si alguien copia el fichero.</li>
+</ul>
+<p>Se crean dos ficheros: <code>id_ed25519</code> (privada, <strong>no se comparte nunca</strong>) e <code>id_ed25519.pub</code> (pública).</p>
+<h3 id="62-instalar-la-clave-publica-en-el-servidor">⁠6.2. Instalar la clave pública en el servidor<a class="headerlink" href="#62-instalar-la-clave-publica-en-el-servidor" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ssh-copy-id<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test
+</span></code></pre></div>
+<p>Escribe tu contraseña del servidor (por última vez). La orden añade tu clave pública al fichero <code>~/.ssh/authorized_keys</code> del servidor. Comprueba que ya entras con la clave:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ssh<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test<span class="w">     </span><span class="c1"># pide la frase de paso de la clave, no la contraseña del servidor</span>
+</span></code></pre></div>
+<p>Para no escribir la frase de paso en cada conexión, añade la clave al <strong>agente</strong> de SSH de tu sesión (<code>ssh-add</code>): te la pide una vez y la recuerda hasta que cierras la sesión.</p>
+<h3 id="63-usar-la-clave-en-filezilla">⁠6.3. Usar la clave en FileZilla<a class="headerlink" href="#63-usar-la-clave-en-filezilla" title="Permanent link">&para;</a></h3>
+<ol>
+<li>En el <strong>Gestor de sitios</strong>, selecciona "Servidor SFTP" y cambia el <strong>Modo de acceso</strong> a <strong>"Archivo de claves"</strong>.</li>
+<li>En "Archivo de claves", pulsa <strong>Examinar</strong> y abre <code>~/.ssh/</code> (para ver las carpetas ocultas, pulsa el botón derecho en el selector y marca "Mostrar archivos ocultos", o escribe la ruta). Si no ves los ficheros, cambia el filtro a "Todos los archivos".</li>
+<li>Selecciona <strong><code>id_ed25519</code></strong> (el que <strong>no</strong> termina en <code>.pub</code>). FileZilla ofrecerá convertirla a su formato (<code>.ppk</code>): acepta, escribe la <strong>frase de paso</strong> de la clave (el fichero convertido queda protegido con la misma) y guárdala, por ejemplo, como <code>~/.ssh/filezilla.ppk</code>.</li>
+<li>Conecta. Ahora FileZilla te pide la <strong>frase de paso de la clave</strong>, no la contraseña del servidor. Para confirmar que ha entrado con la clave, mira el registro en <code>srv</code>: <code>sudo journalctl -u ssh -n 5</code> muestra <code>Accepted publickey for &lt;tu_usuario&gt;</code>.</li>
+</ol>
+<h2 id="7-parte-a-guiada-clientes-de-terminal">⁠7. Parte A (guiada): clientes de terminal<a class="headerlink" href="#7-parte-a-guiada-clientes-de-terminal" title="Permanent link">&para;</a></h2>
+<p>Los administradores usan la terminal porque permite automatizar. Gracias a la clave, estas órdenes no piden la contraseña del servidor.</p>
+<ol>
+<li>
+<p><strong>SFTP interactivo:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sftp<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pwd
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ls
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>mkdir desde_sftp
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>put /etc/hostname
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>get hostname copia.txt
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>bye
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>scp</strong>, para copiar en una sola orden:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Copia de seguridad&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>backup.txt
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>scp<span class="w"> </span>backup.txt<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test:
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>rsync</strong>, para sincronizar una carpeta copiando solo los cambios. Fíjate en qué ficheros envía cada vez:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/proyecto<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;v1&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>~/proyecto/notas.txt<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;otro&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>~/proyecto/otro.txt
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>rsync<span class="w"> </span>-av<span class="w"> </span>~/proyecto/<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test:proyecto/
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;v2&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/proyecto/notas.txt
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>rsync<span class="w"> </span>-av<span class="w"> </span>~/proyecto/<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test:proyecto/<span class="w">     </span><span class="c1"># solo envía notas.txt</span>
+</span></code></pre></div>
+</li>
+</ol>
+<details class="tip">
+<summary>Truco profesional: reutilizar la conexión</summary>
+<p>Si trabajas mucho con un servidor, puedes hacer que todas las órdenes (<code>ssh</code>, <code>sftp</code>, <code>scp</code>, <code>rsync</code>) usen <strong>una sola</strong> conexión. Así son más rápidas y no chocan con <code>ufw limit</code>. Añade a <code>~/.ssh/config</code> en el cliente:</p>
+<div class="language-text highlight"><span class="filename">~/.ssh/config</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Host ftp.apellido.test
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    ControlMaster auto
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    ControlPath ~/.ssh/cm-%r@%h:%p
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    ControlPersist 10m
+</span></code></pre></div>
+</details>
+<h2 id="8-parte-a-guiada-endurecimiento-solo-claves">⁠8. Parte A (guiada): endurecimiento, solo claves<a class="headerlink" href="#8-parte-a-guiada-endurecimiento-solo-claves" title="Permanent link">&para;</a></h2>
+<p>Ahora que entras con clave, configurarás el servidor para <strong>rechazar</strong> las contraseñas. Así, aunque alguien adivine o robe la contraseña de un usuario, no podrá entrar por SSH.</p>
+<div class="admonition warning">
+<p class="admonition-title">No te quedes fuera</p>
+<p>Antes de desactivar las contraseñas, comprueba que entras con la clave. Mantén <strong>una sesión SSH abierta</strong> en <code>srv</code> mientras haces los cambios y las pruebas: si algo falla, podrás deshacerlo desde ella.</p>
+</div>
+<ol>
+<li>
+<p><strong>En <code>srv</code></strong>, crea un fichero de configuración propio en <code>/etc/ssh/sshd_config.d/</code>:</p>
+<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/10-solo-claves.conf</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>PasswordAuthentication no
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>KbdInteractiveAuthentication no
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>PubkeyAuthentication yes
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>PermitRootLogin no
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba la sintaxis y la configuración <strong>efectiva</strong>, y reinicia:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">&#39;passwordauthentication|pubkeyauthentication|permitrootlogin&#39;</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Prueba de fallo</strong>: desde el cliente, fuerza el uso de contraseña. Debe responder <code>Permission denied (publickey).</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ssh<span class="w"> </span>-o<span class="w"> </span><span class="nv">PubkeyAuthentication</span><span class="o">=</span>no<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Comprueba por qué el fichero empieza por 10-</p>
+<p><code>sshd_config</code> incluye primero los ficheros de <code>sshd_config.d/</code> por orden alfabético y, para cada opción, <strong>gana el primer valor</strong> que lee. Ubuntu Server trae <code>50-cloud-init.conf</code> con <code>PasswordAuthentication yes</code>. Cambia el nombre de tu fichero a <code>60-solo-claves.conf</code>, mira qué dice <code>sudo sshd -T | grep -i passwordauth</code> y devuélvele su nombre. ¿Qué habría pasado si hubieras escrito el cambio al final de <code>sshd_config</code>?</p>
+</div>
+<h2 id="9-parte-a-guiada-diagnosticar-fallos-de-acceso">⁠9. Parte A (guiada): diagnosticar fallos de acceso<a class="headerlink" href="#9-parte-a-guiada-diagnosticar-fallos-de-acceso" title="Permanent link">&para;</a></h2>
+<p>Cuando SSH rechaza una conexión, el cliente da un mensaje muy escueto, a propósito, para no dar pistas a un atacante. El <strong>porqué</strong> está en el registro del servidor (<code>sudo journalctl -u ssh</code>), y el cliente puede contarte paso a paso lo que hace con <code>ssh -v</code>. Repasa la tabla de la <a href="../2.sftp.html#26-diagnostico-de-problemas">teoría</a>.</p>
+<h3 id="91-una-clave-rechazada-por-permisos">⁠9.1. Una clave rechazada por permisos<a class="headerlink" href="#91-una-clave-rechazada-por-permisos" title="Permanent link">&para;</a></h3>
+<p>OpenSSH ignora tu clave si alguien más podría haber modificado tu <code>authorized_keys</code>. Para verlo, <strong>desde la sesión que tienes abierta en <code>srv</code></strong>, da permiso de escritura a otros usuarios sobre tu directorio personal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>chmod<span class="w"> </span>o+w<span class="w"> </span>~
+</span></code></pre></div>
+<p>Desde el cliente, <code>ssh -v &lt;tu_usuario&gt;@ftp.apellido.test</code> muestra que el cliente ofrece la clave (<code>Offering public key</code>), pero el servidor no la acepta, y como las contraseñas están desactivadas, termina en <code>Permission denied (publickey).</code> En <code>srv</code>, el registro explica el motivo:</p>
+<div class="language-text highlight"><span class="filename">sudo journalctl -u ssh (salida real)</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>Authentication refused: bad ownership or modes for directory /home/ana
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>Connection closed by authenticating user ana 10.0.0.100 port 40552 [preauth]
+</span></code></pre></div>
+<p>Arréglalo desde la sesión abierta: <code>chmod o-w ~</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">¿Y el permiso de escritura del grupo?</p>
+<p>En Ubuntu, <code>chmod g+w ~</code> no provoca el error: OpenSSH lleva un parche que lo acepta si el grupo es el grupo privado del propio usuario (el que se llama como él y solo le tiene a él). Con el permiso para <strong>otros</strong>, falla en cualquier distribución.</p>
+</div>
+<h3 id="92-demasiadas-conexiones-seguidas">⁠9.2. Demasiadas conexiones seguidas<a class="headerlink" href="#92-demasiadas-conexiones-seguidas" title="Permanent link">&para;</a></h3>
+<p>Desde el cliente, lanza siete conexiones seguidas:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="m">7</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>ssh<span class="w"> </span>-o<span class="w"> </span><span class="nv">BatchMode</span><span class="o">=</span>yes<span class="w"> </span>&lt;tu_usuario&gt;@ftp.apellido.test<span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;intento </span><span class="nv">$i</span><span class="s2">: </span><span class="nv">$?</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span></code></pre></div>
+<p>Las últimas terminan con <code>Connection refused</code>: es el <code>ufw limit</code> de la T3.1. El rechazo lo registra el <strong>núcleo</strong> (el cortafuegos), no SSH:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-k<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;UFW LIMIT BLOCK&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>Espera 30 segundos y vuelve a conectar.</p>
+<div class="admonition info">
+<p class="admonition-title">El informe lo comprueba</p>
+<p>El <em>script</em> de comprobación busca en los registros las huellas de estas dos averías (<code>bad ownership or modes</code> y <code>UFW LIMIT BLOCK</code>).</p>
+</div>
+<h2 id="10-parte-b-reto">⁠10. Parte B: reto<a class="headerlink" href="#10-parte-b-reto" title="Permanent link">&para;</a></h2>
+<p>Ahora tienes que conseguir un objetivo <strong>sin instrucciones paso a paso</strong>. Usa la <a href="../2.sftp.html#25-usuarios-que-solo-pueden-usar-sftp">teoría</a>, el manual (<code>man sshd_config</code>) y las pistas si te atascas. <strong>Mantén siempre una sesión abierta en <code>srv</code></strong> mientras cambias la configuración de SSH.</p>
+<h3 id="101-r1-un-proveedor-que-solo-puede-subir-ficheros">⁠10.1. R1: un proveedor que solo puede subir ficheros<a class="headerlink" href="#101-r1-un-proveedor-que-solo-puede-subir-ficheros" title="Permanent link">&para;</a></h3>
+<p>Un proveedor externo tiene que dejar ficheros en el servidor. Crea el usuario <strong><code>proveedor</code></strong>, miembro del grupo <strong><code>sftponly</code></strong>, que:</p>
+<ul>
+<li>solo pueda usar <strong>SFTP</strong> (nada de consola);</li>
+<li>esté <strong>enjaulado</strong> en <code>/srv/sftp/proveedor</code> y solo pueda escribir en su subcarpeta <strong><code>subidas</code></strong>;</li>
+<li>entre con <strong>contraseña</strong> (no sabe usar claves), aunque el resto de usuarios siga sin poder usar contraseñas.</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
+<ul>
+<li><code>sftp proveedor@ftp.apellido.test</code> pida la contraseña, entre y permita subir un fichero a <code>subidas</code>;</li>
+<li>dentro de esa sesión, <code>ls /etc</code> responda que <code>/etc</code> no existe;</li>
+<li><code>ssh proveedor@ftp.apellido.test</code> responda <code>This service allows sftp connections only.</code>;</li>
+<li><code>ssh -o PubkeyAuthentication=no &lt;tu_usuario&gt;@ftp.apellido.test</code> siga dando <code>Permission denied (publickey).</code></li>
+</ul>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>La teoría tiene el bloque <code>Match Group</code> con la jaula. Ponlo en su propio fichero de <code>sshd_config.d/</code> (por ejemplo, <code>20-sftponly.conf</code>): ¿qué opción tienes que añadir <strong>dentro</strong> del <code>Match</code> para que solo este grupo pueda usar contraseña?</li>
+<li>La raíz de la jaula (<code>/srv/sftp/proveedor</code>) y su directorio padre deben ser de <code>root</code> y no tener permiso de escritura para nadie más. Si no, verás <code>bad ownership or modes for chroot directory</code> en el registro.</li>
+<li>Un usuario que no necesita consola puede tener como <em>shell</em> <code>/usr/sbin/nologin</code>. Si su directorio personal es <code>/subidas</code>, la ruta se interpreta <strong>dentro</strong> de la jaula: empezará directamente en su carpeta.</li>
+<li><code>sudo sshd -T -C user=proveedor,host=cliente,addr=10.0.0.100</code> muestra la configuración que se le aplicará.</li>
+</ul>
+</details>
+<h2 id="11-ampliacion-optativa">⁠11. Ampliación (optativa)<a class="headerlink" href="#11-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos dos objetivos <strong>suben nota</strong>, pero no son obligatorios. Hazlos cuando tengas terminados la parte guiada y el reto R1. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>. Te ayudarán los manuales <code>man sshd</code> y <code>man systemd.timer</code>.</p>
+<h3 id="111-a1-una-copia-de-seguridad-automatica">⁠11.1. A1: una copia de seguridad automática<a class="headerlink" href="#111-a1-una-copia-de-seguridad-automatica" title="Permanent link">&para;</a></h3>
+<p>Los ficheros de <code>~/proyecto</code> del cliente se deben copiar <strong>cada 15 minutos</strong> al servidor, en el directorio <code>proyecto</code> del usuario <strong><code>copias</code></strong> de <code>srv</code>, sin que nadie escriba ninguna contraseña. Hazlo así:</p>
+<ul>
+<li>con <code>rsync</code> por SSH y una <strong>clave propia</strong> para esta tarea, <strong>sin frase de paso</strong> (una tarea automática no puede escribirla);</li>
+<li>en <code>srv</code>, esa clave solo debe servir <strong>desde la LAN</strong> (<code>10.0.0.0/24</code>) y <strong>sin</strong> túneles, reenvíos ni terminal;</li>
+<li>en el cliente, con un <strong>servicio y un temporizador de systemd</strong> llamados <code>copia-proyecto</code>.</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li>en el cliente, <code>systemctl list-timers</code> muestre <code>copia-proyecto.timer</code>, y tras <code>sudo systemctl start copia-proyecto.service</code>, <code>systemctl show -p Result copia-proyecto.service</code> diga <code>Result=success</code>;</li>
+<li>en <code>srv</code>, los ficheros de tu <code>~/proyecto</code> aparezcan en <code>/home/copias/proyecto</code>;</li>
+<li><code>ssh -i ~/.ssh/id_copias -N -L 9999:127.0.0.1:80 copias@ftp.apellido.test</code> no permita abrir un túnel (<code>curl http://127.0.0.1:9999</code> desde otra terminal no funciona).</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>La clave: <code>ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_copias</code>. Una clave sin frase de paso es tan valiosa como una contraseña escrita: por eso la limitas en el servidor.</li>
+<li>En <code>man sshd</code>, busca el apartado <strong>AUTHORIZED_KEYS FILE FORMAT</strong>: las opciones se escriben al principio de la línea de la clave, separadas por comas (por ejemplo, <code>from="..."</code> y <code>restrict</code>).</li>
+<li>El servicio: <code>Type=oneshot</code>, <code>User=&lt;tu_usuario&gt;</code> y una línea <code>ExecStart</code> con la orden <code>rsync</code> completa (rutas absolutas). Para que <code>rsync</code> use esa clave: <code>-e "ssh -i /home/&lt;tu_usuario&gt;/.ssh/id_copias -o BatchMode=yes"</code>.</li>
+<li>El temporizador: <code>OnCalendar=*:0/15</code> y <code>WantedBy=timers.target</code>. Se activa el <code>.timer</code>, no el <code>.service</code>.</li>
+<li>La primera conexión de <code>copias</code> debe hacerse a mano, para aceptar la huella del servidor.</li>
+</ul>
+</details>
+<h3 id="112-a2-solo-entran-por-ssh-quienes-lo-necesitan">⁠11.2. A2: solo entran por SSH quienes lo necesitan<a class="headerlink" href="#112-a2-solo-entran-por-ssh-quienes-lo-necesitan" title="Permanent link">&para;</a></h3>
+<p>Ahora mismo, <strong>cualquier</strong> usuario de <code>srv</code> con una forma de autenticarse puede entrar por SSH: también los que solo deberían usar otros servicios, como el usuario del FTP que crearás en la T4.2. Para probarlo, crea un usuario normal, <code>invitado</code> (<code>sudo adduser invitado</code>). Haz que:</p>
+<ul>
+<li>solo puedan entrar los miembros de un grupo nuevo, <strong><code>accesossh</code></strong> (tú y, si has hecho la A1, <code>copias</code>), y los de <code>sftponly</code>;</li>
+<li>antes de iniciar sesión, el servidor muestre un <strong>aviso legal</strong> que incluya el nombre de tu servidor (<code>srv-apellido</code>): "uso exclusivo del personal autorizado".</li>
+</ul>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li><code>sudo journalctl -u ssh</code> muestre <code>User invitado from 10.0.0.x not allowed because none of user's groups are listed in AllowGroups</code> al intentar entrar como <code>invitado</code>;</li>
+<li>tú, <code>proveedor</code> y, si has hecho la A1, <code>copias</code> (la copia sigue funcionando) sigáis entrando;</li>
+<li><code>ssh &lt;tu_usuario&gt;@ftp.apellido.test</code> muestre el aviso antes de la sesión.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>Busca <code>AllowGroups</code> y <code>Banner</code> en <code>man sshd_config</code>. Ponlas en un fichero propio de <code>sshd_config.d/</code>, <strong>fuera</strong> del bloque <code>Match</code>.</li>
+<li>Antes de reiniciar SSH, añade tu usuario al grupo y comprueba con <code>sudo sshd -t</code>. Si te equivocas con <code>AllowGroups</code>, te quedas fuera: por eso, la sesión abierta.</li>
+<li>El aviso también aparece en la salida de errores de la copia automática. Para que no ensucie el registro del servicio, añade <code>-o LogLevel=error</code> a la orden <code>ssh</code> de la A1.</li>
+</ul>
+</details>
+<h2 id="12-parte-c-comprobacion-e-informe">⁠12. Parte C: comprobación e informe<a class="headerlink" href="#12-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-sftp.sh</code> comprueba tu laboratorio y genera un informe de texto. <strong>No cambia nada</strong>: solo consulta. Ejecútalo en el <strong>cliente</strong> (con tu usuario, <strong>sin <code>sudo</code></strong>, porque comprueba tus claves) y en <code>srv</code> (con <code>sudo</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD04/Tareas/scripts/comprobar-sftp.sh
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>bash<span class="w"> </span>comprobar-sftp.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (sin sudo)</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-sftp.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido, las IP y los usuarios de la práctica (con los valores por defecto). En el cliente pide también la <strong>contraseña de <code>proveedor</code></strong>, para probar su acceso: no se muestra ni se guarda en el informe. En el cliente tarda alrededor de un minuto: hace pocas conexiones y las espacia, para no chocar con <code>ufw limit</code>. Cada ejecución genera un fichero <code>informe-T4.1-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>. Al final, el resumen separa las comprobaciones obligatorias (deben salir todas <code>[ OK  ]</code>) de las de la ampliación (<code>[  -  ]</code> = sin hacer).</p>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="13-parte-d-cuestionario">⁠13. Parte D: cuestionario<a class="headerlink" href="#13-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar consultando tu servidor y tu cliente: tenlos en marcha mientras lo haces.</p>
+<h2 id="14-ejercicios">⁠14. Ejercicios<a class="headerlink" href="#14-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Gestión de claves</p>
+<p>En FileZilla seleccionaste la clave <strong>privada</strong>. ¿Por qué el cliente necesita la privada y no la pública? ¿Qué riesgo corres si guardas ese fichero en un <em>pendrive</em> y lo pierdes? ¿Cómo te protege la frase de paso? Una tarea automática, como la copia de la ampliación A1, no puede escribir una frase de paso: ¿cómo se compensa ese riesgo en el servidor? (Repasa el ejercicio de copias automáticas de la teoría.)</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Un solo puerto</p>
+<p>En tu captura de Wireshark, ¿cuántas conexiones TCP abrió FileZilla para conectarse y subir el fichero, y a qué puerto? ¿Qué regla necesita el cortafuegos de <code>srv</code> para ofrecer SFTP? Según la <a href="../1.introduccion.html#15-los-problemas-de-ftp">teoría</a>, ¿por qué con FTP no bastaría con una regla?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: La huella del servidor</p>
+<p>¿Qué comprobaste antes de aceptar la clave del servidor en FileZilla y por qué es importante hacerlo <strong>la primera vez</strong>? Si mañana ves <code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</code>, ¿qué puede haber pasado y qué harías?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Endurecimiento</p>
+<p>¿Por qué has creado un fichero en <code>sshd_config.d/</code> en lugar de editar <code>sshd_config</code>? ¿Qué has visto al renombrarlo a <code>60-solo-claves.conf</code>? ¿Cómo has comprobado la configuración que se aplicaba de verdad, en general y para <code>proveedor</code>?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Diagnóstico</p>
+<p>Para las dos averías del apartado 9, indica qué veía el cliente, dónde encontraste la causa y cómo la solucionaste. ¿Por qué SSH no le dice al cliente el motivo exacto del rechazo?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: Acceso mínimo</p>
+<p>Explica qué impiden la jaula y <code>ForceCommand</code> (R1) a un atacante que consiga la contraseña de <code>proveedor</code>. Si has hecho la ampliación, explica también qué impiden <code>restrict</code> y <code>from=</code> (A1) a quien robe la clave <code>id_copias</code>, y <code>AllowGroups</code> (A2) a quien consiga la contraseña de <code>invitado</code>.</p>
+</div>
+<h2 id="15-entrega">⁠15. Entrega<a class="headerlink" href="#15-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 6.</li>
+</ol>
+<p>La <strong>ficha del servicio</strong> se entrega una sola vez para toda la unidad, con la <a href="2.vsftpd.html">T4.2</a>: incluirá las instrucciones para el proveedor. Anota ya la <strong>huella</strong> de la clave de tu servidor (apartado 5), porque la necesitarás.</p>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ubuntu Server, OpenSSH: <a href="https://documentation.ubuntu.com/server/how-to/security/openssh-server/">https://documentation.ubuntu.com/server/how-to/security/openssh-server/</a></li>
+<li>Manual de <code>sshd_config</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man5/sshd_config.5.html">https://manpages.ubuntu.com/manpages/noble/man5/sshd_config.5.html</a></li>
+<li>Manual de <code>sshd</code> (formato de <code>authorized_keys</code>): <a href="https://manpages.ubuntu.com/manpages/noble/man8/sshd.8.html">https://manpages.ubuntu.com/manpages/noble/man8/sshd.8.html</a></li>
+<li>Manual de <code>ssh-keygen</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man1/ssh-keygen.1.html">https://manpages.ubuntu.com/manpages/noble/man1/ssh-keygen.1.html</a></li>
+<li>Manual de <code>systemd.timer</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.timer.5.html">https://manpages.ubuntu.com/manpages/noble/man5/systemd.timer.5.html</a></li>
+<li>FileZilla, preguntas frecuentes: <a href="https://wiki.filezilla-project.org/FAQ">https://wiki.filezilla-project.org/FAQ</a></li>
+<li>RFC 4251, <em>The Secure Shell (SSH) Protocol Architecture</em>: <a href="https://datatracker.ietf.org/doc/html/rfc4251">https://datatracker.ietf.org/doc/html/rfc4251</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

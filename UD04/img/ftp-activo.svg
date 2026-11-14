@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" role="img" aria-label="FTP en modo activo (PORT)">
+<title>FTP en modo activo (PORT)</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="979" height="659" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<text x="130" y="70" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >datos: 54521</text>
+<line x1="130" y1="100" x2="130" y2="600" stroke="#2e7d32" stroke-width="2.5" opacity="0.55"/>
+<text x="330" y="70" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >control: 48506</text>
+<line x1="330" y1="100" x2="330" y2="600" stroke="#b71c1c" stroke-width="2.5" opacity="0.55"/>
+<text x="650" y="70" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b71c1c" >control: 21</text>
+<line x1="650" y1="100" x2="650" y2="600" stroke="#b71c1c" stroke-width="2.5" opacity="0.55"/>
+<text x="850" y="70" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >datos: 20</text>
+<line x1="850" y1="100" x2="850" y2="600" stroke="#2e7d32" stroke-width="2.5" opacity="0.55"/>
+<rect x="70" y="20" width="320" height="34" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="230.0" y="42.25" font-size="15" text-anchor="middle" font-weight="700" fill="#263238" >Cliente  10.0.0.100</text>
+<rect x="590" y="20" width="320" height="34" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="750.0" y="42.25" font-size="15" text-anchor="middle" font-weight="700" fill="#263238" >srv (ftp.apellido.test)  10.0.0.25</text>
+<polyline points="333,140 647,154" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<circle cx="356" cy="142" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="356" y="146.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<text x="490.0" y="134" font-size="12.5" text-anchor="middle" font-weight="700" fill="#546e7a" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">conexión de control (TCP 48506 → 21)</text>
+<polyline points="333,195 647,209" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<circle cx="356" cy="197" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="356" y="201.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<text x="490.0" y="189" font-size="12.5" text-anchor="middle" font-weight="700" fill="#01579b" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">USER editor / PASS ****</text>
+<text x="490.0" y="227" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >texto plano: cualquiera puede leerlo</text>
+<polyline points="647,260 333,274" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<circle cx="624" cy="262" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="624" y="266.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<text x="490.0" y="254" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">230 Login successful</text>
+<polyline points="333,315 647,329" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<circle cx="356" cy="317" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="356" y="321.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<text x="490.0" y="309" font-size="12.5" text-anchor="middle" font-weight="700" fill="#01579b" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">PORT 10,0,0,100,212,249</text>
+<text x="490.0" y="347" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >«conéctate a mí, al puerto 212·256+249 = 54521»</text>
+<polyline points="647,380 333,394" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<circle cx="624" cy="382" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="624" y="386.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >5</text>
+<text x="490.0" y="374" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">200 PORT command successful</text>
+<polyline points="333,435 647,449" fill="none" stroke="#01579b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<circle cx="356" cy="437" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="356" y="441.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >6</text>
+<text x="490.0" y="429" font-size="12.5" text-anchor="middle" font-weight="700" fill="#01579b" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">RETR nota.txt</text>
+<polyline points="847,490 133,504" fill="none" stroke="#b71c1c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+<circle cx="824" cy="492" r="11" fill="#b71c1c" stroke="#ffffff" stroke-width="2"/><text x="824" y="496.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >7</text>
+<text x="490.0" y="484" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b71c1c" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">el SERVIDOR abre la conexión de datos</text>
+<text x="490.0" y="522" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >TCP 20 → 54521: conexión ENTRANTE para el cliente</text>
+<text x="136" y="540" font-size="12.5" text-anchor="start" font-weight="700" fill="#b71c1c" >⚠ el cortafuegos o el NAT</text>
+<text x="136" y="556" font-size="12.5" text-anchor="start" font-weight="700" fill="#b71c1c" >del cliente la bloquean</text>
+<polyline points="647,565 333,579" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<circle cx="624" cy="567" r="11" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="624" y="571.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >8</text>
+<text x="490.0" y="559" font-size="12.5" text-anchor="middle" font-weight="700" fill="#2e7d32" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">226 Transfer complete</text>
+<text x="490.0" y="638" font-size="12.5" text-anchor="middle" font-weight="400" fill="#455a64" font-style="italic" >Rojo: canal de control (dura toda la sesión). Verde: canal de datos (uno por cada listado o fichero). Puertos reales del laboratorio.</text>
+</svg>
