@@ -1,0 +1,1544 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD04/Tareas/3.webdav.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>WebDAV con Apache - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#webdav-con-apache" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WebDAV con Apache
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Historia de Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01. DHCP
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01. DHCP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02. DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02. DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Registro y gestión de un dominio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Servicio web
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Servicio web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD04. Transferencia de ficheros
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            UD04. Transferencia de ficheros
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. La evolución de la transferencia de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.protocolo-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. El protocolo clásico: FTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.protocolos-seguros-SFTP-FTPS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Alternativas seguras a FTP: FTPS y SFTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.alternativas-webdav-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Alternativas modernas: WebDAV, P2P y la nube
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.clientes-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="webdav-con-apache"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> WebDAV con Apache<a class="headerlink" href="#webdav-con-apache" title="Permanent link">&para;</a></h1>
+<p><img alt="Logotipo de WebDAV" src="img/webdav-logo.png" /></p>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p><strong>WebDAV</strong> (<em>Web-based Distributed Authoring and Versioning</em>) es una extensión de HTTP que permite ver, crear, modificar y borrar ficheros en un servidor web como si fuera una unidad de red (ver la <a href="../4.alternativas-webdav-p2p.html#421-webdav">teoría</a>). Como funciona sobre HTTPS, usa un solo puerto (443), va cifrado y no tiene los problemas de FTP con los cortafuegos. Además, es la forma actual de que cualquiera descargue ficheros con el <strong>navegador</strong>, ahora que los navegadores ya no admiten <code>ftp://</code>.</p>
+<p>En esta práctica añadirás a tu Apache de la UD03 un sitio WebDAV, <code>dav.apellido.test</code>, con HTTPS, un certificado de tu CA y usuarios con contraseña, y lo usarás desde el navegador, el explorador de ficheros y la terminal.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>En <code>srv</code>, publicas un recurso WebDAV por HTTPS con autenticación. Desde el cliente, lo usas con el navegador, el explorador de ficheros, <code>curl</code> y <code>cadaver</code>, ves qué métodos HTTP usa cada uno y diagnosticas los fallos con los registros.</td>
+<td>2 h 30 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Tres objetivos <strong>sin instrucciones paso a paso</strong>: una carpeta pública, un límite de subida y <code>rclone</code>. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td><strong>B. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>C. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><strong>D. Ficha del servicio</strong></td>
+<td>Redactas la ficha para los usuarios de toda la unidad: SFTP para el proveedor y WebDAV para el centro.</td>
+<td>45 min</td>
+</tr>
+</tbody>
+</table>
+<p>Esta práctica no tiene reto obligatorio: la parte guiada es más larga y al final redactas la ficha del servicio de toda la unidad.</p>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ofrecer un servicio de transferencia de ficheros basado en <strong>WebDAV</strong> con Apache (CE b).</li>
+<li>Publicarlo por <strong>HTTPS</strong> con un certificado firmado por tu CA y protegerlo con <strong>usuario y contraseña</strong> (CE c).</li>
+<li>Usar el <strong>navegador</strong> como cliente de descarga (CE h).</li>
+<li>Conectar el recurso como <strong>unidad de red</strong> desde el explorador de ficheros y gestionarlo desde la terminal con <code>curl</code> y <code>cadaver</code> (CE g).</li>
+<li>Reconocer los <strong>métodos</strong> de WebDAV en el registro de acceso y <strong>diagnosticar</strong> los fallos típicos.</li>
+<li>Redactar la <strong>ficha del servicio</strong> de ficheros para sus usuarios, con SFTP y WebDAV (CE i).</li>
+<li><em>Ampliación</em>: ofrecer una carpeta <strong>pública</strong> de solo lectura, <strong>limitar</strong> el tamaño de las subidas (CE d y e) y usar <code>rclone</code> como cliente.</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Trabajas en <code>srv-apellido</code> (<code>10.0.0.25</code>), con el Apache de las prácticas de la UD03, y pruebas desde el cliente Xubuntu, que ya confía en tu CA (reto R1 de la <a href="../../UD03/Tareas/3.wordpress.nginx.apache.html">T3.3</a>). <strong>Sustituye <code>apellido</code> por el tuyo en toda la práctica.</strong></p>
+<figure>
+<p><img alt="Escenario de la práctica de WebDAV" src="img/webdav.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de la práctica: WebDAV en el Apache de <code>srv-apellido</code>, con el nombre <code>dav.apellido.test</code></p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td><code>dav.apellido.test</code> (alias de <code>www</code>)</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>https://dav.apellido.test/</code> (<code>http://</code> redirige a <code>https://</code>)</td>
+</tr>
+<tr>
+<td>Directorio</td>
+<td><code>/var/www/dav.apellido.test</code></td>
+</tr>
+<tr>
+<td>Usuarios</td>
+<td><code>/etc/apache2/dav.htpasswd</code> (por ejemplo, <code>profesor</code>)</td>
+</tr>
+<tr>
+<td>Registros</td>
+<td><code>/var/log/apache2/dav.apellido.test_access.log</code> y <code>..._error.log</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-parte-a-guiada-el-nombre-y-el-certificado">⁠4. Parte A (guiada): el nombre y el certificado<a class="headerlink" href="#4-parte-a-guiada-el-nombre-y-el-certificado" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>En ns1</strong>, añade el nombre a la zona como <strong>alias</strong> de <code>www</code> (si la IP del servidor web cambia, <code>dav</code> la seguirá), incrementa el serial y recarga:</p>
+<div class="language-text highlight"><span class="filename">/etc/bind/db.apellido.test (fragmento)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dav      IN CNAME www             ; WebDAV en srv
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test
+</span></code></pre></div>
+<p>Comprueba que ns2 lo tiene (<code>dig @10.0.0.20 dav.apellido.test +short</code>; si no, <code>sudo rndc notify apellido.test</code> en ns1) y, desde el cliente, <code>dig @10.0.0.1 dav.apellido.test +short</code> (debe terminar en <code>10.0.0.25</code>).</p>
+</li>
+<li>
+<p><strong>El certificado</strong>, como en la T3.3: la clave y la solicitud (CSR) en <code>srv</code>, la firma en el cliente con tu CA.</p>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-newkey<span class="w"> </span>rsa:3072<span class="w"> </span>-nodes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-keyout<span class="w"> </span>/etc/ssl/private/dav.apellido.test.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-subj<span class="w"> </span><span class="s2">&quot;/CN=dav.apellido.test&quot;</span><span class="w"> </span>-out<span class="w"> </span>~/dav.apellido.test.csr
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/ssl/private/dav.apellido.test.key
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En el cliente</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>~/ca
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>scp<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:dav.apellido.test.csr<span class="w"> </span>.
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>dav.apellido.test.ext<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s">basicConstraints = CA:FALSE</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s">keyUsage = digitalSignature, keyEncipherment</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s">extendedKeyUsage = serverAuth</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s">subjectAltName = DNS:dav.apellido.test</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="s">EOF</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>dav.apellido.test.csr<span class="w"> </span>-CA<span class="w"> </span>ca-apellido.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca-apellido.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span>-CAcreateserial<span class="w"> </span>-days<span class="w"> </span><span class="m">825</span><span class="w"> </span>-extfile<span class="w"> </span>dav.apellido.test.ext<span class="w"> </span>-out<span class="w"> </span>dav.apellido.test.crt
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>scp<span class="w"> </span>dav.apellido.test.crt<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>~/dav.apellido.test.crt<span class="w"> </span>/etc/ssl/certs/
+</span></code></pre></div>
+</li>
+</ol>
+<h2 id="5-parte-a-guiada-el-recurso-webdav">⁠5. Parte A (guiada): el recurso WebDAV<a class="headerlink" href="#5-parte-a-guiada-el-recurso-webdav" title="Permanent link">&para;</a></h2>
+<h3 id="51-modulos">⁠5.1. Módulos<a class="headerlink" href="#51-modulos" title="Permanent link">&para;</a></h3>
+<p>WebDAV necesita dos módulos que no vienen activados (<code>ssl</code> ya lo activaste en la UD03):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>a2enmod<span class="w"> </span>dav<span class="w"> </span>dav_fs
+</span></code></pre></div>
+<ul>
+<li><code>dav</code>: el módulo principal de WebDAV.</li>
+<li><code>dav_fs</code>: permite que WebDAV trabaje con ficheros del disco. En Ubuntu, su configuración (<code>/etc/apache2/mods-available/dav_fs.conf</code>) ya define la base de datos de bloqueos (<code>DAVLockDB</code>) en un directorio en el que Apache puede escribir.</li>
+</ul>
+<h3 id="52-directorio-y-usuarios">⁠5.2. Directorio y usuarios<a class="headerlink" href="#52-directorio-y-usuarios" title="Permanent link">&para;</a></h3>
+<p>El usuario de Apache (<code>www-data</code>) debe poder escribir en el directorio; los demás usuarios del sistema no necesitan verlo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/dav.apellido.test
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;WebDAV de apellido.test&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/var/www/dav.apellido.test/LEEME.txt
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/dav.apellido.test
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">750</span><span class="w"> </span>/var/www/dav.apellido.test
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/dav.apellido.test/LEEME.txt
+</span></code></pre></div>
+<p>El fichero de usuarios va <strong>fuera</strong> de la carpeta publicada, con contraseñas cifradas con bcrypt (<code>-B</code>), como en la T3.2:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>htpasswd<span class="w"> </span>-B<span class="w"> </span>-c<span class="w"> </span>/etc/apache2/dav.htpasswd<span class="w"> </span>profesor<span class="w">     </span><span class="c1"># -c CREA el fichero: solo la primera vez</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:www-data<span class="w"> </span>/etc/apache2/dav.htpasswd
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/apache2/dav.htpasswd
+</span></code></pre></div>
+<h3 id="53-el-virtual-host">⁠5.3. El virtual host<a class="headerlink" href="#53-el-virtual-host" title="Permanent link">&para;</a></h3>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/sites-available/dav.apellido.test.conf</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>dav.apellido.test
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nb">Redirect</span><span class="w"> </span>permanent<span class="w"> </span>/<span class="w"> </span>https://dav.apellido.test/
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:443</span><span class="nt">&gt;</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>dav.apellido.test
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/dav.apellido.test</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="nb">SSLEngine</span><span class="w"> </span><span class="k">on</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="nb">SSLCertificateFile</span><span class="w">    </span><span class="sx">/etc/ssl/certs/dav.apellido.test.crt</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="nb">SSLCertificateKeyFile</span><span class="w"> </span><span class="sx">/etc/ssl/private/dav.apellido.test.key</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/var/www/dav.apellido.test</span><span class="nt">&gt;</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">        </span><span class="c"># WebDAV: el directorio se puede gestionar como una unidad de red</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">        </span><span class="nb">Dav</span><span class="w"> </span><span class="k">On</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">        </span><span class="c"># Listado de ficheros para los navegadores</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">        </span><span class="nb">Options</span><span class="w"> </span>+Indexes
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">        </span><span class="c"># Todo el recurso, solo con usuario y contraseña</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">        </span><span class="nb">AuthType</span><span class="w"> </span>Basic
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="w">        </span><span class="nb">AuthName</span><span class="w"> </span><span class="s2">&quot;WebDAV de apellido.test&quot;</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">        </span><span class="nb">AuthUserFile</span><span class="w"> </span><span class="sx">/etc/apache2/dav.htpasswd</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>valid-user
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="w">    </span><span class="nt">&lt;/Directory&gt;</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/dav.apellido.test_error.log
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/dav.apellido.test_access.log<span class="w"> </span>combined
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>dav.apellido.test
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué autenticación básica?</p>
+<p>La autenticación básica envía la contraseña sin cifrar dentro de la petición (lo viste con Wireshark en la T3.2), pero aquí <strong>todo va por HTTPS</strong>: la contraseña viaja dentro del túnel TLS. Por eso no tiene sentido usar la autenticación <em>Digest</em>, más compleja y basada en MD5. Además, el cliente WebDAV de Windows solo acepta la autenticación básica por HTTPS.</p>
+</div>
+<h2 id="6-parte-a-guiada-los-clientes">⁠6. Parte A (guiada): los clientes<a class="headerlink" href="#6-parte-a-guiada-los-clientes" title="Permanent link">&para;</a></h2>
+<h3 id="61-el-navegador-solo-descarga">⁠6.1. El navegador (solo descarga)<a class="headerlink" href="#61-el-navegador-solo-descarga" title="Permanent link">&para;</a></h3>
+<p>Abre <code>http://dav.apellido.test/</code> en Firefox. Redirige a HTTPS, pide usuario y contraseña y, gracias a <code>Options +Indexes</code>, muestra el listado. Puedes <strong>descargar</strong> <code>LEEME.txt</code>. No aparece ningún aviso de certificado si importaste tu CA en Firefox en la T3.3. Si aparece, impórtala ahora: <em>Ajustes → Privacidad &amp; Seguridad → Seguridad de la conexión y del software → Certificados → Administrar certificados → Autoridades → Importar…</em>, elige <code>ca-apellido.crt</code> y marca "Confiar en esta CA para identificar sitios web".</p>
+<p>El navegador es un cliente HTTP normal: solo usa <code>GET</code> y <code>HEAD</code>, así que <strong>no puede subir, mover ni borrar</strong> ficheros. Para eso hace falta un cliente WebDAV.</p>
+<h3 id="62-el-explorador-de-ficheros-lectura-y-escritura">⁠6.2. El explorador de ficheros (lectura y escritura)<a class="headerlink" href="#62-el-explorador-de-ficheros-lectura-y-escritura" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Xubuntu (Thunar)</label><label for="__tabbed_1_2">Ubuntu (Nautilus)</label><label for="__tabbed_1_3">Windows</label><label for="__tabbed_1_4">macOS (Finder)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Abre Thunar y pulsa ++ctrl+l++ para ver la barra de dirección.</li>
+<li>Escribe <code>davs://dav.apellido.test/</code> (con <strong>s</strong>: WebDAV sobre HTTPS) y pulsa ++enter++.</li>
+<li>Introduce <code>profesor</code> y su contraseña.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Abre "Archivos" → "Otras ubicaciones".</li>
+<li>En "Conectar con el servidor", escribe <code>davs://dav.apellido.test/</code>.</li>
+<li>Introduce tus credenciales.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Importa el certificado de tu CA en "Entidades de certificación raíz de confianza" del equipo: el cliente WebDAV de Windows rechaza los certificados en los que no confía.</li>
+<li>Abre "Este equipo" → "Conectar a unidad de red" y escribe <code>https://dav.apellido.test/</code>.</li>
+<li>Introduce tus credenciales. El servicio <strong>WebClient</strong>, que es el cliente WebDAV de Windows, arranca solo al conectar; si no conecta, comprueba en <code>services.msc</code> que no está deshabilitado.</li>
+</ol>
+<p>Lo mismo desde un símbolo del sistema: <code>net use Z: https://dav.apellido.test/ /user:profesor</code>. <code>net use</code> muestra la unidad como <code>\\dav.apellido.test@SSL\DavWWWRoot</code>, y <code>net use Z: /delete</code> la desconecta.</p>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Importa la CA en el Llavero y márcala como de confianza.</li>
+<li><em>Ir → Conectarse al servidor</em> (++cmd+k++) y escribe <code>https://dav.apellido.test/</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Crea una carpeta, copia un fichero y borra otro desde el explorador. Fíjate en que el borrado es <strong>definitivo</strong>: un recurso WebDAV no tiene papelera, y Thunar te pide confirmar que lo eliminas "permanentemente".</p>
+<h3 id="63-curl-los-metodos-de-webdav-uno-a-uno">⁠6.3. curl: los métodos de WebDAV, uno a uno<a class="headerlink" href="#63-curl-los-metodos-de-webdav-uno-a-uno" title="Permanent link">&para;</a></h3>
+<p>Con <code>curl</code> puedes enviar cada método a mano y ver la respuesta del servidor. Prueba esta secuencia desde el cliente (te pide la contraseña en cada orden; con <code>-u profesor:&lt;contraseña&gt;</code> no la pide):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">U</span><span class="o">=</span>https://dav.apellido.test
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>OPTIONS<span class="w"> </span><span class="nv">$U</span>/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">&#39;^(DAV|Allow):&#39;</span><span class="w">          </span><span class="c1"># ¿qué sabe hacer el servidor?</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-X<span class="w"> </span>PROPFIND<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Depth: 1&quot;</span><span class="w"> </span><span class="nv">$U</span>/<span class="w">                          </span><span class="c1"># listar (XML, 207)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-T<span class="w"> </span>/etc/hostname<span class="w"> </span><span class="nv">$U</span>/nota.txt<span class="w">                           </span><span class="c1"># subir (PUT, 201)</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-X<span class="w"> </span>MKCOL<span class="w"> </span><span class="nv">$U</span>/apuntes/<span class="w">                                   </span><span class="c1"># crear carpeta (201)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-X<span class="w"> </span>COPY<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Destination: </span><span class="nv">$U</span><span class="s2">/apuntes/nota.txt&quot;</span><span class="w"> </span><span class="nv">$U</span>/nota.txt
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-X<span class="w"> </span>MOVE<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Destination: </span><span class="nv">$U</span><span class="s2">/apuntes/movida.txt&quot;</span><span class="w"> </span><span class="nv">$U</span>/nota.txt
+</span></code></pre></div>
+<p>Ahora <strong>bloquea</strong> un fichero, como hace un editor de documentos al abrirlo, e intenta borrarlo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-X<span class="w"> </span>LOCK<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/xml&quot;</span><span class="w"> </span>--data<span class="w"> </span><span class="s1">&#39;&lt;?xml version=&quot;1.0&quot;?&gt;&lt;D:lockinfo xmlns:D=&quot;DAV:&quot;&gt;&lt;D:lockscope&gt;&lt;D:exclusive/&gt;&lt;/D:lockscope&gt;&lt;D:locktype&gt;&lt;D:write/&gt;&lt;/D:locktype&gt;&lt;/D:lockinfo&gt;&#39;</span><span class="w"> </span><span class="nv">$U</span>/apuntes/nota.txt
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>curl<span class="w"> </span>-u<span class="w"> </span>profesor<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span><span class="nv">$U</span>/apuntes/nota.txt
+</span></code></pre></div>
+<p>El borrado falla con <strong><code>423 Locked</code></strong>: el fichero está bloqueado y la petición no demuestra ser de quien lo bloqueó. El bloqueo caduca solo, o se libera con <code>UNLOCK</code>.</p>
+<h3 id="64-cadaver-un-cliente-de-terminal">⁠6.4. cadaver: un cliente de terminal<a class="headerlink" href="#64-cadaver-un-cliente-de-terminal" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>cadaver
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>cadaver<span class="w"> </span>https://dav.apellido.test/
+</span></code></pre></div>
+<p>Pide usuario y contraseña. Las órdenes se parecen a las de FTP:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ls                                # listar (PROPFIND)
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>mkcol prueba                      # crear un directorio (MKCOL)
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>put /etc/hostname                 # subir un fichero (PUT)
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>get LEEME.txt leeme-dav.txt       # descargar con otro nombre local (GET)
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>move hostname prueba/hostname     # mover (MOVE)
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>quit
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">cadaver sin escribir la contraseña</p>
+<p><code>cadaver</code> lee las credenciales de <code>~/.netrc</code> (una línea <code>machine dav.apellido.test login profesor password ...</code>, con permisos <code>600</code>). Si ya existe un fichero local con el nombre que descargas, pregunta otro: por eso <code>get</code> lleva el nombre local.</p>
+</div>
+<h3 id="65-que-ha-visto-el-servidor">⁠6.5. Qué ha visto el servidor<a class="headerlink" href="#65-que-ha-visto-el-servidor" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>, resume el registro de acceso: qué métodos han llegado, a qué rutas y con qué código:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $6, $7, $9}&#39;</span><span class="w"> </span>/var/log/apache2/dav.apellido.test_access.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">&#39;&quot;&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>      4 PROPFIND / 207
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>      3 OPTIONS / 200
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>      2 PROPFIND /prueba/ 207
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>      2 OPTIONS / 401
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>      1 PUT /hostname 201
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>      1 MOVE /hostname 201
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>      1 MKCOL /prueba/ 201
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>      1 LOCK /apuntes/nota.txt 200
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>      1 GET /LEEME.txt 200
+</span></code></pre></div>
+<p>El último campo de cada línea del registro (<code>User-Agent</code>) dice qué cliente hizo cada petición: <code>curl</code>, <code>cadaver</code>, el navegador (<code>Mozilla/...</code>) o el explorador de ficheros (<code>gvfs/...</code> en Thunar y Nautilus).</p>
+<h2 id="7-parte-a-guiada-diagnosticar-problemas-con-los-registros">⁠7. Parte A (guiada): diagnosticar problemas con los registros<a class="headerlink" href="#7-parte-a-guiada-diagnosticar-problemas-con-los-registros" title="Permanent link">&para;</a></h2>
+<p>Como en la T3.2, cada sitio tiene su registro de acceso (qué se pidió y con qué código terminó) y de errores (por qué falló). Provoca estas tres averías.</p>
+<h3 id="71-apache-no-puede-escribir">⁠7.1. Apache no puede escribir<a class="headerlink" href="#71-apache-no-puede-escribir" title="Permanent link">&para;</a></h3>
+<p>Quita a Apache la propiedad del directorio: <code>sudo chown root /var/www/dav.apellido.test</code>. Desde el cliente, una subida (<code>curl -u profesor -T /etc/hostname https://dav.apellido.test/x.txt</code>) responde <strong><code>500 Internal Server Error</code></strong>. El registro de errores dice por qué:</p>
+<div class="language-text highlight"><span class="filename">dav.apellido.test_error.log (salida real)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>[dav:error] [pid 1579:tid 1584] (13)Permission denied: [client 10.0.0.100:54214] An error occurred while opening a resource for writing: /var/www/dav.garcia.test/nota2.txt.  [500, #0]
+</span></code></pre></div>
+<p>Devuélvesela: <code>sudo chown www-data /var/www/dav.apellido.test</code>.</p>
+<h3 id="72-webdav-desactivado">⁠7.2. WebDAV desactivado<a class="headerlink" href="#72-webdav-desactivado" title="Permanent link">&para;</a></h3>
+<p>Comenta la línea <code>Dav On</code> y recarga Apache. Ahora <code>PROPFIND</code> y <code>PUT</code> responden <strong><code>405 Method Not Allowed</code></strong>: Apache sigue sirviendo el sitio por <code>GET</code>, pero no conoce los métodos de WebDAV. Esta vez el registro de errores no dice nada: el <code>405</code> solo aparece en el de <strong>acceso</strong>. Vuelve a activar <code>Dav On</code>.</p>
+<h3 id="73-un-fichero-bloqueado">⁠7.3. Un fichero bloqueado<a class="headerlink" href="#73-un-fichero-bloqueado" title="Permanent link">&para;</a></h3>
+<p>Es el <code>423 Locked</code> del apartado 6.3. En el registro de errores aparece la causa:</p>
+<div class="language-text highlight"><span class="filename">dav.apellido.test_error.log (salida real)</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>[dav:error] [pid 1580:tid 1611] [client 10.0.0.100:59376] This resource is locked and an &quot;If:&quot; header was not supplied to allow access to the resource.  [423, #0]
+</span></code></pre></div>
+<p>Pasa en la vida real cuando un programa se cierra sin liberar el bloqueo: el fichero queda bloqueado hasta que el bloqueo caduca.</p>
+<div class="admonition info">
+<p class="admonition-title">El informe lo comprueba</p>
+<p>El <em>script</em> de comprobación busca en los registros las huellas de estas averías (<code>(13)Permission denied</code>, <code>405</code> y <code>423</code>) y los métodos que has usado.</p>
+</div>
+<h2 id="8-ampliacion-optativa">⁠8. Ampliación (optativa)<a class="headerlink" href="#8-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos tres objetivos <strong>suben nota</strong>, pero no son obligatorios. Se consiguen <strong>sin instrucciones paso a paso</strong>: usa la teoría, la documentación de Apache y las pistas si te atascas. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>.</p>
+<h3 id="81-a1-una-carpeta-publica-de-solo-lectura">⁠8.1. A1: una carpeta pública de solo lectura<a class="headerlink" href="#81-a1-una-carpeta-publica-de-solo-lectura" title="Permanent link">&para;</a></h3>
+<p>El profesor quiere publicar los materiales de clase en <strong><code>/publico</code></strong> del WebDAV: el alumnado debe poder <strong>descargarlos y listarlos sin contraseña</strong>, desde el navegador o un cliente WebDAV, pero solo <code>profesor</code> puede subir, cambiar o borrar ficheros. El resto del WebDAV sigue siendo privado. Crea la carpeta (con Apache como propietario) y un fichero de ejemplo, <code>tema4.txt</code>.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente y <strong>sin credenciales</strong>:</p>
+<ul>
+<li><code>curl https://dav.apellido.test/publico/tema4.txt</code> descargue el fichero y <code>curl -X PROPFIND -H "Depth: 1" https://dav.apellido.test/publico/</code> responda <code>207</code>;</li>
+<li><code>curl -T /etc/hostname https://dav.apellido.test/publico/x.txt</code> responda <code>401</code>;</li>
+<li><code>curl https://dav.apellido.test/LEEME.txt</code> siga respondiendo <code>401</code>;</li>
+<li>y, <strong>con</strong> <code>-u profesor</code>, la subida a <code>/publico/</code> funcione (<code>201</code>).</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>Necesitas un bloque <code>&lt;Directory&gt;</code> para la carpeta pública dentro del <em>virtual host</em>. En Apache 2.4, las reglas de autorización (<code>Require</code>) de una carpeta <strong>sustituyen</strong> a las de la carpeta que la contiene.</li>
+<li>Busca <code>&lt;Limit&gt;</code> y <code>&lt;LimitExcept&gt;</code> en la documentación de Apache: permiten aplicar reglas distintas según el <strong>método</strong> HTTP. ¿Qué métodos usa alguien que solo lee? (Mira la figura de la teoría y tu registro de acceso.)</li>
+<li><code>Require all granted</code> permite el acceso a todo el mundo; <code>Require valid-user</code>, solo a los usuarios autenticados.</li>
+</ul>
+</details>
+<h3 id="82-a2-un-limite-para-las-subidas">⁠8.2. A2: un límite para las subidas<a class="headerlink" href="#82-a2-un-limite-para-las-subidas" title="Permanent link">&para;</a></h3>
+<p>Nadie debe poder subir al WebDAV ficheros de <strong>más de 10 MB</strong> (<code>10485760</code> bytes): llenarían el disco del servidor.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente, una subida de 9 MB funcione (<code>201</code>) y una de 11 MB (créala con <code>head -c 11M /dev/zero &gt; grande.bin</code>) responda <strong><code>413 Request Entity Too Large</code></strong>.</p>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>Busca en la documentación del núcleo de Apache una directiva que limite el tamaño del cuerpo de la petición (<em>request body</em>).</li>
+<li>Se puede poner en el <em>virtual host</em> o en un <code>&lt;Directory&gt;</code>. Comprueba siempre con <code>apache2ctl configtest</code> antes de recargar.</li>
+</ul>
+</details>
+<h3 id="83-a3-rclone-como-cliente-de-copias">⁠8.3. A3: rclone como cliente de copias<a class="headerlink" href="#83-a3-rclone-como-cliente-de-copias" title="Permanent link">&para;</a></h3>
+<p><code>rclone</code> es la herramienta de terminal más usada para copiar ficheros entre un equipo y servicios de almacenamiento (WebDAV, S3, Google Drive...). Configura en el cliente un <strong>remoto</strong> de <code>rclone</code> de tipo WebDAV para <code>https://dav.apellido.test/</code> (con el usuario <code>profesor</code>) y úsalo para copiar tu carpeta <code>~/proyecto</code> a la carpeta <code>copias-rclone</code> del WebDAV.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, en el cliente, <code>rclone lsd &lt;remoto&gt;:</code> liste las carpetas del WebDAV y <code>rclone ls &lt;remoto&gt;:copias-rclone</code> muestre tus ficheros, y en <code>srv</code> el registro de acceso tenga peticiones con el agente <code>rclone</code>.</p>
+<details class="tip">
+<summary>Pistas para A3</summary>
+<ul>
+<li>Instálalo con <code>sudo apt install -y rclone</code>. La configuración puede ser interactiva (<code>rclone config</code>) o en una orden: busca <code>rclone config create</code> en la <a href="https://rclone.org/webdav/">documentación de WebDAV de rclone</a>. El proveedor (<em>vendor</em>) es <code>other</code>.</li>
+<li><code>rclone copy</code> copia; <code>rclone sync</code> hace que el destino quede <strong>igual</strong> que el origen (borra lo que sobra): úsalo con cuidado.</li>
+<li>Mira cómo guarda <code>rclone</code> la contraseña en <code>~/.config/rclone/rclone.conf</code>. ¿Está cifrada?</li>
+</ul>
+</details>
+<h2 id="9-parte-b-comprobacion-e-informe">⁠9. Parte B: comprobación e informe<a class="headerlink" href="#9-parte-b-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-webdav.sh</code> comprueba tu laboratorio y genera un informe de texto. En <code>srv</code> solo consulta. En el cliente, para probar la escritura, <strong>sube un fichero de prueba y lo borra</strong> (también prueba el límite de la ampliación A2 con un fichero de 11 MB, que no queda en el servidor). Ejecútalo primero en el <strong>cliente</strong> y después en <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD04/Tareas/scripts/comprobar-webdav.sh
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>bash<span class="w"> </span>comprobar-webdav.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita curl, openssl y dig; y rclone para la A3)</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-webdav.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido, las IP y el usuario del WebDAV. En el cliente pide también su <strong>contraseña</strong>: no se muestra ni se guarda en el informe. Cada ejecución genera un fichero <code>informe-T4.3-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>. Al final, el resumen separa las comprobaciones obligatorias (deben salir todas <code>[ OK  ]</code>) de las de la ampliación (<code>[  -  ]</code> = sin hacer).</p>
+<div class="admonition tip">
+<p class="admonition-title">Haz antes la parte guiada completa</p>
+<p>Varias comprobaciones de <code>srv</code> buscan en el registro de acceso los métodos que has usado (también con <code>cadaver</code> y con el navegador o el explorador de ficheros) y las averías del apartado 7.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="10-parte-c-cuestionario">⁠10. Parte C: cuestionario<a class="headerlink" href="#10-parte-c-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar consultando tu servidor: tenlo en marcha mientras lo haces.</p>
+<h2 id="11-ejercicios">⁠11. Ejercicios<a class="headerlink" href="#11-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Clientes y métodos</p>
+<p>¿Qué diferencia hay entre usar el navegador y usar el explorador de ficheros (o <code>cadaver</code>) como cliente de WebDAV? Con tu registro de acceso, indica qué métodos HTTP ha usado cada cliente.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Cortafuegos</p>
+<p>¿Por qué WebDAV no tiene los problemas de FTP con los cortafuegos y el NAT? ¿Qué reglas de cortafuegos has necesitado en <code>srv</code> para esta práctica?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Autenticación</p>
+<p>En la T3.2 viste con Wireshark la contraseña de la autenticación básica. ¿Por qué aquí es aceptable usarla? ¿Por qué el fichero de usuarios está en <code>/etc/apache2</code> y no en <code>/var/www/dav.apellido.test</code>?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Diagnóstico</p>
+<p>Completa una tabla con las tres averías del apartado 7: qué veía el cliente, en qué registro encontraste la causa y cómo la solucionaste. ¿Por qué el <code>405</code> no aparece en el registro de errores?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Una carpeta pública</p>
+<p>El profesor quiere que el alumnado descargue y liste una carpeta <strong>sin contraseña</strong>, pero que solo él pueda subir ficheros (es la ampliación A1). Con tu registro de acceso del apartado 6.5, ¿qué métodos HTTP tendrías que permitir sin autenticación y por qué esos? ¿Qué pasaría si permitieras también <code>PUT</code> sin autenticación?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: Del FTP al navegador</p>
+<p>Los navegadores ya no admiten <code>ftp://</code>. ¿Qué propondrías a una empresa que todavía comparte ficheros con sus clientes por FTP anónimo y quiere que se puedan descargar desde el navegador? Usa lo que has montado en esta práctica.</p>
+</div>
+<h2 id="12-entrega">⁠12. Entrega<a class="headerlink" href="#12-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 6.</li>
+<li>La <strong>ficha del servicio</strong> de ficheros de tu empresa, para <strong>toda la unidad</strong> (dos páginas como máximo). Va dirigida a los <strong>usuarios</strong>, no a los administradores. Debe incluir:<ul>
+<li><strong>Qué servicio usar</strong>: el proveedor sube sus ficheros por SFTP (T4.2) y el alumnado y el profesorado usan el WebDAV. Explica en dos o tres frases por qué la empresa <strong>no ofrece FTP</strong> a sus usuarios, aunque el servidor lo tenga instalado (T4.1).</li>
+<li><strong>SFTP, para el proveedor</strong>: los datos de conexión (servidor, puerto, usuario), cómo configurar FileZilla, la <strong>huella</strong> de la clave del servidor que debe comprobar en la primera conexión (y qué hacer si no coincide) y dónde debe dejar los ficheros.</li>
+<li><strong>WebDAV</strong>: cómo descargar ficheros con el navegador y cómo conectar el WebDAV como unidad de red en Linux y en Windows (incluido lo que hay que hacer con el certificado de la CA).</li>
+<li>Los <strong>límites</strong> que pueden encontrarse y qué mensaje verán: las conexiones SSH seguidas que bloquea el cortafuegos (T4.2, apartado 9.2) y, si has hecho la ampliación A2, el tamaño máximo de las subidas.</li>
+<li>Cinco recomendaciones de uso seguro.</li>
+</ul>
+</li>
+</ol>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Apache, <code>mod_dav</code>: <a href="https://httpd.apache.org/docs/2.4/mod/mod_dav.html">https://httpd.apache.org/docs/2.4/mod/mod_dav.html</a></li>
+<li>Apache, <code>mod_dav_fs</code>: <a href="https://httpd.apache.org/docs/2.4/mod/mod_dav_fs.html">https://httpd.apache.org/docs/2.4/mod/mod_dav_fs.html</a></li>
+<li>Apache, <code>&lt;Limit&gt;</code> y <code>&lt;LimitExcept&gt;</code>: <a href="https://httpd.apache.org/docs/2.4/mod/core.html#limit">https://httpd.apache.org/docs/2.4/mod/core.html#limit</a></li>
+<li>Apache, autenticación y autorización: <a href="https://httpd.apache.org/docs/2.4/howto/auth.html">https://httpd.apache.org/docs/2.4/howto/auth.html</a></li>
+<li>RFC 4918, WebDAV: <a href="https://datatracker.ietf.org/doc/html/rfc4918">https://datatracker.ietf.org/doc/html/rfc4918</a></li>
+<li>cadaver: <a href="https://notroj.github.io/cadaver/">https://notroj.github.io/cadaver/</a></li>
+<li>rclone, WebDAV: <a href="https://rclone.org/webdav/">https://rclone.org/webdav/</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

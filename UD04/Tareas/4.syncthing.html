@@ -1,0 +1,1389 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD04/Tareas/4.syncthing.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Sincronización P2P con Syncthing - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sincronizacion-p2p-con-syncthing" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sincronización P2P con Syncthing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Historia de Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01. DHCP
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01. DHCP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02. DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02. DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Registro y gestión de un dominio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Servicio web
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Servicio web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD04. Transferencia de ficheros
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            UD04. Transferencia de ficheros
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. La evolución de la transferencia de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.protocolo-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. El protocolo clásico: FTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.protocolos-seguros-SFTP-FTPS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Alternativas seguras a FTP: FTPS y SFTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.alternativas-webdav-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Alternativas modernas: WebDAV, P2P y la nube
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.clientes-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sincronizacion-p2p-con-syncthing"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Sincronización P2P con Syncthing<a class="headerlink" href="#sincronizacion-p2p-con-syncthing" title="Permanent link">&para;</a></h1>
+<figure>
+<p><img alt="Logotipo de Syncthing" src="img/Syncthing_Logo.svg" width="50%" /></p>
+<figcaption>
+<p>Logotipo de Syncthing</p>
+</figcaption>
+</figure>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p><strong>Syncthing</strong> es una aplicación de <strong>sincronización continua de ficheros</strong> de <strong>código abierto</strong>. A diferencia de Google Drive o Dropbox, funciona de forma <strong>descentralizada</strong> (<em>peer-to-peer</em>, P2P): los ficheros pasan <strong>directamente entre tus dispositivos</strong>, sin subirlos a un servidor en la nube.</p>
+<h3 id="11-caracteristicas-principales">⁠1.1. Características principales<a class="headerlink" href="#11-caracteristicas-principales" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Privado y seguro</strong>: todo el tráfico entre dispositivos va cifrado con TLS. Cada dispositivo se identifica con un <strong>ID</strong> derivado de su certificado, y solo se sincroniza con los dispositivos que has autorizado.</li>
+<li><strong>Descentralizado</strong>: no depende de un servidor central. En la misma red local, la sincronización es directa y muy rápida.</li>
+<li><strong>Multiplataforma</strong>: Windows, macOS, Linux, BSD y Android.</li>
+<li><strong>Automático</strong>: vigila las carpetas compartidas y sincroniza los cambios (ficheros nuevos, modificados o borrados) en segundo plano.</li>
+<li><strong>Código abierto y gratuito</strong>.</li>
+<li><strong>Control total</strong>: decides qué carpetas compartes, con qué dispositivos y cómo se guardan las versiones anteriores.</li>
+</ul>
+<h3 id="12-objetivo">⁠1.2. Objetivo<a class="headerlink" href="#12-objetivo" title="Permanent link">&para;</a></h3>
+<p>Configurar la sincronización P2P de una carpeta entre dos máquinas Linux con Syncthing, comprobar que funciona en tiempo real en ambos sentidos y configurar el cortafuegos.</p>
+<h2 id="2-escenario">⁠2. Escenario<a class="headerlink" href="#2-escenario" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nodo</th>
+<th>Máquina</th>
+<th>IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nodo-a</code></td>
+<td><code>srv-apellido</code> (Ubuntu Server)</td>
+<td><code>10.0.0.25</code></td>
+</tr>
+<tr>
+<td><code>nodo-b</code></td>
+<td>Cliente Xubuntu (con navegador)</td>
+<td>la que le da el DHCP (<code>ip -br a</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Las dos máquinas son las del laboratorio de las prácticas anteriores. Usaremos el navegador de <code>nodo-b</code> para administrar los dos nodos.</p>
+<h2 id="3-fase-1-instalacion-en-los-dos-nodos">⁠3. Fase 1: instalación (en los dos nodos)<a class="headerlink" href="#3-fase-1-instalacion-en-los-dos-nodos" title="Permanent link">&para;</a></h2>
+<p>Syncthing está en los repositorios de Ubuntu:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>syncthing
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>syncthing<span class="w"> </span>--version
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Versión más reciente</p>
+<p>Ubuntu 26.04 trae Syncthing 1.29, suficiente para la práctica. Si necesitas la última (la serie 2.x), el proyecto ofrece su propio repositorio en <a href="https://apt.syncthing.net/">https://apt.syncthing.net/</a>. Las órdenes de esta práctica funcionan con las dos versiones.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 1: Instalación</p>
+<p>Captura de <code>syncthing --version</code> en los dos nodos.</p>
+</div>
+<h2 id="4-fase-2-cortafuegos-en-los-dos-nodos">⁠4. Fase 2: cortafuegos (en los dos nodos)<a class="headerlink" href="#4-fase-2-cortafuegos-en-los-dos-nodos" title="Permanent link">&para;</a></h2>
+<p>Syncthing usa estos puertos:</p>
+<table>
+<thead>
+<tr>
+<th>Puerto</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>22000/tcp</code> y <code>22000/udp</code></td>
+<td>Sincronización (TCP y QUIC)</td>
+</tr>
+<tr>
+<td><code>21027/udp</code></td>
+<td>Descubrimiento en la red local</td>
+</tr>
+<tr>
+<td><code>8384/tcp</code></td>
+<td>Interfaz web de administración</td>
+</tr>
+</tbody>
+</table>
+<p>La interfaz web la abriremos <strong>solo para la LAN</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH<span class="w">                                    </span><span class="c1"># si administras por SSH</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">22000</span>/tcp
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">22000</span>/udp
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">21027</span>/udp
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">8384</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 2: Cortafuegos</p>
+<p>Captura de <code>sudo ufw status</code> en los dos nodos.</p>
+</div>
+<h2 id="5-fase-3-arrancar-syncthing-y-acceder-a-la-interfaz-web">⁠5. Fase 3: arrancar Syncthing y acceder a la interfaz web<a class="headerlink" href="#5-fase-3-arrancar-syncthing-y-acceder-a-la-interfaz-web" title="Permanent link">&para;</a></h2>
+<p>Por defecto, la interfaz web solo escucha en <code>127.0.0.1</code> (la propia máquina). Como <code>nodo-a</code> no tiene entorno gráfico, la haremos accesible desde la red.</p>
+<ol>
+<li>
+<p>En <strong>cada nodo</strong>, como tu usuario normal (<strong>sin <code>sudo</code></strong>), arranca Syncthing indicando que escuche en todas las interfaces y que no intente abrir un navegador:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>syncthing<span class="w"> </span>--no-browser<span class="w"> </span>--gui-address<span class="o">=</span><span class="m">0</span>.0.0.0:8384
+</span></code></pre></div>
+<p>La primera vez genera sus claves y su configuración. Deja la terminal abierta (verás sus mensajes) y usa otra terminal para el resto de órdenes.</p>
+</li>
+<li>
+<p>Desde el navegador de <code>nodo-b</code>, abre las dos interfaces:</p>
+<ul>
+<li><code>nodo-a</code>: <code>http://10.0.0.25:8384</code></li>
+<li><code>nodo-b</code>: <code>http://127.0.0.1:8384</code></li>
+</ul>
+</li>
+<li>
+<p>En cada interfaz, Syncthing mostrará un <strong>aviso</strong>: la interfaz está accesible desde la red <strong>sin contraseña</strong>. Ve a <em>Acciones → Ajustes → GUI</em> y:</p>
+<ul>
+<li>define un <strong>usuario y contraseña</strong>: cualquiera que acceda a esa interfaz podría compartir tus carpetas con su propio dispositivo;</li>
+<li>en <code>nodo-a</code>, escribe <code>0.0.0.0:8384</code> en <strong>"Dirección de escucha de la GUI"</strong>: la opción <code>--gui-address</code> solo vale para esta ejecución, y así quedará guardada para cuando lo arranquemos como servicio.</li>
+</ul>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 3: Acceso a las interfaces</p>
+<p>Captura del navegador de <code>nodo-b</code> con las interfaces web de <strong>los dos</strong> nodos (en dos pestañas), ya protegidas con contraseña.</p>
+</div>
+<h2 id="6-fase-4-conectar-los-nodos">⁠6. Fase 4: conectar los nodos<a class="headerlink" href="#6-fase-4-conectar-los-nodos" title="Permanent link">&para;</a></h2>
+<p>Los dos nodos deben conocerse mediante su <strong>ID de dispositivo</strong>.</p>
+<ol>
+<li>En la interfaz de <code>nodo-b</code>: <em>Acciones → Mostrar ID</em>. <strong>Copia el ID</strong> (una cadena larga de letras y números).</li>
+<li>En la interfaz de <code>nodo-a</code>: pulsa <strong>"Añadir dispositivo remoto"</strong>.<ul>
+<li><strong>ID del dispositivo</strong>: pega el ID de <code>nodo-b</code>.</li>
+<li><strong>Nombre</strong>: <code>nodo-b</code>.</li>
+<li>Guarda.</li>
+</ul>
+</li>
+<li>En la interfaz de <code>nodo-b</code>, en unos segundos aparecerá el aviso "<strong>nodo-a quiere conectarse</strong>". Pulsa "Añadir dispositivo", comprueba el nombre y guarda.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Si no se encuentran</p>
+<p>Los nodos se descubren solos en la LAN (puerto 21027/udp). Si la red del aula lo impide, edita el dispositivo remoto y, en la pestaña "Avanzado", cambia "Direcciones" de <code>dynamic</code> a la dirección del otro nodo, por ejemplo <code>tcp://10.0.0.25:22000</code>.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 4: Conexión</p>
+<p>Captura de la sección "Dispositivos remotos" de las dos interfaces, con el otro nodo en estado <strong>Conectado</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Direcciones IPv6 de enlace local</p>
+<p>Puede que la dirección del otro nodo aparezca como <code>[fe80::...%enp0s3]:22000</code>. Es una dirección IPv6 <strong>de enlace local</strong>, que todos los equipos tienen aunque no hayas configurado IPv6: el descubrimiento local las anuncia y Syncthing las usa si funcionan. En el laboratorio, los nodos se conectaron así.</p>
+</div>
+<h2 id="7-fase-5-compartir-una-carpeta">⁠7. Fase 5: compartir una carpeta<a class="headerlink" href="#7-fase-5-compartir-una-carpeta" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>En la terminal de <code>nodo-a</code></strong>, crea la carpeta que se va a sincronizar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>~/Carpeta_P2P
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En la interfaz de <code>nodo-a</code></strong>: pulsa <strong>"Añadir carpeta"</strong>.</p>
+<ul>
+<li><strong>Etiqueta</strong>: <code>ProyectoSRI</code> (el nombre que verán los dispositivos).</li>
+<li><strong>Ruta</strong>: <code>~/Carpeta_P2P</code>.</li>
+<li>Pestaña <strong>"Compartir"</strong>: marca <code>nodo-b</code>.</li>
+<li>Guarda.</li>
+</ul>
+</li>
+<li><strong>En la interfaz de <code>nodo-b</code></strong>: aparecerá "<strong>nodo-a quiere compartir la carpeta ProyectoSRI</strong>". Pulsa "Añadir", elige como ruta <code>~/Recibido_de_A</code> y guarda.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 5: Carpeta compartida</p>
+<p>Captura de la carpeta <code>ProyectoSRI</code> en las dos interfaces, con el estado <strong>Actualizado</strong> (sincronizada al 100 %).</p>
+</div>
+<h2 id="8-fase-6-prueba-de-sincronizacion-en-tiempo-real">⁠8. Fase 6: prueba de sincronización en tiempo real<a class="headerlink" href="#8-fase-6-prueba-de-sincronizacion-en-tiempo-real" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>De A a B (creación)</strong>. En <code>nodo-a</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Fichero creado en NODO-A&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>~/Carpeta_P2P/test_A.txt
+</span></code></pre></div>
+<p>En <code>nodo-b</code>, comprueba que ha llegado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/Recibido_de_A
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>cat<span class="w"> </span>~/Recibido_de_A/test_A.txt
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>De B a A (creación)</strong>. En <code>nodo-b</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Respuesta desde NODO-B&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>~/Recibido_de_A/test_B.txt
+</span></code></pre></div>
+<p>En <code>nodo-a</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/Carpeta_P2P
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cat<span class="w"> </span>~/Carpeta_P2P/test_B.txt
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Borrado</strong>. En <code>nodo-a</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>rm<span class="w"> </span>~/Carpeta_P2P/test_A.txt
+</span></code></pre></div>
+<p>En <code>nodo-b</code>, comprueba que también se ha borrado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/Recibido_de_A
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 6: Sincronización bidireccional</p>
+<p>Capturas de las terminales de los dos nodos mostrando que:</p>
+<ul>
+<li><code>test_A.txt</code>, creado en <code>nodo-a</code>, aparece en <code>nodo-b</code>;</li>
+<li><code>test_B.txt</code>, creado en <code>nodo-b</code>, aparece en <code>nodo-a</code>;</li>
+<li>el borrado de <code>test_A.txt</code> en <code>nodo-a</code> se refleja en <code>nodo-b</code>.</li>
+</ul>
+</div>
+<h2 id="9-fase-7-syncthing-como-servicio">⁠9. Fase 7: Syncthing como servicio<a class="headerlink" href="#9-fase-7-syncthing-como-servicio" title="Permanent link">&para;</a></h2>
+<p>En un servidor no se deja un programa abierto en una terminal: se ejecuta como <strong>servicio</strong> de <code>systemd</code>, que arranca con el sistema. El paquete incluye un servicio por usuario.</p>
+<ol>
+<li>Detén el Syncthing de <code>nodo-a</code> (<code>Ctrl+C</code> en su terminal).</li>
+<li>
+<p>Activa el servicio para tu usuario (la dirección de escucha y la contraseña de la interfaz ya están guardadas en su configuración):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>syncthing@<span class="nv">$USER</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>systemctl<span class="w"> </span>status<span class="w"> </span>syncthing@<span class="nv">$USER</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba que la interfaz de <code>nodo-a</code> sigue accesible y que el dispositivo vuelve a aparecer como conectado.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Checkpoint 7: Servicio</p>
+<p>Captura de <code>systemctl status syncthing@&lt;tu_usuario&gt;</code> mostrando <code>active (running)</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Syncthing desde la terminal</p>
+<p>Todo lo que haces en la interfaz web se puede hacer con <code>syncthing cli</code>, útil en servidores sin navegador: por ejemplo, <code>syncthing cli show system</code> (el ID del dispositivo, en <code>myID</code>), <code>syncthing cli config devices list</code> o <code>syncthing cli show connections</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Si la interfaz no responde tras activar el servicio</p>
+<p>Comprueba en <code>nodo-a</code> qué dirección tiene guardada la interfaz con <code>syncthing cli config gui raw-address get</code>. Si es <code>127.0.0.1:8384</code>, cámbiala con <code>syncthing cli config gui raw-address set 0.0.0.0:8384</code> y reinicia el servicio.</p>
+</div>
+<h2 id="10-para-profundizar">⁠10. Para profundizar<a class="headerlink" href="#10-para-profundizar" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Versionado de ficheros</strong>: en la configuración de la carpeta, pestaña "Versionado", Syncthing puede guardar las versiones anteriores de los ficheros modificados o borrados. Recuerda: <strong>sincronizar no es hacer copias de seguridad</strong>; un borrado accidental se sincroniza.</li>
+<li><strong>Descubrimiento global y repetidores</strong>: fuera de la LAN, los dispositivos se encuentran mediante servidores de descubrimiento y, si no pueden conectar directamente, a través de repetidores que no pueden leer los datos (ver la <a href="../4.alternativas-webdav-p2p.html#431-syncthing">teoría</a>).</li>
+<li><strong>Carpetas de solo envío o solo recepción</strong>: útiles para copias de un servidor a otro.</li>
+</ul>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Syncthing, documentación: <a href="https://docs.syncthing.net/">https://docs.syncthing.net/</a></li>
+<li>Syncthing, primeros pasos: <a href="https://docs.syncthing.net/intro/getting-started.html">https://docs.syncthing.net/intro/getting-started.html</a></li>
+<li>Syncthing, cortafuegos: <a href="https://docs.syncthing.net/users/firewall.html">https://docs.syncthing.net/users/firewall.html</a></li>
+<li>Syncthing, arranque automático: <a href="https://docs.syncthing.net/users/autostart.html">https://docs.syncthing.net/users/autostart.html</a></li>
+<li>Syncthing, opciones de la línea de órdenes: <a href="https://docs.syncthing.net/users/syncthing.html">https://docs.syncthing.net/users/syncthing.html</a></li>
+<li>Ubuntu, UFW: <a href="https://help.ubuntu.com/community/UFW">https://help.ubuntu.com/community/UFW</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

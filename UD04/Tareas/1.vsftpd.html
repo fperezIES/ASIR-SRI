@@ -1,0 +1,1675 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/ASIR-SRI/UD04/Tareas/1.vsftpd.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Servidor FTP con vsftpd: modos, usuarios, acceso anónimo y límites - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#servidor-ftp-con-vsftpd-modos-usuarios-acceso-anonimo-y-limites" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Servidor FTP con vsftpd: modos, usuarios, acceso anónimo y límites
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inicio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo SRI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD00. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD00. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Historia de Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Introducción a los servicios de red e Internet
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Virtualización de servidores y clientes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01. DHCP
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD01. DHCP
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Protocolo DHCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02. DNS
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD02. DNS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción al DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Registro y gestión de un dominio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Operación y administración del servicio DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Seguridad y protección del sistema de nombres
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Servicio web
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Servicio web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. El protocolo HTTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD04. Transferencia de ficheros
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            UD04. Transferencia de ficheros
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. La evolución de la transferencia de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.protocolo-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. El protocolo clásico: FTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.protocolos-seguros-SFTP-FTPS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Alternativas seguras a FTP: FTPS y SFTP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.alternativas-webdav-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Alternativas modernas: WebDAV, P2P y la nube
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.clientes-FTP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="servidor-ftp-con-vsftpd-modos-usuarios-acceso-anonimo-y-limites"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Servidor FTP con vsftpd: modos, usuarios, acceso anónimo y límites<a class="headerlink" href="#servidor-ftp-con-vsftpd-modos-usuarios-acceso-anonimo-y-limites" title="Permanent link">&para;</a></h1>
+<p><img alt="Logotipo de vsftpd" src="img/vsftp-logo.png" width="40%" /></p>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p><strong>vsftpd</strong> (<em>Very Secure FTP Daemon</em>) es el servidor FTP más usado en Linux: es pequeño, rápido y se diseñó pensando en la seguridad. En esta práctica lo instalarás en el servidor del laboratorio y verás, con tus propias capturas, por qué FTP se considera obsoleto: las contraseñas viajan en claro y sus dos canales chocan con los cortafuegos. Después limitarás quién puede entrar. Si te sobra tiempo, la <strong>ampliación</strong> optativa lo protege con TLS (<strong>FTPS</strong>) y limita el espacio de cada usuario.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>En <code>srv</code>, instalas vsftpd con usuarios enjaulados, acceso anónimo de solo lectura y límites. Desde el cliente, observas con Wireshark los modos activo y pasivo, la contraseña en claro y la diferencia entre ASCII y binario. Aprendes a diagnosticar problemas con los registros.</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues un objetivo <strong>sin instrucciones paso a paso</strong>, con la teoría, la documentación y las pistas.</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Dos objetivos más, también sin instrucciones: FTPS con un certificado de tu CA y cuotas de disco. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>1 h 15 min</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta hacer capturas de pantalla: los informes recogen la configuración y los resultados de las pruebas. Puedes ejecutar el <em>script</em> tantas veces como quieras para ver qué te falta.</p>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Instalar y configurar un servidor FTP con <strong>vsftpd</strong> (CE b).</li>
+<li>Crear usuarios <strong>enjaulados</strong> en su directorio de la forma segura y limitar quién puede entrar (CE c).</li>
+<li>Configurar un <strong>acceso anónimo</strong> de solo lectura (CE d).</li>
+<li>Establecer <strong>límites</strong> de conexiones y de velocidad (CE e).</li>
+<li>Comprobar el acceso en modo <strong>activo</strong> y en modo <strong>pasivo</strong>, y entender su relación con los cortafuegos (CE f).</li>
+<li>Usar un cliente <strong>gráfico</strong> (FileZilla) y clientes de <strong>terminal</strong> (<code>lftp</code>, <code>curl</code>) (CE g), y comprobar qué pasa con el <strong>navegador</strong> (CE h).</li>
+<li>Ver con <strong>Wireshark</strong> que FTP envía las credenciales en claro.</li>
+<li><strong>Diagnosticar</strong> los problemas típicos con los registros del servidor.</li>
+<li><em>Ampliación</em>: protegerlo con <strong>FTPS</strong> y limitar el <strong>espacio en disco</strong> de cada usuario con cuotas.</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Esta práctica continúa el laboratorio de las unidades anteriores. El servidor FTP será <code>srv-apellido</code> (<code>10.0.0.25</code>), el mismo de las prácticas de Apache, con el nombre <strong><code>ftp.apellido.test</code></strong>, y pruebas desde el cliente Xubuntu. <strong>En toda la práctica, sustituye <code>apellido</code> por el tuyo</strong> (en minúsculas, sin tildes ni <code>ñ</code>).</p>
+<figure>
+<p><img alt="Escenario de la práctica de FTP" src="img/ftp.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de la práctica: vsftpd en <code>srv-apellido</code>, con el nombre <code>ftp.apellido.test</code></p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>IP</th>
+<th>Papel en esta práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ns1-apellido</code> (y <code>ns2</code>)</td>
+<td><code>10.0.0.10</code> (<code>10.0.0.20</code>)</td>
+<td>DNS: cambiarás a dónde apunta <code>ftp.apellido.test</code></td>
+</tr>
+<tr>
+<td>Router</td>
+<td><code>10.0.0.1</code></td>
+<td>Resolutor (Unbound) de la red</td>
+</tr>
+<tr>
+<td><code>srv-apellido</code></td>
+<td><code>10.0.0.25</code></td>
+<td><strong>Servidor FTP</strong> (vsftpd)</td>
+</tr>
+<tr>
+<td>Cliente Xubuntu</td>
+<td>por DHCP</td>
+<td>FileZilla, <code>lftp</code>, <code>curl</code> y Wireshark</td>
+</tr>
+</tbody>
+</table>
+<p>Necesitas <code>sudo</code> en todas. En el cliente, la CA propia que creaste en el reto R1 de la <a href="../../UD03/Tareas/3.wordpress.nginx.apache.html">T3.3</a> (<code>~/ca</code>) te servirá para la ampliación.</p>
+<h2 id="4-parte-a-guiada-el-nombre-del-servidor-ftp">⁠4. Parte A (guiada): el nombre del servidor FTP<a class="headerlink" href="#4-parte-a-guiada-el-nombre-del-servidor-ftp" title="Permanent link">&para;</a></h2>
+<p>En el reto R2 de la <a href="../../UD02/Tareas/T4.autoritativo-BIND.html">práctica de BIND</a> creaste <code>ftp.apellido.test</code> apuntando a <code>10.0.0.10</code>, que es <strong>ns1</strong>. Finalmente no instalaremos el FTP ahí: un servidor DNS y DHCP es crítico para toda la red y no conviene añadirle un servicio que envía contraseñas sin cifrar. Lo instalaremos en <code>srv</code>, el servidor de servicios. Así que lo primero es actualizar el DNS.</p>
+<ol>
+<li>
+<p><strong>En ns1</strong>, edita la zona y cambia la IP del registro <code>ftp</code>. Como cambias la zona, <strong>incrementa el número de serie</strong> del SOA:</p>
+<div class="language-text highlight"><span class="filename">/etc/bind/db.apellido.test (fragmento)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ftp      IN A     10.0.0.25              ; el FTP está en srv
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba la zona y recárgala:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba que <strong>ns2</strong> tiene el cambio (el mismo serial y la IP nueva). Si no lo tiene, pide a ns1 que le avise otra vez con <code>sudo rndc notify apellido.test</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>apellido.test<span class="w"> </span>SOA<span class="w"> </span>+short
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>dig<span class="w"> </span>@10.0.0.20<span class="w"> </span>ftp.apellido.test<span class="w"> </span>+short
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En el router</strong>, borra de la caché de Unbound la respuesta antigua: <code>sudo unbound-control flush ftp.apellido.test</code>.</p>
+</li>
+<li><strong>En el cliente</strong>, <code>dig @10.0.0.1 ftp.apellido.test +short</code> debe devolver <code>10.0.0.25</code>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">¿Y el registro inverso?</p>
+<p>No hace falta tocar la zona inversa: <code>10.0.0.25</code> ya tiene su nombre inverso (<code>mail</code>), y cada IP debe tener <strong>un único</strong> PTR. <code>ftp</code> es un nombre más de la máquina <code>srv</code>.</p>
+</div>
+<h2 id="5-parte-a-guiada-instalacion">⁠5. Parte A (guiada): instalación<a class="headerlink" href="#5-parte-a-guiada-instalacion" title="Permanent link">&para;</a></h2>
+<p>En <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>vsftpd
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>systemctl<span class="w"> </span>status<span class="w"> </span>vsftpd
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;:21 &#39;</span>
+</span></code></pre></div>
+<p>vsftpd queda en marcha y escuchando en el puerto 21. En Ubuntu viene con el acceso anónimo <strong>desactivado</strong> y los usuarios locales <strong>permitidos, pero sin poder escribir</strong>. Antes de tocar nada, guarda una copia de la configuración original:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/etc/vsftpd.conf<span class="w"> </span>/etc/vsftpd.conf.orig
+</span></code></pre></div>
+<h2 id="6-parte-a-guiada-usuarios-locales-y-jaula">⁠6. Parte A (guiada): usuarios locales y jaula<a class="headerlink" href="#6-parte-a-guiada-usuarios-locales-y-jaula" title="Permanent link">&para;</a></h2>
+<p>Vas a crear el usuario <strong><code>editor</code></strong>, que subirá los ficheros de la web de la empresa, y lo vas a <strong>enjaular</strong> en su propio directorio para que no pueda recorrer el resto del sistema. Lo harás de la forma segura que explica la <a href="../2.protocolo-FTP.html#241-la-jaula-chroot">teoría</a>: la raíz de la jaula será de <code>root</code> y <code>editor</code> escribirá en una subcarpeta suya, <code>web</code>.</p>
+<ol>
+<li>
+<p>Crea el usuario (te pedirá una contraseña):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>editor
+</span></code></pre></div>
+</li>
+<li>
+<p>Prepara su jaula, <code>/srv/ftp-usuarios/editor</code>, y su carpeta de trabajo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/ftp-usuarios/editor/web
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:root<span class="w"> </span>/srv/ftp-usuarios<span class="w"> </span>/srv/ftp-usuarios/editor
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/srv/ftp-usuarios<span class="w"> </span>/srv/ftp-usuarios/editor
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sudo<span class="w"> </span>chown<span class="w"> </span>editor:editor<span class="w"> </span>/srv/ftp-usuarios/editor/web
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Área FTP de editor en apellido.test&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/srv/ftp-usuarios/editor/LEEME.txt
+</span></code></pre></div>
+</li>
+<li>
+<p>Añade <strong>al final</strong> de <code>/etc/vsftpd.conf</code> este bloque. Si una directiva aparece dos veces, vsftpd se queda con la <strong>última</strong>:</p>
+<div class="language-ini highlight"><span class="filename">/etc/vsftpd.conf (al final)</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ---- T4.1: configuración de la práctica ----</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># Permitir subir, borrar y crear ficheros</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">write_enable</span><span class="o">=</span><span class="s">YES</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Permisos de los ficheros subidos: 644 (y 755 los directorios)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="na">local_umask</span><span class="o">=</span><span class="s">022</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># Enjaular a cada usuario en /srv/ftp-usuarios/&lt;usuario&gt;</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="na">chroot_local_user</span><span class="o">=</span><span class="s">YES</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="na">user_sub_token</span><span class="o">=</span><span class="s">$USER</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="na">local_root</span><span class="o">=</span><span class="s">/srv/ftp-usuarios/$USER</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c1"># Rango de puertos del modo pasivo (para poder abrirlo en el cortafuegos)</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="na">pasv_min_port</span><span class="o">=</span><span class="s">40000</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="na">pasv_max_port</span><span class="o">=</span><span class="s">40100</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Los comentarios, en su propia línea</p>
+<p>vsftpd no admite comentarios al final de una directiva: con <code>write_enable=YES   # escribir</code>, el servicio <strong>no arranca</strong>. Lo comprobarás en el apartado de diagnóstico.</p>
+</div>
+</li>
+<li>
+<p>Reinicia el servicio y comprueba que sigue en marcha:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>vsftpd
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>systemctl<span class="w"> </span>status<span class="w"> </span>vsftpd
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué no <code>allow_writeable_chroot=YES</code>?</p>
+<p>En muchos tutoriales verás esa directiva: permite enjaular al usuario en un directorio en el que él puede escribir (su propio <code>/home</code>). vsftpd lo prohíbe por defecto (<code>500 OOPS: vsftpd: refusing to run with writable root inside chroot()</code>) porque abre la puerta a algunos ataques para escapar de la jaula. Con la raíz de la jaula propiedad de <code>root</code>, no hace falta desactivar esa protección.</p>
+</div>
+<h2 id="7-parte-a-guiada-cortafuegos">⁠7. Parte A (guiada): cortafuegos<a class="headerlink" href="#7-parte-a-guiada-cortafuegos" title="Permanent link">&para;</a></h2>
+<p><code>srv</code> tiene <code>ufw</code> activo desde la práctica de Apache. Para el modo pasivo, necesita el puerto 21 (control) y el rango pasivo (datos), solo para la LAN:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">21</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">40000</span>:40100<span class="w"> </span>proto<span class="w"> </span>tcp
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">¿Y el puerto 20?</p>
+<p>En modo activo, la conexión de datos <strong>sale</strong> del puerto 20 del servidor hacia el cliente. <code>ufw</code> permite por defecto todo el tráfico saliente, así que no hace falta abrir el 20 como entrada en el servidor.</p>
+</div>
+<h2 id="8-parte-a-guiada-modos-pasivo-y-activo-desde-el-cliente">⁠8. Parte A (guiada): modos pasivo y activo desde el cliente<a class="headerlink" href="#8-parte-a-guiada-modos-pasivo-y-activo-desde-el-cliente" title="Permanent link">&para;</a></h2>
+<h3 id="81-preparar-el-cliente">⁠8.1. Preparar el cliente<a class="headerlink" href="#81-preparar-el-cliente" title="Permanent link">&para;</a></h3>
+<p>En el <strong>cliente</strong>, instala FileZilla, Wireshark y <code>lftp</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>filezilla<span class="w"> </span>wireshark<span class="w"> </span>lftp
+</span></code></pre></div>
+<p>Si Wireshark pregunta si los usuarios sin privilegios pueden capturar, responde <strong>Sí</strong> (y añade tu usuario al grupo <code>wireshark</code> como en la práctica <a href="../../UD00/Tareas/T0.3-WireShark-setup.html">Wireshark</a>). Abre Wireshark, captura en la interfaz de la LAN (por ejemplo, <code>enp0s3</code>) y usa el filtro de visualización:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ftp || ftp-data
+</span></code></pre></div>
+<figure>
+<p><img alt="Filtro de Wireshark para el tráfico FTP" src="img/wireshark-ftp.png" width="60%" /></p>
+<figcaption>
+<p>Filtro de visualización de Wireshark para el tráfico FTP</p>
+</figcaption>
+</figure>
+<h3 id="82-modo-pasivo-con-filezilla">⁠8.2. Modo pasivo con FileZilla<a class="headerlink" href="#82-modo-pasivo-con-filezilla" title="Permanent link">&para;</a></h3>
+<ol>
+<li>En FileZilla, <em>Archivo → Gestor de sitios → Nuevo sitio</em>:<ul>
+<li><strong>Protocolo</strong>: FTP.</li>
+<li><strong>Servidor</strong>: <code>ftp.apellido.test</code>.</li>
+<li><strong>Cifrado</strong>: "Usar sólo FTP plano (inseguro)" (por defecto, FileZilla intenta TLS).</li>
+<li><strong>Modo de acceso</strong>: "Preguntar la contraseña". <strong>Usuario</strong>: <code>editor</code>.</li>
+<li>Pestaña <strong>"Opciones de Transferencia"</strong>: modo <strong>Pasivo</strong>.</li>
+</ul>
+</li>
+<li>Conecta. La primera vez, FileZilla pregunta si debe <strong>recordar las contraseñas</strong>: elige "No guardar contraseñas" (las guardaría en su configuración, al alcance de cualquiera que lea tus ficheros). Después avisa de que la <strong>conexión FTP es insegura</strong>: acepta, porque es justo lo que vas a comprobar en el apartado 8.4. Fíjate en lo que ves: <code>/</code> contiene <code>LEEME.txt</code> y <code>web</code>, y nada más. Estás en la jaula.</li>
+<li>Entra en <code>web</code> y crea una carpeta.</li>
+<li>En Wireshark, busca la respuesta del servidor al modo pasivo: <code>227 Entering Passive Mode (10,0,0,25,X,Y)</code>, o <code>229 Entering Extended Passive Mode (|||N|)</code> si FileZilla usa <code>EPSV</code>. Calcula el puerto (<code>X × 256 + Y</code>) y comprueba que está en el rango 40000-40100. Después busca, en la lista de paquetes, la conexión TCP del cliente a ese puerto.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Lo que preguntará el cuestionario</p>
+<p>Anota el puerto pasivo de una de tus transferencias y cuántas conexiones TCP distintas al servidor ves en la captura (filtro <code>ip.addr == 10.0.0.25 &amp;&amp; tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code>). Algunas preguntas del cuestionario se responden con tu captura.</p>
+</div>
+<h3 id="83-modo-activo-y-el-cortafuegos-del-cliente">⁠8.3. Modo activo y el cortafuegos del cliente<a class="headerlink" href="#83-modo-activo-y-el-cortafuegos-del-cliente" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Desconecta (<em>Servidor → Desconectar</em>), cambia el sitio a modo <strong>Activo</strong> y vuelve a conectar. Lista <code>web</code>.</li>
+<li>En Wireshark, busca la orden <code>PORT</code> (o <code>EPRT</code>): ahora es el cliente quien dice "conéctate a mi IP, a este puerto". Comprueba que la conexión de datos la abre el <strong>servidor</strong>, desde su puerto 20.</li>
+<li>
+<p>Activa el cortafuegos del <strong>cliente</strong> y vuelve a listar en modo activo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span><span class="w">        </span><span class="c1"># en el cliente</span>
+</span></code></pre></div>
+<p>El listado se queda esperando y, a los 20 segundos, FileZilla se rinde: "La conexión superó el tiempo de espera después de 20 segundos de inactividad" y "Error al recuperar el listado del directorio". El cortafuegos del cliente ha bloqueado la conexión <strong>entrante</strong> del servidor. El servidor sigue intentándolo y, al cabo de un minuto, respondería <code>425 Failed to establish connection.</code>; para verlo, usa un cliente que espere, como <code>curl</code> en modo activo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-P<span class="w"> </span>-<span class="w"> </span>-u<span class="w"> </span>editor<span class="w"> </span>ftp://ftp.apellido.test/web/<span class="w">     </span><span class="c1"># -P -: modo activo; tras 60 s, error 425</span>
+</span></code></pre></div>
+<p>Cambia a modo pasivo y comprueba que funciona aunque el cortafuegos siga activo. Al terminar, desactívalo (<code>sudo ufw disable</code>).</p>
+</li>
+</ol>
+<h3 id="84-la-contrasena-viaja-en-claro">⁠8.4. La contraseña viaja en claro<a class="headerlink" href="#84-la-contrasena-viaja-en-claro" title="Permanent link">&para;</a></h3>
+<p>En Wireshark, localiza los paquetes <code>USER</code> y <code>PASS</code>, haz clic derecho sobre uno → <strong>Seguir → TCP Stream</strong> (<em>flujo TCP</em>; la ventana se titula "Seguir secuencia TCP"). Verás toda la conversación del canal de control, <strong>incluida la contraseña de <code>editor</code></strong>, tal como la escribiste.</p>
+<h3 id="85-cliente-de-terminal-lftp">⁠8.5. Cliente de terminal: lftp<a class="headerlink" href="#85-cliente-de-terminal-lftp" title="Permanent link">&para;</a></h3>
+<p>Los administradores suelen usar clientes de terminal, que permiten automatizar tareas. Desde el cliente:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>lftp<span class="w"> </span>-u<span class="w"> </span>editor<span class="w"> </span>ftp.apellido.test
+</span></code></pre></div>
+<p>Dentro de <code>lftp</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ls                          # listar (modo pasivo)
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>cd web
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>put /etc/hostname           # subir un fichero
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>get hostname -o copia.txt   # descargarlo con otro nombre
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>set ftp:passive-mode off    # cambiar a modo activo
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>cls                         # listar sin usar la caché de lftp
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>set ftp:passive-mode on     # volver a modo pasivo
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>bye
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Lo que hace lftp por su cuenta</p>
+<p>Si capturas la sesión, verás que <code>lftp</code> empieza enviando <code>AUTH TLS</code>: intenta cifrar siempre. Como el servidor todavía no lo admite (<code>530 Please login with USER and PASS.</code>), sigue sin cifrar. También guarda los listados en caché: un segundo <code>ls</code> puede no llegar al servidor; <code>cls</code> lo pide de nuevo.</p>
+</div>
+<h2 id="9-parte-a-guiada-ascii-y-binario">⁠9. Parte A (guiada): ASCII y binario<a class="headerlink" href="#9-parte-a-guiada-ascii-y-binario" title="Permanent link">&para;</a></h2>
+<p>En modo ASCII, el cliente convierte los finales de línea y, si el fichero no es de texto, <strong>lo corrompe</strong> (ver la <a href="../2.protocolo-FTP.html#22-tipos-de-transferencia-ascii-y-binario">teoría</a>). Vas a comprobarlo con una imagen PNG.</p>
+<ol>
+<li>
+<p><strong>En el cliente</strong>, consigue una imagen PNG cualquiera, llámala <code>logo.png</code> y anota su tamaño y su huella:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>logo.png
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sha256sum<span class="w"> </span>logo.png
+</span></code></pre></div>
+</li>
+<li>
+<p>Súbela dos veces a <code>web/</code> con <code>lftp</code>: una en ASCII (<code>put -a</code>) y otra en binario (la opción por defecto):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>lftp<span class="w"> </span>-u<span class="w"> </span>editor<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;cd web; put -a logo.png -o logo-ascii.png; put logo.png -o logo-bin.png; bye&quot;</span><span class="w"> </span>ftp.apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En <code>srv</code></strong>, compara las dos copias:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">cd</span><span class="w"> </span>/srv/ftp-usuarios/editor/web
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>ls<span class="w"> </span>-l<span class="w"> </span>logo-*.png
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>sha256sum<span class="w"> </span>logo-*.png
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>file<span class="w"> </span>logo-*.png
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>xxd<span class="w"> </span>-l<span class="w"> </span><span class="m">16</span><span class="w"> </span>logo-bin.png<span class="p">;</span><span class="w"> </span>xxd<span class="w"> </span>-l<span class="w"> </span><span class="m">16</span><span class="w"> </span>logo-ascii.png
+</span></code></pre></div>
+</li>
+</ol>
+<p><code>logo-bin.png</code> es idéntica al original. <code>logo-ascii.png</code> ocupa más, su huella es otra y <code>file</code> ya no la reconoce como <code>PNG image data</code>. Con <code>xxd</code> verás los bytes <code>0D</code> que ha añadido el cliente. (Con FileZilla también se puede: <em>Transferencia → Tipo de transferencia → ASCII</em>.)</p>
+<h2 id="10-parte-a-guiada-acceso-anonimo-de-solo-lectura">⁠10. Parte A (guiada): acceso anónimo de solo lectura<a class="headerlink" href="#10-parte-a-guiada-acceso-anonimo-de-solo-lectura" title="Permanent link">&para;</a></h2>
+<p>Configurarás un área pública desde la que cualquiera pueda <strong>descargar</strong>, pero no subir ni borrar, como los antiguos servidores de distribución de software.</p>
+<ol>
+<li>
+<p><strong>En <code>srv</code></strong>, prepara el contenido. En Ubuntu, el directorio raíz de los anónimos es <code>/srv/ftp</code> (el directorio personal del usuario del sistema <code>ftp</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/ftp/pub
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Área pública de apellido.test&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/srv/ftp/pub/LEEME.txt
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>root:root<span class="w"> </span>/srv/ftp
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>a+rX,go-w<span class="w"> </span>/srv/ftp
+</span></code></pre></div>
+</li>
+<li>
+<p>Añade al final de <code>/etc/vsftpd.conf</code>:</p>
+<div class="language-ini highlight"><span class="filename">/etc/vsftpd.conf (al final)</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Acceso anónimo de solo lectura</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="na">anonymous_enable</span><span class="o">=</span><span class="s">YES</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="na">anon_root</span><span class="o">=</span><span class="s">/srv/ftp</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># No pedir contraseña a los anónimos</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="na">no_anon_password</span><span class="o">=</span><span class="s">YES</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="c1"># Sin subidas, ni directorios nuevos, ni cambios</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="na">anon_upload_enable</span><span class="o">=</span><span class="s">NO</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="na">anon_mkdir_write_enable</span><span class="o">=</span><span class="s">NO</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="na">anon_other_write_enable</span><span class="o">=</span><span class="s">NO</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Reinicia vsftpd y, <strong>desde el cliente</strong>, entra como anónimo e intenta descargar y subir:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>lftp<span class="w"> </span>-u<span class="w"> </span>anonymous,<span class="w"> </span>ftp.apellido.test
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ls pub
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>get pub/LEEME.txt
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>put /etc/hostname        # debe fallar: 550 Permission denied.
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>bye
+</span></code></pre></div>
+</li>
+</ol>
+<h2 id="11-parte-a-guiada-limites-de-conexiones-y-de-velocidad">⁠11. Parte A (guiada): límites de conexiones y de velocidad<a class="headerlink" href="#11-parte-a-guiada-limites-de-conexiones-y-de-velocidad" title="Permanent link">&para;</a></h2>
+<p>Un servidor público debe protegerse del abuso.</p>
+<ol>
+<li>
+<p>Añade al final de <code>/etc/vsftpd.conf</code>:</p>
+<div class="language-ini highlight"><span class="filename">/etc/vsftpd.conf (al final)</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Máximo de clientes conectados a la vez</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="na">max_clients</span><span class="o">=</span><span class="s">20</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Máximo de conexiones desde una misma IP</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="na">max_per_ip</span><span class="o">=</span><span class="s">3</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c1"># Velocidad máxima por sesión (bytes/s): 1 MB/s usuarios locales, 512 KB/s anónimos</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="na">local_max_rate</span><span class="o">=</span><span class="s">1048576</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="na">anon_max_rate</span><span class="o">=</span><span class="s">524288</span>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="c1"># Desconectar sesiones inactivas tras 2 minutos</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="na">idle_session_timeout</span><span class="o">=</span><span class="s">120</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Reinicia vsftpd y crea un fichero grande en el área pública:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>vsftpd
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>sudo<span class="w"> </span>fallocate<span class="w"> </span>-l<span class="w"> </span>10M<span class="w"> </span>/srv/ftp/pub/grande.bin
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>En el cliente</strong>, comprueba el <strong>límite de velocidad</strong>. La descarga de 10 MB debe tardar unos 20 segundos; <code>curl</code> muestra la velocidad media en la columna <code>Average Dload</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>curl<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>ftp://ftp.apellido.test/pub/grande.bin
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba el <strong>límite por IP</strong> lanzando cuatro descargas a la vez:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;descarga </span><span class="nv">$i</span><span class="s2">: %{response_code}\n&quot;</span><span class="w"> </span>ftp://ftp.apellido.test/pub/grande.bin<span class="w"> </span><span class="p">&amp;</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">done</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="nb">wait</span>
+</span></code></pre></div>
+<p>Tres terminan bien (<code>226</code>) y una es rechazada (<code>421</code>): el servidor responde <code>421 There are too many connections from your internet address.</code></p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">FileZilla y max_per_ip</p>
+<p>FileZilla abre varias conexiones a la vez (una para navegar y otras para las transferencias). Si te da errores <code>421</code>, limita sus conexiones: para todos los sitios, en <em>Edición → Opciones… → Transferencias</em> ("Máximo número de transferencias simultáneas", 2 por defecto); solo para este sitio, en el <em>Gestor de sitios</em>, pestaña "Opciones de Transferencia" → "Limitar el número de conexiones simultáneas".</p>
+</div>
+<h2 id="12-parte-a-guiada-diagnosticar-problemas-con-los-registros">⁠12. Parte A (guiada): diagnosticar problemas con los registros<a class="headerlink" href="#12-parte-a-guiada-diagnosticar-problemas-con-los-registros" title="Permanent link">&para;</a></h2>
+<p>Cuando algo falla, el cliente solo muestra un código. El <strong>porqué</strong> está en los registros del servidor (<a href="../2.protocolo-FTP.html#25-diagnostico-de-problemas">teoría</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Qué cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/log/vsftpd.log</code></td>
+<td>Conexiones, inicios de sesión y transferencias</td>
+</tr>
+<tr>
+<td><code>sudo journalctl -u vsftpd</code></td>
+<td>Si el servicio arranca, y los fallos de autenticación</td>
+</tr>
+</tbody>
+</table>
+<p>Deja en <code>srv</code> una terminal con el registro en directo (<code>sudo tail -f /var/log/vsftpd.log</code>) y provoca estas cuatro averías:</p>
+<h3 id="121-una-contrasena-incorrecta">⁠12.1. Una contraseña incorrecta<a class="headerlink" href="#121-una-contrasena-incorrecta" title="Permanent link">&para;</a></h3>
+<p>Desde el cliente: <code>curl -u editor:mala ftp://ftp.apellido.test/</code>. El cliente recibe <code>530 Login incorrect.</code> y el registro muestra <code>[editor] FAIL LOGIN</code>. En el journal, PAM explica el motivo:</p>
+<div class="language-text highlight"><span class="filename">sudo journalctl -u vsftpd (salida real)</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>pam_unix(vsftpd:auth): authentication failure; logname= uid=0 euid=0 tty=ftp ruser=editor rhost=::ffff:10.0.0.100  user=editor
+</span></code></pre></div>
+<h3 id="122-una-subida-a-un-sitio-sin-permiso">⁠12.2. Una subida a un sitio sin permiso<a class="headerlink" href="#122-una-subida-a-un-sitio-sin-permiso" title="Permanent link">&para;</a></h3>
+<p>Sube un fichero a la <strong>raíz</strong> de la jaula, que es de <code>root</code>: <code>curl -T /etc/hostname -u editor ftp://ftp.apellido.test/</code>. El servidor responde <code>553</code> y el registro muestra <code>FAIL UPLOAD</code>. La solución es subirlo a <code>web/</code>.</p>
+<h3 id="123-el-rango-pasivo-cerrado">⁠12.3. El rango pasivo cerrado<a class="headerlink" href="#123-el-rango-pasivo-cerrado" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>, quita la regla del rango pasivo: <code>sudo ufw delete allow from 10.0.0.0/24 to any port 40000:40100 proto tcp</code>. Desde el cliente, <code>curl -u editor --connect-timeout 10 ftp://ftp.apellido.test/</code> inicia sesión, pero el listado termina en <code>curl: (28) Connection time-out</code>. En el servidor no queda rastro: el cortafuegos descarta los paquetes antes de que lleguen a vsftpd. Vuelve a añadir la regla.</p>
+<h3 id="124-un-error-en-la-configuracion">⁠12.4. Un error en la configuración<a class="headerlink" href="#124-un-error-en-la-configuracion" title="Permanent link">&para;</a></h3>
+<p>Añade un comentario al final de una directiva de <code>/etc/vsftpd.conf</code>: cambia <code>anonymous_enable=YES</code> por <code>anonymous_enable=YES   # anónimos</code> y reinicia. vsftpd <strong>no arranca</strong>, y <code>systemctl status vsftpd</code> solo dice <code>status=2/INVALIDARGUMENT</code>. Para ver el motivo, ejecuta el servidor a mano en la terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>vsftpd
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>500 OOPS: bad bool value in config file for: anonymous_enable
+</span></code></pre></div>
+<p>Quita el comentario y arranca el servicio con <code>sudo systemctl start vsftpd</code>. Si <code>sudo vsftpd</code> no muestra ningún error, es que la configuración es correcta y se ha quedado en marcha: párala con ++ctrl+c++. Con el servicio ya funcionando, <code>sudo vsftpd</code> responde <code>could not bind listening IPv6 socket</code>, porque el puerto 21 está ocupado.</p>
+<div class="admonition note">
+<p class="admonition-title">No siempre falla al arrancar</p>
+<p>Con una directiva <strong>numérica</strong> (<code>max_per_ip=3   # tres por IP</code>), vsftpd lee el número y descarta el resto, así que funciona. Con una <strong>ruta</strong> (<code>anon_root=/srv/ftp   # área pública</code>), arranca, pero la ruta no existe y los anónimos reciben <code>500 OOPS: cannot change directory:/srv/ftp   # área pública</code>. La regla segura es la misma: comentarios siempre en su propia línea.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">El informe lo comprueba</p>
+<p>El <em>script</em> de comprobación busca en los registros las huellas de estos fallos (<code>FAIL LOGIN</code>, <code>FAIL UPLOAD</code>, el rechazo por <code>max_per_ip</code> del apartado 11 y el arranque fallido) y adjunta las últimas líneas del registro como evidencia.</p>
+</div>
+<h2 id="13-parte-a-guiada-y-el-navegador">⁠13. Parte A (guiada): ¿y el navegador?<a class="headerlink" href="#13-parte-a-guiada-y-el-navegador" title="Permanent link">&para;</a></h2>
+<p>Abre Firefox en el cliente y escribe <code>ftp://ftp.apellido.test/pub/</code>. Los navegadores actuales <strong>ya no admiten FTP</strong> (Chrome desde la versión 88, Firefox desde la 90): como mucho, ofrecen abrir la dirección con otra aplicación. Para que los usuarios accedan a ficheros desde el navegador se usa HTTPS, por ejemplo con WebDAV (práctica <a href="3.webdav.html">T4.3</a>).</p>
+<h2 id="14-parte-b-reto">⁠14. Parte B: reto<a class="headerlink" href="#14-parte-b-reto" title="Permanent link">&para;</a></h2>
+<p>Ahora tienes que conseguir un objetivo <strong>sin instrucciones paso a paso</strong>. Usa la <a href="../2.protocolo-FTP.html#242-directivas-de-control-de-vsftpd">teoría</a>, el manual de vsftpd (<code>man vsftpd.conf</code>) y las pistas si te atascas.</p>
+<h3 id="141-r1-solo-pueden-entrar-los-usuarios-autorizados">⁠14.1. R1: solo pueden entrar los usuarios autorizados<a class="headerlink" href="#141-r1-solo-pueden-entrar-los-usuarios-autorizados" title="Permanent link">&para;</a></h3>
+<p>Ahora cualquier usuario del sistema con contraseña puede entrar por FTP, <strong>incluido tu usuario de administración</strong>. Haz que solo puedan iniciar sesión <code>editor</code> y los anónimos.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
+<ul>
+<li><code>curl -v -u &lt;tu_usuario&gt; ftp://ftp.apellido.test/</code> reciba <code>530 Permission denied.</code> <strong>justo después de <code>USER</code></strong>, sin llegar a enviar la contraseña (si después haces la ampliación A1, añade <code>--ssl-reqd</code>: sin TLS, el servidor te rechaza antes por no cifrar);</li>
+<li><code>editor</code> y los anónimos sigan entrando.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>Busca en <code>man vsftpd.conf</code> las directivas que empiezan por <code>userlist_</code>. Fíjate en qué significa <code>userlist_deny</code> con <code>YES</code> y con <code>NO</code>.</li>
+<li>Ubuntu ya trae <code>/etc/ftpusers</code>, una lista de usuarios <strong>prohibidos</strong> (<code>root</code>, <code>daemon</code>...) que comprueba PAM. ¿En qué se diferencia de lo que pide el reto?</li>
+<li>Si los anónimos dejan de entrar, piensa con qué nombre de usuario lo hacen.</li>
+</ul>
+</details>
+<h2 id="15-ampliacion-optativa">⁠15. Ampliación (optativa)<a class="headerlink" href="#15-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos dos objetivos <strong>suben nota</strong>, pero no son obligatorios. Hazlos cuando tengas terminados la parte guiada y el reto R1. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>. Para la A1, repasa la <a href="../3.protocolos-seguros-SFTP-FTPS.html#31-ftps-ftp-sobre-tls">teoría de FTPS</a>.</p>
+<h3 id="151-a1-ftps-obligatorio-con-un-certificado-de-tu-ca">⁠15.1. A1: FTPS obligatorio, con un certificado de tu CA<a class="headerlink" href="#151-a1-ftps-obligatorio-con-un-certificado-de-tu-ca" title="Permanent link">&para;</a></h3>
+<p>La contraseña de <code>editor</code> no puede seguir viajando en claro. Haz que vsftpd <strong>exija TLS</strong> (FTPS explícito) a los usuarios locales, tanto para iniciar sesión como para los datos, con un certificado para <strong><code>ftp.apellido.test</code></strong> firmado por <strong>tu CA</strong> (la de la T3.3). Los anónimos pueden seguir entrando sin cifrar: el área pública no tiene secretos.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
+<ul>
+<li><code>curl -v -u editor ftp://ftp.apellido.test/</code> reciba <code>530 Non-anonymous sessions must use encryption.</code>;</li>
+<li><code>curl --ssl-reqd -u editor ftp://ftp.apellido.test/</code> liste el directorio <strong>sin</strong> <code>-k</code> (el cliente confía en el certificado);</li>
+<li>FileZilla conecte con el cifrado <strong>"Requiere FTP explícito sobre TLS"</strong> y, al mostrarte el certificado, veas que lo emite tu CA (FileZilla tiene su propia lista de certificados de confianza: te lo enseña la primera vez aunque el sistema ya confíe en tu CA, salvo que marques "Usar almacén de confianza del sistema para validar certificados TLS" en <em>Edición → Opciones… → Conexión</em>);</li>
+<li>en Wireshark veas <code>AUTH TLS</code>, la respuesta <code>234</code> y, después, ningún <code>USER</code> ni <code>PASS</code> legible;</li>
+<li><code>curl ftp://ftp.apellido.test/pub/</code> (anónimo) siga funcionando.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>El certificado se hace como en el reto R1 de la T3.3: la clave y la CSR en <code>srv</code>, la firma en el cliente con tu CA. El nombre debe ir en el <strong>SAN</strong> (<code>subjectAltName = DNS:ftp.apellido.test</code>).</li>
+<li>Busca en <code>man vsftpd.conf</code> las directivas que empiezan por <code>ssl_</code>, <code>rsa_</code> y <code>force_</code>. Hay una para los anónimos que empieza por <code>allow_anon</code>.</li>
+<li>La clave privada debe ser legible solo por <code>root</code> (<code>chmod 600</code>).</li>
+<li>Tu cliente ya confía en tu CA desde la T3.3 (<code>update-ca-certificates</code>): por eso <code>curl</code> no necesitará <code>-k</code>.</li>
+</ul>
+</details>
+<h3 id="152-a2-una-cuota-de-espacio-para-editor">⁠15.2. A2: una cuota de espacio para editor<a class="headerlink" href="#152-a2-una-cuota-de-espacio-para-editor" title="Permanent link">&para;</a></h3>
+<p><code>editor</code> podría llenar el disco del servidor subiendo ficheros. Los datos de los usuarios FTP deben estar en un <strong>volumen propio</strong> de 256 MB, montado en <code>/srv/ftp-usuarios</code> con <strong>cuotas de disco</strong>, y <code>editor</code> no podrá ocupar más de <strong>25 MB</strong> (con aviso a partir de 20 MB). El volumen debe montarse solo al arrancar.</p>
+<p>Como no vas a añadir un disco a la máquina virtual, el volumen será un <strong>fichero de imagen</strong> (por ejemplo, <code>/var/lib/ftp-usuarios.img</code>) con un sistema de ficheros ext4.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li>en <code>srv</code>, <code>findmnt /srv/ftp-usuarios</code> muestre un dispositivo <code>loop</code> con la opción <code>usrquota</code>, también después de reiniciar;</li>
+<li><code>sudo quota -s -u editor</code> muestre los límites de 20 MB y 25 MB;</li>
+<li>desde el cliente, al subir ficheros que sumen más de 25 MB a <code>web/</code>, la subida se corte (<code>lftp</code> muestra <code>451 Failure writing to local file.</code>).</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>Pasos: crear el fichero (<code>fallocate</code>), darle formato ext4 <strong>con la función de cuotas</strong> (<code>mkfs.ext4 -O quota -E quotatype=usrquota</code>), montarlo y fijar la cuota con <code>setquota</code>. La <a href="../2.protocolo-FTP.html#243-cuotas-de-disco">teoría</a> tiene un ejemplo. Necesitas el paquete <code>quota</code>.</li>
+<li><strong>Cuidado</strong>: si montas el volumen directamente sobre <code>/srv/ftp-usuarios</code>, su contenido actual queda oculto. Móntalo antes en <code>/mnt</code>, copia lo que hay (<code>sudo cp -a /srv/ftp-usuarios/. /mnt/</code>), desmóntalo y móntalo en su sitio.</li>
+<li>En <code>/etc/fstab</code>: el fichero como origen, el tipo <code>ext4</code> y las opciones <code>loop,usrquota,nofail</code> (<code>nofail</code> evita que el sistema se quede sin arrancar si algo va mal). Después, <code>sudo systemctl daemon-reload</code> y <code>sudo mount /srv/ftp-usuarios</code>.</li>
+<li>Los avisos <code>Cannot stat() mounted device tmpfs</code> de las órdenes de cuotas son inofensivos.</li>
+</ul>
+</details>
+<h2 id="16-parte-c-comprobacion-e-informe">⁠16. Parte C: comprobación e informe<a class="headerlink" href="#16-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-ftp.sh</code> comprueba tu laboratorio y genera un informe de texto con los resultados y las evidencias (configuración, jaula, registro, respuestas del servidor y, si has hecho la ampliación, certificado y cuotas). <strong>No cambia nada</strong>: solo consulta. Si algo falla, corrígelo y vuelve a ejecutarlo. Ejecútalo primero en el <strong>cliente</strong> y después en <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD04/Tareas/scripts/comprobar-ftp.sh
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>bash<span class="w"> </span>comprobar-ftp.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita curl, openssl y dig)</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-ftp.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido (el del dominio), las IP del escenario y el usuario FTP (con los valores de la práctica por defecto). En el cliente pide también la <strong>contraseña de <code>editor</code></strong>: no se muestra al escribirla ni se guarda en el informe. Cada ejecución genera un fichero <code>informe-T4.1-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>. En el cliente tarda alrededor de un minuto, porque mide la velocidad y el límite de conexiones. Al final, el resumen separa las comprobaciones obligatorias (deben salir todas <code>[ OK  ]</code>) de las de la ampliación (<code>[  -  ]</code> = sin hacer).</p>
+<div class="admonition tip">
+<p class="admonition-title">Haz antes la parte guiada completa</p>
+<p>Algunas comprobaciones de <code>srv</code> buscan en los registros las huellas de las pruebas (las descargas simultáneas del apartado 11 y las averías del apartado 12) y los ficheros <code>logo-ascii.png</code> y <code>logo-bin.png</code> del apartado 9.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+<p>Si tienes que reinstalar o cambiar alguna máquina virtual, avísalo al entregar. Si clonas una máquina, regenera su identificador: <code>sudo rm /etc/machine-id &amp;&amp; sudo systemd-machine-id-setup</code> (y reinicia).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="17-parte-d-cuestionario">⁠17. Parte D: cuestionario<a class="headerlink" href="#17-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar con tu servidor y tus capturas de Wireshark: tenlos a mano mientras lo haces.</p>
+<h2 id="18-ejercicios">⁠18. Ejercicios<a class="headerlink" href="#18-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Seguridad</p>
+<p>Con lo que viste en el apartado 8.4, ¿es seguro usar FTP sin cifrar para conectarse a un servidor a través de Internet? ¿Qué tendría que hacer un atacante conectado a tu misma wifi para robarte la contraseña? Si el servidor exigiera FTPS (teoría, apartado 3.1, o ampliación A1), ¿qué vería ese atacante?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Cortafuegos</p>
+<p>En una empresa cuyo cortafuegos bloquea todas las conexiones <strong>entrantes</strong> a los equipos de los empleados, pero permite las salientes, ¿qué modo de FTP debe usar un empleado para conectarse a un servidor externo? Razónalo según <strong>quién abre la conexión de datos</strong>, con lo que viste en el apartado 8.3. ¿Por qué FTPS complica aún más las cosas al cortafuegos <strong>del servidor</strong>?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: ASCII y binario</p>
+<p>Explica qué bytes ha cambiado el modo ASCII en tu <code>logo-ascii.png</code> (usa la salida de <code>xxd</code>) y por qué el fichero ha crecido. Si transfirieras un <em>script</em> de Linux a Windows en modo ASCII, ¿se rompería o sería útil?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: La jaula</p>
+<p>¿Qué podría hacer un atacante con la contraseña de <code>editor</code> si no estuviera enjaulado? ¿Por qué la raíz de la jaula es de <code>root</code> y <code>editor</code> escribe en <code>web</code>? ¿Qué error has visto al intentar subir un fichero a la raíz de la jaula?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Anónimo y límites</p>
+<p>¿Por qué el área anónima debe ser de solo lectura? Explica para qué sirven <code>max_clients</code>, <code>max_per_ip</code> y <code>anon_max_rate</code>, y qué abuso frena cada uno. ¿Por qué el límite de espacio en disco no se configura en vsftpd (teoría, apartado 2.4.3)?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: Diagnóstico</p>
+<p>Completa una tabla con las cuatro averías del apartado 12: qué veía el cliente (código o síntoma), dónde encontraste la causa y cómo la solucionaste. ¿Por qué la avería del rango pasivo no deja rastro en el registro de vsftpd?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 7: Listas de usuarios</p>
+<p>En el reto R1, ¿qué diferencia hay entre <code>/etc/ftpusers</code> y tu lista de <code>userlist_file</code>? ¿Por qué con <code>userlist_deny=NO</code> el servidor rechaza al usuario <strong>antes</strong> de pedirle la contraseña, y qué ventaja tiene eso?</p>
+</div>
+<h2 id="19-entrega">⁠19. Entrega<a class="headerlink" href="#19-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 7. Si has hecho la ampliación, no hace falta explicarla: el informe ya la recoge.</li>
+</ol>
+<p>La <strong>ficha del servicio</strong> para los usuarios se entrega una sola vez para toda la unidad, con la <a href="3.webdav.html">T4.3</a>: ahí explicarás por qué la empresa no usa FTP.</p>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Manual de <code>vsftpd.conf</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man5/vsftpd.conf.5.html">https://manpages.ubuntu.com/manpages/noble/man5/vsftpd.conf.5.html</a></li>
+<li>Ubuntu Server, FTP: <a href="https://documentation.ubuntu.com/server/how-to/networking/ftp/">https://documentation.ubuntu.com/server/how-to/networking/ftp/</a></li>
+<li>Manual de <code>lftp</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man1/lftp.1.html">https://manpages.ubuntu.com/manpages/noble/man1/lftp.1.html</a></li>
+<li>Manual de <code>setquota</code>: <a href="https://manpages.ubuntu.com/manpages/noble/man8/setquota.8.html">https://manpages.ubuntu.com/manpages/noble/man8/setquota.8.html</a></li>
+<li>RFC 959, <em>File Transfer Protocol</em>: <a href="https://datatracker.ietf.org/doc/html/rfc959">https://datatracker.ietf.org/doc/html/rfc959</a></li>
+<li>RFC 4217, <em>Securing FTP with TLS</em>: <a href="https://datatracker.ietf.org/doc/html/rfc4217">https://datatracker.ietf.org/doc/html/rfc4217</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>
