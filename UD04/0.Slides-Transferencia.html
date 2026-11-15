@@ -247,7 +247,7 @@
 <pre data-title="Primera conexión (salida real)" class="term"><code class="nohighlight" data-noescape>The authenticity of host 'ftp.garcia.test (10.0.0.25)' can't be established.
 ED25519 key fingerprint is: <span class="hl">SHA256:ybMI54s0JmfvtkK58NeOhm1v4c8sS0xVC+mY0v7Rx04</span>
 Are you sure you want to continue connecting (yes/no/[fingerprint])?</code></pre>
-<div class="box tip fragment"><strong class="t">Compárala antes de decir yes</strong>En el servidor: <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Después, el cliente confía para siempre (TOFU).</div>
+<div class="box tip fragment"><strong class="t">Compárala antes de decir yes</strong>En el servidor: <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>. Después, el cliente confía para siempre: es el modelo <b>TOFU</b> (<i>Trust On First Use</i>, confianza en el primer uso).</div>
 </section>
 
 <section>

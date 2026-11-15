@@ -1386,6 +1386,23 @@
 <p class="admonition-title">Protege la clave privada</p>
 <p>La clave privada equivale a tu contraseña: quien la tenga entra en tus servidores. Protégela con una <strong>frase de paso</strong> (<em>passphrase</em>) y usa <code>ssh-agent</code> para no tener que escribirla cada vez. El algoritmo recomendado hoy es <strong>Ed25519</strong>; RSA solo con 3072 bits o más.</p>
 </div>
+<details class="info">
+<summary>Cómo funciona <code>ssh-agent</code></summary>
+<p><code>ssh-agent</code> es un programa que se ejecuta en segundo plano en tu sesión y <strong>guarda en memoria las claves privadas ya descifradas</strong>. Sin él, cada <code>ssh</code>, <code>sftp</code>, <code>scp</code> o <code>rsync</code> tendría que descifrar el fichero de la clave y te pediría la frase de paso en cada conexión.</p>
+<ol>
+<li><code>ssh-add</code> te pide la frase de paso <strong>una sola vez</strong> y entrega la clave descifrada al agente.</li>
+<li>El agente escucha en un <em>socket</em> local; la variable <code>SSH_AUTH_SOCK</code> indica dónde está.</li>
+<li>Al conectarte, el servidor envía un reto; <code>ssh</code> pide al agente que lo <strong>firme</strong> y solo recibe la firma. La clave privada <strong>nunca sale del agente</strong>.</li>
+</ol>
+<div class="language-bash highlight"><span class="filename">Uso básico del agente</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w">            </span><span class="c1"># arrancarlo (en un escritorio suele estar ya en marcha)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519<span class="w">         </span><span class="c1"># pide la frase de paso una vez</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ssh-add<span class="w"> </span>-l<span class="w">                        </span><span class="c1"># claves cargadas (con su huella)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ssh-add<span class="w"> </span>-t<span class="w"> </span>1h<span class="w"> </span>~/.ssh/id_ed25519<span class="w">   </span><span class="c1"># cargarla solo durante una hora</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ssh-add<span class="w"> </span>-D<span class="w">                        </span><span class="c1"># vaciar el agente</span>
+</span></code></pre></div>
+<p>Con <code>AddKeysToAgent yes</code> en <code>~/.ssh/config</code>, la clave se añade al agente la primera vez que se usa. En los escritorios Linux, el agente lo arranca la sesión gráfica; en Windows es el servicio <em>OpenSSH Authentication Agent</em>, desactivado por defecto (<code>Set-Service ssh-agent -StartupType Automatic</code> y <code>Start-Service ssh-agent</code> en PowerShell como administrador); PuTTY usa su propio agente, <em>Pageant</em>.</p>
+<p><strong>Riesgos</strong>: mientras la clave está cargada, quien pueda usar el <em>socket</em> (otro proceso tuyo o <code>root</code> de esa máquina) puede <strong>firmar con ella</strong>, aunque no pueda copiarla. Por eso conviene limitar el tiempo (<code>-t</code>) o bloquear el agente (<code>ssh-add -x</code>). El <strong>reenvío del agente</strong> (<code>ssh -A</code>) lleva ese riesgo al servidor al que te conectas: su <code>root</code> podría usar tu agente mientras estás conectado. Para saltar de un servidor a otro es más seguro <code>ssh -J</code> (<em>ProxyJump</em>), que no expone el agente.</p>
+</details>
 <h2 id="23-la-clave-del-servidor-known_hosts">⁠2.3. La clave del servidor: known_hosts<a class="headerlink" href="#23-la-clave-del-servidor-known_hosts" title="Permanent link">&para;</a></h2>
 <p>En SSH hay <strong>dos</strong> parejas de claves, y es fácil confundirlas. La del <strong>usuario</strong> demuestra al servidor quién eres. La del <strong>servidor</strong> (<em>host key</em>) demuestra al cliente que está hablando con el servidor de verdad y no con un impostor que se ha puesto en medio.</p>
 <figure>
@@ -1395,22 +1412,22 @@
 </figcaption>
 </figure>
 <p>La primera vez que te conectas a un servidor, el cliente no conoce su clave y te muestra su <strong>huella</strong> (<em>fingerprint</em>):</p>
-<div class="language-text highlight"><span class="filename">Primera conexión (salida real)</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The authenticity of host 'ftp.garcia.test (10.0.0.25)' can't be established.
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ED25519 key fingerprint is: SHA256:ybMI54s0JmfvtkK58NeOhm1v4c8sS0xVC+mY0v7Rx04
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>This key is not known by any other names.
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Are you sure you want to continue connecting (yes/no/[fingerprint])?
+<div class="language-text highlight"><span class="filename">Primera conexión (salida real)</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>The authenticity of host 'ftp.garcia.test (10.0.0.25)' can't be established.
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ED25519 key fingerprint is: SHA256:ybMI54s0JmfvtkK58NeOhm1v4c8sS0xVC+mY0v7Rx04
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>This key is not known by any other names.
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Are you sure you want to continue connecting (yes/no/[fingerprint])?
 </span></code></pre></div>
 <p>Antes de responder <code>yes</code>, hay que comprobar que la huella coincide con la del servidor, que el administrador consulta en el propio servidor:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
 </span></code></pre></div>
 <p>Si coincide, el cliente guarda la clave en <code>~/.ssh/known_hosts</code> (en Ubuntu, con el nombre del servidor cifrado: <code>|1|8HfCt3Nf...</code>) y no vuelve a preguntar. Este modelo se llama <strong>TOFU</strong> (<em>Trust On First Use</em>): se confía en la primera conexión, así que esa primera comprobación es la importante.</p>
 <p>Si un día la clave que entrega el servidor <strong>no coincide</strong> con la guardada, el cliente se niega a conectar:</p>
-<div class="language-text highlight"><span class="filename">La clave del servidor ha cambiado (salida real)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Someone could be eavesdropping on you right now (man-in-the-middle attack)!
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>It is also possible that a host key has just been changed.
+<div class="language-text highlight"><span class="filename">La clave del servidor ha cambiado (salida real)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>It is also possible that a host key has just been changed.
 </span></code></pre></div>
 <p>Puede ser un ataque de intermediario o un cambio legítimo (se ha reinstalado el servidor o se ha cambiado la IP de máquina). <strong>No se continúa</strong> hasta averiguar cuál de las dos cosas ha pasado. Si el cambio es legítimo, se borra la clave antigua con <code>ssh-keygen -R ftp.apellido.test</code> y se vuelve a comprobar la huella.</p>
 <h2 id="24-herramientas-sobre-ssh">⁠2.4. Herramientas sobre SSH<a class="headerlink" href="#24-herramientas-sobre-ssh" title="Permanent link">&para;</a></h2>
@@ -1421,12 +1438,12 @@
 </ul>
 <h2 id="25-usuarios-que-solo-pueden-usar-sftp">⁠2.5. Usuarios que solo pueden usar SFTP<a class="headerlink" href="#25-usuarios-que-solo-pueden-usar-sftp" title="Permanent link">&para;</a></h2>
 <p>A menudo se quiere que un usuario pueda subir ficheros por SFTP, pero <strong>no</strong> abrir una consola en el servidor ni ver el resto del sistema. OpenSSH lo permite con un grupo especial, un bloque <code>Match</code> y una jaula (<em>chroot</em>), con una regla que verás también en FTP: la raíz de la jaula debe ser de <code>root</code> y nadie más puede escribir en ella; dentro, una subcarpeta del usuario.</p>
-<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/20-sftponly.conf</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a># Los miembros de sftponly solo pueden usar SFTP, enjaulados en /srv/sftp/&lt;usuario&gt;
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Match Group sftponly
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    ChrootDirectory /srv/sftp/%u
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    ForceCommand internal-sftp
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    AllowTcpForwarding no
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    X11Forwarding no
+<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/20-sftponly.conf</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a># Los miembros de sftponly solo pueden usar SFTP, enjaulados en /srv/sftp/&lt;usuario&gt;
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Match Group sftponly
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    ChrootDirectory /srv/sftp/%u
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    ForceCommand internal-sftp
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    AllowTcpForwarding no
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    X11Forwarding no
 </span></code></pre></div>
 <ul>
 <li><code>ChrootDirectory</code>: la jaula (<code>%u</code> es el nombre del usuario).</li>
@@ -1478,8 +1495,8 @@
 </tbody>
 </table>
 <p><code>ssh -v</code> muestra paso a paso qué hace el cliente (qué claves ofrece y qué métodos acepta el servidor), y el registro del servidor explica el rechazo. Por ejemplo, si el directorio personal tiene permiso de escritura para otros, OpenSSH ignora la clave por seguridad:</p>
-<div class="language-text highlight"><span class="filename">sudo journalctl -u ssh (salida real)</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Authentication refused: bad ownership or modes for directory /home/ana
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Connection closed by authenticating user ana 10.0.0.100 port 40552 [preauth]
+<div class="language-text highlight"><span class="filename">sudo journalctl -u ssh (salida real)</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Authentication refused: bad ownership or modes for directory /home/ana
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Connection closed by authenticating user ana 10.0.0.100 port 40552 [preauth]
 </span></code></pre></div>
 <h2 id="27-ejercicios">⁠2.7. Ejercicios<a class="headerlink" href="#27-ejercicios" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
@@ -1489,7 +1506,7 @@
 <details class="success">
 <summary>Solución: Ejercicio 1</summary>
 <p><code>rsync</code> sobre SSH (o <code>scp</code>/<code>sftp</code>), programado con <code>cron</code> o un temporizador de systemd, por ejemplo:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>rsync<span class="w"> </span>-a<span class="w"> </span>--delete<span class="w"> </span>/var/www/<span class="w"> </span>copias@10.0.0.40:/copias/web/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>rsync<span class="w"> </span>-a<span class="w"> </span>--delete<span class="w"> </span>/var/www/<span class="w"> </span>copias@10.0.0.40:/copias/web/
 </span></code></pre></div>
 <p>Con <strong>autenticación por clave pública</strong>: una tarea automática no puede escribir una contraseña, y guardarla en un <em>script</em> en texto plano sería un riesgo. Lo ideal es una clave dedicada a esa tarea y, en el servidor de copias, un usuario con permisos mínimos y la clave limitada en <code>authorized_keys</code> (opciones <code>restrict</code> y <code>from="..."</code>, o una orden concreta).</p>
 </details>
