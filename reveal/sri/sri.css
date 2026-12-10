@@ -148,6 +148,20 @@
 .reveal .cols.c64 { grid-template-columns: 6fr 4fr; }
 .reveal .cols.c46 { grid-template-columns: 4fr 6fr; }
 .reveal .cols.mid { align-items: center; }
+/* Tarjetas y avisos de una misma fila, con la misma altura (y todas las filas iguales);
+   «equal» lo fuerza en cualquier fila. No se llama «stretch»: Reveal le fija la altura. */
+.reveal .cols:not(.mid) > :is(.card, .box) { align-self: stretch; }
+.reveal .cols:not(.mid):has(> .card), .reveal .grid:has(> .card) { grid-auto-rows: 1fr; }
+.reveal .cols.equal { align-items: stretch; }
+.reveal .flow.equal .step { display: flex; flex-direction: column; justify-content: center; }
+
+/* Bloques seguidos (filas, tarjetas sueltas, avisos, código...): nunca pegados.
+   Solo entre hermanos directos de la diapositiva o de .vfill, no dentro de una fila;
+   dentro de una columna, style="margin-top: 16px;" */
+.reveal :is(.slides section, .vfill) > :is(.cols, .grid, .vs, .card, .box, .flow, .steps, .quiz, .anat, figure, table, pre)
+  + :is(.cols, .grid, .vs, .card, .box, .flow, .steps, .quiz, .anat, figure, table, pre) {
+  margin-top: 16px;
+}
 
 .reveal .card {
   background: var(--soft); border: 2px solid var(--p-light); border-radius: 16px;
@@ -261,11 +275,31 @@
 
 /* ---------- Diagramas (SVG de los apuntes) ---------- */
 .reveal img { border: none; box-shadow: none; }
-.reveal .fig { text-align: center; margin: 0; }
+.reveal .fig { text-align: center; margin: 0 0 16px; }
 .reveal .fig img { width: 100%; height: auto; max-height: 540px; object-fit: contain; }
 .reveal .fig.tall img { max-height: 590px; }
 .reveal .fig.short img { max-height: 400px; }
 .reveal .fig figcaption { font-size: 0.62em; color: var(--muted); margin-top: 6px; }
+
+/* Figura que ocupa todo el alto libre: <div class="vfill"> con la figura
+   (<figure class="fig grow">) y, debajo, las cajas o el texto. La figura crece hasta
+   llenar lo que dejan las demás, sin ajustar max-height a mano. Vale con títulos de
+   cualquier número de líneas: .vfill ocupa lo que deja la cabecera. */
+.reveal .slides section > .vfill { flex: 1 1 0; min-height: 0; margin: 0 !important; padding-bottom: 24px; display: flex; flex-direction: column; } /* el pie libre para las flechas */
+.reveal .vfill > * { flex: none; }
+.reveal .vfill > .fig.grow { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin: 0 0 16px; }
+.reveal .vfill > .fig.grow:last-child { margin-bottom: 0; }
+.reveal .vfill > .fig.grow img { flex: 1 1 0; min-height: 0; max-height: none; width: 100%; object-fit: contain; }
+
+/* Explicación bajo una figura, de tamaño legible (figcaption queda para créditos y fuentes) */
+.reveal .caption { margin: -8px 0 12px; font-size: 0.72em; text-align: center; color: var(--muted); }
+
+/* Diapositiva de solo texto con poco contenido: letra más grande (el título no cambia).
+   <section class="grande"> */
+.reveal .slides section.grande { font-size: 1.15em; }
+.reveal .slides section.grande .hd h2 { font-size: calc(var(--r-main-font-size) * 1.35); }
+.reveal .slides section.grande .hd .num { font-size: calc(var(--r-main-font-size) * 0.75); }
+.reveal .slides section.grande table:not(.hljs-ln) { font-size: 0.82em; }
 
 /* ---------- Flujo de pasos ---------- */
 .reveal .flow { display: flex; align-items: stretch; gap: 0; margin: 16px 0; }
