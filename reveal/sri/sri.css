@@ -56,6 +56,8 @@
 }
 .reveal .slides section > .hd + * { margin-top: auto; }
 .reveal .slides section > :last-child:not(.hd) { margin-bottom: auto; }
+/* Las notas del ponente (aside.notes) no se ven: el último bloque visible es el anterior */
+.reveal .slides section > :has(+ aside.notes:last-child):not(.hd) { margin-bottom: auto; }
 
 .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
   font-family: var(--r-heading-font); color: var(--r-heading-color);
@@ -158,7 +160,7 @@
 /* Bloques seguidos (filas, tarjetas sueltas, avisos, código...): nunca pegados.
    Solo entre hermanos directos de la diapositiva o de .vfill, no dentro de una fila;
    dentro de una columna, style="margin-top: 16px;" */
-.reveal :is(.slides section, .vfill) > :is(.cols, .grid, .vs, .card, .box, .flow, .steps, .quiz, .anat, figure, table, pre)
+.reveal :is(.slides section, .vfill) > :is(.cols, .grid, .vs, .card, .box, .flow, .steps, .quiz, .answer, .anat, figure, table, pre)
   + :is(.cols, .grid, .vs, .card, .box, .flow, .steps, .quiz, .anat, figure, table, pre) {
   margin-top: 16px;
 }

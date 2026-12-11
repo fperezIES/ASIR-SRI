@@ -36,7 +36,7 @@
 <div class="cover">
   <span class="mdi mdi-dns big-icon"></span>
   <div class="kicker">Servicios de Red e Internet · UD02</div>
-  <h1>Sistema de Nombres de Dominio</h1>
+  <h1>Sistema de Nombres de Dominio (DNS)</h1>
   <div class="sub">De <code style="background:rgba(255,255,255,.15);color:#fff">www.upv.es</code> a <code style="background:rgba(255,255,255,.15);color:#fff">158.42.4.23</code>: cómo funciona, cómo se administra y cómo se protege el DNS</div>
   <div class="hint"><kbd>→</kbd> <kbd>←</kbd> avanzar y retroceder · <kbd>Esc</kbd> mapa de diapositivas · <kbd>S</kbd> notas · <kbd>Alt</kbd>+clic zoom</div>
 </div>
@@ -59,35 +59,35 @@
   </a>
   <a class="card c-red" href="#/b4" style="border-bottom:none">
     <span class="mdi mdi-shield-lock"></span><h3>4 · Seguridad</h3>
-    <p>Amenazas, <i>hardening</i>, DNSSEC, TSIG y DNS cifrado.</p>
+    <p>Amenazas, endurecimiento, respuestas firmadas y cifrado.</p>
   </a>
 </div>
 <div class="box tip mt"><strong class="t">Cómo moverse</strong>Cada bloque es una columna de diapositivas. Con <kbd>→</kbd> se recorren todas en orden; con <kbd>Esc</kbd> se ve el mapa completo y se salta a cualquier apartado.</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">UD02</span><h2>Al terminar la unidad sabrás…</h2><span class="mdi mdi-target"></span></div>
 <ul class="yes">
-  <li class="fragment">Explicar <b>por qué</b> hace falta un servicio de nombres y qué problemas resuelve.</li>
-  <li class="fragment">Describir la <b>jerarquía</b> del DNS: raíz, TLD, dominios, zonas y delegación.</li>
-  <li class="fragment">Seguir paso a paso una <b>resolución</b> y distinguir consultas recursivas e iterativas.</li>
-  <li class="fragment">Configurar un <b>resolutor</b> (Unbound) y un servidor <b>autoritativo</b> (BIND) con registros A, MX, CNAME y PTR.</li>
-  <li class="fragment">Diagnosticar con <code>dig</code> y aplicar medidas de <b>seguridad</b> al servicio.</li>
+  <li>Explicar <b>por qué</b> hace falta un servicio de nombres y qué problemas resuelve.</li>
+  <li>Describir la <b>jerarquía</b> de nombres: raíz, dominios de primer nivel, zonas y delegación.</li>
+  <li>Seguir paso a paso una <b>resolución</b> y distinguir consultas recursivas e iterativas.</li>
+  <li>Configurar un <b>resolutor</b> (Unbound) y un servidor <b>autoritativo</b> (BIND) con los registros más habituales.</li>
+  <li>Diagnosticar con <code>dig</code> y aplicar medidas de <b>seguridad</b> al servicio.</li>
 </ul>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">UD02</span><h2>Teoría y laboratorio van de la mano</h2><span class="mdi mdi-flask"></span></div>
 <div class="flow">
-  <div class="step c-teal"><span class="mdi mdi-human-male-board"></span><b>T2.1 Comandos DNS</b>dig, nslookup, caché<br><small>ejercicio de clase</small></div>
+  <div class="step c-teal"><span class="mdi mdi-human-male-board"></span><b>T2.1 Comandos DNS</b>dig, nslookup, caché (ejercicio de clase)</div>
   <div class="arrow"></div>
-  <div class="step c-teal"><span class="mdi mdi-file-document-edit"></span><b>T2.2 Fichero hosts</b>resolución local<br><small>ejercicio de clase</small></div>
+  <div class="step c-teal"><span class="mdi mdi-file-document-edit"></span><b>T2.2 Fichero hosts</b>resolución local (ejercicio de clase)</div>
   <div class="arrow"></div>
-  <div class="step c-orange"><span class="mdi mdi-server-network"></span><b>T2.3 Unbound</b>resolutor recursivo<br><small>obligatoria</small></div>
+  <div class="step c-orange"><span class="mdi mdi-server-network"></span><b>T2.3 Unbound</b>resolutor recursivo</div>
   <div class="arrow"></div>
-  <div class="step c-orange"><span class="mdi mdi-database-cog"></span><b>T4 BIND</b>servidor autoritativo<br><small>obligatoria</small></div>
+  <div class="step c-orange"><span class="mdi mdi-database-cog"></span><b>T4 BIND</b>servidor autoritativo</div>
 </div>
-<div class="box note"><strong class="t">El laboratorio del curso</strong>Red <code>10.0.0.0/24</code>, router NAT <code>10.0.0.1</code> con Unbound y tu propio dominio <code>apellido.test</code>. Lo que veamos aquí lo montarás allí.</div>
+<div class="box note"><strong class="t">El laboratorio del curso</strong>Red <code>10.0.0.0/24</code>, router con NAT (traducción de direcciones) en <code>10.0.0.1</code> con Unbound y tu propio dominio <code>apellido.test</code>. Lo que veamos aquí lo montarás allí.</div>
 </section>
 
 </section>
@@ -123,33 +123,33 @@
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.1</span><h2>La agenda de contactos de Internet</h2><span class="mdi mdi-card-account-phone"></span></div>
 <div class="flow" style="margin-top:40px">
   <div class="step"><span class="mdi mdi-account"></span><b>Persona</b>escribe<br><code>wikipedia.org</code></div>
   <div class="arrow"></div>
-  <div class="step c-orange fragment"><span class="mdi mdi-dns"></span><b>DNS</b>busca el nombre<br>en el directorio</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-green fragment"><span class="mdi mdi-ip-network"></span><b>Dirección IP</b><code>185.15.58.224</code></div>
-  <div class="arrow fragment"></div>
-  <div class="step c-blue fragment"><span class="mdi mdi-web"></span><b>Conexión</b>el navegador<br>contacta con la IP</div>
+  <div class="step c-orange"><span class="mdi mdi-dns"></span><b>DNS</b>busca el nombre<br>en el directorio</div>
+  <div class="arrow"></div>
+  <div class="step c-green"><span class="mdi mdi-ip-network"></span><b>Dirección IP</b><code>185.15.58.224</code></div>
+  <div class="arrow"></div>
+  <div class="step c-blue"><span class="mdi mdi-web"></span><b>Conexión</b>el navegador<br>contacta con la IP</div>
 </div>
-<p class="fragment"><b>DNS</b> (<i>Domain Name System</i>): servicio de directorio que traduce <b>nombres</b> legibles por personas en <b>direcciones IP</b> (y otros datos).</p>
+<p><b>DNS</b> (<i>Domain Name System</i>): servicio de directorio que traduce <b>nombres</b> legibles por personas en <b>direcciones IP</b> (y otros datos).</p>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.1</span><h2>De un fichero a un sistema distribuido</h2><span class="mdi mdi-history"></span></div>
 <div class="vs">
   <div class="card c-gray">
     <span class="mdi mdi-file-document"></span><h3>ARPANET: HOSTS.TXT</h3>
     <ul>
-      <li>Un único fichero <b>central</b> con todos los nombres.</li>
+      <li>En la red precursora de Internet, un único fichero <b>central</b> con todos los nombres.</li>
       <li>Cada máquina lo descargaba periódicamente.</li>
-      <li class="fragment" data-fragment-index="1">Con miles de equipos: <b>colisiones</b>, retrasos, tamaño inmanejable.</li>
+      <li>Con miles de equipos: <b>colisiones</b>, retrasos, tamaño inmanejable.</li>
     </ul>
   </div>
-  <div class="mid fragment" data-fragment-index="2">1983</div>
-  <div class="card c-purple fragment" data-fragment-index="2">
+  <div class="mid">1983</div>
+  <div class="card c-purple">
     <span class="mdi mdi-sitemap"></span><h3>DNS</h3>
     <ul>
       <li><b>Distribuido</b>: cada organización gestiona su parte.</li>
@@ -160,14 +160,14 @@
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.1</span><h2>Qué problemas resuelve</h2><span class="mdi mdi-puzzle-check"></span></div>
 <div class="grid g5">
-  <div class="card fragment"><span class="mdi mdi-head-lightbulb"></span><h3>Memorización</h3><p>Es más fácil <code>wikipedia.org</code> que <code>185.15.58.224</code>.</p></div>
-  <div class="card fragment"><span class="mdi mdi-swap-horizontal-bold"></span><h3>Flexibilidad</h3><p>El servidor cambia de IP y el usuario no se entera.</p></div>
-  <div class="card fragment"><span class="mdi mdi-scale-balance"></span><h3>Reparto de carga</h3><p>Un nombre puede resolver a varias IP.</p></div>
-  <div class="card fragment"><span class="mdi mdi-server-network"></span><h3>Redundancia</h3><p>Varios servidores responden por el mismo nombre.</p></div>
-  <div class="card fragment"><span class="mdi mdi-file-tree"></span><h3>Organización</h3><p>La jerarquía reparte la gestión entre muchas entidades.</p></div>
+  <div class="card"><span class="mdi mdi-head-lightbulb"></span><h3>Memorización</h3><p>Es más fácil <code>wikipedia.org</code> que <code>185.15.58.224</code>.</p></div>
+  <div class="card"><span class="mdi mdi-swap-horizontal-bold"></span><h3>Flexibilidad</h3><p>El servidor cambia de IP y el usuario no se entera.</p></div>
+  <div class="card"><span class="mdi mdi-scale-balance"></span><h3>Reparto de carga</h3><p>Un nombre puede resolver a varias IP.</p></div>
+  <div class="card"><span class="mdi mdi-server-network"></span><h3>Redundancia</h3><p>Varios servidores responden por el mismo nombre.</p></div>
+  <div class="card"><span class="mdi mdi-file-tree"></span><h3>Organización</h3><p>La jerarquía reparte la gestión entre muchas entidades.</p></div>
 </div>
 </section>
 
@@ -184,7 +184,6 @@
 10.0.0.25    srv.apellido.test  srv
 0.0.0.0      anuncios.ejemplo.com   # bloqueo</code></pre>
     <div class="box warning"><strong class="t">Tiene prioridad</strong>Si un nombre está en <code>hosts</code>, no se pregunta al DNS. Útil para pruebas… y para engañar a un equipo.</div>
-    <p class="small">Lo practicarás en el ejercicio de clase T2.2.</p>
   </div>
 </div>
 </section>
@@ -202,32 +201,35 @@
 
 <section>
 <div class="hd"><span class="num">1.2</span><h2>Un árbol de nombres</h2><span class="mdi mdi-file-tree"></span></div>
-<figure class="fig"><img src="img/dns-arbol.svg" alt="Árbol del espacio de nombres DNS"><figcaption>En morado, el camino del nombre <code>www.gva.es</code>: se lee de la hoja hacia la raíz.</figcaption></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-arbol.svg" alt="Árbol del espacio de nombres DNS con la raíz arriba y el camino de www.gva.es resaltado"></figure>
+<p class="caption">En morado, el camino del nombre <code>www.gva.es</code>: se lee de la hoja hacia la raíz.</p>
+</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.2</span><h2>Raíz, TLD y SLD</h2><span class="mdi mdi-stairs-down"></span></div>
 <div class="grid g3">
   <div class="card c-purple"><span class="mdi mdi-circle-double"></span><h3>Raíz</h3><p>Nodo superior. Su etiqueta está vacía y se escribe como un punto: <code>.</code></p></div>
-  <div class="card c-orange fragment"><span class="mdi mdi-earth"></span><h3>TLD</h3><p><i>Top-Level Domain</i>, primer nivel: <code>es</code>, <code>com</code>, <code>org</code>…</p></div>
-  <div class="card c-blue fragment"><span class="mdi mdi-domain"></span><h3>SLD</h3><p><i>Second-Level Domain</i>: <code>gva</code>, <code>amazon</code>, <code>wikipedia</code>…</p></div>
+  <div class="card c-orange"><span class="mdi mdi-earth"></span><h3>TLD</h3><p>Dominio de primer nivel (<i>Top-Level Domain</i>): <code>es</code>, <code>com</code>, <code>org</code>…</p></div>
+  <div class="card c-blue"><span class="mdi mdi-domain"></span><h3>SLD</h3><p>Dominio de segundo nivel (<i>Second-Level Domain</i>): <code>gva</code>, <code>amazon</code>, <code>wikipedia</code>…</p></div>
 </div>
-<div class="box note fragment"><strong class="t">Dominio y nombre de dominio</strong>Un <b>dominio</b> es un nodo y todo lo que cuelga de él. Un <b>nombre de dominio</b> identifica un nodo: sus etiquetas hasta la raíz, separadas por puntos (<code>www.gva.es</code>, <code>un.org</code>, <code>org</code>).</div>
+<div class="box note"><strong class="t">Dominio y nombre de dominio</strong>Un <b>dominio</b> es un nodo y todo lo que cuelga de él. Un <b>nombre de dominio</b> identifica un nodo: sus etiquetas hasta la raíz, separadas por puntos (<code>www.gva.es</code>, <code>un.org</code>, <code>org</code>).</div>
 </section>
 
 <section>
 <div class="hd"><span class="num">1.2</span><h2>Anatomía de un FQDN</h2><span class="mdi mdi-magnify-scan"></span></div>
-<p class="center"><b>FQDN</b> (<i>Fully Qualified Domain Name</i>): el nombre completo, <b>con el punto final</b> de la raíz.</p>
+<p class="center"><b>FQDN</b> (nombre de dominio completo): el nombre entero, <b>con el punto final</b> de la raíz.</p>
 <div class="anat">
-  <div class="seg c-gray"><span class="v">www</span><span class="k fragment" data-fragment-index="6">host<br>nivel 5</span></div><span class="dot">.</span>
-  <div class="seg c-teal"><span class="v">informatica</span><span class="k fragment" data-fragment-index="5">subdominio<br>nivel 4</span></div><span class="dot">.</span>
-  <div class="seg c-green"><span class="v">cv</span><span class="k fragment" data-fragment-index="4">3.er nivel</span></div><span class="dot">.</span>
-  <div class="seg c-blue"><span class="v">gva</span><span class="k fragment" data-fragment-index="3">SLD<br>nivel 2</span></div><span class="dot">.</span>
-  <div class="seg c-orange"><span class="v">es</span><span class="k fragment" data-fragment-index="2">TLD<br>nivel 1</span></div>
-  <div class="seg c-purple"><span class="v">.</span><span class="k fragment" data-fragment-index="1">raíz<br>nivel 0</span></div>
+  <div class="seg c-gray"><span class="v">www</span><span class="k">host<br>nivel 5</span></div><span class="dot">.</span>
+  <div class="seg c-teal"><span class="v">informatica</span><span class="k">subdominio<br>nivel 4</span></div><span class="dot">.</span>
+  <div class="seg c-green"><span class="v">cv</span><span class="k">3.er nivel</span></div><span class="dot">.</span>
+  <div class="seg c-blue"><span class="v">gva</span><span class="k">SLD<br>nivel 2</span></div><span class="dot">.</span>
+  <div class="seg c-orange"><span class="v">es</span><span class="k">TLD<br>nivel 1</span></div>
+  <div class="seg c-purple"><span class="v">.</span><span class="k">raíz<br>nivel 0</span></div>
 </div>
-<p class="center small fragment" data-fragment-index="1"><span class="mdi mdi-arrow-left-bold acc"></span> Se lee de derecha a izquierda: de lo más general a lo más concreto.</p>
-<div class="grid g3 fragment" data-fragment-index="7" style="margin-top:20px">
+<p class="center small"><span class="mdi mdi-arrow-left-bold acc"></span> Se lee de derecha a izquierda: de lo más general a lo más concreto.</p>
+<div class="grid g3" style="margin-top:20px">
   <div class="stat"><span class="n">63</span><span class="l">caracteres máx. por etiqueta</span></div>
   <div class="stat"><span class="n">253</span><span class="l">caracteres máx. en total</span></div>
   <div class="stat"><span class="n">Aa = aa</span><span class="l">no distingue mayúsculas</span></div>
@@ -240,9 +242,9 @@
   <div>
     <p><code>aws.amazon.com</code> <span class="muted">→ nombre de dominio</span></p>
     <p><code>aws.amazon.com<span class="acc" style="font-weight:900">.</span></code> <span class="muted">→ FQDN</span></p>
-    <p class="fragment">En un <b>fichero de zona</b>, un nombre <b>sin</b> punto final se completa con el nombre de la zona.</p>
+    <p>En un <b>fichero de zona</b>, un nombre <b>sin</b> punto final se completa con el nombre de la zona.</p>
   </div>
-  <div class="fragment">
+  <div>
 <pre data-title="Zona acme.lan" class="term"><code class="nohighlight" data-noescape>www.acme.lan   IN A 10.0.0.80   <span class="dim">; sin punto</span>
 <span class="bad">→ www.acme.lan.acme.lan.</span>
 
@@ -253,21 +255,21 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 <span class="ok">→ www.acme.lan.</span></code></pre>
   </div>
 </div>
-<div class="box warning fragment"><strong class="t">Error típico en BIND</strong>Olvidar el punto final de un nombre completo. El servidor no da error: simplemente responde por otro nombre.</div>
+<div class="box warning"><strong class="t">Error típico en BIND</strong>Olvidar el punto final de un nombre completo. El servidor no da error: simplemente responde por otro nombre.</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.2</span><h2>Tipos de TLD</h2><span class="mdi mdi-earth"></span></div>
 <div class="grid g3">
-  <div class="card c-orange"><span class="mdi mdi-flag"></span><h3>ccTLD · país</h3><p>Dos letras de la norma ISO 3166:</p>
+  <div class="card c-orange"><span class="mdi mdi-flag"></span><h3>ccTLD · país</h3><p>TLD de código de país: dos letras (norma ISO 3166):</p>
     <span class="chip mono">.es</span><span class="chip mono">.fr</span><span class="chip mono">.uk</span><span class="chip mono">.de</span></div>
-  <div class="card c-blue fragment"><span class="mdi mdi-earth"></span><h3>gTLD · genéricos</h3><p>Los clásicos:</p>
+  <div class="card c-blue"><span class="mdi mdi-earth"></span><h3>gTLD · genéricos</h3><p>TLD genéricos clásicos:</p>
     <span class="chip mono">.com</span><span class="chip mono">.org</span><span class="chip mono">.net</span>
-    <p class="small">Restringidos a EE. UU.: <code>.edu</code> <code>.gov</code> <code>.mil</code></p></div>
-  <div class="card c-purple fragment"><span class="mdi mdi-new-box"></span><h3>Nuevos gTLD</h3><p>Más de mil desde 2013:</p>
+    <p>Solo EE. UU.: <code>.edu</code> <code>.gov</code> <code>.mil</code></p></div>
+  <div class="card c-purple"><span class="mdi mdi-new-box"></span><h3>Nuevos gTLD</h3><p>Más de mil desde 2013:</p>
     <span class="chip mono">.tech</span><span class="chip mono">.shop</span><span class="chip mono">.madrid</span><span class="chip mono">.google</span></div>
 </div>
-<div class="box note fragment"><strong class="t">¿Quién decide?</strong><b>ICANN</b> coordina el sistema de nombres y aprueba los nuevos TLD en rondas de solicitud.</div>
+<div class="box note"><strong class="t">¿Quién decide?</strong><b>ICANN</b> (Corporación de Internet para la Asignación de Nombres y Números) coordina el sistema de nombres y aprueba los nuevos TLD en rondas de solicitud.</div>
 </section>
 
 <section>
@@ -276,9 +278,9 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
   <div>
     <h3><span class="mdi mdi-close-octagon" style="color:var(--red)"></span> No te inventes un TLD</h3>
     <p><span class="chip mono no c-red">.corp</span> <span class="chip mono no c-red">.home</span> <span class="chip mono no c-red">.lan</span></p>
-    <p class="small">Podrían acabar existiendo en Internet y provocar conflictos.</p>
+    <p>Podrían acabar existiendo en Internet y provocar conflictos.</p>
   </div>
-  <div class="fragment">
+  <div>
     <h3><span class="mdi mdi-check-decagram" style="color:var(--green)"></span> Opciones seguras</h3>
     <ul class="yes">
       <li><code>.internal</code>: reservado para uso privado.</li>
@@ -288,7 +290,7 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
     </ul>
   </div>
 </div>
-<div class="box tip fragment"><strong class="t">En este curso</strong>Ejemplos de los apuntes: <code>acme.lan</code>. Prácticas: <code>apellido.test</code>. En una empresa: <code>acme.internal</code> o un subdominio del dominio propio.</div>
+<div class="box tip"><strong class="t">En este curso</strong>Ejemplos de los apuntes: <code>acme.lan</code>. Prácticas: <code>apellido.test</code>. En una empresa: <code>acme.internal</code> o un subdominio del dominio propio.</div>
 </section>
 
 <!-- 1.3 -->
@@ -306,30 +308,37 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 <div class="cols c46 mid">
   <div>
     <p><b>Zona</b>: la parte del árbol de la que un conjunto de servidores es <b>autoridad</b> (tiene los datos oficiales).</p>
-    <p class="fragment" data-fragment-index="1">Es el dominio <b>menos</b> los subdominios <b>delegados</b> a otros servidores.</p>
+    <p>Es el dominio <b>menos</b> los subdominios <b>delegados</b> a otros servidores.</p>
   </div>
   <div style="position:relative;height:380px">
     <div style="position:absolute;inset:0;border:3px dashed var(--p);border-radius:20px;background:var(--p-light)">
       <span class="chip mono" style="position:absolute;top:10px;left:14px;background:var(--p);color:#fff">dominio ejemplo.com</span>
     </div>
-    <div class="fragment" data-fragment-index="1" style="position:absolute;left:20px;top:60px;width:300px;height:290px;border:3px solid var(--acc);border-radius:16px;background:#fff;padding:14px;box-sizing:border-box;font-size:.78em">
+    <div style="position:absolute;left:20px;top:60px;width:300px;height:290px;border:3px solid var(--acc);border-radius:16px;background:#fff;padding:14px;box-sizing:border-box;font-size:.78em">
       <b style="color:var(--acc)">Zona ejemplo.com</b><br><span class="mdi mdi-server"></span> ns1 / ns2 de ejemplo.com<br><br><code>www</code> · <code>mail</code> · <code>ftp</code>
     </div>
-    <div class="fragment" data-fragment-index="1" style="position:absolute;right:20px;top:60px;width:330px;height:290px;border:3px solid var(--blue);border-radius:16px;background:#fff;padding:14px;box-sizing:border-box;font-size:.78em">
+    <div style="position:absolute;right:20px;top:60px;width:330px;height:290px;border:3px solid var(--blue);border-radius:16px;background:#fff;padding:14px;box-sizing:border-box;font-size:.78em">
       <b style="color:var(--blue)">Zona ventas.ejemplo.com</b><br><span class="mdi mdi-server"></span> servidores propios de Ventas<br><br><code>crm</code> · <code>tienda</code><br><br><span class="mdi mdi-arrow-left-bold" style="color:var(--blue)"></span> <b>delegada</b> por la zona padre
     </div>
   </div>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.3</span><h2>Quien recibe una delegación se compromete a…</h2><span class="mdi mdi-handshake"></span></div>
 <div class="grid g3">
-  <div class="card fragment"><span class="mdi mdi-fingerprint"></span><h3>Unicidad</h3><p>Cada nombre dentro de su zona es único.</p></div>
-  <div class="card fragment"><span class="mdi mdi-format-list-bulleted"></span><h3>Lista de delegaciones</h3><p>Mantener los subdominios que a su vez delega (registros NS).</p></div>
-  <div class="card fragment"><span class="mdi mdi-server-network"></span><h3>Dos o más servidores</h3><p>Servidores <b>autoritativos</b> con los datos de la zona en un <b>fichero de zona</b>.</p></div>
+  <div class="card"><span class="mdi mdi-fingerprint"></span><h3>Unicidad</h3><p>Cada nombre dentro de su zona es único.</p></div>
+  <div class="card"><span class="mdi mdi-format-list-bulleted"></span><h3>Lista de delegaciones</h3><p>Mantener los subdominios que a su vez delega (registros NS, de servidor de nombres).</p></div>
+  <div class="card"><span class="mdi mdi-server-network"></span><h3>Dos o más servidores</h3><p>Servidores <b>autoritativos</b> con los datos de la zona en un <b>fichero de zona</b>.</p></div>
 </div>
-<figure class="fig fragment mt"><img src="img/dns-servidores-autoritativos.svg" alt="Servidores autoritativos en cada nivel" style="max-height:280px"><figcaption>Hay servidores autoritativos en cada nivel: el espacio de nombres queda repartido.</figcaption></figure>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Hay servidores autoritativos en cada nivel</h2><span class="mdi mdi-server-network"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-servidores-autoritativos.svg" alt="Servidores autoritativos en la raíz, en los TLD y en cada dominio"></figure>
+<p class="caption">El espacio de nombres queda repartido entre muchos servidores.</p>
+</div>
 </section>
 
 <!-- 1.4 -->
@@ -342,24 +351,27 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.4</span><h2>El punto de partida de toda resolución</h2><span class="mdi mdi-flag-checkered"></span></div>
 <div class="grid g3" style="margin-top:30px">
   <div class="stat c-purple"><span class="n">13</span><span class="l">identidades<br><code>a.root-servers.net</code> … <code>m.</code></span></div>
-  <div class="stat c-blue fragment"><span class="n">12</span><span class="l">organizaciones<br>distintas las operan</span></div>
-  <div class="stat c-orange fragment"><span class="n">≈ 2000</span><span class="l">instancias físicas<br>repartidas por el mundo</span></div>
+  <div class="stat c-blue"><span class="n">12</span><span class="l">organizaciones<br>distintas las operan</span></div>
+  <div class="stat c-orange"><span class="n">≈ 2000</span><span class="l">instancias físicas<br>repartidas por el mundo</span></div>
 </div>
-<div class="box note fragment mt"><strong class="t">¿Por qué 13?</strong>Es lo que cabía en un mensaje UDP de 512 bytes. Hoy ya no limita, pero se mantiene. La cifra actual de instancias está en <a href="https://root-servers.org" target="_blank">root-servers.org</a>.</div>
+<div class="box note mt"><strong class="t">¿Por qué 13?</strong>Es lo que cabía en un mensaje UDP de 512 bytes. Hoy ya no limita, pero se mantiene.</div>
+<aside class="notes">La cifra actual de instancias está en root-servers.org.</aside>
 </section>
 
 <section>
 <div class="hd"><span class="num">1.4</span><h2>Anycast: la misma IP en muchos sitios</h2><span class="mdi mdi-access-point-network"></span></div>
-<figure class="fig short"><img src="img/dns-anycast.svg" alt="Anycast"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-anycast.svg" alt="Anycast: varias instancias anuncian la misma IP y cada cliente llega a la más cercana por rutas"></figure>
 <ul>
-  <li class="fragment">Cada punto de presencia <b>anuncia por BGP</b> el mismo prefijo de IP.</li>
-  <li class="fragment">Tu tráfico llega a la instancia «más cercana» según las <b>rutas</b>, no según los kilómetros.</li>
-  <li class="fragment">Reparte la carga y <b>diluye los ataques</b> DDoS entre todas las instancias.</li>
+  <li>Cada punto de presencia <b>anuncia por BGP</b> (el protocolo de rutas entre proveedores) el mismo prefijo de IP.</li>
+  <li>Tu tráfico llega a la instancia «más cercana» según las <b>rutas</b>, no según los kilómetros.</li>
+  <li>Reparte la carga y <b>diluye los ataques</b> de denegación de servicio distribuida (DDoS) entre todas las instancias.</li>
 </ul>
+</div>
 </section>
 
 <!-- 1.5 -->
@@ -372,25 +384,27 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.5</span><h2>Los actores</h2><span class="mdi mdi-account-group"></span></div>
 <div class="grid g4">
   <div class="card c-gray"><span class="mdi mdi-laptop"></span><h3>Stub resolver</h3><p>Resolutor mínimo del sistema operativo. Solo pregunta a un resolutor.</p></div>
-  <div class="card c-orange fragment"><span class="mdi mdi-server-network"></span><h3>Resolutor</h3><p>Servidor recursivo o de caché: recorre la jerarquía y <b>guarda en caché</b> las respuestas.</p></div>
-  <div class="card c-purple fragment"><span class="mdi mdi-earth"></span><h3>Servidores raíz</h3><p>Punto de entrada: saben dónde están los TLD.</p></div>
-  <div class="card c-blue fragment"><span class="mdi mdi-database"></span><h3>Autoritativos</h3><p>Tienen los datos oficiales de una <b>zona</b> (TLD, dominios…).</p></div>
+  <div class="card c-orange"><span class="mdi mdi-server-network"></span><h3>Resolutor</h3><p>Servidor recursivo o de caché: recorre la jerarquía y <b>guarda en caché</b> las respuestas.</p></div>
+  <div class="card c-purple"><span class="mdi mdi-earth"></span><h3>Servidores raíz</h3><p>Punto de entrada: saben dónde están los TLD.</p></div>
+  <div class="card c-blue"><span class="mdi mdi-database"></span><h3>Autoritativos</h3><p>Tienen los datos oficiales de una <b>zona</b> (TLD, dominios…).</p></div>
 </div>
-<p class="fragment mt center">Ejemplos de resolutor: el del router de casa, el del proveedor, <code>1.1.1.1</code>, <code>8.8.8.8</code>… o el Unbound de la práctica.</p>
+<p class="mt center">Ejemplos de resolutor: el del router de casa, el del proveedor, <code>1.1.1.1</code>, <code>8.8.8.8</code>… o el Unbound de la práctica.</p>
 </section>
 
 <section>
 <div class="hd"><span class="num">1.5</span><h2>El recorrido</h2><span class="mdi mdi-map-marker-path"></span></div>
-<figure class="fig short"><img src="img/dns-resolucion.svg" alt="Resolución de nombres"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-resolucion.svg" alt="Resolución de nombres: aplicación, stub resolver, resolutor y servidores raíz, TLD y autoritativo"></figure>
 <ol class="steps">
-  <li class="fragment">La aplicación pide el nombre al <b>stub resolver</b> del sistema operativo.</li>
-  <li class="fragment">El <i>stub</i> pregunta al <b>resolutor</b> configurado (por DHCP, normalmente).</li>
-  <li class="fragment">El resolutor pregunta a <b>raíz → TLD → autoritativo</b> y devuelve la respuesta por el mismo camino.</li>
+  <li>La aplicación pide el nombre al <b>stub resolver</b> del sistema operativo.</li>
+  <li>El <i>stub</i> pregunta al <b>resolutor</b> configurado (normalmente lo recibe por DHCP, la configuración automática de la red).</li>
+  <li>El resolutor pregunta a <b>raíz → TLD → autoritativo</b> y devuelve la respuesta por el mismo camino.</li>
 </ol>
+</div>
 </section>
 
 <section>
@@ -404,7 +418,7 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
     <p>Varias consultas a Internet: decenas de milisegundos.</p>
   </div>
   <div class="mid">TTL</div>
-  <div class="card c-green fragment">
+  <div class="card c-green">
     <span class="mdi mdi-rabbit"></span><h3>2.ª consulta (en caché)</h3>
     <div class="flow" style="margin:8px 0">
       <div class="step">resolutor</div><div class="arrow"></div><div class="step c-green"><span class="mdi mdi-database-check" style="font-size:24px"></span>caché</div>
@@ -412,7 +426,7 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
     <p>Respuesta inmediata, sin salir a Internet.</p>
   </div>
 </div>
-<div class="box note fragment"><strong class="t">TTL (<i>Time To Live</i>)</strong>Segundos que una respuesta puede guardarse en caché. Lo fija el dueño de la zona. Al caducar, hay que volver a preguntar.</div>
+<div class="box note"><strong class="t">TTL (<i>Time To Live</i>)</strong>Segundos que una respuesta puede guardarse en caché. Lo fija el dueño de la zona. Al caducar, hay que volver a preguntar.</div>
 </section>
 
 <!-- 1.6 -->
@@ -425,28 +439,29 @@ www            IN A 10.0.0.80   <span class="dim">; relativo</span>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.6</span><h2>Transporte y puertos</h2><span class="mdi mdi-ethernet"></span></div>
 <div class="grid g4">
   <div class="stat c-purple"><span class="n">53</span><span class="l"><b>UDP</b><br>consultas normales</span></div>
-  <div class="stat c-blue fragment"><span class="n">53</span><span class="l"><b>TCP</b><br>respuestas grandes (<i>flag</i> TC)<br>y transferencias de zona</span></div>
-  <div class="stat c-teal fragment"><span class="n">853</span><span class="l"><b>DoT</b><br>DNS sobre TLS</span></div>
-  <div class="stat c-orange fragment"><span class="n">443</span><span class="l"><b>DoH</b><br>DNS sobre HTTPS</span></div>
+  <div class="stat c-blue"><span class="n">53</span><span class="l"><b>TCP</b><br>respuestas grandes (<i>flag</i> TC)<br>y transferencias de zona</span></div>
+  <div class="stat c-teal"><span class="n">853</span><span class="l"><b>DoT</b><br>DNS sobre TLS (cifrado de transporte)</span></div>
+  <div class="stat c-orange"><span class="n">443</span><span class="l"><b>DoH</b><br>DNS sobre HTTPS</span></div>
 </div>
-<div class="box tip fragment mt"><strong class="t">Truncado</strong>Si la respuesta no cabe en UDP, el servidor la marca como truncada (<i>flag</i> <code>tc</code>) y el cliente repite la consulta por TCP.</div>
+<div class="box tip mt"><strong class="t">Truncado</strong>Si la respuesta no cabe en UDP, el servidor la marca como truncada (<i>flag</i> <code>tc</code>) y el cliente repite la consulta por TCP.</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">1.6</span><h2>Un mismo formato de mensaje</h2><span class="mdi mdi-email-newsletter"></span></div>
+<p>Pregunta y respuesta usan el mismo mensaje, con cinco secciones:</p>
+<div class="card row c-gray"><span class="mdi mdi-card-text"></span><div><b>HEADER</b> · id, <i>flags</i> (<code>qr rd ra aa tc</code>) y código de estado</div></div>
+<div class="card row c-purple"><span class="mdi mdi-help-circle"></span><div><b>QUESTION</b> · qué se pregunta</div></div>
+<div class="card row c-green"><span class="mdi mdi-check-circle"></span><div><b>ANSWER</b> · la respuesta</div></div>
+<div class="card row c-orange"><span class="mdi mdi-gavel"></span><div><b>AUTHORITY</b> · quién tiene autoridad</div></div>
+<div class="card row c-blue"><span class="mdi mdi-plus-circle"></span><div><b>ADDITIONAL</b> · datos de ayuda (IP de los NS…)</div></div>
 </section>
 
 <section>
-<div class="hd"><span class="num">1.6</span><h2>Un mismo formato de mensaje</h2><span class="mdi mdi-email-newsletter"></span></div>
-<div class="cols c46">
-  <div style="font-size:.85em">
-    <div class="card c-gray" style="margin-bottom:8px;padding:10px 16px"><b>HEADER</b> · id, <i>flags</i> (<code>qr rd ra aa tc</code>) y código de estado</div>
-    <div class="card c-purple" style="margin-bottom:8px;padding:10px 16px"><b>QUESTION</b> · qué se pregunta</div>
-    <div class="card c-green" style="margin-bottom:8px;padding:10px 16px"><b>ANSWER</b> · la respuesta</div>
-    <div class="card c-orange" style="margin-bottom:8px;padding:10px 16px"><b>AUTHORITY</b> · quién tiene autoridad</div>
-    <div class="card c-blue" style="padding:10px 16px"><b>ADDITIONAL</b> · datos de ayuda (IP de los NS…)</div>
-  </div>
-  <div>
+<div class="hd"><span class="num">1.6</span><h2>Las secciones en una respuesta real</h2><span class="mdi mdi-console"></span></div>
 <pre data-title="dig @1.1.1.1 www.upv.es  (salida real)" class="term"><code class="nohighlight" data-noescape><span class="dim">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY,</span> <span class="hl">status: NOERROR</span><span class="dim">, id: 894</span>
 <span class="dim">;; flags:</span> <span class="hl">qr rd ra</span><span class="dim">; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1</span>
 
@@ -459,18 +474,18 @@ ias.cc.upv.es.    3368 IN   A      <span class="hl">158.42.4.23</span>
 
 <span class="dim">;; Query time: 14 msec</span>
 <span class="dim">;; SERVER: 1.1.1.1#53(1.1.1.1)</span></code></pre>
-    <ul style="font-size:.72em">
-      <li class="fragment"><code>rd</code>: <i>recursion desired</i> · <code>ra</code>: <i>recursion available</i></li>
-      <li class="fragment"><code>www.upv.es</code> es un <b>alias</b> (CNAME) de <code>ias.cc.upv.es</code></li>
-      <li class="fragment">68 y 3368: segundos de TTL que <b>le quedan</b> en la caché</li>
-    </ul>
-  </div>
-</div>
+<ul>
+      <li><code>rd</code>: <i>recursion desired</i> · <code>ra</code>: <i>recursion available</i></li>
+      <li><code>www.upv.es</code> es un <b>alias</b> (CNAME) de <code>ias.cc.upv.es</code></li>
+      <li>68 y 3368: segundos de TTL que <b>le quedan</b> en la caché</li>
+</ul>
 </section>
 
 <section>
 <div class="hd"><span class="num">1.6</span><h2>Dos tipos de consulta</h2><span class="mdi mdi-call-split"></span></div>
-<figure class="fig"><img src="img/dns-consultas-recursiva-iterativa.svg" alt="Consultas recursivas e iterativas"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-consultas-recursiva-iterativa.svg" alt="Consulta recursiva del cliente al resolutor y consultas iterativas del resolutor a raíz, TLD y autoritativo"></figure>
+</div>
 </section>
 
 <section>
@@ -486,7 +501,7 @@ ias.cc.upv.es.    3368 IN   A      <span class="hl">158.42.4.23</span>
     </ul>
   </div>
   <div class="mid">vs</div>
-  <div class="card c-blue fragment">
+  <div class="card c-blue">
     <span class="mdi mdi-stairs"></span><h3>Iterativa · «dime lo que sepas»</h3>
     <ul>
       <li>Pide lo que sepa el servidor.</li>
@@ -496,22 +511,22 @@ ias.cc.upv.es.    3368 IN   A      <span class="hl">158.42.4.23</span>
     </ul>
   </div>
 </div>
-<div class="box note fragment"><strong class="t">Dos errores distintos</strong><b>NXDOMAIN</b>: el nombre no existe. <b>NODATA</b> (NOERROR sin respuesta): el nombre existe, pero no tiene registros de ese tipo.</div>
+<div class="box note"><strong class="t">Dos errores distintos</strong><b>NXDOMAIN</b>: el nombre no existe. <b>NODATA</b> (NOERROR sin respuesta): el nombre existe, pero no tiene registros de ese tipo.</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.6</span><h2>Una analogía: hacer un trámite</h2><span class="mdi mdi-file-sign"></span></div>
 <div class="cols">
   <div class="card c-orange">
     <span class="mdi mdi-briefcase-account"></span><h3>Recursiva: contratas una gestoría</h3>
     <p>Das el encargo y esperas el resultado. No sabes por qué oficinas ha pasado.</p>
   </div>
-  <div class="card c-blue fragment">
+  <div class="card c-blue">
     <span class="mdi mdi-walk"></span><h3>Iterativa: vas tú en persona</h3>
     <p>«Esto no es aquí, vaya a la oficina X». En la X: «vaya a la Y». En la Y te lo resuelven.</p>
   </div>
 </div>
-<div class="box example fragment"><strong class="t">En el DNS real se combinan</strong>El cliente «contrata la gestoría» (recursiva al resolutor) y el resolutor va de ventanilla en ventanilla (iterativas).</div>
+<div class="box example"><strong class="t">En el DNS real se combinan</strong>El cliente «contrata la gestoría» (recursiva al resolutor) y el resolutor va de ventanilla en ventanilla (iterativas).</div>
 </section>
 
 <section>
@@ -532,36 +547,38 @@ a.nic.es.  172800  IN  AAAA  2001:67c:21cc:2000::64:41
 g.nic.es.  172800  IN  A     204.61.217.1
 <span class="dim">…</span></code></pre>
   <ul style="font-size:.85em">
-    <li class="fragment">Sin <code>rd</code> ni <code>ra</code>: consulta <b>iterativa</b>.</li>
-    <li class="fragment"><b>ANSWER vacía</b>: la raíz no sabe la IP…</li>
-    <li class="fragment">…pero dice <b>a quién preguntar</b>: los NS de <code>.es</code> (AUTHORITY).</li>
-    <li class="fragment">Y regala sus IP (ADDITIONAL): <b>glue</b>.</li>
-    <li class="fragment">TTL de 2 días: el resolutor no volverá a la raíz en mucho tiempo.</li>
+    <li>Sin <code>rd</code> ni <code>ra</code>: consulta <b>iterativa</b>.</li>
+    <li><b>ANSWER vacía</b>: la raíz no sabe la IP…</li>
+    <li>…pero dice <b>a quién preguntar</b>: los NS de <code>.es</code> (AUTHORITY).</li>
+    <li>Y regala sus IP (ADDITIONAL): <b>glue</b>.</li>
+    <li>TTL de 2 días: el resolutor no volverá a la raíz en mucho tiempo.</li>
   </ul>
 </div>
 </section>
 
 <section>
 <div class="hd"><span class="num">1.6</span><h2>¿Y si todo fuera recursivo?</h2><span class="mdi mdi-help-rhombus"></span></div>
-<div class="cols c64 mid">
-  <figure class="fig"><img src="img/dns-iterativa-vs-recursiva.svg" alt="Iterativa frente a cadena recursiva"></figure>
-  <div>
-    <p class="small"><b>B</b> es hipotético: <b>no se usa</b>. Si el DNS funcionara así…</p>
-    <div class="card row c-red fragment" style="margin:8px 0"><span class="mdi mdi-fire"></span><div>La raíz y los TLD se <b>saturarían</b> esperando respuestas de todo Internet.</div></div>
-    <div class="card row c-amber fragment" style="margin:8px 0"><span class="mdi mdi-database-off"></span><div>La <b>caché</b> del resolutor no aprendería los NS de <code>.com</code>.</div></div>
-    <div class="card row c-orange fragment"><span class="mdi mdi-shield-alert"></span><div>Sería <b>menos seguro</b>: los autoritativos no deben hacer recursión.</div></div>
-  </div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-iterativa-vs-recursiva.svg" alt="A: consultas iterativas desde el resolutor. B: cadena recursiva hipotética de servidor en servidor"></figure>
+<p class="caption"><b>B</b> es hipotético: <b>no se usa</b>.</p>
 </div>
 </section>
 
-<section>
+<section class="grande">
+<div class="hd"><span class="num">1.6</span><h2>Por qué la cadena recursiva no se usa</h2><span class="mdi mdi-help-rhombus"></span></div>
+<div class="card row c-red"><span class="mdi mdi-fire"></span><div>La raíz y los TLD se <b>saturarían</b> esperando respuestas de todo Internet.</div></div>
+<div class="card row c-amber"><span class="mdi mdi-database-off"></span><div>La <b>caché</b> del resolutor no aprendería los NS de <code>.com</code>.</div></div>
+<div class="card row c-orange"><span class="mdi mdi-shield-alert"></span><div>Sería <b>menos seguro</b>: los autoritativos no deben hacer recursión.</div></div>
+</section>
+
+<section class="grande">
 <div class="hd"><span class="num">1.6</span><h2>Los autoritativos no hacen recursión</h2><span class="mdi mdi-hand-back-left-off"></span></div>
 <div class="cols">
   <div class="card c-green"><span class="mdi mdi-check-decagram"></span><h3>Nombre de su zona</h3><p>Responde con autoridad: <i>flag</i> <code>aa</code> (<i>authoritative answer</i>).</p></div>
-  <div class="card c-red fragment"><span class="mdi mdi-cancel"></span><h3>Cualquier otro nombre</h3><p>No sale a buscarlo: <b>REFUSED</b>.<br><code>dig</code> avisa: <i>recursion requested but not available</i>.</p></div>
+  <div class="card c-red"><span class="mdi mdi-cancel"></span><h3>Cualquier otro nombre</h3><p>No sale a buscarlo: <b>REFUSED</b>.<br><code>dig</code> avisa: <i>recursion requested but not available</i>.</p></div>
 </div>
-<div class="box warning fragment"><strong class="t">¿Por qué separar los papeles?</strong>Un servidor que resuelve para cualquiera (<b>resolutor abierto</b>) se usa en ataques de amplificación y es más fácil de envenenar. Lo comprobarás en la práctica de BIND.</div>
-<div class="box tip fragment"><strong class="t">Verlo con dig</strong><code>dig www.example.com</code> (recursiva) · <code>dig +norecurse @a.root-servers.net …</code> (iterativa) · <code>dig +trace …</code> (recorrido completo).</div>
+<div class="box warning"><strong class="t">¿Por qué separar los papeles?</strong>Un servidor que resuelve para cualquiera (<b>resolutor abierto</b>) se usa en ataques de amplificación y es más fácil de envenenar. Lo comprobarás en la práctica de BIND.</div>
+<aside class="notes">Verlo con dig: dig www.example.com (recursiva) · dig +norecurse @a.root-servers.net … (iterativa) · dig +trace … (recorrido completo).</aside>
 </section>
 
 <section>
@@ -569,11 +586,11 @@ g.nic.es.  172800  IN  A     204.61.217.1
 <div class="cols c64 mid">
   <figure class="fig tall"><img src="img/dns-resolucion-ejemplo.svg" alt="Resolución de www.elpais.com"></figure>
   <ol class="steps" style="font-size:.85em">
-    <li class="fragment">Cliente → resolutor (1).</li>
-    <li class="fragment">Raíz: «pregunta a <code>.com</code>» (2-3).</li>
-    <li class="fragment"><code>.com</code>: «pregunta a los NS de <code>elpais.com</code>» (4-5).</li>
-    <li class="fragment">Autoritativo: la IP (6-7).</li>
-    <li class="fragment">Respuesta al cliente y a la <b>caché</b> (8).</li>
+    <li>Cliente → resolutor (1).</li>
+    <li>Raíz: «pregunta a <code>.com</code>» (2-3).</li>
+    <li><code>.com</code>: «pregunta a los NS de <code>elpais.com</code>» (4-5).</li>
+    <li>Autoritativo: la IP (6-7).</li>
+    <li>Respuesta al cliente y a la <b>caché</b> (8).</li>
   </ol>
 </div>
 </section>
@@ -614,26 +631,26 @@ g.nic.es.  172800  IN  A     204.61.217.1
 <div class="flow">
   <div class="step c-purple"><span class="mdi mdi-earth"></span><b>ICANN</b>coordina nombres, IP y protocolos</div>
   <div class="arrow"></div>
-  <div class="step c-purple fragment"><span class="mdi mdi-crown"></span><b>IANA</b>gestiona la <b>zona raíz</b> y delega los TLD</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-blue fragment"><span class="mdi mdi-database"></span><b>Registro</b>base de datos de un TLD<br><small>Red.es (.es), Verisign (.com)</small></div>
-  <div class="arrow fragment"></div>
-  <div class="step c-orange fragment"><span class="mdi mdi-store"></span><b>Registrador</b>empresa donde registras el dominio</div>
+  <div class="step c-purple"><span class="mdi mdi-crown"></span><b>IANA</b>(autoridad de números asignados) gestiona la <b>zona raíz</b> y delega los TLD</div>
+  <div class="arrow"></div>
+  <div class="step c-blue"><span class="mdi mdi-database"></span><b>Registro</b>base de datos de un TLD: Red.es, Verisign</div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-store"></span><b>Registrador</b>empresa donde registras el dominio</div>
 </div>
-<div class="grid g2 fragment">
+<div class="grid g2">
   <div class="card row c-gray"><span class="mdi mdi-server"></span><div><h3>Operadores raíz</h3>12 organizaciones gestionan las identidades A–M.</div></div>
-  <div class="card row c-teal"><span class="mdi mdi-ip-network"></span><div><h3>RIR</h3>RIPE NCC, ARIN… reparten bloques de IP y, con ellos, el <b>DNS inverso</b>.</div></div>
+  <div class="card row c-teal"><span class="mdi mdi-ip-network"></span><div><h3>RIR</h3>Registros regionales (RIPE NCC, ARIN…): reparten bloques de IP y, con ellos, el <b>DNS inverso</b>.</div></div>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.7</span><h2>Los dominios <code>.es</code></h2><span class="mdi mdi-flag"></span></div>
 <div class="grid g3">
   <div class="card c-orange"><span class="mdi mdi-bank"></span><h3>Red.es</h3><p>Entidad pública que gestiona el ccTLD <code>.es</code> (<a href="https://www.dominios.es" target="_blank">dominios.es</a>).</p></div>
-  <div class="card c-blue fragment"><span class="mdi mdi-account-check"></span><h3>Requisitos</h3><p>Personas o empresas con <b>intereses o vínculos con España</b>.</p></div>
-  <div class="card c-green fragment"><span class="mdi mdi-cart"></span><h3>Proceso</h3><p>A través de <b>agentes registradores</b> acreditados o sus revendedores.</p></div>
+  <div class="card c-blue"><span class="mdi mdi-account-check"></span><h3>Requisitos</h3><p>Personas o empresas con <b>intereses o vínculos con España</b>.</p></div>
+  <div class="card c-green"><span class="mdi mdi-cart"></span><h3>Proceso</h3><p>A través de <b>agentes registradores</b> acreditados o sus revendedores.</p></div>
 </div>
-<p class="fragment mt center">Cómo se compra y mantiene un dominio: <a href="#/b2">bloque 2</a>.</p>
+<p class="mt center">Cómo se compra y mantiene un dominio: <a href="#/b2">bloque 2</a>.</p>
 </section>
 
 <!-- 1.8 -->
@@ -641,7 +658,7 @@ g.nic.es.  172800  IN  A     204.61.217.1
 <div class="hd"><span class="num">1.8</span><h2>Ejercicio: partes de un FQDN</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Para <code>aules.edu.gva.es.</code> indica el TLD, el SLD y el resto de etiquetas. ¿Cuántas consultas iterativas haría como máximo un resolutor con la caché vacía?</div>
 <div class="answer fragment">
-  <div class="anat" style="margin:6px 0 10px;font-size:.9em">
+  <div class="anat" style="margin:6px 0 10px;font-size:1.15em">
     <div class="seg c-gray"><span class="v">aules</span><span class="k">host</span></div><span class="dot">.</span>
     <div class="seg c-green"><span class="v">edu</span><span class="k">3.er nivel</span></div><span class="dot">.</span>
     <div class="seg c-blue"><span class="v">gva</span><span class="k">SLD</span></div><span class="dot">.</span>
@@ -652,7 +669,7 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.8</span><h2>Ejercicio: ¿recursiva o iterativa?</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">
   <ol>
@@ -668,7 +685,7 @@ g.nic.es.  172800  IN  A     204.61.217.1
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">1.8</span><h2>Ejercicio: 13 servidores, miles de máquinas</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Si solo hay 13 servidores raíz, ¿cómo soportan las consultas de todo Internet y resisten ataques DDoS?</div>
 <div class="answer fragment">
@@ -714,23 +731,25 @@ g.nic.es.  172800  IN  A     204.61.217.1
 
 <section>
 <div class="hd"><span class="num">2.1</span><h2>La cadena de actores</h2><span class="mdi mdi-link-variant"></span></div>
-<figure class="fig short"><img src="img/dominio-actores.svg" alt="Cadena de actores en el registro de un dominio"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dominio-actores.svg" alt="Cadena de actores en el registro de un dominio: registro, registrador, revendedor y titular"></figure>
 <div class="grid g4">
-  <div class="card c-purple fragment"><span class="mdi mdi-database"></span><h3>Registro</h3>Base de datos del TLD: Red.es, Verisign.</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-store"></span><h3>Registrador</h3>Empresa acreditada que da de alta dominios.</div>
-  <div class="card c-teal fragment"><span class="mdi mdi-storefront"></span><h3>Revendedor</h3><i>Hosting</i> o agencia con su propia marca.</div>
-  <div class="card c-orange fragment"><span class="mdi mdi-account"></span><h3>Titular</h3>Quien tiene el derecho de uso: tú o tu empresa.</div>
+  <div class="card c-purple"><span class="mdi mdi-database"></span><h3>Registro</h3>Base de datos del TLD: Red.es, Verisign.</div>
+  <div class="card c-blue"><span class="mdi mdi-store"></span><h3>Registrador</h3>Empresa acreditada que da de alta dominios.</div>
+  <div class="card c-teal"><span class="mdi mdi-storefront"></span><h3>Revendedor</h3><i>Hosting</i> o agencia con su propia marca.</div>
+  <div class="card c-orange"><span class="mdi mdi-account"></span><h3>Titular</h3>Quien tiene el derecho de uso: tú o tu empresa.</div>
+</div>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">2.1</span><h2>El dominio, siempre a nombre de la empresa</h2><span class="mdi mdi-alert-octagon"></span></div>
 <div class="cols mid">
   <div class="center"><span class="mdi mdi-account-cancel" style="font-size:180px;color:var(--red)"></span></div>
   <div>
     <div class="box danger"><strong class="t">Error típico</strong>La agencia o el técnico registra el dominio <b>a su nombre</b> o con su correo personal.</div>
-    <p class="fragment">Cuando hay un conflicto o esa persona se va, la empresa <b>no puede gestionar su propio dominio</b>.</p>
-    <p class="fragment"><span class="mdi mdi-check-bold" style="color:var(--green)"></span> Comprueba siempre quién figura como <b>titular</b>.</p>
+    <p>Cuando hay un conflicto o esa persona se va, la empresa <b>no puede gestionar su propio dominio</b>.</p>
+    <p><span class="mdi mdi-check-bold" style="color:var(--green)"></span> Comprueba siempre quién figura como <b>titular</b>.</p>
   </div>
 </div>
 </section>
@@ -742,7 +761,7 @@ g.nic.es.  172800  IN  A     204.61.217.1
   <div>
     <p>Todos los paneles tienen un buscador. Para saber <b>quién</b> tiene un dominio:</p>
     <div class="card row c-gray"><span class="mdi mdi-archive"></span><div><h3>WHOIS</h3>El protocolo clásico. En los gTLD ya no es obligatorio.</div></div>
-    <div class="card row c-blue" style="margin-top:10px"><span class="mdi mdi-code-json"></span><div><h3>RDAP</h3>Su sustituto: respuestas en JSON. Web: <a href="https://lookup.icann.org/" target="_blank">lookup.icann.org</a></div></div>
+    <div class="card row c-blue" style="margin-top:10px"><span class="mdi mdi-code-json"></span><div><h3>RDAP</h3>Protocolo de acceso a datos de registro: su sustituto, con respuestas en JSON (datos estructurados). Web: <a href="https://lookup.icann.org/" target="_blank">lookup.icann.org</a></div></div>
   </div>
   <div>
 <pre data-title="Desde la terminal"><code class="language-bash">whois upv.es        # cliente clásico
@@ -757,62 +776,62 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <section>
 <div class="hd"><span class="num">2.2</span><h2>Cómo elegir el nombre</h2><span class="mdi mdi-format-letter-case"></span></div>
 <div class="grid g2">
-  <div class="card fragment"><span class="mdi mdi-phone-in-talk"></span><h3>Corto y sin guiones</h3>Piensa en cómo se dicta por teléfono.</div>
-  <div class="card fragment"><span class="mdi mdi-earth"></span><h3>TLD adecuado</h3><code>.es</code> para público español, <code>.com</code> internacional. Los nuevos gTLD generan algo de desconfianza.</div>
-  <div class="card fragment"><span class="mdi mdi-content-copy"></span><h3>Registrar variantes</h3>Contra el <i>typosquatting</i>. Los dominios con ñ o tildes (<b>IDN</b>) se codifican en <i>Punycode</i>:<br><code>españa.es</code> → <code>xn--espaa-rta.es</code></div>
-  <div class="card fragment"><span class="mdi mdi-registered-trademark"></span><h3>Marcas registradas</h3>Consultar OEPM y EUIPO para evitar conflictos legales.</div>
+  <div class="card"><span class="mdi mdi-phone-in-talk"></span><h3>Corto y sin guiones</h3>Piensa en cómo se dicta por teléfono.</div>
+  <div class="card"><span class="mdi mdi-earth"></span><h3>TLD adecuado</h3><code>.es</code> para público español, <code>.com</code> internacional. Los nuevos gTLD generan algo de desconfianza.</div>
+  <div class="card"><span class="mdi mdi-content-copy"></span><h3>Registrar variantes</h3>Contra el <i>typosquatting</i>. Los dominios con ñ o tildes (<b>IDN</b>) se codifican en <i>Punycode</i>:<br><code>españa.es</code> → <code>xn--espaa-rta.es</code></div>
+  <div class="card"><span class="mdi mdi-registered-trademark"></span><h3>Marcas registradas</h3>Consultar las oficinas de marcas española (OEPM) y europea (EUIPO).</div>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">2.2</span><h2>Tres precios distintos</h2><span class="mdi mdi-cash-multiple"></span></div>
 <div class="grid g3" style="margin-top:30px">
   <div class="stat c-gray"><span class="mdi mdi-tag" style="font-size:60px;color:var(--gray)"></span><span class="n" style="font-size:1.4em">Registro</span><span class="l">el 1.<sup>er</sup> año, a menudo en oferta</span></div>
-  <div class="stat c-orange fragment glow"><span class="mdi mdi-autorenew" style="font-size:60px;color:var(--acc)"></span><span class="n" style="font-size:1.4em">Renovación</span><span class="l">lo que pagarás <b>cada año</b>: el importante</span></div>
-  <div class="stat c-blue fragment"><span class="mdi mdi-swap-horizontal" style="font-size:60px;color:var(--blue)"></span><span class="n" style="font-size:1.4em">Transferencia</span><span class="l">traerlo desde otro proveedor (suele incluir un año)</span></div>
+  <div class="stat c-orange glow"><span class="mdi mdi-autorenew" style="font-size:60px;color:var(--acc)"></span><span class="n" style="font-size:1.4em">Renovación</span><span class="l">lo que pagarás <b>cada año</b>: el importante</span></div>
+  <div class="stat c-blue"><span class="mdi mdi-swap-horizontal" style="font-size:60px;color:var(--blue)"></span><span class="n" style="font-size:1.4em">Transferencia</span><span class="l">traerlo desde otro proveedor (suele incluir un año)</span></div>
 </div>
-<p class="fragment mt center small">Ojo también a los dominios <i>premium</i> y a los extras que se cobran aparte (privacidad, DNS gestionado).</p>
+<p class="mt center small">Ojo también a los dominios <i>premium</i> y a los extras que se cobran aparte (privacidad, DNS gestionado).</p>
 </section>
 
 <!-- 2.3 -->
 <section data-seccion="2.3 Proceso de compra" data-apuntes="2.Registro-dominios.html#23-proceso-de-compra-en-el-panel" id="s2-3">
 <div class="hd"><span class="num">2.3</span><h2>Comprar un dominio en el panel</h2><span class="mdi mdi-cart"></span></div>
 <div class="flow" style="font-size:.95em">
-  <div class="step"><span class="mdi mdi-two-factor-authentication"></span><b>1 · Cuenta</b>con 2FA desde el primer día</div>
+  <div class="step"><span class="mdi mdi-two-factor-authentication"></span><b>1 · Cuenta</b>con verificación en dos pasos (2FA)</div>
   <div class="arrow"></div>
-  <div class="step fragment"><span class="mdi mdi-magnify"></span><b>2 · Buscar</b>y elegir periodo</div>
-  <div class="arrow fragment"></div>
-  <div class="step fragment"><span class="mdi mdi-card-account-details"></span><b>3 · Contactos</b>titular (DNI/CIF), admin, técnico</div>
-  <div class="arrow fragment"></div>
-  <div class="step fragment"><span class="mdi mdi-dns"></span><b>4 · DNS</b>del proveedor u otros</div>
+  <div class="step"><span class="mdi mdi-magnify"></span><b>2 · Buscar</b>y elegir periodo</div>
+  <div class="arrow"></div>
+  <div class="step"><span class="mdi mdi-card-account-details"></span><b>3 · Contactos</b>titular (DNI/CIF), admin, técnico</div>
+  <div class="arrow"></div>
+  <div class="step"><span class="mdi mdi-dns"></span><b>4 · DNS</b>del proveedor u otros</div>
 </div>
 <div class="flow" style="font-size:.95em">
-  <div class="step fragment"><span class="mdi mdi-tune"></span><b>5 · Opciones</b>privacidad, renovación auto., bloqueo, DNSSEC</div>
-  <div class="arrow fragment"></div>
-  <div class="step fragment"><span class="mdi mdi-credit-card"></span><b>6 · Pagar</b>en minutos está en la zona del TLD</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-orange fragment"><span class="mdi mdi-email-check"></span><b>7 · Verificar correo</b>en los gTLD, 15 días o se <b>suspende</b></div>
+  <div class="step"><span class="mdi mdi-tune"></span><b>5 · Opciones</b>privacidad, renovación auto., bloqueo, DNSSEC (firmas)</div>
+  <div class="arrow"></div>
+  <div class="step"><span class="mdi mdi-credit-card"></span><b>6 · Pagar</b>en minutos está en la zona del TLD</div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-email-check"></span><b>7 · Verificar correo</b>en los gTLD, 15 días o se <b>suspende</b></div>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">2.3</span><h2>Datos públicos y privacidad</h2><span class="mdi mdi-incognito"></span></div>
 <div class="vs">
   <div class="card c-gray"><span class="mdi mdi-eye"></span><h3>Antes</h3>Nombre, dirección y teléfono del titular, visibles en el WHOIS público.</div>
   <div class="mid">RGPD</div>
-  <div class="card c-green fragment"><span class="mdi mdi-eye-off"></span><h3>Ahora</h3>Datos de personas físicas ocultos (<i>REDACTED</i>). Algunos registradores ofrecen además un servicio de privacidad.</div>
+  <div class="card c-green"><span class="mdi mdi-eye-off"></span><h3>Ahora</h3>Con el Reglamento General de Protección de Datos (RGPD), datos de personas físicas ocultos (<i>REDACTED</i>). Algunos registradores ofrecen además un servicio de privacidad.</div>
 </div>
-<div class="box warning fragment"><strong class="t">Ocultos, pero reales</strong>Los datos deben ser verdaderos y estar actualizados. Si son falsos, el dominio puede ser cancelado.</div>
+<div class="box warning"><strong class="t">Ocultos, pero reales</strong>Los datos deben ser verdaderos y estar actualizados. Si son falsos, el dominio puede ser cancelado.</div>
 </section>
 
 <!-- 2.4 -->
-<section data-seccion="2.4 Configurar el DNS del dominio" data-apuntes="2.Registro-dominios.html#24-configurar-el-dns-del-dominio" id="s2-4">
+<section data-seccion="2.4 Configurar el DNS del dominio" data-apuntes="2.Registro-dominios.html#24-configurar-el-dns-del-dominio" id="s2-4" class="grande">
 <div class="hd"><span class="num">2.4</span><h2>¿Quién sirve la zona de mi dominio?</h2><span class="mdi mdi-server-network"></span></div>
 <p>El registro del TLD publica los <b>NS</b> de tu dominio: la <b>delegación</b>. Tres opciones:</p>
 <div class="grid g3">
-  <div class="card c-green fragment"><span class="mdi mdi-store"></span><h3>DNS del proveedor</h3>Formulario en el panel.<br><b>La más habitual</b> en pymes.</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-cloud"></span><h3>DNS gestionado externo</h3>Cloudflare, Route 53, deSEC…<br>API, anycast, protección DDoS.</div>
-  <div class="card c-purple fragment"><span class="mdi mdi-server"></span><h3>Servidores propios</h3>BIND en tus máquinas.<br>Exige <b>2 servidores con IP pública</b> fija.</div>
+  <div class="card c-green"><span class="mdi mdi-store"></span><h3>DNS del proveedor</h3>Formulario en el panel.<br><b>La más habitual</b> en pymes.</div>
+  <div class="card c-blue"><span class="mdi mdi-cloud"></span><h3>DNS gestionado externo</h3>Cloudflare, Route 53, deSEC…<br>API (interfaz de programación), anycast, protección DDoS.</div>
+  <div class="card c-purple"><span class="mdi mdi-server"></span><h3>Servidores propios</h3>BIND en tus máquinas.<br>Exige <b>2 servidores con IP pública</b> fija.</div>
 </div>
 </section>
 
@@ -823,12 +842,12 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
   <tr><td><code>@</code></td><td><span class="chip">A</span></td><td><code>203.0.113.10</code></td><td>Web en el <i>hosting</i></td></tr>
   <tr><td><code>www</code></td><td><span class="chip c-teal">CNAME</span></td><td><code>ejemplo.es.</code></td><td>Alias de la web</td></tr>
   <tr><td><code>@</code></td><td><span class="chip c-blue">MX</span></td><td><code>10 mx1.proveedorcorreo.com.</code></td><td>Correo en la nube</td></tr>
-  <tr><td><code>@</code></td><td><span class="chip c-orange">TXT</span></td><td><code>"v=spf1 include:… -all"</code></td><td>SPF: quién envía correo</td></tr>
-  <tr><td><code>_dmarc</code></td><td><span class="chip c-orange">TXT</span></td><td><code>"v=DMARC1; p=quarantine; …"</code></td><td>Política de correo</td></tr>
-  <tr><td><code>@</code></td><td><span class="chip c-green">CAA</span></td><td><code>0 issue "letsencrypt.org"</code></td><td>Quién emite certificados</td></tr>
+  <tr><td><code>@</code></td><td><span class="chip c-orange">TXT</span></td><td><code>"v=spf1 include:… -all"</code></td><td>SPF (política del remitente): quién envía correo</td></tr>
+  <tr><td><code>_dmarc</code></td><td><span class="chip c-orange">TXT</span></td><td><code>"v=DMARC1; p=quarantine; …"</code></td><td>DMARC: qué hacer con el correo falso</td></tr>
+  <tr><td><code>@</code></td><td><span class="chip c-green">CAA</span></td><td><code>0 issue "letsencrypt.org"</code></td><td>CAA: qué autoridad emite certificados</td></tr>
   <tr><td><code>@</code></td><td><span class="chip c-orange">TXT</span></td><td><code>"google-site-verification=…"</code></td><td>Verificar propiedad</td></tr>
 </table>
-<p class="small center">Es lo mismo que escribirás a mano en el fichero de zona de BIND.</p>
+<p class="center">Es lo mismo que escribirás a mano en el fichero de zona de BIND.</p>
 </section>
 
 <section>
@@ -836,10 +855,10 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <div class="cols mid">
   <div>
     <p>Delegas <code>ejemplo.es</code> en <code>ns1.ejemplo.es</code>…</p>
-    <p class="fragment" data-fragment-index="1">…pero para encontrar <code>ns1.ejemplo.es</code> hay que preguntar a <code>ns1.ejemplo.es</code>. <span class="mdi mdi-sync-alert" style="color:var(--red)"></span></p>
-    <div class="box tip fragment" data-fragment-index="2"><strong class="t">Registros de pegamento (<i>glue</i>)</strong>El TLD publica, junto a la delegación, la <b>IP</b> de esos servidores. En el panel: «servidores DNS personalizados».</div>
+    <p>…pero para encontrar <code>ns1.ejemplo.es</code> hay que preguntar a <code>ns1.ejemplo.es</code>. <span class="mdi mdi-sync-alert" style="color:var(--red)"></span></p>
+    <div class="box tip"><strong class="t">Registros de pegamento (<i>glue</i>)</strong>El TLD publica, junto a la delegación, la <b>IP</b> de esos servidores. En el panel: «servidores DNS personalizados».</div>
   </div>
-  <div class="fragment" data-fragment-index="2">
+  <div>
 <pre data-title="Ver la delegación en el servidor del TLD"><code class="language-bash">dig +norecurse @a.nic.es upv.es NS
 # AUTHORITY:  los NS de upv.es
 # ADDITIONAL: sus IP (glue)</code></pre>
@@ -847,13 +866,13 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">2.4</span><h2>Propagación: los cambios no son instantáneos</h2><span class="mdi mdi-timer-sand"></span></div>
 <div class="grid g2">
   <div class="card c-blue"><span class="mdi mdi-pencil"></span><h3>Cambiar un registro</h3>Los resolutores sirven el valor antiguo hasta que caduca su <b>TTL</b>.</div>
-  <div class="card c-orange fragment"><span class="mdi mdi-server-network"></span><h3>Cambiar los NS</h3>La delegación del TLD tiene TTL de 1-2 días: <b>hasta 48 h</b>. Mantén la zona igual en el proveedor antiguo y en el nuevo.</div>
+  <div class="card c-orange"><span class="mdi mdi-server-network"></span><h3>Cambiar los NS</h3>La delegación del TLD tiene TTL de 1-2 días: <b>hasta 48 h</b>. Mantén la zona igual en el proveedor antiguo y en el nuevo.</div>
 </div>
-<div class="box tip fragment"><strong class="t">Antes de un cambio importante</strong>Baja el TTL (p. ej. a 300 s) uno o dos días antes. El día del cambio se propagará en minutos.</div>
+<div class="box tip"><strong class="t">Antes de un cambio importante</strong>Baja el TTL (p. ej. a 300 s) uno o dos días antes. El día del cambio se propagará en minutos.</div>
 </section>
 
 <!-- 2.5 -->
@@ -869,12 +888,15 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 
 <section>
 <div class="hd"><span class="num">2.5</span><h2>Que no caduque</h2><span class="mdi mdi-autorenew"></span></div>
+<div class="vfill">
 <div class="grid g3">
-  <div class="card c-green"><span class="mdi mdi-autorenew"></span><h3>Renovación automática</h3>Y un método de pago vigente.</div>
-  <div class="card c-blue"><span class="mdi mdi-email-multiple"></span><h3>Correo genérico</h3><code>sistemas@empresa.es</code>, no el de una persona que puede irse.</div>
-  <div class="card c-purple"><span class="mdi mdi-calendar-range"></span><h3>Varios años</h3>Para los dominios críticos.</div>
+  <div class="card mini c-green"><h3>Renovación automática</h3>Y un método de pago vigente.</div>
+  <div class="card mini c-blue"><h3>Correo genérico</h3><code>sistemas@empresa.es</code>, no el de una persona.</div>
+  <div class="card mini c-purple"><h3>Varios años</h3>Para los dominios críticos.</div>
 </div>
-<figure class="fig fragment mt"><img src="img/dominio-ciclo-vida.svg" alt="Ciclo de vida de un dominio gTLD caducado" style="max-height:250px"><figcaption>En el periodo de gracia el DNS deja de publicarse: web y correo caen el primer día.</figcaption></figure>
+<figure class="fig grow"><img src="img/dominio-ciclo-vida.svg" alt="Ciclo de vida de un dominio gTLD caducado: gracia, redención y liberación"></figure>
+<p class="caption">En el periodo de gracia el DNS deja de publicarse: web y correo caen el primer día.</p>
+</div>
 </section>
 
 <section>
@@ -882,46 +904,45 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 <div class="flow">
   <div class="step"><span class="mdi mdi-lock-open-variant"></span><b>1 · Desbloquear</b><code>clientTransferProhibited</code></div>
   <div class="arrow"></div>
-  <div class="step fragment"><span class="mdi mdi-key"></span><b>2 · Código EPP</b>(<i>AuthCode</i>): la contraseña del dominio</div>
-  <div class="arrow fragment"></div>
-  <div class="step fragment"><span class="mdi mdi-store"></span><b>3 · Nuevo proveedor</b>inicia la transferencia</div>
-  <div class="arrow fragment"></div>
-  <div class="step fragment"><span class="mdi mdi-email-check"></span><b>4 · Confirmar</b>de minutos a 5 días</div>
+  <div class="step"><span class="mdi mdi-key"></span><b>2 · Código EPP</b>(<i>AuthCode</i>, de transferencia): la contraseña del dominio</div>
+  <div class="arrow"></div>
+  <div class="step"><span class="mdi mdi-store"></span><b>3 · Nuevo proveedor</b>inicia la transferencia</div>
+  <div class="arrow"></div>
+  <div class="step"><span class="mdi mdi-email-check"></span><b>4 · Confirmar</b>de minutos a 5 días</div>
 </div>
-<div class="cols mid fragment">
+<div class="cols mid">
   <div class="box warning" style="margin:0"><strong class="t">El resto del tiempo</strong>Bloqueo <b>activado</b> y el código EPP tratado como una contraseña.</div>
 <pre data-title="Estado de un dominio"><code class="language-bash">whois example.com | grep -i status
 # Domain Status: clientTransferProhibited …</code></pre>
 </div>
 </section>
 
-<section>
-<div class="hd"><span class="num">2.5</span><h2>El panel es la llave de todo</h2><span class="mdi mdi-key-chain"></span></div>
-<div class="cols">
-  <div>
-    <h3>Seguridad de la cuenta</h3>
+<section class="grande">
+<div class="hd"><span class="num">2.5</span><h2>El panel es la llave de todo: protégelo</h2><span class="mdi mdi-key-chain"></span></div>
     <ul class="yes">
       <li><b>2FA</b> y contraseña única.</li>
       <li><b>Usuarios separados</b>, no una cuenta compartida.</li>
       <li><b>Bloqueo</b> de transferencia (y <i>registry lock</i> si es crítico).</li>
-      <li><b>DNSSEC</b> activado (registro DS en el registrador).</li>
+      <li><b>DNSSEC</b> activado (registro DS, huella de la clave, en el registrador).</li>
       <li><b>Alertas</b> de cambios de NS y de caducidad.</li>
     </ul>
-  </div>
-  <div class="card c-purple fragment">
-    <span class="mdi mdi-clipboard-check"></span><h3>Lista del administrador</h3>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">2.5</span><h2>Lista del administrador del dominio</h2><span class="mdi mdi-clipboard-check"></span></div>
+  <div class="card c-purple">
+    <span class="mdi mdi-clipboard-check"></span><h3>Comprueba que…</h3>
     <ul>
       <li>Titular: la empresa, con datos reales.</li>
       <li>Correo de contacto genérico y leído.</li>
-      <li>Registros SPF, DKIM y DMARC si envía correo.</li>
+      <li>Registros de autenticación del correo (SPF, DKIM, DMARC).</li>
       <li>Copia exportada de la zona y documentación.</li>
       <li>Inventario de dominios y fechas de caducidad.</li>
     </ul>
   </div>
-</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">2.5</span><h2>Caso práctico: «no funciona nada»</h2><span class="mdi mdi-hospital-building"></span></div>
 <div class="quiz">Una clínica te llama: desde esta mañana no funcionan ni su web ni su correo. Nadie ha tocado los servidores. ¿Qué compruebas primero?</div>
 <div class="grid g4 mt">
@@ -933,14 +954,14 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </section>
 
 <!-- 2.6 -->
-<section data-seccion="2.6 Practicar gratis" data-apuntes="2.Registro-dominios.html#26-alternativas-gratuitas-para-practicar" id="s2-6">
+<section data-seccion="2.6 Practicar gratis" data-apuntes="2.Registro-dominios.html#26-alternativas-gratuitas-para-practicar" id="s2-6" class="grande">
 <div class="hd"><span class="num">2.6</span><h2>Practicar sin comprar un dominio</h2><span class="mdi mdi-school"></span></div>
 <div class="grid g3">
   <div class="card c-blue"><span class="mdi mdi-console"></span><h3>Consultar dominios reales</h3><code>whois</code>, <code>dig</code> y RDAP: registrador, fechas, estado EPP, NS, correo…</div>
-  <div class="card c-purple fragment"><span class="mdi mdi-database-cog"></span><h3>Simular la zona en BIND</h3>La práctica del autoritativo es la tabla del panel escrita en un fichero.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-gift"></span><h3>Subdominios gratuitos</h3><a href="https://desec.io" target="_blank">deSEC</a> o <a href="https://www.duckdns.org" target="_blank">DuckDNS</a>: DNS real y actualización dinámica. <small>(voluntario)</small></div>
+  <div class="card c-purple"><span class="mdi mdi-database-cog"></span><h3>Simular la zona en BIND</h3>La práctica del autoritativo es la tabla del panel escrita en un fichero.</div>
+  <div class="card c-green"><span class="mdi mdi-gift"></span><h3>Subdominios gratuitos</h3><a href="https://desec.io" target="_blank">deSEC</a> o <a href="https://www.duckdns.org" target="_blank">DuckDNS</a>: DNS real y actualización dinámica. <small>(voluntario)</small></div>
 </div>
-<div class="box note fragment"><strong class="t">Sin IP pública</strong>El nombre resolverá, pero nadie podrá conectarse desde Internet a tus servicios del aula.</div>
+<div class="box note"><strong class="t">Sin IP pública</strong>El nombre resolverá, pero nadie podrá conectarse desde Internet a tus servicios del aula.</div>
 </section>
 
 </section>
@@ -977,15 +998,15 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
 </section>
 
 <section>
-<div class="hd"><span class="num">3.1</span><h2>Anatomía de un registro (RR)</h2><span class="mdi mdi-magnify-scan"></span></div>
+<div class="hd"><span class="num">3.1</span><h2>Anatomía de un registro de recurso (RR)</h2><span class="mdi mdi-magnify-scan"></span></div>
 <div class="anat" style="font-size:1.1em">
-  <div class="seg c-purple"><span class="v">www.ejemplo.com.</span><span class="k fragment">nombre</span></div>
-  <div class="seg c-orange"><span class="v">3600</span><span class="k fragment">TTL<br>segundos en caché</span></div>
-  <div class="seg c-gray"><span class="v">IN</span><span class="k fragment">clase<br>(Internet)</span></div>
-  <div class="seg c-blue"><span class="v">A</span><span class="k fragment">tipo</span></div>
-  <div class="seg c-green"><span class="v">192.0.2.10</span><span class="k fragment">datos<br>(RDATA)</span></div>
+  <div class="seg c-purple"><span class="v">www.ejemplo.com.</span><span class="k">nombre</span></div>
+  <div class="seg c-orange"><span class="v">3600</span><span class="k">TTL<br>segundos en caché</span></div>
+  <div class="seg c-gray"><span class="v">IN</span><span class="k">clase<br>(Internet)</span></div>
+  <div class="seg c-blue"><span class="v">A</span><span class="k">tipo</span></div>
+  <div class="seg c-green"><span class="v">192.0.2.10</span><span class="k">datos<br>(RDATA)</span></div>
 </div>
-<div class="box note fragment mt"><strong class="t">RRset</strong>Conjunto de registros con el mismo nombre, clase y tipo. Por ejemplo, los dos MX de un dominio.</div>
+<div class="box note mt"><strong class="t">RRset</strong>Conjunto de registros con el mismo nombre, clase y tipo. Por ejemplo, los dos MX de un dominio.</div>
 </section>
 
 <section>
@@ -994,13 +1015,13 @@ curl -s https://rdap.org/domain/example.com | jq .</code></pre>
   <div class="card c-blue"><h3>A · AAAA</h3>Nombre → IPv4 · IPv6<br><code>www IN A 192.0.2.10</code></div>
   <div class="card c-teal"><h3>CNAME</h3>Alias de otro nombre<br><code>ftp IN CNAME www</code></div>
   <div class="card c-purple"><h3>NS</h3>Servidores con autoridad<br><code>@ IN NS ns1.ejemplo.com.</code></div>
-  <div class="card c-purple"><h3>SOA</h3>Parámetros de la zona<br>(uno por zona)</div>
+  <div class="card c-purple"><h3>SOA</h3>Inicio de autoridad: parámetros de la zona (uno por zona)</div>
   <div class="card c-orange"><h3>MX</h3>Correo, con prioridad<br><code>@ IN MX 10 mail</code></div>
   <div class="card c-amber"><h3>TXT</h3>SPF, DKIM, DMARC, verificaciones</div>
   <div class="card c-green"><h3>PTR</h3>Inversa: IP → nombre<br><code>10 IN PTR www.ejemplo.com.</code></div>
-  <div class="card c-gray"><h3>SRV · CAA</h3>Localizar servicios (LDAP, SIP) · qué CA emite certificados</div>
+  <div class="card c-gray"><h3>SRV · CAA</h3>Localizar servicios (directorio, telefonía) · qué autoridad emite certificados</div>
 </div>
-<p class="small center">MX: el número <b>menor</b> es el preferente.</p>
+<p class="center">MX: el número <b>menor</b> es el preferente.</p>
 </section>
 
 <section>
@@ -1038,15 +1059,15 @@ ftp     IN CNAME www            ; www.ejemplo.com.
 <div class="hd"><span class="num">3.1</span><h2>El registro SOA, campo a campo</h2><span class="mdi mdi-timer-cog"></span></div>
 <pre data-title="dig upv.es SOA +noall +answer  (salida real)" class="term" style="font-size:.6em"><code class="nohighlight" data-noescape>upv.es.  3600  IN  SOA  <span class="hl">mirzam.ccc.upv.es.</span> <span class="hl">hostmaster.upv.es.</span> <span class="hl">2026101802</span> 7200 300 1296000 3600</code></pre>
 <div class="grid g4" style="gap:12px">
-  <div class="card c-purple fragment"><h3>Primario</h3><code>mirzam.ccc.upv.es.</code></div>
-  <div class="card c-purple fragment"><h3>Responsable</h3><code>hostmaster.upv.es.</code> = <code>hostmaster@upv.es</code></div>
-  <div class="card c-orange fragment glow"><h3>Serial</h3><code>2026101802</code> · AAAAMMDDnn<br><b>Incrementar en cada cambio</b></div>
-  <div class="card c-blue fragment"><h3>Refresh · 7200</h3>Cada cuánto el secundario mira si hay cambios.</div>
-  <div class="card c-blue fragment"><h3>Retry · 300</h3>Si falla, cuándo reintenta.</div>
-  <div class="card c-red fragment"><h3>Expire · 1296000</h3>Sin contactar con el primario, deja de responder (15 días).</div>
-  <div class="card c-gray fragment"><h3>Negative TTL · 3600</h3>Caché de NXDOMAIN / NODATA.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-lightbulb-on" style="width:40px;height:40px;font-size:24px"></span><br>El secundario copia la zona solo si el serial del primario es <b>mayor</b>.</div>
+  <div class="card c-purple"><h3>Primario</h3><code>mirzam.ccc.upv.es.</code></div>
+  <div class="card c-purple"><h3>Responsable</h3><code>hostmaster.upv.es.</code> = <code>hostmaster@upv.es</code></div>
+  <div class="card c-orange glow"><h3>Serial</h3><code>2026101802</code> · AAAAMMDDnn<br><b>Incrementar en cada cambio</b></div>
+  <div class="card c-blue"><h3>Refresh · 7200</h3>Cada cuánto el secundario mira si hay cambios.</div>
+  <div class="card c-blue"><h3>Retry · 300</h3>Si falla, cuándo reintenta.</div>
+  <div class="card c-red"><h3>Expire · 1296000</h3>Sin contactar con el primario, deja de responder (15 días).</div>
+  <div class="card c-gray"><h3>Negative TTL · 3600</h3>Caché de NXDOMAIN / NODATA.</div>
 </div>
+<aside class="notes">El secundario copia la zona solo si el serial del primario es mayor.</aside>
 </section>
 
 <section>
@@ -1054,16 +1075,16 @@ ftp     IN CNAME www            ; www.ejemplo.com.
 <div class="cols">
   <div>
     <ul class="no-list">
-      <li class="fragment"><b>CNAME en el vértice</b> (<code>@</code>): el vértice ya tiene SOA y NS, y un CNAME no admite otros registros. BIND: <i>CNAME and other data</i>.</li>
-      <li class="fragment">MX o NS que apuntan a un <b>CNAME</b>: deben apuntar a un nombre con A/AAAA.</li>
-      <li class="fragment">Comodines <code>*.ejemplo.com</code> sin justificación.</li>
+      <li><b>CNAME en el vértice</b> (<code>@</code>): el vértice ya tiene SOA y NS, y un CNAME no admite otros registros. BIND: <i>CNAME and other data</i>.</li>
+      <li>MX o NS que apuntan a un <b>CNAME</b>: deben apuntar a un nombre con A/AAAA.</li>
+      <li>Comodines <code>*.ejemplo.com</code> sin justificación.</li>
     </ul>
   </div>
   <div>
     <ul class="yes">
-      <li class="fragment"><b>TTL estratégico</b>: bajo en lo que va a cambiar, alto en lo estable.</li>
-      <li class="fragment">Registros <b>SRV</b> coherentes con correo, directorio y telefonía IP.</li>
-      <li class="fragment">Para el vértice en la nube: <b>ALIAS / ANAME / CNAME flattening</b> (funciones del proveedor, no estándar).</li>
+      <li><b>TTL estratégico</b>: bajo en lo que va a cambiar, alto en lo estable.</li>
+      <li>Registros <b>SRV</b> coherentes con correo, directorio y telefonía IP.</li>
+      <li>Para el vértice en la nube: <b>ALIAS / ANAME / CNAME flattening</b> (funciones del proveedor, no estándar).</li>
     </ul>
   </div>
 </div>
@@ -1079,7 +1100,7 @@ ftp     IN CNAME www            ; www.ejemplo.com.
       <div class="arrow"></div>
       <div class="step c-green"><span class="mdi mdi-dns"></span><b>DNS interno</b><code>intranet → 10.0.0.40</code></div>
     </div>
-    <div class="flow fragment" style="margin:0">
+    <div class="flow" style="margin:0">
       <div class="step c-red"><span class="mdi mdi-earth"></span><b>Alguien</b>en Internet</div>
       <div class="arrow"></div>
       <div class="step c-red"><span class="mdi mdi-dns-outline"></span><b>DNS público</b><code>intranet → NXDOMAIN</code></div>
@@ -1087,8 +1108,8 @@ ftp     IN CNAME www            ; www.ejemplo.com.
   </div>
   <div>
     <p><b>Split-DNS</b> o <i>split-horizon</i>: distintas respuestas según el <b>origen</b> de la consulta.</p>
-    <p class="fragment">Los recursos privados no se publican en Internet.</p>
-    <p class="fragment small">El diseño también decide la estructura de zonas y qué subdominios se <b>delegan</b> (NS + <i>glue</i>).</p>
+    <p>Los recursos privados no se publican en Internet.</p>
+    <p>El diseño también decide la estructura de zonas y qué subdominios se <b>delegan</b> (NS + <i>glue</i>).</p>
   </div>
 </div>
 </section>
@@ -1098,7 +1119,7 @@ ftp     IN CNAME www            ; www.ejemplo.com.
 <div class="grid g3" style="gap:14px">
   <div class="card c-purple"><span class="mdi mdi-database-cog"></span><h3>BIND 9</h3><span class="chip">autoritativo</span><span class="chip c-orange">recursivo</span><br>El de referencia en Linux. <b>Práctica T4</b>.</div>
   <div class="card c-orange"><span class="mdi mdi-server-network"></span><h3>Unbound</h3><span class="chip c-orange">recursivo</span><br>Ligero, seguro, valida DNSSEC. <b>Práctica T2.3</b>.</div>
-  <div class="card c-blue"><span class="mdi mdi-api"></span><h3>PowerDNS</h3><span class="chip">autoritativo</span><span class="chip c-orange">recursivo</span><br>Zonas en bases de datos, API REST.</div>
+  <div class="card c-blue"><span class="mdi mdi-api"></span><h3>PowerDNS</h3><span class="chip">autoritativo</span><span class="chip c-orange">recursivo</span><br>Zonas en bases de datos y API web.</div>
   <div class="card c-teal"><span class="mdi mdi-speedometer"></span><h3>Knot DNS · NSD</h3><span class="chip">autoritativo</span><br>Alto rendimiento: TLD y raíz.</div>
   <div class="card c-gray"><span class="mdi mdi-router-wireless"></span><h3>dnsmasq</h3><span class="chip c-orange">reenviador</span><span class="chip c-green">DHCP</span><br>Routers domésticos.</div>
   <div class="card c-blue"><span class="mdi mdi-microsoft-windows"></span><h3>Microsoft DNS</h3><span class="chip">autoritativo</span><span class="chip c-orange">recursivo</span><br>Integrado en Active Directory.</div>
@@ -1107,7 +1128,7 @@ ftp     IN CNAME www            ; www.ejemplo.com.
 
 <section>
 <div class="hd"><span class="num">3.2</span><h2>Configurar el cliente DNS</h2><span class="mdi mdi-laptop"></span></div>
-<p class="small">Qué resolutor usar y qué <b>dominio de búsqueda</b> añadir. Normalmente llega por <b>DHCP</b> (opciones 6 y 15) o por RDNSS en IPv6.</p>
+<p>Qué resolutor usar y qué <b>dominio de búsqueda</b> añadir. Suele llegar por <b>DHCP</b> (opciones 6 y 15).</p>
 <div class="cols">
   <div>
     <h3><span class="mdi mdi-ubuntu" style="color:var(--acc)"></span> Ubuntu · systemd-resolved</h3>
@@ -1142,11 +1163,11 @@ Set-DnsClientServerAddress `
     </div>
   </div>
   <div>
-    <div class="card row c-green fragment"><span class="mdi mdi-web"></span><div><h3><code>ping</code>, navegador</h3>Usan el sistema: <b>respetan</b> <code>/etc/hosts</code>.</div></div>
-    <div class="card row c-red fragment" style="margin-top:12px"><span class="mdi mdi-console"></span><div><h3><code>dig</code>, <code>nslookup</code></h3>Hablan directamente con el servidor DNS: <b>ignoran</b> <code>/etc/hosts</code>.</div></div>
+    <div class="card row c-green"><span class="mdi mdi-web"></span><div><h3><code>ping</code>, navegador</h3>Usan el sistema: <b>respetan</b> <code>/etc/hosts</code>.</div></div>
+    <div class="card row c-red" style="margin-top:12px"><span class="mdi mdi-console"></span><div><h3><code>dig</code>, <code>nslookup</code></h3>Hablan directamente con el servidor DNS: <b>ignoran</b> <code>/etc/hosts</code>.</div></div>
   </div>
 </div>
-<div class="box tip fragment"><strong class="t">Pista de diagnóstico</strong>Si <code>ping</code> y <code>dig</code> dan IP distintas, mira <code>/etc/hosts</code>.</div>
+<div class="box tip"><strong class="t">Pista de diagnóstico</strong>Si <code>ping</code> y <code>dig</code> dan IP distintas, mira <code>/etc/hosts</code>.</div>
 </section>
 
 <!-- 3.3 -->
@@ -1156,7 +1177,7 @@ Set-DnsClientServerAddress `
   <div>
     <div class="card row c-purple"><span class="mdi mdi-database-edit"></span><div><h3>Primario</h3>Tiene los ficheros originales. Aquí se edita.</div></div>
     <div class="card row c-blue" style="margin-top:12px"><span class="mdi mdi-database-sync"></span><div><h3>Secundarios</h3>Obtienen copias por <b>transferencia de zona</b>.</div></div>
-    <p class="small fragment">Los dos son <b>autoritativos</b>: el cliente no los distingue.</p>
+    <p style="margin-top:16px">Los dos son <b>autoritativos</b>: el cliente no los distingue.</p>
   </div>
   <figure class="fig tall"><img src="img/dns-transferencia-zona.svg" alt="Transferencia de zona"></figure>
 </div>
@@ -1166,29 +1187,29 @@ Set-DnsClientServerAddress `
 <div class="hd"><span class="num">3.3</span><h2>NOTIFY, AXFR e IXFR</h2><span class="mdi mdi-transfer"></span></div>
 <div class="grid g3">
   <div class="card c-orange"><span class="mdi mdi-bell-ring"></span><h3>NOTIFY</h3>El primario <b>avisa</b> de que hay cambios, sin esperar al <i>refresh</i> del SOA.</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-database-arrow-down"></span><h3>AXFR</h3>Copia la zona <b>completa</b>. Primera sincronización.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-delta"></span><h3>IXFR</h3>Solo los <b>cambios</b>: menos tráfico y tiempo.</div>
+  <div class="card c-blue"><span class="mdi mdi-database-arrow-down"></span><h3>AXFR</h3>Copia la zona <b>completa</b>. Primera sincronización.</div>
+  <div class="card c-green"><span class="mdi mdi-delta"></span><h3>IXFR</h3>Solo los <b>cambios</b>: menos tráfico y tiempo.</div>
 </div>
-<div class="box warning fragment"><strong class="t">El serial manda</strong>Si no incrementas el serial, el secundario cree que no hay nada nuevo y no copia la zona.</div>
-<div class="box note fragment"><strong class="t">Seguridad</strong>Solo los secundarios autorizados deben poder pedir transferencias: ACL por IP o claves TSIG (<a href="#/s4-4">bloque 4</a>).</div>
+<div class="box warning"><strong class="t">El serial manda</strong>Si no incrementas el serial, el secundario cree que no hay nada nuevo y no copia la zona.</div>
+<div class="box note"><strong class="t">Seguridad</strong>Solo los secundarios autorizados deben poder pedir transferencias: listas de acceso por IP o claves TSIG (firmas con clave compartida, <a href="#/s4-4">bloque 4</a>).</div>
 </section>
 
 <!-- 3.4 -->
-<section data-seccion="3.4 Reenvío de consultas" data-apuntes="3.Operacion-administracion.html#34-reenvio-de-consultas" id="s3-4">
+<section data-seccion="3.4 Reenvío de consultas" data-apuntes="3.Operacion-administracion.html#34-reenvio-de-consultas" id="s3-4" class="grande">
 <div class="hd"><span class="num">3.4</span><h2>Resolutor recursivo frente a reenviador</h2><span class="mdi mdi-share"></span></div>
 <div class="card c-purple" style="margin-bottom:14px">
   <h3><span class="mdi mdi-stairs-down"></span> Recursivo: recorre la jerarquía él mismo</h3>
   <div class="flow" style="margin:6px 0 0">
-    <div class="step">DNS interno</div><div class="arrow"></div><div class="step">raíz<br><small>root hints</small></div><div class="arrow"></div><div class="step">TLD</div><div class="arrow"></div><div class="step">autoritativo</div>
+    <div class="step">DNS interno</div><div class="arrow"></div><div class="step">raíz<br><i>root hints</i></div><div class="arrow"></div><div class="step">TLD</div><div class="arrow"></div><div class="step">autoritativo</div>
   </div>
 </div>
-<div class="card c-orange fragment">
+<div class="card c-orange">
   <h3><span class="mdi mdi-share"></span> Reenviador (<i>forwarder</i>): delega en otro resolutor</h3>
   <div class="flow" style="margin:6px 0 0">
     <div class="step">DNS interno<br><small>+ caché</small></div><div class="arrow"></div><div class="step c-orange">resolutor del proveedor, de la sede o público</div><div class="arrow"></div><div class="step c-gray"><small>él recorre la jerarquía</small></div>
   </div>
 </div>
-<p class="small fragment"><b>Root hints</b>: la lista fija de servidores raíz que trae el software.</p>
+<p><b>Root hints</b>: la lista fija de servidores raíz que trae el software.</p>
 </section>
 
 <section>
@@ -1209,9 +1230,9 @@ forward-zone:
     forward-addr: 1.1.1.1</code></pre>
   <div>
     <p>Reenviadores <b>distintos según el dominio</b>.</p>
-    <div class="card row c-blue fragment"><span class="mdi mdi-office-building"></span><div><code>acme.lan</code> → servidor interno</div></div>
-    <div class="card row c-orange fragment" style="margin-top:10px"><span class="mdi mdi-earth"></span><div>todo lo demás (<code>.</code>) → <code>1.1.1.1</code></div></div>
-    <p class="small fragment">Útil con varios dominios internos o sedes interconectadas.</p>
+    <div class="card row c-blue"><span class="mdi mdi-office-building"></span><div><code>acme.lan</code> → servidor interno</div></div>
+    <div class="card row c-orange" style="margin-top:10px"><span class="mdi mdi-earth"></span><div>todo lo demás (<code>.</code>) → <code>1.1.1.1</code></div></div>
+    <p>Útil con varios dominios internos o sedes interconectadas.</p>
   </div>
 </div>
 </section>
@@ -1226,27 +1247,27 @@ forward-zone:
   <div class="seg c-teal"><span class="v">2</span></div><span class="dot">.</span>
   <div class="seg c-orange"><span class="v">10</span></div>
 </div>
-<p class="center fragment" data-fragment-index="1"><span class="mdi mdi-arrow-down-bold acc" style="font-size:40px"></span></p>
-<div class="anat fragment" data-fragment-index="1">
+<p class="center"><span class="mdi mdi-arrow-down-bold acc" style="font-size:40px"></span></p>
+<div class="anat">
   <div class="seg c-orange"><span class="v">10</span></div><span class="dot">.</span>
   <div class="seg c-teal"><span class="v">2</span></div><span class="dot">.</span>
   <div class="seg c-blue"><span class="v">0</span></div><span class="dot">.</span>
   <div class="seg c-purple"><span class="v">192</span></div><span class="dot">.</span>
   <div class="seg c-gray"><span class="v">in-addr.arpa.</span></div>
 </div>
-<pre class="fragment" data-fragment-index="2" style="width:80%;margin:20px auto"><code class="language-dns">10.2.0.192.in-addr.arpa.   IN PTR   servidor.ejemplo.com.</code></pre>
+<pre style="width:80%;margin:20px auto"><code class="language-dns">10.2.0.192.in-addr.arpa.   IN PTR   servidor.ejemplo.com.</code></pre>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">3.5</span><h2>IPv6 e importancia</h2><span class="mdi mdi-ip-network"></span></div>
 <p>En IPv6 (<code>ip6.arpa</code>) se invierte <b>cada dígito hexadecimal</b> (<i>nibble</i>). Para <code>2001:db8::1</code>:</p>
 <pre class="term"><code class="nohighlight" data-noescape><span class="hl">1</span>.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa.</code></pre>
 <div class="grid g3 mt">
-  <div class="card c-orange fragment"><span class="mdi mdi-email-alert"></span><h3>Correo</h3>Muchos servidores comprueban el PTR del remitente para filtrar <i>spam</i>.</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-text-box-search"></span><h3>Auditoría</h3>Nombres en lugar de IP en los registros (<i>logs</i>).</div>
-  <div class="card c-green fragment"><span class="mdi mdi-sync"></span><h3>Coherencia</h3>El nombre directo y el inverso deberían coincidir.</div>
+  <div class="card c-orange"><span class="mdi mdi-email-alert"></span><h3>Correo</h3>Muchos servidores comprueban el PTR del remitente para filtrar <i>spam</i>.</div>
+  <div class="card c-blue"><span class="mdi mdi-text-box-search"></span><h3>Auditoría</h3>Nombres en lugar de IP en los registros (<i>logs</i>).</div>
+  <div class="card c-green"><span class="mdi mdi-sync"></span><h3>Coherencia</h3>El nombre directo y el inverso deberían coincidir.</div>
 </div>
-<p class="small fragment">Las zonas inversas se delegan con los bloques de IP (RIR → proveedor → tú).</p>
+<aside class="notes">Las zonas inversas se delegan con los bloques de IP (RIR → proveedor → tú).</aside>
 </section>
 
 <!-- 3.6 -->
@@ -1256,16 +1277,16 @@ forward-zone:
 <div class="flow">
   <div class="step c-green"><span class="mdi mdi-laptop"></span><b>Equipo</b>pide IP</div>
   <div class="arrow"></div>
-  <div class="step c-blue fragment"><span class="mdi mdi-ip-network"></span><b>Servidor DHCP</b>asigna <code>10.0.0.57</code></div>
-  <div class="arrow fragment"></div>
-  <div class="step c-orange fragment"><span class="mdi mdi-send"></span><b>UPDATE</b>mensaje DNS (con clave TSIG)</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-purple fragment"><span class="mdi mdi-database-edit"></span><b>Servidor DNS</b>crea A y PTR</div>
+  <div class="step c-blue"><span class="mdi mdi-ip-network"></span><b>Servidor DHCP</b>asigna <code>10.0.0.57</code></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-send"></span><b>UPDATE</b>mensaje DNS (con clave TSIG)</div>
+  <div class="arrow"></div>
+  <div class="step c-purple"><span class="mdi mdi-database-edit"></span><b>Servidor DNS</b>crea A y PTR</div>
 </div>
-<div class="grid g3 fragment">
+<div class="grid g3">
   <div class="card row c-gray"><span class="mdi mdi-database-cog"></span><div>BIND: <code>allow-update</code> o <code>update-policy</code></div></div>
   <div class="card row c-gray"><span class="mdi mdi-puzzle"></span><div>Kea: componente <code>kea-dhcp-ddns</code></div></div>
-  <div class="card row c-gray"><span class="mdi mdi-microsoft-windows"></span><div>Windows: integrado con AD (<i>scavenging</i>)</div></div>
+  <div class="card row c-gray"><span class="mdi mdi-microsoft-windows"></span><div>Windows: integrado con Active Directory</div></div>
 </div>
 </section>
 
@@ -1274,15 +1295,15 @@ forward-zone:
 <div class="flow">
   <div class="step c-gray"><span class="mdi mdi-router-wireless"></span><b>Router o <code>ddclient</code></b>detecta la IP pública</div>
   <div class="arrow"></div>
-  <div class="step c-orange fragment"><span class="mdi mdi-lock"></span><b>HTTPS + token</b>cada pocos minutos</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-blue fragment"><span class="mdi mdi-cloud-sync"></span><b>Proveedor DDNS</b>DuckDNS, deSEC, No-IP…</div>
-  <div class="arrow fragment"></div>
-  <div class="step c-green fragment"><span class="mdi mdi-timer-outline"></span><b>Registro A</b>con TTL bajo (60–300 s)</div>
+  <div class="step c-orange"><span class="mdi mdi-lock"></span><b>HTTPS + token</b>cada pocos minutos</div>
+  <div class="arrow"></div>
+  <div class="step c-blue"><span class="mdi mdi-cloud-sync"></span><b>Proveedor DDNS</b>DuckDNS, deSEC, No-IP…</div>
+  <div class="arrow"></div>
+  <div class="step c-green"><span class="mdi mdi-timer-outline"></span><b>Registro A</b>con TTL bajo (60–300 s)</div>
 </div>
-<pre data-title="Ejemplo de actualización (DuckDNS)" class="fragment"><code class="language-bash">curl "https://www.duckdns.org/update?domains=MINOMBRE&amp;token=MI_TOKEN&amp;ip="
+<pre data-title="Ejemplo de actualización (DuckDNS)"><code class="language-bash">curl "https://www.duckdns.org/update?domains=MINOMBRE&amp;token=MI_TOKEN&amp;ip="
 # ip= vacío: el servicio usa la IP desde la que llega la petición</code></pre>
-<div class="box note fragment"><strong class="t">En el aula</strong>Estamos tras NAT: el registro se actualiza con la IP del centro, pero nadie podrá entrar desde Internet.</div>
+<div class="box note"><strong class="t">En el aula</strong>Estamos tras NAT: el registro se actualiza con la IP del centro, pero nadie podrá entrar desde Internet.</div>
 </section>
 
 <!-- 3.7 -->
@@ -1298,36 +1319,36 @@ forward-zone:
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">3.7</span><h2>Códigos de respuesta (RCODE)</h2><span class="mdi mdi-traffic-light"></span></div>
 <div class="grid g4">
   <div class="stat c-green"><span class="n" style="font-size:1.3em">NOERROR</span><span class="l">Todo bien<br>(con o sin datos)</span></div>
-  <div class="stat c-amber fragment"><span class="n" style="font-size:1.3em">NXDOMAIN</span><span class="l">El nombre no existe<br><i>errata, registro no creado</i></span></div>
-  <div class="stat c-red fragment"><span class="n" style="font-size:1.3em">SERVFAIL</span><span class="l">Fallo del servidor<br><i>zona con errores, autoritativos caídos, DNSSEC</i></span></div>
-  <div class="stat c-gray fragment"><span class="n" style="font-size:1.3em">REFUSED</span><span class="l">Consulta rechazada<br><i>sin recursión o IP no permitida</i></span></div>
+  <div class="stat c-amber"><span class="n" style="font-size:1.3em">NXDOMAIN</span><span class="l">El nombre no existe<br><i>errata, registro no creado</i></span></div>
+  <div class="stat c-red"><span class="n" style="font-size:1.3em">SERVFAIL</span><span class="l">Fallo del servidor<br><i>zona con errores, autoritativos caídos, DNSSEC</i></span></div>
+  <div class="stat c-gray"><span class="n" style="font-size:1.3em">REFUSED</span><span class="l">Consulta rechazada<br><i>sin recursión o IP no permitida</i></span></div>
 </div>
-<div class="box warning fragment mt"><strong class="t">Otros sospechosos habituales</strong>«El cambio no se aplica» (la caché aún no ha caducado) · reenvíos en <b>bucle</b> · «va lento» (un resolutor inaccesible obliga a esperar el <i>timeout</i>).</div>
+<div class="box warning mt"><strong class="t">Otros sospechosos habituales</strong>«El cambio no se aplica» (la caché aún no ha caducado) · reenvíos en <b>bucle</b> · «va lento» (un resolutor inaccesible obliga a esperar el <i>timeout</i>).</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">3.7</span><h2>Vigilar y documentar</h2><span class="mdi mdi-chart-line"></span></div>
 <div class="cols">
   <div class="card c-blue"><span class="mdi mdi-monitor-dashboard"></span><h3>Monitorización</h3>
     <ul><li>Consultas por segundo (QPS)</li><li>Tasa de aciertos de caché</li><li>Fallos de transferencia</li><li>Caducidad de firmas DNSSEC</li></ul></div>
-  <div class="card c-purple fragment"><span class="mdi mdi-notebook"></span><h3>Documentación</h3>
+  <div class="card c-purple"><span class="mdi mdi-notebook"></span><h3>Documentación</h3>
     <ul><li>Inventario de zonas y servidores</li><li>Convenciones de nombres</li><li>Procedimiento de cambios</li><li>Diagrama de servidores, zonas y delegaciones</li></ul></div>
 </div>
 </section>
 
 <!-- 3.8 -->
-<section data-seccion="3.8 Ejercicios" data-apuntes="3.Operacion-administracion.html#38-ejercicios" id="s3-8">
+<section data-seccion="3.8 Ejercicios" data-apuntes="3.Operacion-administracion.html#38-ejercicios" id="s3-8" class="grande">
 <div class="hd"><span class="num">3.8</span><h2>Ejercicio: el serial olvidado</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Un administrador añade un registro en el primario y recarga BIND. El primario responde bien, pero horas después el secundario sigue sin conocer el registro. ¿Por qué?</div>
 <div class="answer fragment">No ha incrementado el <b>serial</b> del SOA: el secundario solo transfiere si el del primario es mayor.<br>
 Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reload acme.lan</code> y, para acelerar, <code>rndc notify acme.lan</code>.</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">3.8</span><h2>Ejercicio: nombres inversos</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">¿Qué nombre se consulta para la inversa de <code>10.0.0.25</code>? ¿Cómo se llama la zona inversa de <code>10.0.0.0/24</code>? ¿Qué PTR pondrías dentro?</div>
 <div class="grid g3 mt">
@@ -1337,7 +1358,7 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">3.8</span><h2>Ejercicio: migrar una web</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Vas a mover <code>www.ejemplo.com</code> a otro servidor con otra IP. El registro tiene TTL de 86400 s. ¿Qué haces y cuándo?</div>
 <div class="flow mt">
@@ -1371,23 +1392,25 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">4</span><h2>Diseñado para ser rápido, no seguro</h2><span class="mdi mdi-shield-half-full"></span></div>
-<p class="small">Respuestas sin firmar ni cifrar, casi todo por UDP (que no comprueba el origen). Qué puede fallar y qué lo protege:</p>
+<p>Respuestas sin firmar ni cifrar, casi todo por UDP (que no comprueba el origen). Qué puede fallar y qué lo protege:</p>
 <table>
   <tr><th>Riesgo</th><th>Medida</th><th></th></tr>
-  <tr class="fragment"><td><span class="mdi mdi-bomb"></span> Que abusen de nuestro servidor o lo tumben</td><td><b>Endurecimiento</b> del servicio</td><td>4.2</td></tr>
-  <tr class="fragment"><td><span class="mdi mdi-drama-masks"></span> Que falsifiquen las respuestas</td><td><b>DNSSEC</b></td><td>4.3</td></tr>
-  <tr class="fragment"><td><span class="mdi mdi-content-copy"></span> Que copien o modifiquen nuestras zonas</td><td><code>allow-transfer</code>, <b>TSIG</b></td><td>4.4</td></tr>
-  <tr class="fragment"><td><span class="mdi mdi-eye"></span> Que lean nuestras consultas</td><td><b>DoT, DoH, DoQ</b></td><td>4.5</td></tr>
-  <tr class="fragment"><td><span class="mdi mdi-power-plug-off"></span> Que el servicio deje de responder</td><td><b>Redundancia</b> y copias</td><td>4.6</td></tr>
+  <tr><td><span class="mdi mdi-bomb"></span> Que abusen de nuestro servidor o lo tumben</td><td><b>Endurecimiento</b> del servicio</td><td>4.2</td></tr>
+  <tr><td><span class="mdi mdi-drama-masks"></span> Que falsifiquen las respuestas</td><td><b>DNSSEC</b></td><td>4.3</td></tr>
+  <tr><td><span class="mdi mdi-content-copy"></span> Que copien o modifiquen nuestras zonas</td><td><code>allow-transfer</code>, <b>TSIG</b></td><td>4.4</td></tr>
+  <tr><td><span class="mdi mdi-eye"></span> Que lean nuestras consultas</td><td><b>DNS cifrado</b> (DoT, DoH, DoQ)</td><td>4.5</td></tr>
+  <tr><td><span class="mdi mdi-power-plug-off"></span> Que el servicio deje de responder</td><td><b>Redundancia</b> y copias</td><td>4.6</td></tr>
 </table>
 </section>
 
 <!-- 4.1 -->
 <section data-seccion="4.1 Amenazas DNS" data-apuntes="4.Seguridad.html#41-amenazas-dns" id="s4-1">
 <div class="hd"><span class="num">4.1</span><h2>Dónde actúa cada amenaza</h2><span class="mdi mdi-target-account"></span></div>
-<figure class="fig"><img src="img/dns-amenazas.svg" alt="Dónde actúa cada amenaza"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-amenazas.svg" alt="Dónde actúa cada amenaza: cliente, red, resolutor, autoritativo y registrador"></figure>
+</div>
 </section>
 
 <section>
@@ -1406,21 +1429,29 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 
 <section>
 <div class="hd"><span class="num">4.1</span><h2>Envenenamiento de caché: una carrera</h2><span class="mdi mdi-flag-checkered"></span></div>
-<figure class="fig"><img src="img/dns-envenenamiento.svg" alt="Envenenamiento de caché" style="max-height:290px"></figure>
-<div class="grid g3" style="font-size:.9em">
-  <div class="card c-red fragment"><span class="mdi mdi-run-fast"></span><h3>El ataque</h3>Gana la <b>primera</b> respuesta que encaja: pregunta, ID y puerto.</div>
-  <div class="card c-amber fragment"><span class="mdi mdi-dice-multiple"></span><h3>La defensa básica</h3>ID (16 bits) y puerto <b>aleatorios</b>: miles de millones de combinaciones.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-certificate"></span><h3>La protección real</h3><b>DNSSEC</b>: sin firma válida, la respuesta se descarta.</div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-envenenamiento.svg" alt="Envenenamiento de caché: el atacante envía respuestas falsas antes que el autoritativo legítimo"></figure>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">4.1</span><h2>Gana la primera respuesta que encaja</h2><span class="mdi mdi-run-fast"></span></div>
+<div class="grid g3">
+  <div class="card c-red"><span class="mdi mdi-run-fast"></span><h3>El ataque</h3>Gana la <b>primera</b> respuesta que encaja: pregunta, ID y puerto.</div>
+  <div class="card c-amber"><span class="mdi mdi-dice-multiple"></span><h3>La defensa básica</h3>ID (16 bits) y puerto <b>aleatorios</b>: miles de millones de combinaciones.</div>
+  <div class="card c-green"><span class="mdi mdi-certificate"></span><h3>La protección real</h3><b>DNSSEC</b>: sin firma válida, la respuesta se descarta.</div>
 </div>
 </section>
 
 <!-- 4.2 -->
 <section data-seccion="4.2 Endurecimiento" data-apuntes="4.Seguridad.html#42-endurecimiento-del-servicio-hardening" id="s4-2">
 <div class="hd"><span class="num">4.2</span><h2>Nada de resolutores abiertos</h2><span class="mdi mdi-door-open"></span></div>
-<figure class="fig short"><img src="img/dns-amplificacion.svg" alt="Amplificación DNS"></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-amplificacion.svg" alt="Amplificación: consultas pequeñas con IP falsificada generan respuestas grandes hacia la víctima"></figure>
 <div class="cols">
-  <div class="card row c-orange fragment"><span class="mdi mdi-server-network"></span><div><h3>Resolutor</h3>Solo responde a <b>su red</b>.<br>Unbound: <code>access-control</code></div></div>
-  <div class="card row c-purple fragment"><span class="mdi mdi-database"></span><div><h3>Autoritativo</h3>No ofrece recursión <b>a nadie</b>.<br>BIND: <code>recursion no;</code></div></div>
+  <div class="card row c-orange"><span class="mdi mdi-server-network"></span><div><h3>Resolutor</h3>Solo responde a <b>su red</b>.<br>Unbound: <code>access-control</code></div></div>
+  <div class="card row c-purple"><span class="mdi mdi-database"></span><div><h3>Autoritativo</h3>No ofrece recursión <b>a nadie</b>.<br>BIND: <code>recursion no;</code></div></div>
+</div>
 </div>
 </section>
 
@@ -1428,14 +1459,14 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="hd"><span class="num">4.2</span><h2>Endurecer (<i>hardening</i>): hacer solo lo necesario</h2><span class="mdi mdi-shield-check"></span></div>
 <div class="cols">
   <div>
-    <div class="card row mini fragment"><span class="mdi mdi-speedometer-slow"></span><div><b>RRL</b>: limitar respuestas iguales por segundo a un destino.</div></div>
-    <div class="card row mini fragment"><span class="mdi mdi-arrow-collapse"></span><div><b>Respuestas mínimas</b>: <code>ANY</code> recibe una respuesta reducida.</div></div>
-    <div class="card row mini fragment"><span class="mdi mdi-resize"></span><div><b>EDNS ≤ 1232 bytes</b>: sin fragmentación, menos amplificación.</div></div>
-    <div class="card row mini fragment"><span class="mdi mdi-account-lock"></span><div><b>Mínimo privilegio</b>: usuario <code>bind</code>/<code>unbound</code> + AppArmor o SELinux.</div></div>
-    <div class="card row mini fragment"><span class="mdi mdi-update"></span><div><b>Actualizar</b> el software y ocultar la versión.</div></div>
-    <div class="card row mini fragment"><span class="mdi mdi-math-log"></span><div><b>Logs y métricas</b> para detectar anomalías.</div></div>
+    <div class="card row mini"><span class="mdi mdi-speedometer-slow"></span><div><b>RRL</b> (límite de tasa): limitar respuestas iguales por segundo a un destino.</div></div>
+    <div class="card row mini"><span class="mdi mdi-arrow-collapse"></span><div><b>Respuestas mínimas</b>: <code>ANY</code> recibe una respuesta reducida.</div></div>
+    <div class="card row mini"><span class="mdi mdi-resize"></span><div><b>EDNS</b> (extensiones del DNS) <b>≤ 1232 bytes</b>: sin fragmentación, menos amplificación.</div></div>
+    <div class="card row mini"><span class="mdi mdi-account-lock"></span><div><b>Mínimo privilegio</b>: usuario <code>bind</code>/<code>unbound</code> + AppArmor o SELinux.</div></div>
+    <div class="card row mini"><span class="mdi mdi-update"></span><div><b>Actualizar</b> el software y ocultar la versión.</div></div>
+    <div class="card row mini"><span class="mdi mdi-math-log"></span><div><b>Logs y métricas</b> para detectar anomalías.</div></div>
   </div>
-<pre data-title="/etc/bind/named.conf.options" class="fragment"><code class="language-c">options {
+<pre data-title="/etc/bind/named.conf.options"><code class="language-c">options {
     directory "/var/cache/bind";
     recursion no;              // autoritativo
     allow-transfer { none; };  // por zona
@@ -1458,27 +1489,27 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 </div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">4.3</span><h2>Firma, pero no cifra</h2><span class="mdi mdi-draw-pen"></span></div>
 <div class="vs">
   <div class="card c-green"><span class="mdi mdi-check-decagram"></span><h3>Lo que protege</h3>
     <ul><li><b>Integridad</b>: los datos no se han modificado.</li><li><b>Autenticidad</b>: vienen de quien gestiona la zona.</li></ul></div>
   <div class="mid">≠</div>
-  <div class="card c-red fragment"><span class="mdi mdi-eye"></span><h3>Lo que NO protege</h3>
+  <div class="card c-red"><span class="mdi mdi-eye"></span><h3>Lo que NO protege</h3>
     <ul><li>Las consultas y respuestas siguen <b>en claro</b>.</li><li>Quien vea el tráfico sabe qué nombres consultas.</li></ul></div>
 </div>
-<div class="box tip fragment"><strong class="t">Se complementan</strong>DNSSEC impide que modifiquen las respuestas; el DNS cifrado (<a href="#/s4-5">4.5</a>) impide que las lean.</div>
+<div class="box tip"><strong class="t">Se complementan</strong>DNSSEC impide que modifiquen las respuestas; el DNS cifrado (<a href="#/s4-5">4.5</a>) impide que las lean.</div>
 </section>
 
 <section>
 <div class="hd"><span class="num">4.3</span><h2>Los registros de DNSSEC</h2><span class="mdi mdi-key-variant"></span></div>
 <div class="grid g4">
   <div class="card c-blue"><span class="mdi mdi-key"></span><h3>DNSKEY</h3>Clave <b>pública</b> de la zona, para comprobar firmas.</div>
-  <div class="card c-purple fragment"><span class="mdi mdi-draw-pen"></span><h3>RRSIG</h3><b>Firma</b> de un RRset, hecha con la clave privada.</div>
-  <div class="card c-orange fragment"><span class="mdi mdi-link-variant"></span><h3>DS</h3><i>Hash</i> de la clave de la hija, publicado en la zona <b>padre</b>.</div>
-  <div class="card c-gray fragment"><span class="mdi mdi-cancel"></span><h3>NSEC / NSEC3</h3>Prueba firmada de que un nombre <b>no existe</b>.</div>
+  <div class="card c-purple"><span class="mdi mdi-draw-pen"></span><h3>RRSIG</h3><b>Firma</b> de un RRset, hecha con la clave privada.</div>
+  <div class="card c-orange"><span class="mdi mdi-link-variant"></span><h3>DS</h3><i>Hash</i> de la clave de la hija, publicado en la zona <b>padre</b>.</div>
+  <div class="card c-gray"><span class="mdi mdi-cancel"></span><h3>NSEC / NSEC3</h3>Prueba firmada de que un nombre <b>no existe</b>.</div>
 </div>
-<div class="grid g2 mt fragment">
+<div class="grid g2 mt">
   <div class="card row c-teal"><span class="mdi mdi-file-sign"></span><div><h3>ZSK</h3><i>Zone Signing Key</i>: firma los registros. Se cambia a menudo.</div></div>
   <div class="card row c-amber"><span class="mdi mdi-key-chain"></span><div><h3>KSK</h3><i>Key Signing Key</i>: firma las claves. Su DS va al padre: cambiarla exige al <b>registrador</b>.</div></div>
 </div>
@@ -1489,10 +1520,10 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="cols c64 mid">
   <figure class="fig tall"><img src="img/dnssec-cadena-confianza.svg" alt="Cadena de confianza DNSSEC"></figure>
   <div>
-    <p class="fragment">Cada padre publica el <b>DS</b> de su hija, desde la raíz hasta la zona consultada.</p>
-    <p class="fragment">El resolutor solo necesita la clave de la raíz: el <b>ancla de confianza</b>.</p>
-    <div class="card row c-green fragment" style="margin:8px 0"><span class="mdi mdi-check-bold"></span><div>Cadena correcta: <i>flag</i> <b>AD</b></div></div>
-    <div class="card row c-red fragment"><span class="mdi mdi-close-thick"></span><div>Firma rota: <b>SERVFAIL</b>. Mejor sin respuesta que con una falsa.</div></div>
+    <p>Cada padre publica el <b>DS</b> de su hija, desde la raíz hasta la zona consultada.</p>
+    <p>El resolutor solo necesita la clave de la raíz: el <b>ancla de confianza</b>.</p>
+    <div class="card row c-green" style="margin:8px 0"><span class="mdi mdi-check-bold"></span><div>Cadena correcta: <i>flag</i> <b>AD</b> (datos auténticos)</div></div>
+    <div class="card row c-red"><span class="mdi mdi-close-thick"></span><div>Firma rota: <b>SERVFAIL</b>. Mejor sin respuesta que con una falsa.</div></div>
   </div>
 </div>
 </section>
@@ -1502,7 +1533,7 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <pre data-title="dig @1.1.1.1 dnssec-failed.org" class="term" style="font-size:.62em"><code class="nohighlight" data-noescape><span class="dim">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY,</span> <span class="bad">status: SERVFAIL</span><span class="dim">, id: 34367</span>
 <span class="dim">;; flags: qr rd ra; QUERY: 1,</span> <span class="hl">ANSWER: 0</span><span class="dim">, AUTHORITY: 0, ADDITIONAL: 1</span>
 <span class="dim">; OPT=15: …</span> <span class="hl">("..no SEP matching the DS found for dnssec-failed.org.")</span></code></pre>
-<div class="quiz fragment">¿Es un fallo del resolutor? Con un resolutor que no valida, el dominio sí «funciona».</div>
+<div class="quiz">¿Es un fallo del resolutor? Con un resolutor que no valida, el dominio sí «funciona».</div>
 <div class="answer fragment">No: es <b>DNSSEC funcionando</b>. <code>dnssec-failed.org</code> está mal firmado a propósito: la clave no coincide con el DS del padre. <code>1.1.1.1</code> valida y protege al usuario. Con <code>+cd</code> (<i>checking disabled</i>) se desactiva la validación.</div>
 </section>
 
@@ -1512,31 +1543,35 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="cols mid">
   <div>
     <p>Una zona transferible por cualquiera es un <b>mapa de tu red</b>.</p>
-    <p class="fragment"><span class="mdi mdi-filter" style="color:var(--acc)"></span> Limitar a los secundarios con <code>allow-transfer</code>.</p>
+    <p><span class="mdi mdi-filter" style="color:var(--acc)"></span> Limitar a los secundarios con <code>allow-transfer</code>.</p>
   </div>
-<pre data-title="¿Mi servidor regala la zona?" class="fragment"><code class="language-bash">dig @ns1.ejemplo.com ejemplo.com AXFR
+<pre data-title="¿Mi servidor regala la zona?"><code class="language-bash">dig @ns1.ejemplo.com ejemplo.com AXFR
 # Bien configurado: "; Transfer failed."</code></pre>
 </div>
 <div class="grid g2 mt">
-  <div class="card c-purple fragment"><span class="mdi mdi-key-link"></span><h3>TSIG</h3>Firma cada mensaje con una <b>clave secreta compartida</b> (HMAC-SHA256). La IP se puede falsificar; la clave, no. Autentica, <b>no cifra</b>.<br><code>tsig-keygen -a hmac-sha256 ns1-ns2</code></div>
-  <div class="card c-blue fragment"><span class="mdi mdi-update"></span><h3>Actualizaciones dinámicas</h3>Limitar quién puede cambiar registros: mejor con clave TSIG que por IP (<code>allow-update</code>, <code>update-policy</code>). En AD: GSS-TSIG con Kerberos.</div>
+  <div class="card c-purple"><span class="mdi mdi-key-link"></span><h3>TSIG</h3>Firma cada mensaje con una <b>clave secreta compartida</b> (HMAC-SHA256). La IP se puede falsificar; la clave, no. Autentica, <b>no cifra</b>.<br><code>tsig-keygen -a hmac-sha256 ns1-ns2</code></div>
+  <div class="card c-blue"><span class="mdi mdi-update"></span><h3>Actualizaciones dinámicas</h3>Limitar quién puede cambiar registros: mejor con clave TSIG que por IP (<code>allow-update</code>, <code>update-policy</code>).</div>
 </div>
+<aside class="notes">En Active Directory las actualizaciones se autentican con GSS-TSIG y Kerberos.</aside>
 </section>
 
 <!-- 4.5 -->
-<section data-seccion="4.5 Privacidad: DNS cifrado" data-apuntes="4.Seguridad.html#45-privacidad-cifrar-el-canal" id="s4-5">
+<section data-seccion="4.5 Privacidad: DNS cifrado" data-apuntes="4.Seguridad.html#45-privacidad-cifrar-el-canal" id="s4-5" class="grande">
 <div class="hd"><span class="num">4.5</span><h2>Cifrar el canal</h2><span class="mdi mdi-lock"></span></div>
 <div class="grid g4">
   <div class="stat c-gray"><span class="n">53</span><span class="l"><b>DNS clásico</b><br>UDP/TCP · en claro</span></div>
-  <div class="stat c-teal fragment"><span class="n">853</span><span class="l"><b>DoT</b> · TCP + TLS<br>fácil de identificar y controlar.<br>Android: «DNS privado»</span></div>
-  <div class="stat c-orange fragment"><span class="n">443</span><span class="l"><b>DoH</b> · HTTPS<br>se mezcla con la web: difícil de bloquear… y de supervisar</span></div>
-  <div class="stat c-purple fragment"><span class="n">853</span><span class="l"><b>DoQ</b> · QUIC (UDP)<br>rápido en redes móviles, poco usado</span></div>
+  <div class="stat c-teal"><span class="n">853</span><span class="l"><b>DoT</b> · DNS sobre TLS<br>fácil de identificar y controlar.<br>Android: «DNS privado»</span></div>
+  <div class="stat c-orange"><span class="n">443</span><span class="l"><b>DoH</b> · DNS sobre HTTPS<br>se mezcla con la web: difícil de bloquear… y de supervisar</span></div>
+  <div class="stat c-purple"><span class="n">853</span><span class="l"><b>DoQ</b> · DNS sobre QUIC (UDP)<br>rápido en redes móviles, poco usado</span></div>
 </div>
 </section>
 
 <section>
 <div class="hd"><span class="num">4.5</span><h2>¿Qué ve un intermediario?</h2><span class="mdi mdi-incognito"></span></div>
-<figure class="fig"><img src="img/dns-canal-cifrado.svg" alt="Qué ve un intermediario con DNS clásico, DoT y DoH"><figcaption>DoT y DoH ocultan el contenido a la red, pero no al resolutor.</figcaption></figure>
+<div class="vfill">
+<figure class="fig grow"><img src="img/dns-canal-cifrado.svg" alt="Qué ve un intermediario con DNS clásico, DoT y DoH"></figure>
+<p class="caption">DoT y DoH ocultan el contenido a la red, pero no al resolutor.</p>
+</div>
 </section>
 
 <section>
@@ -1544,30 +1579,30 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="cols">
   <div>
     <div class="box warning" style="margin-top:0"><strong class="t">El resolutor lo ve todo</strong>Cifrar el canal protege de la red local, no del resolutor.</div>
-    <div class="flow fragment">
+    <div class="flow">
       <div class="step c-blue"><span class="mdi mdi-cloud"></span><b>Público</b><code>1.1.1.1</code> <code>8.8.8.8</code> <code>9.9.9.9</code><br>los datos van a una empresa</div>
       <div class="step c-green" style="margin-left:12px"><span class="mdi mdi-home-lock"></span><b>Propio</b>con DoT/DoH<br>los datos no salen de casa (RGPD)</div>
     </div>
   </div>
-  <div class="card c-red fragment"><span class="mdi mdi-filter-remove"></span><h3>Filtrado de dominios</h3>
+  <div class="card c-red"><span class="mdi mdi-filter-remove"></span><h3>Filtrado de dominios</h3>
     El resolutor puede <b>negarse a resolver</b> dominios de <i>phishing</i>, <i>malware</i> o mando y control.
-    <ul><li><b>RPZ</b> en BIND y Unbound</li><li>Pi-hole, AdGuard Home</li><li>Ojo con los <b>falsos positivos</b></li></ul></div>
+    <ul><li><b>RPZ</b> (zonas de política) en BIND y Unbound</li><li>Pi-hole, AdGuard Home</li><li>Ojo con los <b>falsos positivos</b></li></ul></div>
 </div>
 </section>
 
 <!-- 4.6 -->
-<section data-seccion="4.6 Disponibilidad" data-apuntes="4.Seguridad.html#46-disponibilidad-y-resiliencia" id="s4-6">
+<section data-seccion="4.6 Disponibilidad" data-apuntes="4.Seguridad.html#46-disponibilidad-y-resiliencia" id="s4-6" class="grande">
 <div class="hd"><span class="num">4.6</span><h2>Si cae el DNS, «no funciona Internet»</h2><span class="mdi mdi-lifebuoy"></span></div>
 <div class="grid g4">
-  <div class="card c-purple fragment"><span class="mdi mdi-server-network"></span><h3>Varios autoritativos</h3>Al menos dos, en redes y ubicaciones distintas (y proveedores, si es crítico).</div>
-  <div class="card c-blue fragment"><span class="mdi mdi-access-point-network"></span><h3>Anycast</h3>La misma IP en muchos sitios: reparte carga y ataques.</div>
-  <div class="card c-orange fragment"><span class="mdi mdi-timer-cog"></span><h3>TTL adecuados</h3>Altos si es estable; bajos antes de un cambio o para conmutar (<i>failover</i>).</div>
-  <div class="card c-green fragment"><span class="mdi mdi-backup-restore"></span><h3>Copias</h3>Zonas, claves y configuración (en Git). Y <b>probar la restauración</b>.</div>
+  <div class="card c-purple"><span class="mdi mdi-server-network"></span><h3>Varios autoritativos</h3>Al menos dos, en redes y ubicaciones distintas (y proveedores, si es crítico).</div>
+  <div class="card c-blue"><span class="mdi mdi-access-point-network"></span><h3>Anycast</h3>La misma IP en muchos sitios: reparte carga y ataques.</div>
+  <div class="card c-orange"><span class="mdi mdi-timer-cog"></span><h3>TTL adecuados</h3>Altos si es estable; bajos antes de un cambio o para conmutar (<i>failover</i>).</div>
+  <div class="card c-green"><span class="mdi mdi-backup-restore"></span><h3>Copias</h3>Zonas, claves y configuración (en Git). Y <b>probar la restauración</b>.</div>
 </div>
 </section>
 
 <!-- 4.7 -->
-<section data-seccion="4.7 Ejercicios" data-apuntes="4.Seguridad.html#47-ejercicios" id="s4-7">
+<section data-seccion="4.7 Ejercicios" data-apuntes="4.Seguridad.html#47-ejercicios" id="s4-7" class="grande">
 <div class="hd"><span class="num">4.7</span><h2>Ejercicio: ¿qué protege cada mecanismo?</h2><span class="mdi mdi-pencil"></span></div>
 <table>
   <tr><th>Mecanismo</th><th>Protege</th><th>Entre quién</th></tr>
@@ -1579,7 +1614,7 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <div class="box tip fragment">DNSSEC no cifra y DoT no garantiza que los datos sean auténticos en origen: son <b>complementarios</b>.</div>
 </section>
 
-<section>
+<section class="grande">
 <div class="hd"><span class="num">4.7</span><h2>Ejercicio: factor de amplificación</h2><span class="mdi mdi-pencil"></span></div>
 <div class="quiz">Un atacante envía consultas de <b>60 bytes</b> a un resolutor abierto y cada una genera <b>3000 bytes</b> hacia la víctima. Con 10 Mbit/s de subida, ¿cuánto recibe la víctima? ¿Qué lo evitaría?</div>
 <div class="grid g3 mt">
@@ -1597,10 +1632,10 @@ Solución: <code>2026101201</code> → <code>2026101202</code>, <code>rndc reloa
 <section data-seccion="Resumen" id="resumen">
 <div class="hd"><span class="num">UD02</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
 <div class="grid g2">
-  <div class="card c-purple fragment"><span class="mdi mdi-sitemap"></span><h3>Estructura</h3>Árbol jerárquico y distribuido. Cada zona recibe la autoridad por <b>delegación</b> de su padre.</div>
-  <div class="card c-orange fragment"><span class="mdi mdi-routes"></span><h3>Resolución</h3>Cliente → resolutor (<b>recursiva</b>); resolutor → raíz, TLD, autoritativo (<b>iterativas</b>). Todo con <b>caché</b> y TTL.</div>
-  <div class="card c-green fragment"><span class="mdi mdi-cog"></span><h3>Operación</h3>Registros, SOA y <b>serial</b>, secundarios, reenvío, inversa y <code>dig</code> para diagnosticar.</div>
-  <div class="card c-red fragment"><span class="mdi mdi-shield-lock"></span><h3>Seguridad</h3>Sin resolutores abiertos, DNSSEC para la integridad, TSIG entre servidores y DoT/DoH para la privacidad.</div>
+  <div class="card c-purple"><span class="mdi mdi-sitemap"></span><h3>Estructura</h3>Árbol jerárquico y distribuido. Cada zona recibe la autoridad por <b>delegación</b> de su padre.</div>
+  <div class="card c-orange"><span class="mdi mdi-routes"></span><h3>Resolución</h3>Cliente → resolutor (<b>recursiva</b>); resolutor → raíz, TLD, autoritativo (<b>iterativas</b>). Todo con <b>caché</b> y TTL.</div>
+  <div class="card c-green"><span class="mdi mdi-cog"></span><h3>Operación</h3>Registros, número de <b>serie</b> de la zona, secundarios, reenvío, inversa y <code>dig</code> para diagnosticar.</div>
+  <div class="card c-red"><span class="mdi mdi-shield-lock"></span><h3>Seguridad</h3>Sin resolutores abiertos, respuestas firmadas, claves entre servidores y canal cifrado para la privacidad.</div>
 </div>
 </section>
 
