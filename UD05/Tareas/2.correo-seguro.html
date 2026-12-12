@@ -1,0 +1,2118 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/ASIR-SRI/UD05/Tareas/2.correo-seguro.html">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Correo seguro: TLS, autenticación, SPF y OpenPGP - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#correo-seguro-tls-autenticacion-spf-y-openpgp" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Correo seguro: TLS, autenticación, SPF y OpenPGP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo SRI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD00. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD00. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Historia de Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Introducción a los servicios de red e Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Virtualización de servidores y clientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. DHCP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. DHCP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Protocolo DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. DNS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. DNS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción al DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Registro y gestión de un dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Operación y administración del servicio DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Seguridad y protección del sistema de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Servicio web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Servicio web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. El protocolo HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD04/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Transferencia de ficheros
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. La evolución de la transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/2.sftp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. SFTP: transferencia segura sobre SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/3.alternativas-webdav-s3-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Alternativas modernas: WebDAV, S3, P2P y la nube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/4.ftp-ftps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. El protocolo clásico: FTP y FTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/5.clientes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD05. Correo y mensajería
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD05. Correo y mensajería
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Slides-Correo.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Diapositivas: Correo electrónico y mensajería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.Fundamentos-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Fundamentos del correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Seguridad-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Seguridad en el correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Mensajeria-instantanea.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Mensajería instantánea y colaboración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.Listas-noticias.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Listas de distribución y grupos de noticias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="correo-seguro-tls-autenticacion-spf-y-openpgp"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Correo seguro: TLS, autenticación, SPF y OpenPGP<a class="headerlink" href="#correo-seguro-tls-autenticacion-spf-y-openpgp" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>En la <a href="1.correo-postfix-dovecot.html">práctica anterior</a> comprobaste que el correo viaja <strong>en texto plano</strong>: cualquiera que capture el tráfico lee los mensajes y las contraseñas. También viste que tu servidor acepta un mensaje de <code>director@google.com</code> sin comprobar nada.</p>
+<p>En esta práctica convertirás aquel servidor en uno configurado como en producción: <strong>TLS</strong> con un certificado de tu CA, <strong>autenticación</strong> (SASL) para enviar, comprobaciones contra el <strong>relé abierto</strong>, verificación <strong>SPF</strong> del remitente con tu propio DNS y <strong>cifrado de extremo a extremo</strong> con OpenPGP. Repasa antes la teoría de <a href="../2.Seguridad-correo.html">seguridad en el correo electrónico</a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>En <code>srv</code>, configuras TLS y SASL en Dovecot y Postfix, abres los puertos de envío (587 y 465), pruebas el relé con <code>swaks</code>, pasas Thunderbird y el webmail a TLS, diagnosticas fallos con los registros y cifras un mensaje con OpenPGP.</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues un objetivo <strong>sin instrucciones paso a paso</strong>: que tu servidor compruebe el SPF de los remitentes.</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Dos objetivos más, también sin instrucciones: firmar el correo saliente con DKIM y una lista negra (DNSBL) propia. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Configurar el servidor de correo como un <strong>servicio seguro</strong>: TLS en todos los accesos de los usuarios, con un certificado de tu CA (CE h).</li>
+<li>Impedir <strong>usos indebidos</strong>: autenticación para enviar, sin relé abierto, verificación SPF y, en la ampliación, DKIM y listas negras (CE d).</li>
+<li>Usar la <strong>firma digital</strong> y el <strong>correo cifrado</strong> de extremo a extremo con OpenPGP (CE g).</li>
+<li>Configurar los clientes (Thunderbird y el webmail) para usar TLS y autenticación (CE f).</li>
+<li><strong>Diagnosticar</strong> los problemas típicos de TLS y de autenticación con los registros.</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Partes del estado final de la <a href="1.correo-postfix-dovecot.html">T5.1</a>: Postfix, Dovecot y Roundcube en <code>srv-apellido</code> (<code>10.0.0.25</code>, <code>mail.apellido.test</code>) y Thunderbird en el cliente Xubuntu, que ya confía en tu CA (reto R1 de la <a href="../../UD03/Tareas/3.wordpress.nginx.apache.html">T3.3</a>). <strong>Sustituye <code>apellido</code> por el tuyo en toda la práctica.</strong></p>
+<p>Al terminar, los puertos del servidor serán:</p>
+<table>
+<thead>
+<tr>
+<th>Puerto</th>
+<th>Servicio</th>
+<th>Cifrado</th>
+<th>Autenticación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>SMTP entre servidores</td>
+<td>STARTTLS opcional</td>
+<td>No (solo recibe correo para <code>apellido.test</code>)</td>
+</tr>
+<tr>
+<td>587</td>
+<td><em>Submission</em></td>
+<td>STARTTLS obligatorio</td>
+<td>Obligatoria</td>
+</tr>
+<tr>
+<td>465</td>
+<td><em>Submissions</em></td>
+<td>TLS implícito</td>
+<td>Obligatoria</td>
+</tr>
+<tr>
+<td>993</td>
+<td>IMAPS</td>
+<td>TLS implícito</td>
+<td>Obligatoria</td>
+</tr>
+<tr>
+<td>995</td>
+<td>POP3S</td>
+<td>TLS implícito</td>
+<td>Obligatoria</td>
+</tr>
+<tr>
+<td>443</td>
+<td>Webmail (HTTPS)</td>
+<td>TLS</td>
+<td>La de Roundcube</td>
+</tr>
+</tbody>
+</table>
+<p>Los puertos 110 y 143 (sin cifrar) se cierran en el cortafuegos.</p>
+<h2 id="4-parte-a-guiada-el-certificado-del-servidor">⁠4. Parte A (guiada): el certificado del servidor<a class="headerlink" href="#4-parte-a-guiada-el-certificado-del-servidor" title="Permanent link">&para;</a></h2>
+<p>Como en la T3.3: la clave y la solicitud (CSR) en <code>srv</code>, la firma en el cliente con tu CA. El nombre debe ir en el <strong>SAN</strong>: es lo que comprueban los clientes.</p>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-newkey<span class="w"> </span>rsa:3072<span class="w"> </span>-nodes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-keyout<span class="w"> </span>/etc/ssl/private/mail.apellido.test.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>-subj<span class="w"> </span><span class="s2">"/CN=mail.apellido.test"</span><span class="w"> </span>-out<span class="w"> </span>~/mail.apellido.test.csr
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/ssl/private/mail.apellido.test.key
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En el cliente</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/ca
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>scp<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:mail.apellido.test.csr<span class="w"> </span>.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>mail.apellido.test.ext<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="s">basicConstraints = CA:FALSE</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="s">keyUsage = digitalSignature, keyEncipherment</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s">extendedKeyUsage = serverAuth</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="s">subjectAltName = DNS:mail.apellido.test</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="s">EOF</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>mail.apellido.test.csr<span class="w"> </span>-CA<span class="w"> </span>ca-apellido.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca-apellido.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span>-CAcreateserial<span class="w"> </span>-days<span class="w"> </span><span class="m">825</span><span class="w"> </span>-extfile<span class="w"> </span>mail.apellido.test.ext<span class="w"> </span>-out<span class="w"> </span>mail.apellido.test.crt
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>scp<span class="w"> </span>mail.apellido.test.crt<span class="w"> </span>ca-apellido.crt<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>~/mail.apellido.test.crt<span class="w"> </span>/etc/ssl/certs/
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># srv también debe confiar en tu CA: el webmail se conectará por TLS a Dovecot y a Postfix</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>cp<span class="w"> </span>~/ca-apellido.crt<span class="w"> </span>/usr/local/share/ca-certificates/
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>sudo<span class="w"> </span>update-ca-certificates
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>/etc/ssl/certs/mail.apellido.test.crt<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-ext<span class="w"> </span>subjectAltName
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">La clave privada</p>
+<p>La clave privada es el secreto más valioso del servidor: quien la tenga puede hacerse pasar por él. Solo <code>root</code> debe poder leerla. Postfix y Dovecot la leen al arrancar, antes de dejar de ser <code>root</code>.</p>
+</div>
+<h2 id="5-parte-a-guiada-dovecot-con-tls-y-sasl">⁠5. Parte A (guiada): Dovecot con TLS y SASL<a class="headerlink" href="#5-parte-a-guiada-dovecot-con-tls-y-sasl" title="Permanent link">&para;</a></h2>
+<p>En <code>/etc/dovecot/conf.d/99-sri.conf</code>, <strong>cambia</strong> <code>auth_allow_cleartext = yes</code> por <code>no</code> (si hiciste la ampliación A1 de la T5.1, deja las líneas de Maildir) y <strong>añade al final</strong>:</p>
+<div class="language-text highlight"><span class="filename">/etc/dovecot/conf.d/99-sri.conf (al final)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># T5.2: TLS obligatorio con el certificado de la CA
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ssl = required
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ssl_server_cert_file = /etc/ssl/certs/mail.apellido.test.crt
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ssl_server_key_file = /etc/ssl/private/mail.apellido.test.key
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ssl_min_protocol = TLSv1.2
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a># Mecanismos de autenticación (LOGIN lo usan algunos clientes antiguos)
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>auth_mechanisms = plain login
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a># Socket de autenticación para Postfix (SASL)
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>service auth {
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  unix_listener /var/spool/postfix/private/auth {
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    mode = 0660
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    user = postfix
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    group = postfix
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>  }
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>}
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth_allow_cleartext = no</code></td>
+<td>No acepta contraseñas en conexiones sin cifrar (salvo desde la propia máquina).</td>
+</tr>
+<tr>
+<td><code>ssl = required</code></td>
+<td>Exige TLS: en el 143 y el 110, el cliente debe pedir <code>STARTTLS</code> antes de autenticarse.</td>
+</tr>
+<tr>
+<td><code>ssl_server_cert_file</code>, <code>ssl_server_key_file</code></td>
+<td>Certificado y clave del servidor.</td>
+</tr>
+<tr>
+<td><code>service auth { unix_listener ... }</code></td>
+<td>Crea un <em>socket</em> dentro del directorio de Postfix para que este le pregunte si un usuario y una contraseña son correctos. Postfix no sabe nada de usuarios: delega en Dovecot.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>dovecot
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>doveconf<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^ssl|cert_file|key_file|auth_|private/auth'</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/var/spool/postfix/private/auth
+</span></code></pre></div>
+<p>Comprueba desde el <strong>cliente</strong> que el 993 presenta tu certificado y que el cliente confía en él:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>mail.apellido.test:993<span class="w"> </span>-servername<span class="w"> </span>mail.apellido.test<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'subject=|issuer=|Verify return code'</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>subject=CN=mail.garcia.test
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>issuer=CN=CA de garcia.test
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Verify return code: 0 (ok)
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Dovecot confía en la propia máquina</p>
+<p>Con esta configuración, Dovecot <strong>sigue aceptando</strong> contraseñas sin cifrar desde <code>srv</code> (<code>telnet localhost 143</code> funciona): considera segura una conexión que no sale de la máquina. Desde otro equipo, en cambio, el servidor anuncia <code>LOGINDISABLED</code> y rechaza el <code>LOGIN</code> sin TLS con <code>NO [PRIVACYREQUIRED] Cleartext authentication disallowed on non-secure (SSL/TLS) connections</code>.</p>
+</div>
+<h2 id="6-parte-a-guiada-postfix-con-tls-y-sasl">⁠6. Parte A (guiada): Postfix con TLS y SASL<a class="headerlink" href="#6-parte-a-guiada-postfix-con-tls-y-sasl" title="Permanent link">&para;</a></h2>
+<h3 id="61-configuracion-general-maincf">⁠6.1. Configuración general (<code>main.cf</code>)<a class="headerlink" href="#61-configuracion-general-maincf" title="Permanent link">&para;</a></h3>
+<p>Con <code>postconf -e</code>, que cambia el valor si ya existe (Ubuntu trae un certificado de ejemplo configurado):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>postconf<span class="w"> </span>-e<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="s2">"smtpd_tls_cert_file = /etc/ssl/certs/mail.apellido.test.crt"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="s2">"smtpd_tls_key_file = /etc/ssl/private/mail.apellido.test.key"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="s2">"smtpd_tls_security_level = may"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="s2">"smtpd_tls_auth_only = yes"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="s2">"smtpd_tls_received_header = yes"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="s2">"smtpd_sasl_type = dovecot"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="s2">"smtpd_sasl_path = private/auth"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="s2">"smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination"</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smtpd_tls_cert_file</code>, <code>smtpd_tls_key_file</code></td>
+<td>Certificado y clave del servidor.</td>
+</tr>
+<tr>
+<td><code>smtpd_tls_security_level = may</code></td>
+<td>En el puerto 25, ofrecer STARTTLS sin exigirlo (otros servidores pueden no admitirlo).</td>
+</tr>
+<tr>
+<td><code>smtpd_tls_auth_only = yes</code></td>
+<td>No ofrecer la autenticación (<code>AUTH</code>) hasta que la conexión esté cifrada.</td>
+</tr>
+<tr>
+<td><code>smtpd_tls_received_header = yes</code></td>
+<td>Anotar en la cabecera <code>Received:</code> la versión de TLS y el cifrado usados.</td>
+</tr>
+<tr>
+<td><code>smtpd_sasl_type</code>, <code>smtpd_sasl_path</code></td>
+<td>Delegar la autenticación en Dovecot, a través del <em>socket</em> <code>/var/spool/postfix/private/auth</code>.</td>
+</tr>
+<tr>
+<td><code>smtpd_relay_restrictions</code></td>
+<td>Quién puede enviar a <strong>otros dominios</strong>: la propia máquina, los usuarios autenticados y nadie más. Cambiamos el <code>defer_unauth_destination</code> de Ubuntu (error temporal, 4xx) por <code>reject_unauth_destination</code> (error permanente, 5xx).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-puertos-de-envio-mastercf">⁠6.2. Puertos de envío (<code>master.cf</code>)<a class="headerlink" href="#62-puertos-de-envio-mastercf" title="Permanent link">&para;</a></h3>
+<p>Los puertos 587 y 465 se definen en <code>/etc/postfix/master.cf</code>. El fichero trae ejemplos comentados; para no equivocarte, <strong>añade al final</strong> este bloque:</p>
+<div class="language-text highlight"><span class="filename">/etc/postfix/master.cf (al final)</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># T5.2: envío de los clientes (587 con STARTTLS y 465 con TLS implícito)
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>submission inet n       -       n       -       -       smtpd
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  -o syslog_name=postfix/submission
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  -o smtpd_tls_security_level=encrypt
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  -o smtpd_sasl_auth_enable=yes
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>submissions inet n      -       n       -       -       smtpd
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  -o syslog_name=postfix/submissions
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  -o smtpd_tls_wrappermode=yes
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  -o smtpd_sasl_auth_enable=yes
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject
+</span></code></pre></div>
+<ul>
+<li>Las líneas <code>-o</code> cambian opciones solo para ese servicio y <strong>deben empezar con espacios</strong>.</li>
+<li><code>smtpd_tls_security_level=encrypt</code>: en el 587, TLS es <strong>obligatorio</strong>.</li>
+<li><code>smtpd_tls_wrappermode=yes</code>: en el 465, TLS <strong>implícito</strong> desde el primer byte.</li>
+<li><code>permit_sasl_authenticated,reject</code>: en estos puertos, sin autenticación no se acepta ningún mensaje, ni siquiera para tu dominio.</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>postfix<span class="w"> </span>check
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postfix
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">':(25|465|587)\s'</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Un aviso que puedes ignorar</p>
+<p><code>postfix check</code> puede avisar de <code>not owned by root: /var/spool/postfix/etc/resolv.conf</code>. Es una copia que hace el propio paquete al arrancar; no afecta al funcionamiento.</p>
+</div>
+<h3 id="63-cortafuegos">⁠6.3. Cortafuegos<a class="headerlink" href="#63-cortafuegos" title="Permanent link">&para;</a></h3>
+<p>Abre los puertos seguros y cierra IMAP y POP3 sin cifrar (el webmail seguirá funcionando: se conecta desde la propia máquina):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Postfix Submission"</span><span class="w">      </span><span class="c1"># 587</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Postfix SMTPS"</span><span class="w">           </span><span class="c1"># 465</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot Secure IMAP"</span><span class="w">     </span><span class="c1"># 993</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot Secure POP3"</span><span class="w">     </span><span class="c1"># 995</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>delete<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot IMAP"</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>delete<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot POP3"</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<h2 id="7-parte-a-guiada-somos-un-rele-abierto">⁠7. Parte A (guiada): ¿somos un relé abierto?<a class="headerlink" href="#7-parte-a-guiada-somos-un-rele-abierto" title="Permanent link">&para;</a></h2>
+<p>En el <strong>cliente</strong>, haz estas pruebas con <code>swaks</code> y anota el código de respuesta final de cada una:</p>
+<ol>
+<li>
+<p><strong>Relé sin autenticar</strong>: enviar a un dominio externo por el puerto 25, sin usuario. <strong>Debe rechazarse</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--from<span class="w"> </span>falso@ejemplo.org<span class="w"> </span>--to<span class="w"> </span>victima@ejemplo.com
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Correo para un usuario local</strong> por el puerto 25, sin usuario. <strong>Debe aceptarse</strong>: así recibimos el correo de otros servidores.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--from<span class="w"> </span>alguien@ejemplo.org<span class="w"> </span>--to<span class="w"> </span>ucorreo2@apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Envío por el 587 sin autenticar</strong>. <strong>Debe rechazarse</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--port<span class="w"> </span><span class="m">587</span><span class="w"> </span>--tls<span class="w"> </span>--from<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>--to<span class="w"> </span>ucorreo2@apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Envío por el 587 autenticado</strong>. <strong>Debe aceptarse</strong> (escribe la contraseña de <code>ucorreo1</code> cuando la pida):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--port<span class="w"> </span><span class="m">587</span><span class="w"> </span>--tls<span class="w"> </span>--auth<span class="w"> </span>LOGIN<span class="w"> </span>--auth-user<span class="w"> </span>ucorreo1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">      </span>--from<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>--to<span class="w"> </span>ucorreo2@apellido.test
+</span></code></pre></div>
+</li>
+<li>
+<p>Repite la prueba 4 por el <strong>465</strong>, cambiando <code>--port 587 --tls</code> por <code>--port 465 --tls-on-connect</code>.</p>
+</li>
+<li>Repite la prueba 4 <strong>sin</strong> <code>--tls</code>: <code>swaks</code> dice <code>Host did not advertise authentication</code>. Con <code>smtpd_tls_auth_only</code>, el servidor no ofrece <code>AUTH</code> hasta que la conexión va cifrada.</li>
+</ol>
+<div class="language-text highlight"><span class="filename">Códigos finales (salida real)</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>1. &lt;** 554 5.7.1 &lt;victima@ejemplo.com&gt;: Relay access denied
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>2. &lt;-  250 2.0.0 Ok: queued as AADB4223DA
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>3. &lt;~* 554 5.7.1 &lt;ucorreo2@garcia.test&gt;: Recipient address rejected: Access denied
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>4. &lt;~  250 2.0.0 Ok: queued as BA134223DD
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>5. &lt;~  250 2.0.0 Ok: queued as EB9B1223DD
+</span></code></pre></div>
+<p>En la salida de <code>swaks</code>, <code>&lt;-</code> es una respuesta sin cifrar y <code>&lt;~</code>, una respuesta dentro de TLS; un <code>*</code> indica un error.</p>
+<h2 id="8-parte-a-guiada-clientes-con-tls">⁠8. Parte A (guiada): clientes con TLS<a class="headerlink" href="#8-parte-a-guiada-clientes-con-tls" title="Permanent link">&para;</a></h2>
+<h3 id="81-thunderbird">⁠8.1. Thunderbird<a class="headerlink" href="#81-thunderbird" title="Permanent link">&para;</a></h3>
+<p>Thunderbird no usa los certificados de confianza del sistema, sino los suyos. Primero, importa tu CA: <em>Ajustes → Privacidad y seguridad → Certificados → Gestionar certificados → Autoridades → Importar</em>, elige <code>~/ca/ca-apellido.crt</code> y marca <strong>Confiar en esta CA para identificar sitios web</strong> (sirve para cualquier servidor con TLS).</p>
+<p>Después, en la configuración de la cuenta <code>ucorreo1</code> (<em>Configuración de cuenta → Configuración del servidor</em> y <em>Servidor de salida (SMTP)</em>), cambia:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Servidor entrante (IMAP)</th>
+<th>Servidor saliente (SMTP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puerto</td>
+<td>993</td>
+<td>587 (o 465)</td>
+</tr>
+<tr>
+<td>Seguridad de la conexión</td>
+<td>SSL/TLS</td>
+<td>STARTTLS (o SSL/TLS para el 465)</td>
+</tr>
+<tr>
+<td>Autenticación</td>
+<td>Contraseña normal</td>
+<td>Contraseña normal</td>
+</tr>
+<tr>
+<td>Usuario</td>
+<td><code>ucorreo1</code></td>
+<td><code>ucorreo1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Añade también la cuenta de <code>ucorreo2</code> con la misma configuración. Thunderbird no debe mostrar ningún aviso de certificado.</p>
+<h3 id="82-captura-del-trafico-cifrado">⁠8.2. Captura del tráfico cifrado<a class="headerlink" href="#82-captura-del-trafico-cifrado" title="Permanent link">&para;</a></h3>
+<ol>
+<li>En Wireshark, captura con el filtro <code>tcp.port == 993 || tcp.port == 587 || tcp.port == 465</code>.</li>
+<li>Envía un correo de <code>ucorreo1</code> a <code>ucorreo2</code> y pulsa "Recibir mensajes".</li>
+<li>Sigue el flujo TCP de una de las conexiones. En el 587 hay una parte legible al principio: ¿hasta dónde? En el 993 y el 465, ¿hay algo legible?</li>
+<li>
+<p>Abre el mensaje recibido y muestra su código fuente (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-u">U</kbd></span>). En la cabecera <code>Received:</code> que añadió tu servidor verás algo así:</p>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Received: from cliente-garcia (unknown [10.0.0.100])
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>     key-exchange x25519 server-signature RSA-PSS (3072 bits) server-digest SHA256)
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    (No client certificate requested)
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    by mail.garcia.test (Postfix) with ESMTPSA id EB9B1223DD
+</span></code></pre></div>
+<p><code>ESMTPSA</code> significa ESMTP con <strong>S</strong>TARTTLS (o TLS) y <strong>A</strong>utenticación. <code>unknown</code> indica que la IP del cliente no tiene PTR.</p>
+</li>
+</ol>
+<h3 id="83-el-webmail">⁠8.3. El webmail<a class="headerlink" href="#83-el-webmail" title="Permanent link">&para;</a></h3>
+<p>El webmail sigue funcionando (Dovecot y Postfix confían en <code>localhost</code>), pero lo configurarás como cualquier otro cliente: con TLS y autenticándose al enviar. Así el registro dirá qué usuario envía cada mensaje, y el webmail podría estar en otra máquina.</p>
+<ol>
+<li>
+<p>En <code>/var/www/roundcube/config/config.inc.php</code>, <strong>cambia</strong> las líneas del servidor IMAP y del SMTP:</p>
+<div class="language-php highlight"><span class="filename">/var/www/roundcube/config/config.inc.php (fragmento)</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="x">// IMAP con TLS implícito</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="x">$config['imap_host'] = 'ssl://mail.apellido.test:993';</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="x">// Envío por submission con STARTTLS, autenticándose con el usuario de la sesión</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="x">$config['smtp_host'] = 'tls://mail.apellido.test:587';</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="x">$config['smtp_user'] = '%u';</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="x">$config['smtp_pass'] = '%p';</span>
+</span></code></pre></div>
+<p>El nombre debe ser <strong>el del certificado</strong>, no <code>localhost</code>: PHP comprueba el certificado y su nombre (por eso <code>srv</code> debe confiar en tu CA).</p>
+</li>
+<li>
+<p>Sirve el webmail por <strong>HTTPS</strong> con el mismo certificado. Sustituye el <em>virtual host</em> por estos dos: el del puerto 80 solo redirige.</p>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/sites-available/mail.apellido.test.conf</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>mail.apellido.test
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="nb">Redirect</span><span class="w"> </span>permanent<span class="w"> </span>/<span class="w"> </span>https://mail.apellido.test/
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:443</span><span class="nt">&gt;</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>mail.apellido.test
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/roundcube/public_html</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">    </span><span class="nb">SSLEngine</span><span class="w"> </span><span class="k">on</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">    </span><span class="nb">SSLCertificateFile</span><span class="w">    </span><span class="sx">/etc/ssl/certs/mail.apellido.test.crt</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">    </span><span class="nb">SSLCertificateKeyFile</span><span class="w"> </span><span class="sx">/etc/ssl/private/mail.apellido.test.key</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/mail.apellido.test_error.log
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/mail.apellido.test_access.log<span class="w"> </span>combined
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+</li>
+<li>
+<p>Entra en <code>https://mail.apellido.test/</code> con <code>ucorreo2</code>, envía un mensaje y busca en el registro la línea de <code>postfix/submission</code> con <code>sasl_username=ucorreo2</code>.</p>
+</li>
+</ol>
+<h2 id="9-parte-a-guiada-diagnosticar-problemas">⁠9. Parte A (guiada): diagnosticar problemas<a class="headerlink" href="#9-parte-a-guiada-diagnosticar-problemas" title="Permanent link">&para;</a></h2>
+<h3 id="91-una-contrasena-incorrecta">⁠9.1. Una contraseña incorrecta<a class="headerlink" href="#91-una-contrasena-incorrecta" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>, deja abierto <code>sudo tail -f /var/log/mail.log</code>. En el cliente, repite la prueba 4 de <code>swaks</code> con una <strong>contraseña incorrecta</strong> y conecta Thunderbird con una contraseña incorrecta. Busca:</p>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>&lt;~* 535 5.7.8 Error: authentication failed: (reason unavailable)
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>postfix/submission/smtpd[18737]: warning: unknown[10.0.0.100]: SASL LOGIN authentication failed: (reason unavailable), sasl_username=ucorreo1
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>dovecot: imap-login: Login aborted: Connection closed (auth failed, 1 attempts in 4 secs) (auth_failed): user=&lt;ucorreo2&gt;, method=PLAIN, rip=10.0.0.100, lip=10.0.0.25, ...
+</span></code></pre></div>
+<p>En un servidor en Internet, estos intentos aparecen a cientos cada día: alguien prueba contraseñas. <strong>fail2ban</strong> lee el registro y bloquea en el cortafuegos las IP que fallan demasiadas veces (cárceles <code>postfix-sasl</code> y <code>dovecot</code>).</p>
+<h3 id="92-un-nombre-que-no-coincide-con-el-certificado">⁠9.2. Un nombre que no coincide con el certificado<a class="headerlink" href="#92-un-nombre-que-no-coincide-con-el-certificado" title="Permanent link">&para;</a></h3>
+<p>En la configuración de Roundcube, cambia <code>ssl://mail.apellido.test:993</code> por <code>ssl://localhost:993</code> e intenta entrar en el webmail. Roundcube dice "Error de conexión con el servidor de almacenamiento". Busca la causa:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>/var/www/roundcube/logs/errors.log
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">"no auth attempts"</span><span class="w"> </span>/var/log/mail.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:993<span class="w"> </span>-verify_hostname<span class="w"> </span>localhost<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'Verify return'</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>IMAP Error: Login failed for ucorreo2 against localhost from 10.0.0.100. Could not connect to ssl://localhost:993: Unknown reason ...
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>dovecot: imap-login: Login aborted: Connection closed (no auth attempts in 0 secs) (no_auth_attempts): user=&lt;&gt;, rip=127.0.0.1, lip=127.0.0.1, TLS, ...
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>Verify return code: 62 (hostname mismatch)
+</span></code></pre></div>
+<p>El mensaje de Roundcube no dice mucho: Dovecot cuenta que el cliente cerró la conexión <strong>justo después</strong> de negociar TLS, y <code>openssl</code> confirma el motivo: el certificado es de <code>mail.apellido.test</code>, no de <code>localhost</code>. Deja de nuevo <code>mail.apellido.test</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">El informe lo comprueba</p>
+<p>El <em>script</em> busca en los registros las huellas de estas averías (<code>SASL LOGIN authentication failed</code> o <code>PLAIN</code>, <code>auth_failed</code> y <code>no auth attempts ... TLS</code>).</p>
+</div>
+<h2 id="10-parte-a-guiada-firma-y-cifrado-de-extremo-a-extremo-con-openpgp">⁠10. Parte A (guiada): firma y cifrado de extremo a extremo con OpenPGP<a class="headerlink" href="#10-parte-a-guiada-firma-y-cifrado-de-extremo-a-extremo-con-openpgp" title="Permanent link">&para;</a></h2>
+<p>TLS solo protege el mensaje <strong>mientras viaja</strong>: en el servidor queda guardado en claro. Lo comprobarás y lo solucionarás cifrando el mensaje en el cliente con <strong>OpenPGP</strong>, que Thunderbird incluye de serie.</p>
+<ol>
+<li>
+<p>En <code>srv</code>, mira el final del buzón de <code>ucorreo2</code>. Como administrador, puedes leer todos sus mensajes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>/var/mail/ucorreo2<span class="w">      </span><span class="c1"># o los ficheros de ~ucorreo2/Maildir/ si hiciste la A1 de la T5.1</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>En <strong>Thunderbird</strong>, genera un par de claves para cada cuenta: <em>Configuración de la cuenta → Cifrado extremo a extremo → Añadir clave... → Crear una nueva clave OpenPGP → Continuar → Generar clave → Confirmar</em>. Hazlo para <code>ucorreo1</code> y para <code>ucorreo2</code>. Fíjate en el identificador de cada clave (<code>0x...</code>) y en su fecha de caducidad.</p>
+</li>
+<li><strong>Las claves públicas</strong>: para cifrar un mensaje a alguien necesitas <strong>su clave pública</strong>. Thunderbird la envía sola en cada mensaje, en una cabecera <code>Autocrypt:</code>, y también puede adjuntarla (botón <strong>OpenPGP</strong> de la ventana de redacción → <em>Adjuntar mi clave pública</em>). Quien la recibe debe <strong>aceptarla</strong> después de comprobar su <strong>huella</strong> (<em>fingerprint</em>) con el remitente por otro canal (por teléfono, en persona): si no, un atacante podría colarle una clave falsa. Aquí las dos cuentas están en el mismo Thunderbird, que ya tiene las dos claves: mira cómo aparecen en <em>Seguridad → Gestor de claves</em> (en la ventana de redacción) o en el <em>Administrador de claves OpenPGP</em>.</li>
+<li><strong>Mensaje firmado y cifrado</strong>: escribe de <code>ucorreo1</code> a <code>ucorreo2</code> un mensaje con asunto "Confidencial". Pulsa <strong>Cifrar</strong> en la barra de herramientas y abre el menú <strong>Seguridad</strong>: verás marcadas <em>Cifrar</em>, <em>Cifrar asunto</em> y <em>Firmar digitalmente</em>. Envíalo.</li>
+<li>Ábrelo con <code>ucorreo2</code> en Thunderbird: se descifra automáticamente y, junto al asunto, aparece <strong>OpenPGP</strong> con los indicadores de mensaje cifrado y de firma válida.</li>
+<li>Vuelve a mirar el buzón en <code>srv</code> y abre el mensaje también en el <strong>webmail</strong>.</li>
+</ol>
+<div class="language-text highlight"><span class="filename">El mensaje cifrado en el buzón del servidor (salida real, fragmento)</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>To: ucorreo2@garcia.test
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>From: Usuario 1 &lt;ucorreo1@garcia.test&gt;
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>Autocrypt: addr=ucorreo1@garcia.test; keydata=
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a> xsDNBGrc5xwBDADEgUB...
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>Subject: ...
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>Content-Type: multipart/encrypted;
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a> protocol="application/pgp-encrypted";
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a> boundary="------------x0K4kkw0j4OF1lsRDIRaWYMK"
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>...
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>Content-Type: application/octet-stream; name="encrypted.asc"
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>
+</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>-----BEGIN PGP MESSAGE-----
+</span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>
+</span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>wcDMAwNIiWJSC/m+AQwA3MoW/EaNdXRmXQcYwzyvuCCiChCgUJPVvUuBoQFG250qA8CQ0P3k2981
+</span></code></pre></div>
+<p>Lo comentarás en el ejercicio 5.</p>
+<h2 id="11-parte-b-reto">⁠11. Parte B: reto<a class="headerlink" href="#11-parte-b-reto" title="Permanent link">&para;</a></h2>
+<h3 id="111-r1-comprobar-el-spf-de-los-remitentes">⁠11.1. R1: comprobar el SPF de los remitentes<a class="headerlink" href="#111-r1-comprobar-el-spf-de-los-remitentes" title="Permanent link">&para;</a></h3>
+<p>En la T5.1 tu servidor aceptó un mensaje de <code>director@google.com</code> enviado desde el cliente, y también aceptaría uno de <code>ucorreo1@apellido.test</code> enviado por el puerto 25 desde cualquier equipo. Sin embargo, tu dominio publica un registro <strong>SPF</strong> (<code>v=spf1 mx -all</code>): solo <code>mail.apellido.test</code> puede enviar correo de <code>apellido.test</code>. Haz que tu servidor <strong>compruebe el SPF</strong> del remitente (el <code>MAIL FROM</code>) de los mensajes que recibe por el puerto 25 y <strong>rechace</strong> los que den <code>fail</code>.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
+<ul>
+<li>un mensaje por el puerto 25 con <code>--from ucorreo1@apellido.test</code> se rechace con <code>550 5.7.23 ... SPF fail - not authorized</code> (la IP del cliente no es la del MX);</li>
+<li>un mensaje por el puerto 25 de un dominio sin SPF (<code>--from alguien@ejemplo.org</code>) se siga aceptando;</li>
+<li>el envío <strong>autenticado</strong> por el 587 desde el cliente siga funcionando (los usuarios no deben verse afectados);</li>
+<li>y los mensajes aceptados por el 25 lleven una cabecera <code>Received-SPF:</code>.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>Postfix delega este tipo de comprobaciones en un <strong>servicio de políticas</strong> (<em>policy service</em>). Busca en los paquetes de Ubuntu uno de SPF para Postfix escrito en Python; su documentación (<code>/usr/share/doc/...</code> y <code>man policyd-spf</code>) explica las dos líneas de <code>master.cf</code> y la de <code>main.cf</code>.</li>
+<li>La comprobación va en <code>smtpd_recipient_restrictions</code>, <strong>después</strong> de <code>permit_sasl_authenticated</code> y de <code>reject_unauth_destination</code>. ¿Por qué importa el orden?</li>
+<li>El servicio pregunta al DNS por el SPF: tu servidor usa el resolutor del router, que conoce tu zona. Comprueba antes que <code>dig apellido.test TXT</code> funciona en <code>srv</code>.</li>
+<li>El registro dice qué ha decidido: busca <code>policyd-spf</code> en <code>/var/log/mail.log</code>.</li>
+</ul>
+</details>
+<h2 id="12-ampliacion-optativa">⁠12. Ampliación (optativa)<a class="headerlink" href="#12-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos dos objetivos <strong>suben nota</strong>, pero no son obligatorios. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>.</p>
+<h3 id="121-a1-firma-dkim-del-correo-saliente">⁠12.1. A1: firma DKIM del correo saliente<a class="headerlink" href="#121-a1-firma-dkim-del-correo-saliente" title="Permanent link">&para;</a></h3>
+<p>Haz que tu servidor <strong>firme con DKIM</strong> los mensajes que envían tus usuarios, con el selector <code>mail</code>, y publica la clave pública en tu zona de BIND.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li><code>dig mail._domainkey.apellido.test TXT +short</code> devuelva un registro que empiece por <code>"v=DKIM1; h=sha256; k=rsa; "</code>;</li>
+<li>al enviar un mensaje autenticado por el 587, el mensaje recibido tenga una cabecera <code>DKIM-Signature:</code> con <code>d=apellido.test</code> y <code>s=mail</code>;</li>
+<li>el registro de <code>srv</code> diga <code>DKIM-Signature field added (s=mail, d=apellido.test)</code>.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>Usa <strong>OpenDKIM</strong> (paquetes <code>opendkim</code> y <code>opendkim-tools</code>). <code>opendkim-genkey</code> crea la clave privada y un fichero <code>.txt</code> con el registro que hay que publicar. Genera la clave con el usuario <code>opendkim</code> en <code>/etc/dkimkeys</code>.</li>
+<li>En <code>/etc/opendkim.conf</code> tienes que indicar el dominio, el selector, la clave y el modo (<code>s</code> firma, <code>v</code> verifica).</li>
+<li>Postfix se conecta a OpenDKIM como <strong>milter</strong> (<code>smtpd_milters</code> y <code>non_smtpd_milters</code>). Con el <em>socket</em> de Ubuntu (<code>local:/run/opendkim/opendkim.sock</code>), el usuario <code>postfix</code> debe estar en el grupo <code>opendkim</code>.</li>
+<li>Al copiar el registro a la zona, quita el comentario final del fichero <code>.txt</code> y <strong>sube el serial</strong>.</li>
+<li><code>opendkim-testkey</code> no encuentra la clave en el laboratorio (no usa el resolutor del sistema): compruébala con <code>dig</code>.</li>
+</ul>
+</details>
+<h3 id="122-a2-una-lista-negra-propia-dnsbl">⁠12.2. A2: una lista negra propia (DNSBL)<a class="headerlink" href="#122-a2-una-lista-negra-propia-dnsbl" title="Permanent link">&para;</a></h3>
+<p>Las listas negras como Spamhaus no funcionan en el laboratorio (no aceptan consultas de resolutores compartidos, y tu red no envía <em>spam</em>). Crea <strong>tu propia lista negra</strong> dentro de tu zona, en <code>bl.apellido.test</code>, con la IP del cliente (<code>10.0.0.100</code> o la que tenga), y haz que Postfix rechace las conexiones de las IP que estén en ella.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li><code>dig 100.0.0.10.bl.apellido.test +short</code> (con los números de la IP del cliente <strong>al revés</strong>) devuelva <code>127.0.0.2</code>;</li>
+<li>desde el cliente, un mensaje por el puerto 25 se rechace con <code>554 5.7.1 Service unavailable; Client host [10.0.0.100] blocked using bl.apellido.test</code>, seguido de un texto tuyo que explique el motivo;</li>
+<li>el envío autenticado por el 587 siga funcionando.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>Repasa en la <a href="../2.Seguridad-correo.html#251-antes-de-aceptar-el-mensaje">teoría</a> cómo se consulta una DNSBL: la IP al revés, delante del nombre de la lista. La respuesta <code>127.0.0.2</code> significa "está en la lista" y un registro TXT con el mismo nombre da el motivo.</li>
+<li>No hace falta una zona nueva: los nombres <code>....bl.apellido.test</code> pueden estar en tu zona (recuerda el serial y vaciar la caché del router con <code>unbound-control flush_zone</code>).</li>
+<li>En Postfix, busca <code>reject_rbl_client</code> e indica el código de respuesta que cuenta como "listado" (<code>=127.0.0.2</code>), como explica la teoría con Spamhaus.</li>
+</ul>
+</details>
+<h2 id="13-parte-c-comprobacion-e-informe">⁠13. Parte C: comprobación e informe<a class="headerlink" href="#13-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-correo-seguro.sh</code> comprueba tu laboratorio y genera un informe de texto. En <code>srv</code> solo consulta. En el cliente <strong>envía unos mensajes de prueba</strong> (autenticado con <code>ucorreo1</code>) y comprueba los rechazos. Ejecútalo primero en el <strong>cliente</strong> y después en <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD05/Tareas/scripts/comprobar-correo-seguro.sh
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>bash<span class="w"> </span>comprobar-correo-seguro.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita curl, openssl, dig y swaks)</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-correo-seguro.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido, las IP y las cuentas. En el cliente pide también la <strong>contraseña de <code>ucorreo1</code></strong>: no se muestra ni se guarda en el informe. Cada ejecución genera un fichero <code>informe-T5.2-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Haz antes la parte guiada completa</p>
+<p>Varias comprobaciones de <code>srv</code> buscan en el registro las huellas de las pruebas de los apartados 7 a 9.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">A partir de ahora, envía desde el cliente por el 587</p>
+<p>Con el reto R1 (y la ampliación A2), el cliente ya no puede enviar correo de <code>apellido.test</code> por el puerto 25: es lo correcto, porque no es un servidor de correo. Usa siempre el 587 (o el 465) con autenticación. El <em>script</em> de la T5.1 dará fallos si lo vuelves a ejecutar en el cliente.</p>
+</div>
+<h2 id="14-parte-d-cuestionario">⁠14. Parte D: cuestionario<a class="headerlink" href="#14-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar consultando tu servidor y tus capturas: tenlos a mano.</p>
+<h2 id="15-ejercicios">⁠15. Ejercicios<a class="headerlink" href="#15-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Puertos</p>
+<p>¿Qué diferencia hay entre los puertos 587 y 465? ¿Cuál recomienda el RFC 8314 para los clientes y por qué? En tu captura del 587, ¿qué parte de la conversación es legible y por qué?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: El puerto 25</p>
+<p>En el puerto 25 el servidor ofrece STARTTLS pero no lo exige (<code>smtpd_tls_security_level = may</code>). ¿Por qué no lo exigimos, si en el 587 sí? ¿Qué riesgo tiene? ¿Por qué la prueba 2 del apartado 7 se acepta y la 1 se rechaza, si en las dos el cliente no se ha autenticado?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Relé abierto</p>
+<p>¿Qué es un relé abierto? ¿Qué consecuencias tendría para la empresa que su servidor lo fuera? ¿Qué cambió en tu servidor al pasar de <code>defer_unauth_destination</code> a <code>reject_unauth_destination</code>?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Diagnóstico</p>
+<p>En la avería del apartado 9.2, ¿por qué no basta con el mensaje de Roundcube? Explica qué te dijo cada registro y qué comprobó <code>openssl</code>. ¿Qué habría pasado si <code>srv</code> no confiara en tu CA?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: TLS frente a OpenPGP</p>
+<p>Con lo que viste en el buzón del servidor en el apartado 10: ¿puede el administrador leer el cuerpo del mensaje cifrado? ¿Y el remitente, el destinatario y el asunto? ¿Qué ves al abrir el mensaje cifrado en el webmail, y por qué? ¿Para qué sirve <strong>firmar</strong> un mensaje si no se cifra?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: SPF</p>
+<p>En el reto R1, ¿por qué el mensaje de <code>ucorreo1@apellido.test</code> enviado desde el cliente da <code>fail</code> y uno de <code>alguien@ejemplo.org</code> no? ¿Por qué la comprobación SPF debe ir después de <code>permit_sasl_authenticated</code>? ¿Qué limitación tiene SPF que resuelve DMARC?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 7: Certificados</p>
+<p>Si un servidor de producción usara un certificado firmado por una CA propia como la tuya, ¿qué problemas tendrían los usuarios de fuera de la empresa? ¿Cómo obtendrías uno válido y gratuito? ¿Por qué la renovación debe ser automática?</p>
+</div>
+<h2 id="16-entrega">⁠16. Entrega<a class="headerlink" href="#16-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 7.</li>
+</ol>
+<p>La <strong>ficha del servicio</strong> para los usuarios se entrega una sola vez para toda la unidad, con la <a href="3.xmpp-listas.html">T5.3</a>: ahí explicarás cómo configurar un cliente de correo con lo que has montado en esta práctica.</p>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Postfix, TLS: <a href="https://www.postfix.org/TLS_README.html">https://www.postfix.org/TLS_README.html</a></li>
+<li>Postfix, SASL: <a href="https://www.postfix.org/SASL_README.html">https://www.postfix.org/SASL_README.html</a></li>
+<li>Postfix, <code>master.cf</code>: <a href="https://www.postfix.org/master.5.html">https://www.postfix.org/master.5.html</a></li>
+<li>Postfix, restricciones de acceso: <a href="https://www.postfix.org/SMTPD_ACCESS_README.html">https://www.postfix.org/SMTPD_ACCESS_README.html</a></li>
+<li>Postfix, servicios de políticas: <a href="https://www.postfix.org/SMTPD_POLICY_README.html">https://www.postfix.org/SMTPD_POLICY_README.html</a></li>
+<li>Dovecot 2.4, SSL: <a href="https://doc.dovecot.org/2.4.2/core/config/ssl.html">https://doc.dovecot.org/2.4.2/core/config/ssl.html</a></li>
+<li>Dovecot, cambios de configuración de 2.3 a 2.4: <a href="https://doc.dovecot.org/2.4.2/installation/upgrade/2.3-to-2.4.html">https://doc.dovecot.org/2.4.2/installation/upgrade/2.3-to-2.4.html</a></li>
+<li>Roundcube, configuración de IMAP y SMTP con TLS: <a href="https://github.com/roundcube/roundcubemail/wiki/Configuration">https://github.com/roundcube/roundcubemail/wiki/Configuration</a></li>
+<li>swaks: <a href="https://jetmore.org/john/code/swaks/">https://jetmore.org/john/code/swaks/</a></li>
+<li>OpenDKIM: <a href="http://www.opendkim.org/opendkim-README">http://www.opendkim.org/opendkim-README</a></li>
+<li>Thunderbird, OpenPGP: <a href="https://support.mozilla.org/es/kb/openpgp-thunderbird-guia-preguntas-frecuentes">https://support.mozilla.org/es/kb/openpgp-thunderbird-guia-preguntas-frecuentes</a></li>
+<li>RFC 8314, TLS para el envío y el acceso al correo: <a href="https://datatracker.ietf.org/doc/html/rfc8314">https://datatracker.ietf.org/doc/html/rfc8314</a></li>
+<li>RFC 7208, SPF: <a href="https://datatracker.ietf.org/doc/html/rfc7208">https://datatracker.ietf.org/doc/html/rfc7208</a></li>
+<li>RFC 5782, listas DNSBL: <a href="https://datatracker.ietf.org/doc/html/rfc5782">https://datatracker.ietf.org/doc/html/rfc5782</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

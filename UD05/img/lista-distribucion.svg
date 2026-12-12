@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="400" viewBox="0 0 1060 400" role="img" aria-label="Funcionamiento de una lista de distribución con mlmmj">
+<title>Funcionamiento de una lista de distribución con mlmmj</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1059" height="399" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="52" y="150" width="46" height="31.28" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="75.0" y1="181.28" x2="75.0" y2="189.28" stroke="#f9a825" stroke-width="2"/><line x1="63.0" y1="190.28" x2="87.0" y2="190.28" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="20" y="205" width="120" height="60" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="80.0" y="232.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ucorreo1</text>
+<text x="80.0" y="248.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >remitente</text>
+<rect x="250" y="140" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="256" y1="149" x2="278" y2="149" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="256" y1="157" x2="278" y2="157" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="256" y1="165" x2="278" y2="165" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="275" cy="177" r="2.5" fill="#5e35b1"/>
+<rect x="200" y="195" width="160" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="280.0" y="225.4" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Postfix</text>
+<text x="280.0" y="241.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >alumnos@ es un alias</text>
+<text x="280.0" y="257.4" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >que llama a mlmmj</text>
+<rect x="430" y="195" width="180" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="520.0" y="225.4" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >mlmmj</text>
+<text x="520.0" y="241.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >comprueba permisos,</text>
+<text x="520.0" y="257.4" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >añade prefijo y cabeceras</text>
+<polyline points="140,235 198,235" fill="none" stroke="#5e35b1" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="169" y="300" font-size="11.5" text-anchor="middle" font-weight="400" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">To: alumnos@</text>
+<polyline points="360,235 428,235" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="430" y="300" width="180" height="70" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="520.0" y="325.375" font-size="12.5" text-anchor="middle" font-weight="700" fill="#263238" >suscriptores</text>
+<text x="520.0" y="341.375" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >/var/spool/mlmmj/</text>
+<text x="520.0" y="356.375" font-size="11" text-anchor="middle" font-weight="400" fill="#455a64" >alumnos/subscribers.d</text>
+<polyline points="520,277 520,298" fill="none" stroke="#546e7a" stroke-width="1.5" stroke-linejoin="round" marker-start="url(#arr-gray)"/>
+<rect x="870" y="104" width="38" height="25.840000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="889.0" y1="129.84" x2="889.0" y2="137.84" stroke="#f9a825" stroke-width="2"/><line x1="877.0" y1="138.84" x2="901.0" y2="138.84" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="920" y="100" width="120" height="44" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="980.0" y="126.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ucorreo1</text>
+<polyline points="610,235 740,235 740,122 866,122" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="870" y="194" width="38" height="25.840000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="889.0" y1="219.84" x2="889.0" y2="227.84" stroke="#f9a825" stroke-width="2"/><line x1="877.0" y1="228.84" x2="901.0" y2="228.84" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="920" y="190" width="120" height="44" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="980.0" y="216.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ucorreo2</text>
+<polyline points="610,235 740,235 740,212 866,212" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="870" y="284" width="38" height="25.840000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="889.0" y1="309.84000000000003" x2="889.0" y2="317.84000000000003" stroke="#f9a825" stroke-width="2"/><line x1="877.0" y1="318.84000000000003" x2="901.0" y2="318.84000000000003" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<rect x="920" y="280" width="120" height="44" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="980.0" y="306.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >ucorreo3</text>
+<polyline points="610,235 740,235 740,302 866,302" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<text x="760" y="90" font-size="12.5" text-anchor="start" font-weight="700" fill="#2e7d32" >una copia para cada suscriptor</text>
+<text x="530.0" y="36" font-size="14.5" text-anchor="middle" font-weight="700" fill="#263238" >Una lista de distribución reenvía cada mensaje a todos sus suscriptores</text>
+<text x="30" y="372" font-size="11.5" text-anchor="start" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">alumnos+subscribe@ · +unsubscribe@ · +help@</text>
+</svg>

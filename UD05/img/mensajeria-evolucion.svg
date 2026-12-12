@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="470" viewBox="0 0 1180 470" role="img" aria-label="Evolución de la mensajería instantánea">
+<title>Evolución de la mensajería instantánea</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1179" height="469" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<line x1="40" y1="235" x2="300" y2="235" stroke="#546e7a" stroke-width="6" stroke-linecap="butt"/>
+<rect x="43" y="404" width="254" height="28" rx="6" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+<text x="170.0" y="423" font-size="14" text-anchor="middle" font-weight="700" fill="#546e7a" >Primeros sistemas</text>
+<line x1="300" y1="235" x2="560" y2="235" stroke="#5e35b1" stroke-width="6" stroke-linecap="butt"/>
+<rect x="303" y="404" width="254" height="28" rx="6" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.5"/>
+<text x="430.0" y="423" font-size="14" text-anchor="middle" font-weight="700" fill="#5e35b1" >Clientes privados y XMPP</text>
+<line x1="560" y1="235" x2="820" y2="235" stroke="#2e7d32" stroke-width="6" stroke-linecap="butt"/>
+<rect x="563" y="404" width="254" height="28" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="690.0" y="423" font-size="14" text-anchor="middle" font-weight="700" fill="#2e7d32" >La era móvil y el E2EE</text>
+<line x1="820" y1="235" x2="1140" y2="235" stroke="#01579b" stroke-width="6" stroke-linecap="butt"/>
+<rect x="823" y="404" width="314" height="28" rx="6" fill="#e1f5fe" stroke="#01579b" stroke-width="1.5"/>
+<text x="980.0" y="423" font-size="14" text-anchor="middle" font-weight="700" fill="#01579b" >Colaboración y estándares</text>
+<line x1="75" y1="170" x2="75" y2="227" stroke="#546e7a" stroke-width="1.5"/>
+<circle cx="75" cy="235" r="6" fill="#ffffff" stroke="#546e7a" stroke-width="2.5"/>
+<text x="75" y="124" font-size="15" text-anchor="middle" font-weight="700" fill="#546e7a" >1971</text>
+<text x="75" y="144" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >write y talk</text>
+<text x="75" y="162" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >en Unix</text>
+<rect x="53.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<rect x="61.0" y="61" width="28" height="22" rx="3" fill="#263238"/><polyline points="66.0,67 71.0,72 66.0,77" fill="none" stroke="#9ccc65" stroke-width="2"/><line x1="74.0" y1="78" x2="83.0" y2="78" stroke="#9ccc65" stroke-width="2"/>
+<line x1="200" y1="243" x2="200" y2="252" stroke="#546e7a" stroke-width="1.5"/>
+<circle cx="200" cy="235" r="6" fill="#ffffff" stroke="#546e7a" stroke-width="2.5"/>
+<text x="200" y="270" font-size="15" text-anchor="middle" font-weight="700" fill="#546e7a" >1988</text>
+<text x="200" y="290" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >IRC</text>
+<text x="200" y="308" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >canales y bots</text>
+<rect x="178.0" y="330.0" width="44" height="44" rx="10.559999999999999" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="200.0" y="361" font-size="27" text-anchor="middle" font-weight="900" fill="#546e7a" >#</text>
+<line x1="335" y1="170" x2="335" y2="227" stroke="#5e35b1" stroke-width="1.5"/>
+<circle cx="335" cy="235" r="6" fill="#ffffff" stroke="#5e35b1" stroke-width="2.5"/>
+<text x="335" y="124" font-size="15" text-anchor="middle" font-weight="700" fill="#5e35b1" >1996</text>
+<text x="335" y="144" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >ICQ, MSN...</text>
+<text x="335" y="162" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >protocolos cerrados</text>
+<rect x="313.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#24FF00" stroke-width="2"/><path transform="translate(320.92,57.92) scale(1.1733333333333333)" fill="#24FF00" d="M10.189 0a3.784 3.784 0 0 0-3.055 5.93l1.741 2.562a1.855 1.855 0 0 0 3.334-.13l1.454-2.929h-.006A3.784 3.784 0 0 0 10.189 0zm9.173 4.496a4.235 4.235 0 0 0-1.662.306 4.23 4.23 0 0 0-1.817 1.396l-2.214 2.837c-.025.032-.05.063-.074.096l-.01.012a2.088 2.088 0 0 0 1.509 3.306l3.614.536-.003-.007a4.259 4.259 0 0 0 4.532-5.807 4.264 4.264 0 0 0-3.875-2.675zM3.586 7.242A3.154 3.154 0 0 0 .55 9.628a3.151 3.151 0 0 0 3.903 3.804l2.539-.737a1.545 1.545 0 0 0 .742-2.673L5.79 8.118v.005a3.13 3.13 0 0 0-2.204-.881zM13.9 13.959a1.886 1.886 0 0 0-1.858 2.233l.387 3.263.005-.003a3.846 3.846 0 0 0 6.134 2.574 3.846 3.846 0 0 0-.9-6.645l-2.877-1.197a1.89 1.89 0 0 0-.89-.225zm-5.55.08c-.377 0-.75.104-1.076.3L4.06 16.018l.006.003a4.21 4.21 0 0 0-1.593 1.485 4.24 4.24 0 0 0 1.342 5.843 4.239 4.239 0 0 0 5.845-1.332 4.21 4.21 0 0 0 .647-2.172l.108-3.45a2.079 2.079 0 0 0-2.062-2.356z"/>
+<line x1="470" y1="243" x2="470" y2="252" stroke="#5e35b1" stroke-width="1.5"/>
+<circle cx="470" cy="235" r="6" fill="#ffffff" stroke="#5e35b1" stroke-width="2.5"/>
+<text x="470" y="270" font-size="15" text-anchor="middle" font-weight="700" fill="#5e35b1" >1999</text>
+<text x="470" y="290" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Jabber / XMPP</text>
+<text x="470" y="308" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >abierto y federado</text>
+<rect x="448.0" y="330.0" width="44" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#002B5C" stroke-width="2"/><path transform="translate(455.92,337.92) scale(1.1733333333333333)" fill="#002B5C" d="m3.401 4.594 1.025.366 3.08.912c-.01.18-.016.361-.016.543 0 3.353 1.693 7.444 4.51 10.387 2.817-2.943 4.51-7.034 4.51-10.387 0-.182-.006-.363-.016-.543l3.08-.912 1.025-.366L24 3.276C23.854 8.978 19.146 14.9 13.502 18.17c1.302 1.028 2.778 1.81 4.388 2.215v.114l.004.001v.224a14.55 14.55 0 0 1-4.829-1.281A20.909 20.909 0 0 1 12 18.966c-.353.17-.708.329-1.065.477a14.55 14.55 0 0 1-4.829 1.281V20.5l.004-.001v-.113c1.61-.406 3.086-1.188 4.389-2.216C4.854 14.9.146 8.978 0 3.276l3.401 1.318Z"/>
+<line x1="600" y1="170" x2="600" y2="227" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="600" cy="235" r="6" fill="#ffffff" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="600" y="124" font-size="15" text-anchor="middle" font-weight="700" fill="#2e7d32" >2009</text>
+<text x="600" y="144" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >WhatsApp</text>
+<text x="600" y="162" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >el número es la identidad</text>
+<rect x="578.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#25D366" stroke-width="2"/><path transform="translate(585.92,57.92) scale(1.1733333333333333)" fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+<line x1="735" y1="243" x2="735" y2="252" stroke="#2e7d32" stroke-width="1.5"/>
+<circle cx="735" cy="235" r="6" fill="#ffffff" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="735" y="270" font-size="15" text-anchor="middle" font-weight="700" fill="#2e7d32" >2013</text>
+<text x="735" y="290" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Protocolo Signal</text>
+<text x="735" y="308" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >E2EE para todos</text>
+<rect x="713.0" y="330.0" width="44" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#3B45FD" stroke-width="2"/><path transform="translate(720.92,337.92) scale(1.1733333333333333)" fill="#3B45FD" d="M12 0q-.934 0-1.83.139l.17 1.111a11 11 0 0 1 3.32 0l.172-1.111A12 12 0 0 0 12 0M9.152.34A12 12 0 0 0 5.77 1.742l.584.961a10.8 10.8 0 0 1 3.066-1.27zm5.696 0-.268 1.094a10.8 10.8 0 0 1 3.066 1.27l.584-.962A12 12 0 0 0 14.848.34M12 2.25a9.75 9.75 0 0 0-8.539 14.459c.074.134.1.292.064.441l-1.013 4.338 4.338-1.013a.62.62 0 0 1 .441.064A9.7 9.7 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25m-7.092.068a12 12 0 0 0-2.59 2.59l.909.664a11 11 0 0 1 2.345-2.345zm14.184 0-.664.909a11 11 0 0 1 2.345 2.345l.909-.664a12 12 0 0 0-2.59-2.59M1.742 5.77A12 12 0 0 0 .34 9.152l1.094.268a10.8 10.8 0 0 1 1.269-3.066zm20.516 0-.961.584a10.8 10.8 0 0 1 1.27 3.066l1.093-.268a12 12 0 0 0-1.402-3.383M.138 10.168A12 12 0 0 0 0 12q0 .934.139 1.83l1.111-.17A11 11 0 0 1 1.125 12q0-.848.125-1.66zm23.723.002-1.111.17q.125.812.125 1.66c0 .848-.042 1.12-.125 1.66l1.111.172a12.1 12.1 0 0 0 0-3.662M1.434 14.58l-1.094.268a12 12 0 0 0 .96 2.591l-.265 1.14 1.096.255.36-1.539-.188-.365a10.8 10.8 0 0 1-.87-2.35m21.133 0a10.8 10.8 0 0 1-1.27 3.067l.962.584a12 12 0 0 0 1.402-3.383zm-1.793 3.848a11 11 0 0 1-2.345 2.345l.664.909a12 12 0 0 0 2.59-2.59zm-19.959 1.1L.357 21.48a1.8 1.8 0 0 0 2.162 2.161l1.954-.455-.256-1.095-1.953.455a.675.675 0 0 1-.81-.81l.454-1.954zm16.832 1.769a10.8 10.8 0 0 1-3.066 1.27l.268 1.093a12 12 0 0 0 3.382-1.402zm-10.94.213-1.54.36.256 1.095 1.139-.266c.814.415 1.683.74 2.591.961l.268-1.094a10.8 10.8 0 0 1-2.35-.869zm3.634 1.24-.172 1.111a12.1 12.1 0 0 0 3.662 0l-.17-1.111q-.812.125-1.66.125a11 11 0 0 1-1.66-.125"/>
+<line x1="860" y1="170" x2="860" y2="227" stroke="#01579b" stroke-width="1.5"/>
+<circle cx="860" cy="235" r="6" fill="#ffffff" stroke="#01579b" stroke-width="2.5"/>
+<text x="860" y="124" font-size="15" text-anchor="middle" font-weight="700" fill="#01579b" >2014</text>
+<text x="860" y="144" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Slack · Matrix</text>
+<text x="860" y="162" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >canales, integraciones</text>
+<rect x="813.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<text x="835.0" y="81" font-size="27" text-anchor="middle" font-weight="900" fill="#01579b" >#</text>
+<rect x="863.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#000000" stroke-width="2"/><path transform="translate(870.92,57.92) scale(1.1733333333333333)" fill="#000000" d="M.632.55v22.9H2.28V24H0V0h2.28v.55zm7.043 7.26v1.157h.033c.309-.443.683-.784 1.117-1.024.433-.245.936-.365 1.5-.365.54 0 1.033.107 1.481.314.448.208.785.582 1.02 1.108.254-.374.6-.706 1.034-.992.434-.287.95-.43 1.546-.43.453 0 .872.056 1.26.167.388.11.716.286.993.53.276.245.489.559.646.951.152.392.23.863.23 1.417v5.728h-2.349V11.52c0-.286-.01-.559-.032-.812a1.755 1.755 0 0 0-.18-.66 1.106 1.106 0 0 0-.438-.448c-.194-.11-.457-.166-.785-.166-.332 0-.6.064-.803.189a1.38 1.38 0 0 0-.48.499 1.946 1.946 0 0 0-.231.696 5.56 5.56 0 0 0-.06.785v4.768h-2.35v-4.8c0-.254-.004-.503-.018-.752a2.074 2.074 0 0 0-.143-.688 1.052 1.052 0 0 0-.415-.503c-.194-.125-.476-.19-.854-.19-.111 0-.259.024-.439.074-.18.051-.36.143-.53.282-.171.138-.319.337-.439.595-.12.259-.18.6-.18 1.02v4.966H5.46V7.81zm15.693 15.64V.55H21.72V0H24v24h-2.28v-.55z"/>
+<line x1="975" y1="243" x2="975" y2="252" stroke="#01579b" stroke-width="1.5"/>
+<circle cx="975" cy="235" r="6" fill="#ffffff" stroke="#01579b" stroke-width="2.5"/>
+<text x="975" y="270" font-size="15" text-anchor="middle" font-weight="700" fill="#01579b" >2017</text>
+<text x="975" y="290" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Teams</text>
+<text x="975" y="308" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >colaboración unificada</text>
+<rect x="953.0" y="330.0" width="44" height="44" rx="10.559999999999999" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<circle cx="969.0" cy="346" r="6" fill="#01579b"/><path d="M959.4,364 a9.600000000000001,8.399999999999999 0 0 1 19.200000000000003,0 z" fill="#01579b"/>
+<circle cx="982.0" cy="346" r="5" fill="#01579b"/><path d="M974.0,364 a8.0,7.0 0 0 1 16.0,0 z" fill="#01579b"/>
+<line x1="1090" y1="170" x2="1090" y2="227" stroke="#01579b" stroke-width="1.5"/>
+<circle cx="1090" cy="235" r="6" fill="#ffffff" stroke="#01579b" stroke-width="2.5"/>
+<text x="1090" y="124" font-size="15" text-anchor="middle" font-weight="700" fill="#01579b" >2023</text>
+<text x="1090" y="144" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >MLS</text>
+<text x="1090" y="162" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >E2EE en grupos grandes</text>
+<rect x="1068.0" y="50.0" width="44" height="44" rx="10.559999999999999" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<g transform="translate(1090.0,70) scale(1.3)"><path d="M-6,-2 v-5 a6,6 0 0 1 12,0 v5" fill="none" stroke="#01579b" stroke-width="2.4"/><rect x="-9" y="-2" width="18" height="14" rx="3" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/><circle cy="5" r="2" fill="#01579b"/></g>
+<circle cx="1078.0" cy="87" r="3" fill="#01579b"/>
+<circle cx="1090.0" cy="87" r="3" fill="#01579b"/>
+<circle cx="1102.0" cy="87" r="3" fill="#01579b"/>
+<text x="590.0" y="30" font-size="16" text-anchor="middle" font-weight="700" fill="#263238" >De los mensajes entre terminales a las plataformas de colaboración</text>
+<text x="590.0" y="455" font-size="13" text-anchor="middle" font-weight="400" fill="#455a64" >Desde 2024, la Ley de Mercados Digitales de la UE obliga a WhatsApp y Messenger a abrirse a otros servicios.</text>
+</svg>

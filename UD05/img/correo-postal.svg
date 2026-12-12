@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-label="Analogía entre el correo postal y el correo electrónico: casa de Ana (MUA), oficina de correos (MSA y MTA), callejero (DNS y MX), red de transporte (SMTP), oficina de destino (MTA), cartero (MDA) y llave del buzón (IMAP o POP3)">
+<title>Analogía entre el correo postal y el correo electrónico: casa de Ana (MUA), oficina de correos (MSA y MTA), callejero (DNS y MX), red de transporte (SMTP), oficina de destino (MTA), cartero (MDA) y llave del buzón (IMAP o POP3)</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1179" height="559" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="18" y="52" width="1144" height="490" rx="14" fill="#f1f8e9" stroke="#c5e1a5" stroke-width="1.5"/>
+<rect x="32" y="64" width="426" height="468" rx="12" fill="#fff8e1" fill-opacity="0.55" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="46" y="90" font-size="16" text-anchor="start" font-weight="700" fill="#bf360c" >Barrio empresa.test (Ana)</text>
+<rect x="722" y="64" width="426" height="468" rx="12" fill="#e1f5fe" fill-opacity="0.55" stroke="#01579b" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="736" y="90" font-size="16" text-anchor="start" font-weight="700" fill="#01579b" >Barrio destino.test (Luis)</text>
+<rect x="18" y="318" width="1144" height="44" fill="#b0bec5"/>
+<line x1="18" y1="340" x2="1162" y2="340" stroke="#ffffff" stroke-width="3" stroke-dasharray="18 14"/>
+<polyline points="210,215 262,215" fill="none" stroke="#bf360c" stroke-width="4" marker-end="url(#arr-orange)"/>
+<polyline points="436,222 454,222 454,334 712,334 712,222 722,222" fill="none" stroke="#bf360c" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#arr-orange)"/>
+<polyline points="882,215 902,215" fill="none" stroke="#bf360c" stroke-width="4" marker-end="url(#arr-orange)"/>
+<polyline points="960,215 990,215" fill="none" stroke="#bf360c" stroke-width="4" marker-end="url(#arr-orange)"/>
+<polyline points="436,165 510,165" fill="none" stroke="#01579b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)" stroke-dasharray="6 5"/>
+<polygon points="54,152 132.0,118 210,152" fill="#f9a825"/><rect x="62" y="152" width="140" height="90" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><rect x="119.0" y="202" width="26" height="40" rx="3" fill="#f9a825"/><rect x="78" y="166" width="26" height="22" rx="2" fill="#ffffff" stroke="#f9a825" stroke-width="2"/><rect x="160" y="166" width="26" height="22" rx="2" fill="#ffffff" stroke="#f9a825" stroke-width="2"/>
+<text x="132" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Casa de Ana</text>
+<text x="132" y="292" font-size="16" text-anchor="middle" font-weight="500" fill="#bf360c" >MUA (cliente de correo)</text>
+<rect x="276" y="132" width="158" height="110" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<rect x="270" y="124" width="170" height="14" rx="3" fill="#5e35b1"/>
+<rect x="325.0" y="144" width="60" height="34" rx="5" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<g transform="translate(355.0,161) scale(0.9)"><rect x="-18" y="-12" width="36" height="24" rx="3" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><path d="M-18,-11 L0,3 L18,-11" fill="none" stroke="#5e35b1" stroke-width="1.8"/></g>
+<rect x="292" y="190" width="24" height="20" rx="2" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<rect x="394" y="190" width="24" height="20" rx="2" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<rect x="340.0" y="206" width="30" height="36" rx="3" fill="#5e35b1"/>
+<text x="355" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Oficina de correos</text>
+<text x="355" y="292" font-size="16" text-anchor="middle" font-weight="500" fill="#5e35b1" >MSA y MTA de salida</text>
+<rect x="586.0" y="212" width="8" height="26" fill="#546e7a"/>
+<rect x="516" y="112" width="148" height="100" rx="6" fill="#ffffff" stroke="#01579b" stroke-width="2.5"/>
+<rect x="524" y="120" width="132" height="84" rx="3" fill="#e8f5e9"/>
+<line x1="524" y1="145.0" x2="656" y2="145.0" stroke="#ffffff" stroke-width="6"/>
+<line x1="564.84" y1="120" x2="564.84" y2="204" stroke="#ffffff" stroke-width="6"/>
+<line x1="524" y1="178.0" x2="656" y2="178.0" stroke="#ffffff" stroke-width="6"/>
+<line x1="613.6800000000001" y1="120" x2="613.6800000000001" y2="204" stroke="#ffffff" stroke-width="6"/>
+<path d="M613.6800000000001,155.0 l-16,-24 a19,19 0 1 1 32,0 z" fill="#b71c1c"/><text x="613.6800000000001" y="131.0" font-size="15" text-anchor="middle" font-weight="900" fill="#ffffff" >MX</text>
+<text x="590" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Callejero</text>
+<text x="590" y="292" font-size="16" text-anchor="middle" font-weight="500" fill="#01579b" >DNS: el registro MX</text>
+<rect x="538" y="296" width="70" height="38" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><path d="M610,306 h18 l12,14 v14 h-30 z" fill="#5e35b1"/><rect x="616" y="310" width="12" height="9" fill="#ffffff"/><g transform="translate(573,315) scale(0.8)"><rect x="-18" y="-12" width="36" height="24" rx="3" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><path d="M-18,-11 L0,3 L18,-11" fill="none" stroke="#5e35b1" stroke-width="1.8"/></g><circle cx="556" cy="336" r="7" fill="#263238"/><circle cx="624" cy="336" r="7" fill="#263238"/>
+<text x="590" y="392" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Red de transporte</text>
+<text x="590" y="414" font-size="16" text-anchor="middle" font-weight="500" fill="#5e35b1" >SMTP entre oficinas</text>
+<rect x="728" y="132" width="154" height="110" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<rect x="722" y="124" width="166" height="14" rx="3" fill="#5e35b1"/>
+<rect x="775.0" y="144" width="60" height="34" rx="5" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<g transform="translate(805.0,161) scale(0.9)"><rect x="-18" y="-12" width="36" height="24" rx="3" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><path d="M-18,-11 L0,3 L18,-11" fill="none" stroke="#5e35b1" stroke-width="1.8"/></g>
+<rect x="744" y="190" width="24" height="20" rx="2" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<rect x="842" y="190" width="24" height="20" rx="2" fill="#ffffff" stroke="#5e35b1" stroke-width="2"/>
+<rect x="790.0" y="206" width="30" height="36" rx="3" fill="#5e35b1"/>
+<text x="805" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Oficina de destino</text>
+<text x="805" y="292" font-size="16" text-anchor="middle" font-weight="500" fill="#5e35b1" >MTA de entrada</text>
+<circle cx="930" cy="180" r="11" fill="#ffe0b2" stroke="#2e7d32" stroke-width="2"/><path d="M918,176 a12,10 0 0 1 24,0 h4 v4 h-28 z" fill="#2e7d32"/><path d="M914,230 v-26 a16,12 0 0 1 32,0 v26 z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><line x1="918" y1="196" x2="944" y2="220" stroke="#2e7d32" stroke-width="3"/><rect x="936" y="212" width="22" height="18" rx="3" fill="#2e7d32"/><g transform="translate(947,210) scale(0.45)"><rect x="-18" y="-12" width="36" height="24" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><path d="M-18,-11 L0,3 L18,-11" fill="none" stroke="#2e7d32" stroke-width="1.8"/></g>
+<text x="931" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Cartero</text>
+<text x="931" y="292" font-size="16" text-anchor="middle" font-weight="500" fill="#2e7d32" >MDA</text>
+<rect x="996" y="120" width="140" height="122" rx="3" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<rect x="1014.0" y="132" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1051.3333333333333" y="132" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1088.6666666666667" y="132" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1014.0" y="162" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1051.3333333333333" y="162" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1088.6666666666667" y="162" width="29.333333333333336" height="20" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="1.5"/>
+<rect x="1010.0" y="208" width="25.0" height="24" rx="2" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/><line x1="1016.0" y1="215" x2="1029.0" y2="215" stroke="#546e7a" stroke-width="2"/>
+<rect x="1039.0" y="208" width="25.0" height="24" rx="2" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/><line x1="1045.0" y1="215" x2="1058.0" y2="215" stroke="#546e7a" stroke-width="2"/>
+<rect x="1068.0" y="208" width="25.0" height="24" rx="2" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/><line x1="1074.0" y1="215" x2="1087.0" y2="215" stroke="#546e7a" stroke-width="2"/>
+<rect x="1097.0" y="208" width="25.0" height="24" rx="2" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/><line x1="1103.0" y1="215" x2="1116.0" y2="215" stroke="#546e7a" stroke-width="2"/>
+<rect x="1097.0" y="208" width="25.0" height="24" rx="2" fill="none" stroke="#bf360c" stroke-width="3"/>
+<text x="1066" y="270" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >Edificio de Luis</text>
+<text x="1066" y="292" font-size="16" text-anchor="middle" font-weight="400" fill="#455a64" >su buzón, en naranja</text>
+<circle cx="64" cy="128" r="15" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="64" y="133.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<circle cx="278" cy="128" r="15" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="278" y="133.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<circle cx="518" cy="108" r="15" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="518" y="113.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<circle cx="660" cy="314" r="15" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="660" y="319.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<circle cx="730" cy="128" r="15" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="730" y="133.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >5</text>
+<circle cx="908" cy="170" r="15" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="908" y="175.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >6</text>
+<rect x="46" y="382" width="398" height="146" rx="10" fill="#ffffff" stroke="#f9a825" stroke-width="2"/>
+<g transform="translate(84,424) scale(1.2)"><rect x="-18" y="-12" width="36" height="24" rx="3" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><path d="M-18,-11 L0,3 L18,-11" fill="none" stroke="#f9a825" stroke-width="1.8"/></g>
+<text x="118" y="420" font-size="17" text-anchor="start" font-weight="700" fill="#263238" >Sobre</text>
+<text x="118" y="440" font-size="16" text-anchor="start" font-weight="500" fill="#bf360c" >remitente y destinatario (SMTP)</text>
+<rect x="69" y="469" width="30" height="38" rx="2" fill="#ffffff" stroke="#01579b" stroke-width="2"/><line x1="75" y1="478" x2="93" y2="478" stroke="#01579b" stroke-width="1.8"/><line x1="75" y1="485" x2="93" y2="485" stroke="#01579b" stroke-width="1.8"/><line x1="75" y1="492" x2="93" y2="492" stroke="#01579b" stroke-width="1.8"/><line x1="75" y1="499" x2="86" y2="499" stroke="#01579b" stroke-width="1.8"/>
+<text x="118" y="484" font-size="17" text-anchor="start" font-weight="700" fill="#263238" >Carta</text>
+<text x="118" y="504" font-size="16" text-anchor="start" font-weight="500" fill="#01579b" >el mensaje: cabeceras y cuerpo</text>
+<rect x="736" y="382" width="398" height="146" rx="10" fill="#ffffff" stroke="#bf360c" stroke-width="2"/>
+<g transform="translate(790,440) scale(1.3)"><circle cx="-14" cy="0" r="9" fill="none" stroke="#bf360c" stroke-width="4"/><path d="M-5,0 h26 M13,0 v8 M19,0 v6" fill="none" stroke="#bf360c" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="756" cy="402" r="15" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="756" y="407.5" font-size="16" text-anchor="middle" font-weight="700" fill="#ffffff" >7</text>
+<text x="830" y="436" font-size="17" text-anchor="start" font-weight="700" fill="#263238" >Llave del buzón</text>
+<text x="830" y="456" font-size="16" text-anchor="start" font-weight="500" fill="#bf360c" >IMAP o POP3: Luis lee su correo</text>
+<rect x="834" y="474" width="36" height="26.4" rx="3" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><rect x="838" y="478" width="28" height="18.4" rx="1" fill="#ffffff" stroke="#f9a825" stroke-width="1"/><path d="M830,502.4 h44 l-3,6 h-38 z" fill="#f9a825"/>
+<rect x="896.76" y="472" width="18.48" height="32.56" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><rect x="899.76" y="478" width="12.48" height="18.560000000000002" rx="1" fill="#ffffff" stroke="#f9a825" stroke-width="1"/><circle cx="906.0" cy="500.56" r="1.8" fill="#f9a825"/>
+<rect x="939.08" y="474" width="37.839999999999996" height="27.28" rx="5" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><rect x="944.08" y="478" width="23.839999999999996" height="19.28" rx="1" fill="#ffffff" stroke="#f9a825" stroke-width="1"/><circle cx="972.4200000000001" cy="487.64" r="1.6" fill="#f9a825"/>
+<text x="590.0" y="34" font-size="17" text-anchor="middle" font-weight="700" fill="#263238" >El correo electrónico funciona como el correo postal</text>
+</svg>

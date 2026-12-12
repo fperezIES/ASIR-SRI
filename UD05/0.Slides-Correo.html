@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="es">
+<!-- Plantilla de presentaciones visuales (reveal.js + tema SRI).
+     El cuerpo del .md son <section> en HTML; se insertan tal cual.
+     Guía de uso en Claude.md («Presentaciones (reveal.js)»). -->
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Diapositivas: Correo electrónico y mensajería</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="../reveal/dist/reset.css">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/plugin/highlight/monokai.css">
+<link rel="stylesheet" href="../reveal/vendor/mdi/css/materialdesignicons.min.css">
+<link rel="stylesheet" href="../reveal/sri/sri.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<!-- =====================================================================
+     Presentación de la UD05 (correo electrónico y mensajería). Formato: ver
+     Claude.md, apartado «Presentaciones (reveal.js)». Cada <section> de primer
+     nivel es una columna (un bloque:
+     una página de apuntes); sus <section> internas se apilan en vertical y cada
+     apartado empieza en la diapositiva con data-seccion y data-apuntes.
+     Las salidas de terminal son reales (laboratorio de VirtualBox, 2026-10-24).
+     ===================================================================== -->
+
+<!-- ============================ PORTADA ============================ -->
+<section>
+
+<section data-seccion="Portada" id="portada" class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-email-fast big-icon"></span>
+  <div class="kicker">Servicios de Red e Internet · UD05</div>
+  <h1>Correo electrónico y mensajería</h1>
+  <div class="sub">Cómo viaja un mensaje, cómo se protege y qué servicios lo acompañan: chat, listas y noticias</div>
+  <div class="hint"><kbd>→</kbd> <kbd>←</kbd> avanzar y retroceder · <kbd>Esc</kbd> mapa de diapositivas · <kbd>S</kbd> notas · <kbd>Alt</kbd>+clic zoom</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD05</span><h2>Mapa de la unidad</h2><span class="mdi mdi-map-legend"></span></div>
+<div class="grid g4">
+  <a class="card c-blue" href="#/b1" style="border-bottom:none">
+    <span class="mdi mdi-email-fast"></span><h3>1 · Fundamentos</h3>
+    <p>Agentes, protocolos, formato de los mensajes y diagnóstico.</p>
+  </a>
+  <a class="card c-purple" href="#/b2" style="border-bottom:none">
+    <span class="mdi mdi-email-lock"></span><h3>2 · Seguridad</h3>
+    <p>Cifrado, control del envío, autenticación del dominio y firma.</p>
+  </a>
+  <a class="card c-teal" href="#/b3" style="border-bottom:none">
+    <span class="mdi mdi-chat-processing"></span><h3>3 · Mensajería</h3>
+    <p>Chat federado, cifrado de extremo a extremo y plataformas.</p>
+  </a>
+  <a class="card c-orange" href="#/b4" style="border-bottom:none">
+    <span class="mdi mdi-account-group"></span><h3>4 · Listas y noticias</h3>
+    <p>Tipos de listas, modos de acceso y grupos de noticias.</p>
+  </a>
+</div>
+<div class="box tip mt"><strong class="t">Cómo moverse</strong>Cada bloque es una columna de diapositivas. Con <kbd>→</kbd> se recorren todas en orden; con <kbd>Esc</kbd> se ve el mapa completo y se salta a cualquier apartado.</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">UD05</span><h2>Al terminar la unidad sabrás…</h2><span class="mdi mdi-target"></span></div>
+<ul class="yes">
+  <li>Seguir el <b>recorrido</b> de un mensaje y hablar con los servidores <b>a mano</b>.</li>
+  <li>Montar un servidor de correo con <b>Postfix</b>, <b>Dovecot</b> y un <b>webmail</b>.</li>
+  <li>Protegerlo como en producción: <b>cifrado</b>, <b>autenticación</b> y defensa contra la <b>suplantación</b>.</li>
+  <li><b>Firmar y cifrar</b> mensajes de extremo a extremo con <b>OpenPGP</b>.</li>
+  <li>Montar <b>mensajería instantánea</b> y <b>listas de distribución</b>.</li>
+</ul>
+</section>
+
+<section>
+<div class="hd"><span class="num">UD05</span><h2>Teoría y laboratorio van de la mano</h2><span class="mdi mdi-flask"></span></div>
+<div class="flow">
+  <div class="step c-orange"><span class="mdi mdi-email-fast"></span><b>T5.1 Correo</b>Postfix, Dovecot, webmail y alias</div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-email-lock"></span><b>T5.2 Correo seguro</b>cifrado, autenticación, antisuplantación y OpenPGP</div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-chat-processing"></span><b>T5.3 Chat y listas</b>Prosody, Gajim, mlmmj y ficha</div>
+  <div class="arrow"></div>
+  <div class="step c-gray"><span class="mdi mdi-forum"></span><b>T5.4 Mattermost (opcional)</b>mensajería corporativa</div>
+</div>
+<div class="box note"><strong class="t">Todo en <code>srv-apellido</code> (<code>10.0.0.25</code>)</strong>Tu zona de la UD02 ya tiene los registros del correo: lo que se envía a <code>apellido.test</code> llega a <code>mail.apellido.test</code> sin ningún dominio real. Cada práctica tiene una <b>ampliación optativa</b>. En clase: un servidor de <b>noticias</b>.</div>
+</section>
+
+</section>
+
+<!-- ======================== BLOQUE 1: FUNDAMENTOS ======================== -->
+<section>
+
+<section id="b1" class="cover-slide dark" data-seccion="Bloque 1" data-apuntes="1.Fundamentos-correo.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 1</div>
+  <h1>Fundamentos del correo electrónico</h1>
+  <ul class="toc">
+    <li><a href="#/s1-1"><span class="n">1.1</span>Almacenamiento y reenvío</a></li>
+    <li><a href="#/s1-2"><span class="n">1.2</span>Direcciones y cuentas</a></li>
+    <li><a href="#/s1-3"><span class="n">1.3</span>Los agentes</a></li>
+    <li><a href="#/s1-4"><span class="n">1.4</span>El recorrido de un mensaje</a></li>
+    <li><a href="#/s1-5"><span class="n">1.5</span>SMTP, POP3 e IMAP</a></li>
+    <li><a href="#/s1-6"><span class="n">1.6</span>MIME y Base64</a></li>
+    <li><a href="#/s1-7"><span class="n">1.7</span>Diagnóstico</a></li>
+  </ul>
+  <div class="bloque-num">1</div>
+</div>
+</section>
+
+<!-- 1.1 -->
+<section data-seccion="1.1 Introducción" data-apuntes="1.Fundamentos-correo.html#11-introduccion" id="s1-1" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.1</span>
+  <h2>Almacenamiento y reenvío</h2>
+  <div class="q">Si Luis tiene el portátil apagado, ¿dónde está el mensaje que le acaba de enviar Ana?</div>
+  <span class="mdi mdi-email-fast big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Como el correo postal: cada servidor guarda y reenvía</h2><span class="mdi mdi-mailbox"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/correo-postal.svg" alt="Plano de una ciudad: la casa de Ana (MUA), la oficina de correos (MSA y MTA), el callejero (DNS y MX), la red de transporte (SMTP), la oficina de destino (MTA), el cartero (MDA) y la llave del buzón de Luis (IMAP o POP3)"></figure>
+<p class="caption"><b>SMTP</b>: protocolo simple de transferencia de correo · <b>DNS</b>: sistema de nombres de dominio · <b>MX</b>: intercambiador de correo · <b>IMAP</b> y <b>POP3</b>: acceso al buzón. Los agentes (MUA, MSA, MTA, MDA), en el 1.3.</p>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.1</span><h2>Cada pieza del correo postal tiene su equivalente</h2><span class="mdi mdi-swap-horizontal"></span></div>
+<table>
+  <tr><th>Correo postal</th><th>Correo electrónico</th><th>Qué hace</th></tr>
+  <tr><td>Escribir la carta en casa</td><td><b>MUA</b> (cliente de correo)</td><td>El usuario escribe y lee sus mensajes</td></tr>
+  <tr><td>Oficina de correos de salida</td><td><b>MSA</b> y <b>MTA</b> de salida</td><td>Recibe el mensaje del usuario y lo envía</td></tr>
+  <tr><td>Callejero</td><td><b>DNS</b> (registro <b>MX</b>)</td><td>Dice qué servidor recibe el correo de cada dominio</td></tr>
+  <tr><td>Red de transporte</td><td><b>SMTP</b></td><td>Lleva el mensaje de un servidor a otro</td></tr>
+  <tr><td>Oficina de destino</td><td><b>MTA</b> de entrada</td><td>Acepta el mensaje para su dominio</td></tr>
+  <tr><td>Cartero que reparte</td><td><b>MDA</b></td><td>Deja el mensaje en el buzón</td></tr>
+  <tr><td>Llave del buzón</td><td><b>IMAP</b> o <b>POP3</b></td><td>El destinatario recoge o lee su correo</td></tr>
+  <tr><td>Sobre y carta</td><td><b>Sobre SMTP</b> y <b>mensaje</b></td><td>El sobre lo usan los servidores; la carta, el usuario</td></tr>
+</table>
+</section>
+
+<!-- 1.2 -->
+<section data-seccion="1.2 Direcciones" data-apuntes="1.Fundamentos-correo.html#12-direcciones-y-tipos-de-cuentas" id="s1-2">
+<div class="hd"><span class="num">1.2</span><h2>No todas las direcciones son buzones</h2><span class="mdi mdi-at"></span></div>
+<div class="grid g4">
+  <div class="card c-blue"><span class="mdi mdi-inbox"></span><h3>Cuenta</h3>Buzón con usuario, contraseña y cuota.<br><code>ana@</code></div>
+  <div class="card c-purple"><span class="mdi mdi-account-switch"></span><h3>Alias</h3>Otro nombre para cuentas del servidor.<br><code>info@ → ana@</code></div>
+  <div class="card c-orange"><span class="mdi mdi-email-arrow-right"></span><h3>Redirección</h3>Reenvía a otro servidor.<br><code>.forward</code></div>
+  <div class="card c-green"><span class="mdi mdi-email-multiple"></span><h3>Lista</h3>Reparte a los suscriptores, con altas y bajas.<br><code>alumnos@</code></div>
+</div>
+<div class="box tip"><strong class="t">Subdirecciones</strong><code>ana+facturas@empresa.test</code> llega al buzón de <code>ana</code>: sirve para filtrar y para descubrir quién ha filtrado tu dirección.</div>
+</section>
+
+<!-- 1.3 -->
+<section data-seccion="1.3 Agentes" data-apuntes="1.Fundamentos-correo.html#13-agentes-del-servicio-de-correo" id="s1-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.3</span>
+  <h2>Los agentes del correo</h2>
+  <div class="q">¿Cuántos programas intervienen desde que pulsas «Enviar» hasta que otro lee tu mensaje?</div>
+  <span class="mdi mdi-account-cog big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Cinco agentes, cinco papeles</h2><span class="mdi mdi-account-group"></span></div>
+<table>
+  <tr><th>Agente</th><th>Significado</th><th>Qué hace</th></tr>
+  <tr><td><b>MUA</b></td><td style="white-space:nowrap"><i>Mail User Agent</i><br><span style="color:var(--muted)">agente de usuario</span></td><td>El cliente con el que escribes y lees el correo</td></tr>
+  <tr><td><b>MSA</b></td><td style="white-space:nowrap"><i>Mail Submission Agent</i><br><span style="color:var(--muted)">agente de envío</span></td><td>Recibe el correo de los usuarios autenticados (587 o 465)</td></tr>
+  <tr><td><b>MTA</b></td><td style="white-space:nowrap"><i>Mail Transfer Agent</i><br><span style="color:var(--muted)">agente de transferencia</span></td><td>Pasa el correo entre servidores con SMTP (25); si el destino no responde, lo deja en la cola y reintenta</td></tr>
+  <tr><td><b>MDA</b></td><td style="white-space:nowrap"><i>Mail Delivery Agent</i><br><span style="color:var(--muted)">agente de entrega</span></td><td>Guarda el mensaje en el buzón del destinatario</td></tr>
+  <tr><td><b>MAA</b></td><td style="white-space:nowrap"><i>Mail Access Agent</i><br><span style="color:var(--muted)">agente de acceso</span></td><td>Deja leer el buzón por IMAP o POP3</td></tr>
+</table>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>Un trabajo en equipo</h2><span class="mdi mdi-transit-connection-variant"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/agentes-correo.svg" alt="Agentes y protocolos que intervienen en el envío de un correo"></figure>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">1.3</span><h2>Quién hace qué en el laboratorio</h2><span class="mdi mdi-server"></span></div>
+<div class="grid g3">
+  <div class="card c-amber"><span class="mdi mdi-laptop"></span><h3>MUA</h3>Thunderbird, el webmail (Roundcube), <code>telnet</code>.</div>
+  <div class="card c-purple"><span class="mdi mdi-email-arrow-right"></span><h3>MSA, MTA y MDA</h3><b>Postfix</b>: recibe (25 y 587), envía y entrega en <code>/var/mail</code>.</div>
+  <div class="card c-teal"><span class="mdi mdi-email-open"></span><h3>MAA</h3><b>Dovecot</b>: IMAP y POP3, y la autenticación de Postfix.</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.3</span><h2>En la empresa: ¿servidor propio o nube?</h2><span class="mdi mdi-office-building"></span></div>
+<div class="vs">
+  <div class="card c-blue"><span class="mdi mdi-cloud"></span><h3>Microsoft 365 · Google Workspace</h3>El proveedor hace de MSA, MTA, MDA y MAA.<br>Tú: los registros <b>DNS</b>, las <b>cuentas</b>, los alias, los clientes y el <b>diagnóstico</b>.</div>
+  <div class="mid">vs</div>
+  <div class="card c-purple"><span class="mdi mdi-server"></span><h3>Postfix + Dovecot</h3><i>Hosting</i>, administraciones, centros educativos y el correo de los propios servidores: avisos, formularios, alertas.</div>
+</div>
+<div class="box note"><strong class="t">Lo que aprendes sirve en los dos casos</strong>Las cabeceras, los códigos de respuesta y los registros DNS son los mismos.</div>
+</section>
+
+<!-- 1.4 -->
+<section data-seccion="1.4 Recorrido" data-apuntes="1.Fundamentos-correo.html#14-recorrido-de-un-mensaje" id="s1-4" class="grande">
+<div class="hd"><span class="num">1.4</span><h2>El recorrido de un mensaje</h2><span class="mdi mdi-routes"></span></div>
+<ol class="steps">
+  <li><b>Envío</b>: el MUA entrega al MSA por el <b>587</b> (o 465), autenticándose.</li>
+  <li><b>Resolución</b>: el MTA pregunta al DNS por el <b>MX</b> del dominio de destino.</li>
+  <li><b>Transferencia</b>: MTA → MTA por el puerto <b>25</b>, con SMTP.</li>
+  <li><b>Entrega</b>: el MDA lo guarda en el buzón.</li>
+  <li><b>Recogida</b>: el destinatario lo lee por <b>IMAP</b> o <b>POP3</b>.</li>
+</ol>
+<div class="box tip"><strong class="t">El camino queda escrito</strong>Cada servidor añade una cabecera <code>Received:</code> al principio. Se leen <b>de abajo arriba</b>.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.4</span><h2>El MX de tu dominio apunta a tu servidor</h2><span class="mdi mdi-dns"></span></div>
+<pre data-title="dig desde el cliente (salida real)" class="term"><code class="nohighlight" data-noescape>$ dig garcia.test MX +short
+<span class="hl">10 mail.garcia.test.</span>
+$ dig mail.garcia.test +short
+10.0.0.25
+$ dig -x 10.0.0.25 +short
+<span class="ok">mail.garcia.test.</span>
+$ dig garcia.test TXT +short
+"v=spf1 mx -all"</code></pre>
+<div class="box note"><strong class="t">Preparado desde la UD02</strong>El nombre y la IP coinciden en los dos sentidos (registro <b>PTR</b>, de resolución inversa): los grandes proveedores lo exigen.</div>
+</section>
+
+<!-- 1.5 -->
+<section data-seccion="1.5 Protocolos" data-apuntes="1.Fundamentos-correo.html#15-protocolos" id="s1-5" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">1.5</span>
+  <h2>SMTP, POP3 e IMAP</h2>
+  <div class="q">Si SMTP es texto, ¿podemos enviar un correo escribiendo nosotros las órdenes?</div>
+  <span class="mdi mdi-console-line big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>Una sesión SMTP a mano</h2><span class="mdi mdi-email-arrow-right"></span></div>
+<pre data-title="telnet localhost 25 en srv (salida real, recortada)" class="term"><code class="nohighlight" data-noescape><span class="ok">220 mail.garcia.test ESMTP Postfix (Ubuntu)</span>
+EHLO cliente.garcia.test
+250-mail.garcia.test
+250-SIZE 10240000
+250-STARTTLS
+<span class="dim">...</span>
+MAIL FROM:&lt;ucorreo1@garcia.test&gt;
+<span class="ok">250 2.1.0 Ok</span>
+RCPT TO:&lt;ucorreo2@garcia.test&gt;
+<span class="ok">250 2.1.5 Ok</span>
+DATA
+<span class="hl">354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;</span>
+<span class="dim">(cabeceras, línea en blanco, cuerpo y una línea con un punto)</span>
+<span class="ok">250 2.0.0 Ok: queued as 3E22321258</span></code></pre>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>El sobre y la carta</h2><span class="mdi mdi-email-outline"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/sobre-y-contenido.svg" alt="El sobre SMTP frente a las cabeceras del mensaje"></figure>
+<div class="box warning"><strong class="t">SMTP no comprueba el remitente</strong>Tu servidor acepta <code>MAIL FROM:&lt;director@google.com&gt;</code> sin pestañear. De ahí el <i>phishing</i> y los registros que lo frenan (bloque 2).</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.5</span><h2>Recoger el correo</h2><span class="mdi mdi-inbox-arrow-down"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/pop3-imap.svg" alt="POP3 descarga el correo a un dispositivo; IMAP lo sincroniza entre varios"></figure>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">1.5</span><h2>POP3 descarga; IMAP sincroniza</h2><span class="mdi mdi-console"></span></div>
+<div class="vs">
+  <div class="card c-gray"><span class="mdi mdi-download"></span><h3>POP3 (110 / 995)</h3>Descarga y borra. Un solo dispositivo. Solo la bandeja de entrada.<br><code>USER · PASS · STAT · RETR · DELE · QUIT</code></div>
+  <div class="mid">vs</div>
+  <div class="card c-teal"><span class="mdi mdi-sync"></span><h3>IMAP (143 / 993)</h3>El correo vive en el servidor y se sincroniza: carpetas, leídos, varios dispositivos.<br><code>a1 LOGIN · a2 LIST · a3 SELECT · a4 FETCH</code></div>
+</div>
+</section>
+
+<section>
+<div class="quiz">Una comercial consulta el correo en el portátil, el móvil y la tableta. ¿POP3 o IMAP?</div>
+<div class="answer fragment"><b>IMAP</b>: los tres dispositivos ven el mismo buzón, con las mismas carpetas y el mismo estado de cada mensaje. Con POP3, lo que descarga el móvil desaparece del servidor.</div>
+</section>
+
+<!-- 1.6 -->
+<section data-seccion="1.6 MIME" data-apuntes="1.Fundamentos-correo.html#16-formato-del-mensaje-y-mime" id="s1-6">
+<div class="hd"><span class="num">1.6</span><h2>Un mensaje con varias partes</h2><span class="mdi mdi-paperclip"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/mime-multipart.svg" alt="Estructura MIME de un mensaje con texto, HTML y un adjunto"></figure>
+<p class="caption"><b>MIME</b> (extensiones multipropósito del correo): texto, HTML y adjuntos en un mismo mensaje.</p>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>Lo que envía Thunderbird</h2><span class="mdi mdi-code-tags"></span></div>
+<pre data-title="Mensaje con una imagen (salida real, recortada)" class="term"><code class="nohighlight" data-noescape>Content-Type: <span class="hl">multipart/mixed</span>; boundary="<span class="ok">------------wQ0osnx5lE1sw1ot1vANsuTJ</span>"
+Subject: <span class="hl">=?UTF-8?Q?An=C3=A1lisis_imagen?=</span>
+--------------wQ0osnx5lE1sw1ot1vANsuTJ
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+--------------wQ0osnx5lE1sw1ot1vANsuTJ
+Content-Type: image/png; name="captura.png"
+Content-Disposition: attachment; filename="captura.png"
+Content-Transfer-Encoding: <span class="hl">base64</span></code></pre>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.6</span><h2>Base64: 3 bytes, 4 caracteres</h2><span class="mdi mdi-numeric"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/base64.svg" alt="Codificación Base64 de la palabra Man"></figure>
+<div class="grid g3">
+  <div class="stat"><div class="n">+33 %</div><div class="l">por la conversión</div></div>
+  <div class="stat"><div class="n">~37 %</div><div class="l">con los saltos de línea</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">seguridad: no cifra</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="quiz">Tu servidor limita los mensajes a 5 MB (reto de la T5.1). ¿Por qué se rechaza un adjunto de 4 MB?</div>
+<div class="answer fragment">En Base64 crece un 37 %: 4 MB son unos <b>5,6 MB</b> en el mensaje. Respuesta real: <code>552 5.3.4 Error: message file too big</code>. Uno de 3 MB (unos 4,3 MB) sí pasa.</div>
+</section>
+
+<!-- 1.7 -->
+<section data-seccion="1.7 Diagnóstico" data-apuntes="1.Fundamentos-correo.html#17-reenvio-y-diagnostico" id="s1-7">
+<div class="hd"><span class="num">1.7</span><h2>Un mensaje no llega: siempre el mismo método</h2><span class="mdi mdi-stethoscope"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/diagnostico-correo.svg" alt="Método de diagnóstico de un mensaje que no llega"></figure>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">1.7</span><h2>¿Por qué no ha llegado?</h2><span class="mdi mdi-alert-circle-outline"></span></div>
+<table>
+  <tr><th>Código o estado</th><th>Qué significa</th><th>Tipo</th></tr>
+  <tr><td><code>550 5.1.1 ... User unknown</code></td><td>La cuenta no existe</td><td>Permanente</td></tr>
+  <tr><td><code>454 / 554 ... Relay access denied</code></td><td>No reenvía a otros dominios</td><td>Según config.</td></tr>
+  <tr><td><code>status=deferred</code></td><td>No pudo conectar: se queda en la cola</td><td>Temporal</td></tr>
+  <tr><td><code>status=bounced</code></td><td>Devuelto al remitente</td><td>Permanente</td></tr>
+</table>
+<div class="box tip"><strong class="t">El identificador de cola</strong>Aparece en todas las líneas del mismo mensaje en <code>/var/log/mail.log</code>: <code>grep 3E22321258</code> y tienes su historia.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">1.7</span><h2>Dos mensajes que no salen</h2><span class="mdi mdi-email-alert"></span></div>
+<pre data-title="postqueue -p y mail.log (salidas reales, recortadas)" class="term"><code class="nohighlight" data-noescape>$ sudo postqueue -p
+50924223D2      294 Sat Oct 24 16:48:12  ucorreo1@garcia.test
+                 <span class="hl">(connect to blog.garcia.test[10.0.0.30]:25: No route to host)</span>
+                                         web@blog.garcia.test
+
+to=&lt;nadie@example.com&gt;, ... dsn=5.1.0, <span class="bad">status=bounced (Domain example.com does not accept mail (nullMX))</span></code></pre>
+<div class="quiz fragment">¿Por qué intentó entregar en <code>10.0.0.30</code> si <code>blog</code> no tiene MX?</div>
+<div class="answer fragment">Sin MX, se usa el <b>registro A</b> del dominio. Por eso un dominio que no recibe correo publica un <b>MX nulo</b> (<code>MX 0 .</code>).</div>
+</section>
+
+</section>
+
+<!-- ======================== BLOQUE 2: SEGURIDAD ======================== -->
+<section>
+
+<section id="b2" class="cover-slide dark" data-seccion="Bloque 2" data-apuntes="2.Seguridad-correo.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 2</div>
+  <h1>Seguridad en el correo electrónico</h1>
+  <ul class="toc">
+    <li><a href="#/s2-1"><span class="n">2.1</span>Las capas y el DNS</a></li>
+    <li><a href="#/s2-2"><span class="n">2.2</span>TLS en el transporte</a></li>
+    <li><a href="#/s2-3"><span class="n">2.3</span>Control del envío</a></li>
+    <li><a href="#/s2-4"><span class="n">2.4</span>SPF, DKIM y DMARC</a></li>
+    <li><a href="#/s2-5"><span class="n">2.5</span>Filtrado del correo entrante</a></li>
+    <li><a href="#/s2-6"><span class="n">2.6</span>Firma y cifrado</a></li>
+    <li><a href="#/s2-7"><span class="n">2.7</span>Lista de comprobación</a></li>
+  </ul>
+  <div class="bloque-num">2</div>
+</div>
+</section>
+
+<!-- 2.1 -->
+<section data-seccion="2.1 Capas y DNS" data-apuntes="2.Seguridad-correo.html#21-identidad-del-servidor-en-el-dns" id="s2-1">
+<div class="hd"><span class="num">2.1</span><h2>Seguridad por capas</h2><span class="mdi mdi-layers-triple"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/capas-seguridad.svg" alt="Capas de la seguridad del correo electrónico"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.1</span><h2>Capa 1: que el DNS te identifique</h2><span class="mdi mdi-dns"></span></div>
+<div class="flow">
+  <div class="step c-blue"><span class="mdi mdi-ip-network"></span><b>IP</b><code>10.0.0.25</code></div>
+  <div class="arrow"></div>
+  <div class="step c-purple"><span class="mdi mdi-swap-horizontal"></span><b>PTR</b><code>dig -x</code></div>
+  <div class="arrow"></div>
+  <div class="step c-orange"><span class="mdi mdi-server"></span><b>Nombre</b><code>mail.garcia.test</code></div>
+  <div class="arrow"></div>
+  <div class="step c-purple"><span class="mdi mdi-alpha-a-box"></span><b>A</b><code>dig</code></div>
+  <div class="arrow"></div>
+  <div class="step c-green"><span class="mdi mdi-check-circle"></span><b>Misma IP</b>ida y vuelta coherentes</div>
+</div>
+<div class="grid g2">
+  <div class="box note"><strong class="t">El PTR es del dueño de la IP</strong>Lo pone el proveedor de Internet o de <i>hosting</i>, no el dueño del dominio.</div>
+  <div class="box warning"><strong class="t">PTR genérico = equipo doméstico</strong><code>203-0-113-25.dynamic.isp...</code>: rechazo o <i>spam</i>.</div>
+</div>
+</section>
+
+<!-- 2.2 -->
+<section data-seccion="2.2 TLS" data-apuntes="2.Seguridad-correo.html#22-cifrado-del-transporte-tls" id="s2-2" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.2</span>
+  <h2>Cifrar el transporte</h2>
+  <div class="q">Si cualquiera puede capturar tu contraseña de IMAP con Wireshark, ¿qué cambia con TLS (seguridad de la capa de transporte)?</div>
+  <span class="mdi mdi-lock big-icon"></span>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">2.2</span><h2>Los puertos tras la T5.2</h2><span class="mdi mdi-lan"></span></div>
+<table>
+  <tr><th>Puerto</th><th>Servicio</th><th>Cifrado</th><th>Autenticación</th></tr>
+  <tr><td>25</td><td>SMTP entre servidores</td><td>STARTTLS opcional</td><td>No</td></tr>
+  <tr><td>587</td><td><i>Submission</i></td><td>STARTTLS obligatorio</td><td>Obligatoria</td></tr>
+  <tr><td>465</td><td><i>Submissions</i></td><td>TLS implícito</td><td>Obligatoria</td></tr>
+  <tr><td>993 / 995</td><td>IMAPS / POP3S</td><td>TLS implícito</td><td>Obligatoria</td></tr>
+</table>
+<div class="box warning"><strong class="t">STARTTLS en el 25 es oportunista</strong>Un atacante en medio puede borrar el anuncio <code>STARTTLS</code> (degradación) y el mensaje viaja en claro.</div>
+<aside class="notes">MTA-STS (política de TLS obligatorio publicada por web) y DANE (certificado publicado en el DNS firmado con DNSSEC) impiden la degradación: el servidor de origen sabe que el destino exige TLS.</aside>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.2</span><h2>Un mensaje enviado con TLS y autenticación</h2><span class="mdi mdi-shield-check"></span></div>
+<pre data-title="Cabecera Received del mensaje (salida real)" class="term"><code class="nohighlight" data-noescape>Received: from cliente-garcia (<span class="dim">unknown</span> [10.0.0.100])
+	(using <span class="ok">TLSv1.3</span> with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (3072 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.garcia.test (Postfix) with <span class="hl">ESMTPSA</span> id EB9B1223DD</code></pre>
+<div class="grid g2">
+  <div class="card mini c-purple"><span class="mdi mdi-alpha-s-box"></span><h3>ESMTP<b>S</b>A</h3><b>S</b>: con TLS</div>
+  <div class="card mini c-teal"><span class="mdi mdi-alpha-a-box"></span><h3>ESMTPS<b>A</b></h3><b>A</b>: autenticado</div>
+</div>
+</section>
+
+<!-- 2.3 -->
+<section data-seccion="2.3 Control del envío" data-apuntes="2.Seguridad-correo.html#23-control-del-envio" id="s2-3">
+<div class="hd"><span class="num">2.3</span><h2>Cómo decide Postfix</h2><span class="mdi mdi-source-branch"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/rele-abierto.svg" alt="Cómo decide Postfix si acepta un mensaje y evita ser un relé abierto"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.3</span><h2>¿Somos un relé abierto?</h2><span class="mdi mdi-email-remove"></span></div>
+<pre data-title="swaks desde el cliente (salidas reales)" class="term"><code class="nohighlight" data-noescape><span class="dim"># 25, sin autenticar, a un dominio ajeno</span>
+<span class="bad">&lt;** 554 5.7.1 &lt;victima@ejemplo.com&gt;: Relay access denied</span>
+<span class="dim"># 25, sin autenticar, a un usuario local</span>
+<span class="ok">&lt;-  250 2.0.0 Ok: queued as AADB4223DA</span>
+<span class="dim"># 587 con TLS, sin autenticar</span>
+<span class="bad">&lt;~* 554 5.7.1 &lt;ucorreo2@garcia.test&gt;: Recipient address rejected: Access denied</span>
+<span class="dim"># 587 con TLS y autenticación (SASL, la capa de autenticación, a través de Dovecot)</span>
+<span class="ok">&lt;~  250 2.0.0 Ok: queued as BA134223DD</span></code></pre>
+</section>
+
+<section>
+<div class="quiz">La prueba 1 se rechaza y la 2 se acepta. En las dos el cliente no se ha autenticado. ¿Por qué?</div>
+<div class="answer fragment">La 2 va a <b>un dominio nuestro</b>: así recibimos el correo de Internet. La 1 pide reenviar a un <b>dominio ajeno</b>: aceptarla sería ser un relé abierto (<code>reject_unauth_destination</code>).</div>
+</section>
+
+<!-- 2.4 -->
+<section data-seccion="2.4 SPF, DKIM y DMARC" data-apuntes="2.Seguridad-correo.html#24-autenticacion-del-dominio-spf-dkim-y-dmarc" id="s2-4" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.4</span>
+  <h2>SPF, DKIM y DMARC</h2>
+  <div class="q">¿Cómo sabe Gmail que un mensaje de tu banco es de verdad de tu banco?</div>
+  <p class="lead"><b>SPF</b> (política de remitentes del dominio), <b>DKIM</b> (firma del dominio con sus claves) y <b>DMARC</b> (qué hacer si fallan, e informes).</p>
+  <span class="mdi mdi-card-account-details big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.4</span><h2>Tres comprobaciones en el destino</h2><span class="mdi mdi-check-decagram"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/spf-dkim-dmarc.svg" alt="Comprobaciones SPF, DKIM y DMARC en el servidor de destino"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.4</span><h2>SPF en tu laboratorio</h2><span class="mdi mdi-shield-account"></span></div>
+<pre data-title="Reto R1 de la T5.2 (salida real)" class="term"><code class="nohighlight" data-noescape>$ swaks --server mail.garcia.test --from ucorreo1@garcia.test --to ucorreo2@garcia.test
+<span class="bad">&lt;** 550 5.7.23 &lt;ucorreo2@garcia.test&gt;: Recipient address rejected: Message rejected
+    due to: SPF fail - not authorized ... ip=10.0.0.100;r=garcia.test</span></code></pre>
+<div class="grid g3">
+  <div class="card c-purple"><span class="mdi mdi-ip-network"></span><h3>SPF</h3>¿Puede esta IP enviar con este dominio en el <b>sobre</b>?</div>
+  <div class="card c-teal"><span class="mdi mdi-draw-pen"></span><h3>DKIM</h3>Firma del dominio; la clave pública, en <code>selector._domainkey</code>.</div>
+  <div class="card c-orange"><span class="mdi mdi-scale-balance"></span><h3>DMARC</h3>SPF o DKIM <b>alineado</b> con el <code>From:</code>, y qué hacer si falla.</div>
+</div>
+</section>
+
+<section>
+<div class="quiz"><code>tienda.test</code> publica <code>v=spf1 ip4:203.0.113.10 -all</code> y <code>p=reject</code>. Llega un mensaje desde <code>198.51.100.99</code> con <code>From: ofertas@tienda.test</code> y sin DKIM. ¿Qué pasa?</div>
+<div class="answer fragment">SPF <b>fail</b>, DKIM <b>none</b> → DMARC <b>fail</b>. Con <code>p=reject</code>, el receptor lo <b>rechaza</b>: es una suplantación.</div>
+</section>
+
+<!-- 2.5 -->
+<section data-seccion="2.5 Filtrado" data-apuntes="2.Seguridad-correo.html#25-filtrado-del-correo-entrante" id="s2-5">
+<div class="hd"><span class="num">2.5</span><h2>Antes de aceptar el mensaje</h2><span class="mdi mdi-filter"></span></div>
+<div class="grid g2">
+  <div class="card c-red"><span class="mdi mdi-playlist-remove"></span><h3>Listas negras en DNS (DNSBL)</h3>La IP al revés delante del nombre de la lista: <code>100.0.0.10.bl.garcia.test</code> → <code>127.0.0.2</code>.</div>
+  <div class="card c-amber"><span class="mdi mdi-timer-sand"></span><h3>Lista gris</h3>Un <code>450</code> al primer intento: un servidor real reintenta; mucho <i>spam</i>, no.</div>
+  <div class="card c-blue"><span class="mdi mdi-robot"></span><h3>Filtros de contenido</h3>Rspamd, SpamAssassin y ClamAV puntúan el mensaje y buscan <i>malware</i>.</div>
+  <div class="card c-green"><span class="mdi mdi-folder-move"></span><h3>Sieve</h3>Reglas que mueven el <i>spam</i> a su carpeta al entregar.</div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.5</span><h2>Tu propia lista negra</h2><span class="mdi mdi-playlist-remove"></span></div>
+<pre data-title="Ampliación A2 de la T5.2 (salida real)" class="term"><code class="nohighlight" data-noescape>$ dig +short 100.0.0.10.bl.garcia.test
+<span class="hl">127.0.0.2</span>
+$ swaks --server mail.garcia.test --from alguien@ejemplo.org --to ucorreo2@garcia.test
+<span class="bad">&lt;** 554 5.7.1 Service unavailable; Client host [10.0.0.100] blocked using bl.garcia.test;
+    Equipo bloqueado: envia spam (lista de garcia.test)</span></code></pre>
+<div class="box warning"><strong class="t">Spamhaus en el aula</strong>No responde a resolutores compartidos y devuelve <code>127.255.255.x</code>. Sin filtrar el código (<code>=127.0.0.[2..11]</code>), Postfix rechazaría <b>todo</b>.</div>
+</section>
+
+<!-- 2.6 -->
+<section data-seccion="2.6 Firma y cifrado" data-apuntes="2.Seguridad-correo.html#26-firma-y-cifrado-de-los-mensajes" id="s2-6" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.6</span>
+  <h2>De extremo a extremo</h2>
+  <div class="q">Con TLS en todos los tramos, ¿puede el administrador del servidor leer tu correo?</div>
+  <span class="mdi mdi-incognito big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.6</span><h2>Por tramos o de extremo a extremo</h2><span class="mdi mdi-lock-outline"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/tls-extremo-a-extremo.svg" alt="TLS protege cada tramo; el cifrado de extremo a extremo protege el mensaje"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.6</span><h2>Lo que ve el administrador</h2><span class="mdi mdi-eye"></span></div>
+<pre data-title="Mensaje cifrado con Thunderbird, en el buzón del servidor (salida real, recortada)" class="term"><code class="nohighlight" data-noescape>To: ucorreo2@garcia.test
+From: Usuario 1 &lt;ucorreo1@garcia.test&gt;
+Autocrypt: addr=ucorreo1@garcia.test; keydata=
+ xsDNBGrc5xwBDADEgUB...
+Subject: <span class="hl">...</span>
+Content-Type: multipart/encrypted;
+ protocol="application/pgp-encrypted";
+<span class="ok">-----BEGIN PGP MESSAGE-----</span>
+wcDMAwNIiWJSC/m+AQwA3MoW/EaNdXRmXQcYwzyvuCCiChCgUJPVvUuBoQFG250qA8CQ0P3k2981</code></pre>
+<div class="box note"><strong class="t">Remitente, destinatario y fecha, en claro</strong>Los servidores los necesitan para entregar. Thunderbird cifra también el asunto y envía su clave pública en <code>Autocrypt:</code>.</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">2.6</span><h2>S/MIME u OpenPGP</h2><span class="mdi mdi-key-chain"></span></div>
+<div class="vs">
+  <div class="card c-blue"><span class="mdi mdi-certificate"></span><h3>S/MIME (MIME seguro)</h3>Certificados X.509 de una <b>CA</b> (autoridad de certificación), como HTTPS. Empresas y administraciones (FNMT, DNIe).</div>
+  <div class="mid">vs</div>
+  <div class="card c-purple"><span class="mdi mdi-key-variant"></span><h3>OpenPGP</h3>Claves que <b>verifican los usuarios</b> (huella). Gratuito, en Thunderbird desde la 78.</div>
+</div>
+<ul class="yes">
+  <li><b>Firmar</b>: autenticidad e integridad (clave privada del remitente).</li>
+  <li><b>Cifrar</b>: confidencialidad (clave pública del destinatario).</li>
+</ul>
+</section>
+
+<section>
+<div class="quiz">Una abogada envía un documento confidencial. Su servidor y el del cliente usan TLS. ¿Quién podría leerlo?</div>
+<div class="answer fragment">Los administradores (o un atacante) de <b>cada servidor</b> del camino: allí se guarda en claro. Para que solo lo lea el cliente, debe <b>cifrarlo</b> con OpenPGP o S/MIME usando la clave pública del cliente; si además lo <b>firma</b>, el cliente sabrá que es suyo y que nadie lo ha cambiado.</div>
+</section>
+
+<!-- 2.7 -->
+<section data-seccion="2.7 Producción" data-apuntes="2.Seguridad-correo.html#27-puesta-en-produccion-lista-de-comprobacion" id="s2-7" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">2.7</span>
+  <h2>Puesta en producción</h2>
+  <div class="q">Un cliente te dice: «nuestros correos llegan a <i>spam</i>». ¿Por dónde empiezas?</div>
+  <span class="mdi mdi-clipboard-check big-icon"></span>
+</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">2.7</span><h2>Lista de comprobación (1): el servidor</h2><span class="mdi mdi-clipboard-check"></span></div>
+<div class="grid g3">
+  <div class="card c-gray"><span class="mdi mdi-dns"></span><h3>DNS</h3>MX a un nombre con A. PTR y A coherentes.<br><code>dig MX</code> · <code>dig -x</code></div>
+  <div class="card c-blue"><span class="mdi mdi-lock"></span><h3>TLS</h3>Certificado válido en 465, 587 y 993.<br><code>openssl s_client</code> → <code>0 (ok)</code></div>
+  <div class="card c-purple"><span class="mdi mdi-email-remove"></span><h3>Envío</h3>Sin relé abierto; solo autenticado.<br><code>swaks</code> → <code>554 Relay access denied</code></div>
+</div>
+<div class="box tip"><strong class="t">Siempre desde fuera</strong>Como lo verá el resto de Internet: desde otra máquina, no desde el propio servidor.</div>
+</section>
+
+<section class="grande">
+<div class="hd"><span class="num">2.7</span><h2>Lista de comprobación (2): el dominio</h2><span class="mdi mdi-clipboard-check"></span></div>
+<div class="grid g3">
+  <div class="card c-orange"><span class="mdi mdi-card-account-details"></span><h3>Dominio</h3><b>Un solo</b> SPF, clave DKIM, DMARC con <code>rua=</code>.<br><code>dig TXT</code></div>
+  <div class="card c-red"><span class="mdi mdi-playlist-remove"></span><h3>Reputación</h3>La IP no está en listas negras.<br>MXToolbox, Spamhaus</div>
+  <div class="card c-green"><span class="mdi mdi-check-all"></span><h3>Prueba real</h3>Mensaje a Gmail → <i>Mostrar original</i>.<br><code>spf=pass dkim=pass dmarc=pass</code></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.7</span><h2>Con Microsoft 365 o Google Workspace</h2><span class="mdi mdi-cloud-check"></span></div>
+<table>
+  <tr><th>Registro</th><th>Quién da el valor</th><th>Ejemplo</th></tr>
+  <tr><td><b>MX</b></td><td>El proveedor</td><td><code>smtp.google.com</code></td></tr>
+  <tr><td><b>SPF</b></td><td>El proveedor, <b>dentro del único</b> registro SPF</td><td><code>include:spf.protection.outlook.com</code></td></tr>
+  <tr><td><b>DKIM</b></td><td>El panel del proveedor</td><td><code>CNAME</code> o <code>TXT</code> en <code>selector._domainkey</code></td></tr>
+  <tr><td><b>DMARC</b></td><td><b>Tú</b></td><td><code>v=DMARC1; p=none; rua=...</code></td></tr>
+</table>
+<div class="box tip"><strong class="t">Sin servidor, pero con DNS</strong>El trabajo del administrador es el mismo de la UD02: crear y comprobar registros.</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">2.7</span><h2>¿Qué falla en esta zona?</h2><span class="mdi mdi-magnify"></span></div>
+<pre data-title="Zona tienda.test · el PTR de 203.0.113.40 es 40-113-0-203.clientes.isp.test"><code class="language-dns">@         IN  MX     10  correo.tienda.test.
+correo    IN  CNAME      servidor1.tienda.test.
+servidor1 IN  A          203.0.113.40
+@         IN  TXT    "v=spf1 mx -all"
+@         IN  TXT    "v=spf1 include:_spf.newsletter.test ~all"</code></pre>
+<div class="grid g4">
+  <div class="card mini c-red fragment"><span class="mdi mdi-close-circle"></span><h3>MX → CNAME</h3>prohibido</div>
+  <div class="card mini c-red fragment"><span class="mdi mdi-close-circle"></span><h3>Dos SPF</h3><code>permerror</code>: unirlos</div>
+  <div class="card mini c-red fragment"><span class="mdi mdi-close-circle"></span><h3>PTR genérico</h3>pedirlo al proveedor</div>
+  <div class="card mini c-red fragment"><span class="mdi mdi-close-circle"></span><h3>Sin DKIM ni DMARC</h3>publicarlos</div>
+</div>
+</section>
+
+</section>
+
+<!-- ======================== BLOQUE 3: MENSAJERÍA ======================== -->
+<section>
+
+<section id="b3" class="cover-slide dark" data-seccion="Bloque 3" data-apuntes="3.Mensajeria-instantanea.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 3</div>
+  <h1>Mensajería instantánea y colaboración</h1>
+  <ul class="toc">
+    <li><a href="#/s3-1"><span class="n">3.1</span>Evolución</a></li>
+    <li><a href="#/s3-2"><span class="n">3.2</span>Arquitecturas</a></li>
+    <li><a href="#/s3-3"><span class="n">3.3</span>XMPP</a></li>
+    <li><a href="#/s3-4"><span class="n">3.4</span>Matrix</a></li>
+    <li><a href="#/s3-5"><span class="n">3.5</span>Cifrado de extremo a extremo</a></li>
+    <li><a href="#/s3-6"><span class="n">3.6</span>Plataformas autohospedadas</a></li>
+  </ul>
+  <div class="bloque-num">3</div>
+</div>
+</section>
+
+<!-- 3.1 -->
+<section data-seccion="3.1 Evolución" data-apuntes="3.Mensajeria-instantanea.html#31-evolucion" id="s3-1">
+<div class="hd"><span class="num">3.1</span><h2>De <code>talk</code> a Teams</h2><span class="mdi mdi-timeline-clock"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/mensajeria-evolucion.svg" alt="Evolución de la mensajería instantánea"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.1</span><h2>ChatOps: el chat como consola</h2><span class="mdi mdi-robot"></span></div>
+<pre data-title="Un script avisa en un canal con un webhook entrante"><code class="language-bash">curl -X POST -H 'Content-Type: application/json' \
+     -d '{"text": "El disco /dev/sda1 del servidor web está al 95 %"}' \
+     https://chat.empresa.test/hooks/xxxxxxxxxxxxxxxx</code></pre>
+<div class="box tip"><strong class="t">Para el administrador de sistemas</strong>Las alertas de monitorización, las copias de seguridad y los despliegues avisan en el canal del equipo. Lo probarás con Mattermost (T5.4).</div>
+</section>
+
+<!-- 3.2 -->
+<section data-seccion="3.2 Arquitecturas" data-apuntes="3.Mensajeria-instantanea.html#32-arquitecturas" id="s3-2">
+<div class="hd"><span class="num">3.2</span><h2>Centralizada o federada</h2><span class="mdi mdi-sitemap"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/mensajeria-arquitecturas.svg" alt="Mensajería centralizada frente a federada"></figure>
+</div>
+</section>
+
+<!-- 3.3 -->
+<section data-seccion="3.3 XMPP" data-apuntes="3.Mensajeria-instantanea.html#33-xmpp" id="s3-3" class="intro-slide" data-background-gradient="radial-gradient(circle at 88% 50%, #ede7f6 0%, #ffffff 60%)">
+<div class="intro">
+  <span class="num">3.3</span>
+  <h2>XMPP</h2>
+  <div class="q">Un chat con direcciones como las del correo: <code>ana@apellido.test</code>. ¿Cómo encuentra el cliente el servidor?</div>
+  <p class="lead"><b>XMPP</b>: protocolo extensible de mensajería y presencia.</p>
+  <span class="mdi mdi-chat-processing big-icon"></span>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>Dirección, DNS y federación</h2><span class="mdi mdi-server-network"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/xmpp-federacion.svg" alt="XMPP: la dirección JID, los registros SRV y la federación entre servidores"></figure>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>Registros SRV: dónde está el servicio</h2><span class="mdi mdi-dns"></span></div>
+<pre data-title="dig desde el cliente (salida real)" class="term"><code class="nohighlight" data-noescape>$ dig _xmpp-client._tcp.garcia.test SRV +short
+<span class="hl">0 5 5222</span> xmpp.garcia.test.
+$ dig _xmpp-server._tcp.garcia.test SRV +short
+<span class="hl">0 5 5269</span> xmpp.garcia.test.</code></pre>
+<div class="anat">
+  <div class="seg"><span class="v">0</span><span class="k">prioridad</span></div>
+  <div class="seg"><span class="v">5</span><span class="k">peso</span></div>
+  <div class="seg"><span class="v">5222</span><span class="k">puerto</span></div>
+  <div class="seg"><span class="v">xmpp.garcia.test.</span><span class="k">máquina (con A)</span></div>
+</div>
+</section>
+
+<section>
+<div class="hd"><span class="num">3.3</span><h2>XMPP es XML</h2><span class="mdi mdi-xml"></span></div>
+<pre data-title="Inicio de una conexión cliente-servidor (c2s) capturado con tshark (salida real, recortada)" class="term"><code class="nohighlight" data-noescape>&lt;stream:stream to="garcia.test" ... xmlns="jabber:client"&gt;
+&lt;stream:stream ... from='garcia.test'&gt;&lt;stream:features&gt;<span class="hl">&lt;starttls</span> xmlns='urn:ietf:params:xml:ns:xmpp-tls'...
+<span class="hl">&lt;starttls</span> xmlns="urn:ietf:params:xml:ns:xmpp-tls"/&gt;
+<span class="ok">&lt;proceed</span> xmlns='urn:ietf:params:xml:ns:xmpp-tls'/&gt;
+<span class="dim">....(a partir de aquí, TLS: ilegible)....</span></code></pre>
+<div class="grid g3">
+  <div class="card mini c-teal"><span class="mdi mdi-account-check"></span><h3>Presencia</h3>con suscripción</div>
+  <div class="card mini c-purple"><span class="mdi mdi-forum"></span><h3>Salas (MUC, chat multiusuario)</h3><code>conference.</code></div>
+  <div class="card mini c-blue"><span class="mdi mdi-server-network"></span><h3>Federación</h3>puerto 5269</div>
+</div>
+</section>
+
+<!-- 3.4 -->
+<section data-seccion="3.4 Matrix" data-apuntes="3.Mensajeria-instantanea.html#34-matrix" id="s3-4" class="grande">
+<div class="hd"><span class="num">3.4</span><h2>Matrix: federado y cifrado por defecto</h2><span class="mdi mdi-matrix"></span></div>
+<div class="grid g3">
+  <div class="card c-teal"><span class="mdi mdi-home-account"></span><h3>Homeservers</h3>Cada cuenta, en su servidor: <code>@ana:empresa.test</code>. Synapse, Continuwuity.</div>
+  <div class="card c-purple"><span class="mdi mdi-content-copy"></span><h3>Salas replicadas</h3>El historial se copia en todos los servidores de la sala.</div>
+  <div class="card c-blue"><span class="mdi mdi-bridge"></span><h3>Puentes</h3>Conectan con Slack, IRC, XMPP, Telegram...</div>
+</div>
+<div class="box note"><strong class="t">Lo usan administraciones europeas</strong>Tchap (Francia), BwMessenger (ejército alemán) y la mensajería del sistema sanitario alemán: datos en casa y federación entre organismos.</div>
+</section>
+
+<!-- 3.5 -->
+<section data-seccion="3.5 Cifrado" data-apuntes="3.Mensajeria-instantanea.html#35-cifrado-de-extremo-a-extremo" id="s3-5" class="grande">
+<div class="hd"><span class="num">3.5</span><h2>Cifrado de extremo a extremo (E2EE)</h2><span class="mdi mdi-lock-check"></span></div>
+<table>
+  <tr><th>Protocolo</th><th>Lo usan</th></tr>
+  <tr><td><b>Signal</b> (Double Ratchet)</td><td>Signal, WhatsApp, Google Messages</td></tr>
+  <tr><td><b>OMEMO</b></td><td>XMPP: Conversations, Gajim, Dino</td></tr>
+  <tr><td><b>Olm / Megolm</b></td><td>Matrix (Element)</td></tr>
+  <tr><td><b>MLS</b> (seguridad de la capa de mensajería)</td><td>RCS (mensajes del móvil), llamadas de Discord; grupos grandes</td></tr>
+</table>
+<div class="box warning"><strong class="t">Los metadatos no se cifran</strong>El servidor sigue sabiendo quién habla con quién, cuándo y desde dónde.</div>
+</section>
+
+<!-- 3.6 -->
+<section data-seccion="3.6 Plataformas" data-apuntes="3.Mensajeria-instantanea.html#36-plataformas-autohospedadas" id="s3-6" class="grande">
+<div class="hd"><span class="num">3.6</span><h2>Plataformas autohospedadas</h2><span class="mdi mdi-home-group"></span></div>
+<div class="grid g3">
+  <div class="card c-blue"><span class="mdi mdi-forum"></span><h3>Mattermost</h3>Alternativa a Slack: canales, hilos, <i>webhooks</i> y ChatOps.</div>
+  <div class="card c-teal"><span class="mdi mdi-matrix"></span><h3>Element + Synapse</h3>Matrix: federación y E2EE por defecto.</div>
+  <div class="card c-purple"><span class="mdi mdi-chat"></span><h3>Prosody / ejabberd</h3>XMPP: ligeros, estándar y federados.</div>
+</div>
+</section>
+
+<section>
+<div class="quiz">Un hospital quiere sustituir los grupos de WhatsApp: datos en casa, E2EE y hablar con otro hospital. ¿Qué plataforma?</div>
+<div class="answer fragment"><b>Matrix</b> (Synapse y Element) o <b>XMPP con OMEMO</b>, en servidores propios y federados.</div>
+</section>
+
+</section>
+
+<!-- ======================== BLOQUE 4: LISTAS Y NOTICIAS ======================== -->
+<section>
+
+<section id="b4" class="cover-slide dark" data-seccion="Bloque 4" data-apuntes="4.Listas-noticias.html" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <div class="kicker">Bloque 4</div>
+  <h1>Listas de distribución y grupos de noticias</h1>
+  <ul class="toc">
+    <li><a href="#/s4-1"><span class="n">4.1</span>Listas de distribución</a></li>
+    <li><a href="#/s4-2"><span class="n">4.2</span>Grupos de noticias</a></li>
+  </ul>
+  <div class="bloque-num">4</div>
+</div>
+</section>
+
+<!-- 4.1 -->
+<section data-seccion="4.1 Listas" data-apuntes="4.Listas-noticias.html#41-listas-de-distribucion" id="s4-1">
+<div class="hd"><span class="num">4.1</span><h2>Una lista con mlmmj</h2><span class="mdi mdi-account-multiple"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/lista-distribucion.svg" alt="Funcionamiento de una lista de distribución con mlmmj"></figure>
+</div>
+</section>
+
+<section data-apuntes="4.Listas-noticias.html#411-alias-frente-a-lista">
+<div class="hd"><span class="num">4.1</span><h2>Alias frente a lista</h2><span class="mdi mdi-compare-horizontal"></span></div>
+<div class="vs">
+  <div class="card c-gray"><span class="mdi mdi-at"></span><h3>Alias</h3><code>ventas: ana, luis</code><br>Lo gestiona el administrador. Cualquiera escribe.</div>
+  <div class="mid">vs</div>
+  <div class="card c-orange"><span class="mdi mdi-email-multiple"></span><h3>Lista</h3>Altas y bajas con <b>doble confirmación</b>, moderación, cabeceras <code>List-*</code>, rebotes y archivo.</div>
+</div>
+<div class="box note"><strong class="t">Los rebotes</strong><code>Return-Path: &lt;alumnos+bounces-1-ucorreo2=garcia.test@garcia.test&gt;</code>: la lista sabe de quién es cada mensaje devuelto.</div>
+</section>
+
+<section data-apuntes="4.Listas-noticias.html#412-tipos-de-listas" class="grande">
+<div class="hd"><span class="num">4.1</span><h2>Tipos de listas y modos de acceso</h2><span class="mdi mdi-tune"></span></div>
+<table>
+  <tr><th>Aspecto</th><th>Opciones</th><th>En mlmmj (<code>control/</code>)</th></tr>
+  <tr><td>Tipo</td><td>De anuncios · de discusión</td><td><code>modonlypost</code> · <code>subonlypost</code></td></tr>
+  <tr><td>Suscripción</td><td>Abierta · con aprobación · cerrada</td><td>— · <code>submod</code> · <code>closedlist</code></td></tr>
+  <tr><td>Moderación</td><td>Sin moderar · moderada</td><td>— · <code>moderated</code></td></tr>
+  <tr><td>Identificación</td><td>Prefijo y cabeceras de lista</td><td><code>prefix</code> · <code>customheaders</code></td></tr>
+</table>
+</section>
+
+<section data-apuntes="4.Listas-noticias.html#412-tipos-de-listas">
+<div class="quiz">El centro quiere una lista <code>avisos@</code> en la que solo escribe la dirección y el resto solo recibe. ¿Qué tipo de lista y qué ficheros de <code>control/</code>?</div>
+<div class="answer fragment">Una lista de <b>anuncios</b>: <code>modonlypost</code> con la dirección en <code>moderators</code>, y <code>closedlist</code> para que solo el administrador dé de alta. Un mensaje de otro: <code>Post to avisos@... denied</code>.</div>
+</section>
+
+<section data-apuntes="4.Listas-noticias.html#413-gestores-de-listas" class="grande">
+<div class="hd"><span class="num">4.1</span><h2>Listas, DMARC y protección de datos</h2><span class="mdi mdi-shield-account"></span></div>
+<div class="card row c-orange"><span class="mdi mdi-email-sync"></span><div><h3>El reenvío rompe SPF (y a veces DKIM)</h3>Los gestores actuales <b>reescriben el <code>From:</code></b> («Ana vía alumnos») o firman con <b>ARC</b> (cadena de autenticación recibida).</div></div>
+<div class="card row c-purple"><span class="mdi mdi-gavel"></span><div><h3>RGPD (Reglamento General de Protección de Datos)</h3>Consentimiento con <b>doble confirmación</b>, baja sencilla (de un clic en los boletines) y suscriptores <b>privados</b>.</div></div>
+</section>
+
+<!-- 4.2 -->
+<section data-seccion="4.2 Noticias" data-apuntes="4.Listas-noticias.html#42-grupos-de-noticias-usenet" id="s4-2">
+<div class="hd"><span class="num">4.2</span><h2>De Usenet al archivo de las listas</h2><span class="mdi mdi-newspaper-variant-multiple"></span></div>
+<div class="vfill">
+<figure class="fig grow"><img src="img/usenet-nntp.svg" alt="Usenet replica los artículos entre servidores; hoy NNTP sirve también el archivo de las listas"></figure>
+</div>
+</section>
+
+<section data-apuntes="4.Listas-noticias.html#421-nntp-sigue-vivo-leer-listas-como-grupos-de-noticias">
+<div class="hd"><span class="num">4.2</span><h2>NNTP, el protocolo de las noticias, sigue vivo</h2><span class="mdi mdi-newspaper-variant-multiple"></span></div>
+<pre data-title="nc nntp.lore.kernel.org 119 (salida real, recortada)" class="term"><code class="nohighlight" data-noescape><span class="hl">201</span> nntp.lore.kernel.org ready - post via email
+CAPABILITIES
+101 Capability list:
+VERSION 2
+READER
+<span class="dim">...</span>
+GROUP org.kernel.vger.bpf
+<span class="ok">211 207097 1 207098 org.kernel.vger.bpf</span></code></pre>
+<div class="box note"><strong class="t">Listas leídas como noticias</strong>El archivo de las listas del núcleo de Linux se publica por NNTP: el historial completo, en hilos, sin suscribirse. Usenet de texto, en cambio, casi ha desaparecido (Google Groups lo dejó en 2024).</div>
+</section>
+
+</section>
+
+<!-- ============================ CIERRE ============================ -->
+<section>
+
+<section data-seccion="Resumen" id="resumen">
+<div class="hd"><span class="num">UD05</span><h2>Ideas clave</h2><span class="mdi mdi-star-four-points"></span></div>
+<div class="grid g2">
+  <div class="card c-blue"><span class="mdi mdi-email-fast"></span><h3>Correo</h3>Almacenamiento y reenvío. SMTP empuja; IMAP y POP3 recogen. El MX dice dónde entregar.</div>
+  <div class="card c-purple"><span class="mdi mdi-email-lock"></span><h3>Seguridad</h3>TLS en el camino, autenticación para enviar, SPF/DKIM/DMARC contra la suplantación y OpenPGP de extremo a extremo.</div>
+  <div class="card c-teal"><span class="mdi mdi-chat-processing"></span><h3>Mensajería</h3>Federada (XMPP, Matrix) o centralizada. El E2EE protege el contenido, no los metadatos.</div>
+  <div class="card c-orange"><span class="mdi mdi-account-group"></span><h3>Grupos</h3>Listas de anuncios o de discusión, con sus modos de acceso. NNTP, para leer archivos.</div>
+</div>
+</section>
+
+<section class="cover-slide dark" data-background-gradient="linear-gradient(135deg, #311b92 0%, #4527a0 55%, #7e57c2 100%)">
+<div class="cover">
+  <span class="mdi mdi-flask big-icon"></span>
+  <div class="kicker">Y ahora…</div>
+  <h1>Al laboratorio</h1>
+  <div class="flow" style="color:var(--ink);max-width:1000px">
+    <div class="step c-gray"><span class="mdi mdi-laptop"></span><b>Cliente</b>Thunderbird, Gajim, <code>swaks</code></div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-orange"><span class="mdi mdi-dns"></span><b>DNS</b>MX, SPF, SRV</div>
+    <div class="arrow" style="color:var(--acc-bright)"></div>
+    <div class="step c-purple"><span class="mdi mdi-server"></span><b>srv</b>Postfix, Dovecot, Prosody, mlmmj</div>
+  </div>
+  <div class="sub">Apuntes completos: <a href="index.html" style="color:var(--acc-bright)">UD05 · Correo y mensajería</a></div>
+</div>
+</section>
+
+</section>
+
+</div>
+</div>
+
+<div class="sri-hud">
+  <span class="ud">UD05 · Correo y mensajería</span>
+  <span class="sec"></span>
+  <a class="apuntes" href="#" target="_blank" hidden><span class="mdi mdi-book-open-variant"></span>apuntes</a>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../reveal/sri/sri.js"></script>
+</body>
+</html>

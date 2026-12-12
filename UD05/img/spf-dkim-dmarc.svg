@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="550" viewBox="0 0 1160 550" role="img" aria-label="Comprobaciones SPF, DKIM y DMARC en el servidor de destino">
+<title>Comprobaciones SPF, DKIM y DMARC en el servidor de destino</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1159" height="549" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="20" y="50" width="470" height="470" rx="14" fill="#fff8e1" fill-opacity="0.35" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="7 5"/><text x="34" y="72" font-size="13" text-anchor="start" font-weight="700" fill="#f9a825" >empresa.test (remitente)</text>
+<rect x="60" y="120" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="66" y1="129" x2="88" y2="129" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="137" x2="88" y2="137" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="145" x2="88" y2="145" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="85" cy="157" r="2.5" fill="#5e35b1"/>
+<rect x="110" y="110" width="340" height="70" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="280.0" y="142.475" font-size="13.5" text-anchor="middle" font-weight="700" fill="#263238" >MTA de salida  203.0.113.25</text>
+<text x="280.0" y="158.975" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >firma cada mensaje con la clave privada DKIM</text>
+<rect x="60" y="250" width="34" height="46" rx="4" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<line x1="66" y1="259" x2="88" y2="259" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="267" x2="88" y2="267" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="275" x2="88" y2="275" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="85" cy="287" r="2.5" fill="#546e7a"/>
+<rect x="110" y="225" width="360" height="270" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<text x="290.0" y="364.9" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" ></text>
+<text x="290" y="248" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >Zona DNS de empresa.test</text>
+<rect x="125" y="268" width="330" height="60" rx="8" fill="#fff3e0" stroke="#bf360c" stroke-width="1.5"/>
+<text x="137" y="288" font-size="13" text-anchor="start" font-weight="700" fill="#bf360c" >SPF</text>
+<text x="195" y="288" font-size="11.5" text-anchor="start" font-weight="400" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">empresa.test  TXT</text>
+<text x="137" y="312" font-size="11" text-anchor="start" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">"v=spf1 ip4:203.0.113.25 -all"</text>
+<rect x="125" y="340" width="330" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="137" y="360" font-size="13" text-anchor="start" font-weight="700" fill="#2e7d32" >DKIM</text>
+<text x="195" y="360" font-size="11.5" text-anchor="start" font-weight="400" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">sel1._domainkey  TXT</text>
+<text x="137" y="384" font-size="11" text-anchor="start" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">"v=DKIM1; k=rsa; p=MIIBIjAN..."</text>
+<rect x="125" y="412" width="330" height="60" rx="8" fill="#e1f5fe" stroke="#01579b" stroke-width="1.5"/>
+<text x="137" y="432" font-size="13" text-anchor="start" font-weight="700" fill="#01579b" >DMARC</text>
+<text x="195" y="432" font-size="11.5" text-anchor="start" font-weight="400" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">_dmarc  TXT</text>
+<text x="137" y="456" font-size="11" text-anchor="start" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">"v=DMARC1; p=quarantine;</text>
+<text x="137" y="470" font-size="11" text-anchor="start" font-weight="400" fill="#455a64" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace"> rua=mailto:dmarc@empresa.test"</text>
+<rect x="985" y="122" width="34" height="46" rx="4" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<line x1="991" y1="131" x2="1013" y2="131" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="991" y1="139" x2="1013" y2="139" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<line x1="991" y1="147" x2="1013" y2="147" stroke="#5e35b1" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1010" cy="159" r="2.5" fill="#5e35b1"/>
+<rect x="670" y="100" width="300" height="90" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="820.0" y="135.4" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >MTA de destino</text>
+<text x="820.0" y="151.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >recibe un mensaje con</text>
+<text x="820.0" y="167.4" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >From: info@empresa.test</text>
+<polyline points="450,145 668,145" fill="none" stroke="#5e35b1" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="560" y="135" font-size="12.5" text-anchor="middle" font-weight="700" fill="#5e35b1" >SMTP</text>
+<rect x="620" y="225" width="420" height="68" rx="10" fill="#fff3e0" stroke="#bf360c" stroke-width="2"/>
+<circle cx="645" cy="259" r="12" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="645" y="263.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<text x="668" y="251" font-size="14" text-anchor="start" font-weight="700" fill="#bf360c" >SPF</text>
+<text x="740" y="251" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >¿La IP que se conecta está en la lista</text>
+<text x="740" y="271" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >del dominio del sobre (MAIL FROM)?</text>
+<polyline points="470,290 618,259" fill="none" stroke="#bf360c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-orange)" stroke-dasharray="6 5"/>
+<rect x="620" y="307" width="420" height="68" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="645" cy="341" r="12" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="645" y="345.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<text x="668" y="333" font-size="14" text-anchor="start" font-weight="700" fill="#2e7d32" >DKIM</text>
+<text x="740" y="333" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >¿La firma es válida con la clave pública</text>
+<text x="740" y="353" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >publicada? ¿Se ha alterado el mensaje?</text>
+<polyline points="470,362 618,341" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-green)" stroke-dasharray="6 5"/>
+<rect x="620" y="389" width="420" height="68" rx="10" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<circle cx="645" cy="423" r="12" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="645" y="427.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<text x="668" y="415" font-size="14" text-anchor="start" font-weight="700" fill="#01579b" >DMARC</text>
+<text x="740" y="415" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >¿Ha pasado SPF o DKIM con un dominio</text>
+<text x="740" y="435" font-size="12" text-anchor="start" font-weight="400" fill="#263238" >alineado con el From:? Si no, aplica p=</text>
+<polyline points="470,434 618,423" fill="none" stroke="#01579b" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-blue)" stroke-dasharray="6 5"/>
+<rect x="620" y="475" width="130" height="40" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="685.0" y="499.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >entregar</text>
+<rect x="765" y="475" width="130" height="40" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="830.0" y="499.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >cuarentena</text>
+<rect x="910" y="475" width="130" height="40" rx="10" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="975.0" y="499.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >rechazar</text>
+<text x="830" y="532" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >Decisión según la política p= de DMARC (p=none: entregar y solo informar)</text>
+<text x="580.0" y="32" font-size="14" text-anchor="middle" font-weight="700" fill="#263238" >El receptor consulta el DNS del dominio del remitente para decidir si el mensaje es legítimo</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="380" viewBox="0 0 1180 380" role="img" aria-label="Método de diagnóstico de un mensaje que no llega">
+<title>Método de diagnóstico de un mensaje que no llega</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1179" height="379" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="21.0" y="60" width="262" height="200" rx="12" fill="#fff3e0" stroke="#bf360c" stroke-width="2"/>
+<circle cx="49.0" cy="90" r="14" fill="#bf360c" stroke="#ffffff" stroke-width="2"/><text x="49.0" y="94.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >1</text>
+<text x="73.0" y="96" font-size="16" text-anchor="start" font-weight="700" fill="#bf360c" >DNS</text>
+<text x="152.0" y="132" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >¿El dominio de destino</text>
+<text x="152.0" y="150" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >tiene MX y resuelve?</text>
+<rect x="35.0" y="172" width="234" height="72" rx="8" fill="#263238"/>
+<text x="47.0" y="201" font-size="12" text-anchor="start" font-weight="400" fill="#ffffff" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">dig dominio MX</text>
+<text x="47.0" y="227" font-size="12" text-anchor="start" font-weight="400" fill="#b0bec5" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">dig -x IP</text>
+<polyline points="286.0,160 310.0,160" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="313.0" y="60" width="262" height="200" rx="12" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<circle cx="341.0" cy="90" r="14" fill="#5e35b1" stroke="#ffffff" stroke-width="2"/><text x="341.0" y="94.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >2</text>
+<text x="365.0" y="96" font-size="16" text-anchor="start" font-weight="700" fill="#5e35b1" >Registro</text>
+<text x="444.0" y="132" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >¿Qué dice la línea de</text>
+<text x="444.0" y="150" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >entrega? sent, deferred...</text>
+<rect x="327.0" y="172" width="234" height="72" rx="8" fill="#263238"/>
+<text x="339.0" y="201" font-size="12" text-anchor="start" font-weight="400" fill="#ffffff" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">grep ID /var/log/mail.log</text>
+<text x="339.0" y="227" font-size="12" text-anchor="start" font-weight="400" fill="#b0bec5" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">tail -f /var/log/mail.log</text>
+<polyline points="578.0,160 602.0,160" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="605.0" y="60" width="262" height="200" rx="12" fill="#e1f5fe" stroke="#01579b" stroke-width="2"/>
+<circle cx="633.0" cy="90" r="14" fill="#01579b" stroke="#ffffff" stroke-width="2"/><text x="633.0" y="94.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >3</text>
+<text x="657.0" y="96" font-size="16" text-anchor="start" font-weight="700" fill="#01579b" >Cola</text>
+<text x="736.0" y="132" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >¿Hay mensajes esperando?</text>
+<text x="736.0" y="150" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >¿Con qué motivo?</text>
+<rect x="619.0" y="172" width="234" height="72" rx="8" fill="#263238"/>
+<text x="631.0" y="201" font-size="12" text-anchor="start" font-weight="400" fill="#ffffff" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">postqueue -p</text>
+<text x="631.0" y="227" font-size="12" text-anchor="start" font-weight="400" fill="#b0bec5" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">postqueue -f</text>
+<polyline points="870.0,160 894.0,160" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="897.0" y="60" width="262" height="200" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="925.0" cy="90" r="14" fill="#2e7d32" stroke="#ffffff" stroke-width="2"/><text x="925.0" y="94.5" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" >4</text>
+<text x="949.0" y="96" font-size="16" text-anchor="start" font-weight="700" fill="#2e7d32" >Prueba a mano</text>
+<text x="1028.0" y="132" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >¿Qué responde el servidor</text>
+<text x="1028.0" y="150" font-size="13" text-anchor="middle" font-weight="400" fill="#263238" >en cada paso?</text>
+<rect x="911.0" y="172" width="234" height="72" rx="8" fill="#263238"/>
+<text x="923.0" y="201" font-size="12" text-anchor="start" font-weight="400" fill="#ffffff" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">swaks --server mx...</text>
+<text x="923.0" y="227" font-size="12" text-anchor="start" font-weight="400" fill="#b0bec5" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">nc -zv mx... 25</text>
+<rect x="21.0" y="290" width="350" height="50" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="39.0" y="321" font-size="14" text-anchor="start" font-weight="700" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">2xx</text>
+<text x="353.0" y="321" font-size="12.5" text-anchor="end" font-weight="400" fill="#455a64" >correcto</text>
+<rect x="391.0" y="290" width="350" height="50" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="409.0" y="321" font-size="14" text-anchor="start" font-weight="700" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">4xx · deferred</text>
+<text x="723.0" y="321" font-size="12.5" text-anchor="end" font-weight="400" fill="#455a64" >temporal: se reintenta (5 días)</text>
+<rect x="761.0" y="290" width="350" height="50" rx="10" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="779.0" y="321" font-size="14" text-anchor="start" font-weight="700" fill="#263238" style="font-family:ui-monospace, 'Roboto Mono', Menlo, Consolas, monospace">5xx · bounced</text>
+<text x="1093.0" y="321" font-size="12.5" text-anchor="end" font-weight="400" fill="#455a64" >permanente: rebote al remitente</text>
+<text x="590.0" y="36" font-size="15" text-anchor="middle" font-weight="700" fill="#263238" >Un mensaje no llega: de lo más general a lo más concreto</text>
+</svg>

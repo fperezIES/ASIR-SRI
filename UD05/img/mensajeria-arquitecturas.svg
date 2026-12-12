@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-label="Mensajería centralizada frente a federada">
+<title>Mensajería centralizada frente a federada</title>
+<defs><marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01579b"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f9a825"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b71c1c"/></marker><marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf360c"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker></defs>
+<style>text{font-family:Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="1099" height="419" rx="12" fill="#ffffff" stroke="#e0e0e0"/>
+<rect x="20" y="50" width="440" height="340" rx="14" fill="#ffebee" fill-opacity="0.35" stroke="#b71c1c" stroke-width="1.5" stroke-dasharray="7 5"/><text x="34" y="72" font-size="13" text-anchor="start" font-weight="700" fill="#b71c1c" >Centralizada (WhatsApp, Slack, Teams)</text>
+<rect x="330" y="228" width="34" height="46" rx="4" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<line x1="336" y1="237" x2="358" y2="237" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<line x1="336" y1="245" x2="358" y2="245" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<line x1="336" y1="253" x2="358" y2="253" stroke="#b71c1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="355" cy="265" r="2.5" fill="#b71c1c"/>
+<rect x="165" y="225" width="150" height="50" rx="10" fill="#ffebee" stroke="#b71c1c" stroke-width="2"/>
+<text x="240.0" y="247.3" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor único</text>
+<text x="240.0" y="263.8" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >una empresa</text>
+<rect x="70" y="94" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="90.0" y1="121.2" x2="90.0" y2="129.2" stroke="#f9a825" stroke-width="2"/><line x1="78.0" y1="130.2" x2="102.0" y2="130.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<polyline points="90,130 240,223" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+<rect x="330" y="94" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="350.0" y1="121.2" x2="350.0" y2="129.2" stroke="#f9a825" stroke-width="2"/><line x1="338.0" y1="130.2" x2="362.0" y2="130.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<polyline points="350,130 240,223" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+<rect x="70" y="314" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="90.0" y1="341.2" x2="90.0" y2="349.2" stroke="#f9a825" stroke-width="2"/><line x1="78.0" y1="350.2" x2="102.0" y2="350.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<polyline points="90,310 240,277" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+<rect x="330" y="314" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="350.0" y1="341.2" x2="350.0" y2="349.2" stroke="#f9a825" stroke-width="2"/><line x1="338.0" y1="350.2" x2="362.0" y2="350.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<polyline points="350,310 240,277" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+<rect x="200" y="94" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="220.0" y1="121.2" x2="220.0" y2="129.2" stroke="#f9a825" stroke-width="2"/><line x1="208.0" y1="130.2" x2="232.0" y2="130.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<polyline points="220,130 240,223" fill="none" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+<text x="240" y="375" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >Todos los usuarios dependen del mismo proveedor.</text>
+<rect x="490" y="50" width="590" height="340" rx="14" fill="#e8f5e9" fill-opacity="0.35" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="7 5"/><text x="504" y="72" font-size="13" text-anchor="start" font-weight="700" fill="#2e7d32" >Federada (correo, XMPP, Matrix)</text>
+<rect x="620" y="150" width="34" height="46" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<line x1="626" y1="159" x2="648" y2="159" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="626" y1="167" x2="648" y2="167" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="626" y1="175" x2="648" y2="175" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<circle cx="645" cy="187" r="2.5" fill="#2e7d32"/>
+<rect x="560" y="205" width="160" height="54" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="640.0" y="236.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor a.test</text>
+<rect x="560" y="300" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="580.0" y1="327.2" x2="580.0" y2="335.2" stroke="#f9a825" stroke-width="2"/><line x1="568.0" y1="336.2" x2="592.0" y2="336.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="580" y="365" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >ana@a.test</text>
+<polyline points="580,298 640,261" fill="none" stroke="#f9a825" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<rect x="680" y="300" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="700.0" y1="327.2" x2="700.0" y2="335.2" stroke="#f9a825" stroke-width="2"/><line x1="688.0" y1="336.2" x2="712.0" y2="336.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="700" y="365" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >eva@a.test</text>
+<polyline points="700,298 640,261" fill="none" stroke="#f9a825" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<rect x="920" y="150" width="34" height="46" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<line x1="926" y1="159" x2="948" y2="159" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="926" y1="167" x2="948" y2="167" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<line x1="926" y1="175" x2="948" y2="175" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+<circle cx="945" cy="187" r="2.5" fill="#2e7d32"/>
+<rect x="860" y="205" width="160" height="54" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="940.0" y="236.55" font-size="13" text-anchor="middle" font-weight="700" fill="#263238" >Servidor b.test</text>
+<rect x="860" y="300" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="880.0" y1="327.2" x2="880.0" y2="335.2" stroke="#f9a825" stroke-width="2"/><line x1="868.0" y1="336.2" x2="892.0" y2="336.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="880" y="365" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >luis@b.test</text>
+<polyline points="880,298 940,261" fill="none" stroke="#f9a825" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<rect x="980" y="300" width="40" height="27.200000000000003" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><line x1="1000.0" y1="327.2" x2="1000.0" y2="335.2" stroke="#f9a825" stroke-width="2"/><line x1="988.0" y1="336.2" x2="1012.0" y2="336.2" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>
+<text x="1000" y="365" font-size="11.5" text-anchor="middle" font-weight="400" fill="#455a64" >pau@b.test</text>
+<polyline points="1000,298 940,261" fill="none" stroke="#f9a825" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<polyline points="720,232 858,232" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+<text x="789" y="222" font-size="11.5" text-anchor="middle" font-weight="700" fill="#2e7d32" >servidor ↔ servidor</text>
+<text x="789" y="115" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >Cada organización tiene su servidor</text>
+<text x="789" y="132" font-size="12" text-anchor="middle" font-weight="400" fill="#455a64" >y los servidores hablan entre sí.</text>
+<text x="550.0" y="32" font-size="15" text-anchor="middle" font-weight="700" fill="#263238" >Arquitecturas de la mensajería instantánea</text>
+</svg>

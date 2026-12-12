@@ -1,0 +1,2280 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/ASIR-SRI/UD05/Tareas/1.correo-postfix-dovecot.html">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Servidor de correo: Postfix, Dovecot y webmail - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#servidor-de-correo-postfix-dovecot-y-webmail" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Servidor de correo: Postfix, Dovecot y webmail
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo SRI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD00. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD00. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Historia de Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Introducción a los servicios de red e Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Virtualización de servidores y clientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. DHCP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. DHCP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Protocolo DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. DNS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. DNS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción al DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Registro y gestión de un dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Operación y administración del servicio DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Seguridad y protección del sistema de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Servicio web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Servicio web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. El protocolo HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD04/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Transferencia de ficheros
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. La evolución de la transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/2.sftp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. SFTP: transferencia segura sobre SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/3.alternativas-webdav-s3-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Alternativas modernas: WebDAV, S3, P2P y la nube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/4.ftp-ftps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. El protocolo clásico: FTP y FTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/5.clientes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD05. Correo y mensajería
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD05. Correo y mensajería
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Slides-Correo.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Diapositivas: Correo electrónico y mensajería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.Fundamentos-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Fundamentos del correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Seguridad-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Seguridad en el correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Mensajeria-instantanea.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Mensajería instantánea y colaboración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.Listas-noticias.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Listas de distribución y grupos de noticias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="servidor-de-correo-postfix-dovecot-y-webmail"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Servidor de correo: Postfix, Dovecot y webmail<a class="headerlink" href="#servidor-de-correo-postfix-dovecot-y-webmail" title="Permanent link">&para;</a></h1>
+<p><img alt="Logotipo de Postfix" src="img/Postfix_Logo.svg" width="20%" />
+<img alt="Logotipo de Dovecot" src="img/dovecot_logo.png" width="30%" />
+<img alt="Logotipo de Thunderbird" src="img/Thunderbird_2023_icon.svg" width="14%" />
+<img alt="Logotipo de Roundcube" src="img/Roundcube_logo_icon.svg" width="15%" /></p>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>En esta práctica montarás el servidor de correo de tu dominio, <code>apellido.test</code>, en el servidor del laboratorio. Primero hablarás con él <strong>a mano</strong>, escribiendo las órdenes de SMTP, IMAP y POP3, para entender qué hacen los programas por ti. Después verás con Wireshark cómo viaja un adjunto (MIME), instalarás un <strong>webmail</strong> y crearás <strong>alias</strong>. Por último, aprenderás a diagnosticar los problemas típicos con el registro del servidor.</p>
+<p><strong>Componentes:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Programa</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Postfix</strong></td>
+<td>MTA: recibe y envía el correo con SMTP. Su componente <code>local</code> deja los mensajes en el buzón (MDA).</td>
+</tr>
+<tr>
+<td><strong>Dovecot</strong></td>
+<td>Servidor IMAP y POP3 (MAA): da acceso a los buzones.</td>
+</tr>
+<tr>
+<td><strong>Thunderbird</strong></td>
+<td>Cliente de correo de escritorio (MUA).</td>
+</tr>
+<tr>
+<td><strong>Roundcube</strong></td>
+<td>Cliente de correo web (webmail).</td>
+</tr>
+<tr>
+<td><strong>telnet</strong>, <strong>swaks</strong>, <strong>Wireshark</strong></td>
+<td>Herramientas de análisis y de prueba.</td>
+</tr>
+</tbody>
+</table>
+<p>Repasa antes los <a href="../1.Fundamentos-correo.html#13-agentes-del-servicio-de-correo">agentes y protocolos del correo</a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>En <code>srv</code>, instalas Postfix y Dovecot, envías y lees correo a mano, analizas un adjunto con Wireshark, instalas el webmail, creas alias y diagnosticas fallos con el registro.</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues un objetivo <strong>sin instrucciones paso a paso</strong>, con la teoría, la documentación y las pistas.</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Dos objetivos más, también sin instrucciones: buzones en formato Maildir y reenvío del correo. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta hacer capturas de pantalla: los informes recogen la configuración y los resultados de las pruebas. Puedes ejecutar el <em>script</em> tantas veces como quieras para ver qué te falta.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Configuración insegura a propósito</p>
+<p>En esta práctica el servidor acepta contraseñas <strong>sin cifrar</strong>, para que puedas estudiar los protocolos con Wireshark. En un servidor real esto <strong>nunca</strong> se hace. En la práctica de <a href="2.correo-seguro.html">correo seguro</a> lo corregirás.</p>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Describir los <strong>protocolos</strong> que intervienen en el envío (SMTP) y en la recogida (IMAP y POP3) del correo, usándolos a mano (CE a).</li>
+<li>Instalar y configurar un servidor de correo con <strong>Postfix</strong> (CE b).</li>
+<li>Crear <strong>cuentas</strong> de usuario y <strong>alias</strong>, y comprobar su acceso (CE c).</li>
+<li>Ofrecer la <strong>recogida remota</strong> del correo por IMAP y POP3 con <strong>Dovecot</strong> (CE e).</li>
+<li>Usar clientes de correo: <strong>Thunderbird</strong>, un <strong>webmail</strong> (Roundcube) y clientes de terminal (CE f).</li>
+<li>Analizar la estructura <strong>MIME</strong> de un mensaje con un adjunto.</li>
+<li><strong>Diagnosticar</strong> los problemas típicos con el registro y la cola del servidor.</li>
+<li><em>Ampliación</em>: guardar los buzones en formato <strong>Maildir</strong> y <strong>reenviar</strong> el correo de un usuario.</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Esta práctica continúa el laboratorio de las unidades anteriores. El servidor de correo será <code>srv-apellido</code> (<code>10.0.0.25</code>), el mismo de las prácticas de Apache y de transferencia de ficheros, con el nombre <strong><code>mail.apellido.test</code></strong>. Las pruebas se hacen desde el cliente Xubuntu. <strong>En toda la práctica, sustituye <code>apellido</code> por el tuyo</strong> (en minúsculas, sin tildes ni <code>ñ</code>).</p>
+<figure>
+<p><img alt="Escenario de la práctica de correo" src="img/correo.drawio.svg" /></p>
+<figcaption>
+<p>Escenario de la práctica: el servidor de correo en <code>srv-apellido</code>, con el nombre <code>mail.apellido.test</code></p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>IP</th>
+<th>Papel en esta práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ns1-apellido</code> (y <code>ns2</code>)</td>
+<td><code>10.0.0.10</code> (<code>10.0.0.20</code>)</td>
+<td>DNS: registros MX, A, PTR y TXT del correo (ya los tienes)</td>
+</tr>
+<tr>
+<td>Router</td>
+<td><code>10.0.0.1</code></td>
+<td>Resolutor (Unbound) de la red</td>
+</tr>
+<tr>
+<td><code>srv-apellido</code></td>
+<td><code>10.0.0.25</code></td>
+<td><strong>Servidor de correo</strong> (Postfix, Dovecot) y webmail (Apache + Roundcube)</td>
+</tr>
+<tr>
+<td>Cliente Xubuntu</td>
+<td>por DHCP</td>
+<td>Thunderbird, Firefox, Wireshark, <code>swaks</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dominio de correo</td>
+<td><code>apellido.test</code></td>
+</tr>
+<tr>
+<td>Nombre del servidor</td>
+<td><code>mail.apellido.test</code></td>
+</tr>
+<tr>
+<td>Cuentas</td>
+<td><code>ucorreo1@apellido.test</code> y <code>ucorreo2@apellido.test</code> (usuarios del sistema en <code>srv</code>)</td>
+</tr>
+<tr>
+<td>Buzones</td>
+<td><code>/var/mail/ucorreo1</code>, <code>/var/mail/ucorreo2</code> (formato mbox)</td>
+</tr>
+<tr>
+<td>Webmail</td>
+<td><code>http://mail.apellido.test/</code></td>
+</tr>
+<tr>
+<td>Registro</td>
+<td><code>/var/log/mail.log</code> (Postfix y Dovecot)</td>
+</tr>
+</tbody>
+</table>
+<p>Necesitas <code>sudo</code> en <code>srv</code> y en el cliente.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si te falta memoria RAM</p>
+<p>En esta unidad no necesitas <code>wp</code> salvo en la ampliación de la T5.3, y ns2 se puede dejar apagada: el router resuelve tus nombres con ns1. Cómo bajar la RAM del router y de los servidores de nombres, en el <a href="../../UD03/Tareas/1.Apache-Install.html#2-escenario">escenario de la T3.1</a>.</p>
+</div>
+<h2 id="4-parte-a-guiada-el-dns-del-correo">⁠4. Parte A (guiada): el DNS del correo<a class="headerlink" href="#4-parte-a-guiada-el-dns-del-correo" title="Permanent link">&para;</a></h2>
+<p>Para enviar un mensaje a <code>ana@apellido.test</code>, un servidor de Internet pregunta al DNS <strong>qué servidor recibe el correo</strong> de <code>apellido.test</code> (registro <strong>MX</strong>). En la <a href="../../UD02/Tareas/T4.autoritativo-BIND.html">práctica de BIND</a> ya preparaste los registros del correo en tu zona, apuntando a <code>srv</code>. Compruébalos desde el <strong>cliente</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dig<span class="w"> </span>apellido.test<span class="w"> </span>MX<span class="w"> </span>+short<span class="w">          </span><span class="c1"># quién recibe el correo del dominio</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>dig<span class="w"> </span>mail.apellido.test<span class="w"> </span>+short<span class="w">        </span><span class="c1"># la IP de ese servidor</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>dig<span class="w"> </span>-x<span class="w"> </span><span class="m">10</span>.0.0.25<span class="w"> </span>+short<span class="w">              </span><span class="c1"># el nombre inverso (PTR) de esa IP</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>dig<span class="w"> </span>apellido.test<span class="w"> </span>TXT<span class="w"> </span>+short<span class="w">         </span><span class="c1"># la política SPF</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>dig<span class="w"> </span>_dmarc.apellido.test<span class="w"> </span>TXT<span class="w"> </span>+short<span class="w">  </span><span class="c1"># la política DMARC</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (garcia.test)</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>10 mail.garcia.test.
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>10.0.0.25
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>mail.garcia.test.
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>"v=spf1 mx -all"
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>"v=DMARC1; p=none; rua=mailto:admin@garcia.test"
+</span></code></pre></div>
+<ul>
+<li><strong>MX</strong>: el correo de <code>apellido.test</code> lo recibe <code>mail.apellido.test</code>, con preferencia 10.</li>
+<li><strong>A</strong> y <strong>PTR</strong>: el nombre y la IP coinciden en los dos sentidos (FCrDNS). Los grandes proveedores lo exigen a los servidores que les envían correo.</li>
+<li><strong>SPF</strong> y <strong>DMARC</strong>: los estudiarás en la <a href="../2.Seguridad-correo.html#24-autenticacion-del-dominio-spf-dkim-y-dmarc">teoría de seguridad</a>. Fíjate en que los informes DMARC van a <code>admin@apellido.test</code>: crearás esa dirección en el apartado 9.</li>
+</ul>
+<p>Si alguna consulta no devuelve nada, revisa tu zona en ns1 antes de seguir.</p>
+<h2 id="5-parte-a-guiada-postfix-y-dovecot">⁠5. Parte A (guiada): Postfix y Dovecot<a class="headerlink" href="#5-parte-a-guiada-postfix-y-dovecot" title="Permanent link">&para;</a></h2>
+<h3 id="51-instalacion">⁠5.1. Instalación<a class="headerlink" href="#51-instalacion" title="Permanent link">&para;</a></h3>
+<p>En <strong><code>srv</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>postfix<span class="w"> </span>dovecot-imapd<span class="w"> </span>dovecot-pop3d<span class="w"> </span>telnet
+</span></code></pre></div>
+<p>Durante la instalación de Postfix:</p>
+<ul>
+<li><strong>Tipo de configuración</strong>: "Sitio de Internet" (<em>Internet Site</em>).</li>
+<li><strong>Nombre del sistema de correo</strong>: <code>apellido.test</code> (el dominio de las direcciones, no el nombre de la máquina).</li>
+</ul>
+<p>Si te equivocas, repite las preguntas con <code>sudo dpkg-reconfigure postfix</code>.</p>
+<h3 id="52-el-nombre-del-servidor">⁠5.2. El nombre del servidor<a class="headerlink" href="#52-el-nombre-del-servidor" title="Permanent link">&para;</a></h3>
+<p>Postfix toma su nombre de la máquina (<code>srv-apellido.apellido.test</code>), pero los demás servidores lo conocen como <code>mail.apellido.test</code>: es el nombre del MX y del PTR. Revisa la configuración:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>postconf<span class="w"> </span>myhostname<span class="w"> </span>mydomain<span class="w"> </span>myorigin<span class="w"> </span>mydestination<span class="w"> </span>mynetworks
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Qué significa</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>myhostname</code></td>
+<td>Nombre con el que el servidor se presenta (saludo <code>220</code>, <code>EHLO</code>, cabeceras <code>Received:</code>).</td>
+<td>Hay que cambiarlo a <code>mail.apellido.test</code>.</td>
+</tr>
+<tr>
+<td><code>myorigin</code></td>
+<td>Dominio que se añade al remitente de los mensajes locales.</td>
+<td><code>/etc/mailname</code> (contiene <code>apellido.test</code>).</td>
+</tr>
+<tr>
+<td><code>mydestination</code></td>
+<td>Dominios cuyo correo se entrega <strong>en este servidor</strong>.</td>
+<td>Debe incluir <code>apellido.test</code>.</td>
+</tr>
+<tr>
+<td><code>mynetworks</code></td>
+<td>Equipos de confianza, que pueden enviar a <strong>cualquier</strong> destino.</td>
+<td>Solo la propia máquina (<code>127.0.0.0/8</code> y <code>[::1]/128</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Cambia el nombre con <code>postconf -e</code>, que edita <code>/etc/postfix/main.cf</code> sin duplicar líneas, y recarga:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>postconf<span class="w"> </span>-e<span class="w"> </span><span class="s2">"myhostname = mail.apellido.test"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>postfix
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>postconf<span class="w"> </span>myhostname
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">El nombre de la máquina no cambia</p>
+<p>La máquina sigue llamándose <code>srv-apellido</code>: solo cambia el nombre con el que Postfix se presenta. Un mismo servidor puede tener varios nombres en el DNS (<code>www</code>, <code>ftp</code>, <code>mail</code>...).</p>
+</div>
+<h3 id="53-cuentas-de-correo">⁠5.3. Cuentas de correo<a class="headerlink" href="#53-cuentas-de-correo" title="Permanent link">&para;</a></h3>
+<p>Con esta configuración, cada <strong>usuario del sistema</strong> tiene un buzón: <code>usuario@apellido.test</code>. Crea las dos cuentas, con contraseñas que recuerdes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>ucorreo1
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>ucorreo2
+</span></code></pre></div>
+<h3 id="54-cortafuegos">⁠5.4. Cortafuegos<a class="headerlink" href="#54-cortafuegos" title="Permanent link">&para;</a></h3>
+<p><code>srv</code> tiene el cortafuegos activado desde la T3.1. Ubuntu incluye perfiles de <code>ufw</code> para Postfix y Dovecot (<code>sudo ufw app list</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>Postfix<span class="w">              </span><span class="c1"># 25/tcp, SMTP</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot IMAP"</span><span class="w">       </span><span class="c1"># 143/tcp</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s2">"Dovecot POP3"</span><span class="w">       </span><span class="c1"># 110/tcp</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</span></code></pre></div>
+<p>El puerto 80 (webmail) ya lo abriste en la UD03 (<code>Apache Full</code>).</p>
+<h3 id="55-contrasenas-sin-cifrar-en-dovecot-solo-para-esta-practica">⁠5.5. Contraseñas sin cifrar en Dovecot (solo para esta práctica)<a class="headerlink" href="#55-contrasenas-sin-cifrar-en-dovecot-solo-para-esta-practica" title="Permanent link">&para;</a></h3>
+<p>Dovecot ya escucha en los puertos 143 y 110 (y en el 993 y el 995 con un certificado de ejemplo), pero <strong>no acepta contraseñas sin cifrar</strong> salvo desde la propia máquina. Para conectar Thunderbird sin cifrado y verlo en Wireshark, crea este fichero:</p>
+<div class="language-text highlight"><span class="filename">/etc/dovecot/conf.d/99-sri.conf</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># SOLO PARA LA PRÁCTICA T5.1: permitir contraseñas sin cifrar
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>auth_allow_cleartext = yes
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>dovecot
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>doveconf<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'cleartext|mail_driver|mail_inbox_path'</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">':(25|110|143)\s'</span>
+</span></code></pre></div>
+<p><code>doveconf -n</code> muestra la configuración que difiere de los valores por defecto: es la forma más rápida de revisar Dovecot. Fíjate en dónde guarda el correo:</p>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>auth_allow_cleartext = yes
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>mail_driver = mbox
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>mail_inbox_path = /var/mail/%{user}
+</span></code></pre></div>
+<p>Postfix entrega cada mensaje en <strong><code>/var/mail/usuario</code></strong>, un fichero en formato <strong>mbox</strong>, y Dovecot lee ese mismo fichero. Las carpetas que el usuario cree por IMAP (Enviados, Papelera...) se guardan en <code>~/mail/</code>.</p>
+<h2 id="6-parte-a-guiada-smtp-a-mano">⁠6. Parte A (guiada): SMTP a mano<a class="headerlink" href="#6-parte-a-guiada-smtp-a-mano" title="Permanent link">&para;</a></h2>
+<h3 id="61-envio-con-telnet">⁠6.1. Envío con telnet<a class="headerlink" href="#61-envio-con-telnet" title="Permanent link">&para;</a></h3>
+<p>Vamos a enviar un correo sin cliente de correo, escribiendo las órdenes de SMTP. En <strong><code>srv</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">25</span>
+</span></code></pre></div>
+<p><strong>Espera el saludo <code>220</code></strong> y escribe estas líneas <strong>una a una</strong>, observando la respuesta del servidor después de cada una:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>EHLO cliente.apellido.test
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>MAIL FROM:&lt;ucorreo1@apellido.test&gt;
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>RCPT TO:&lt;ucorreo2@apellido.test&gt;
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>DATA
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>From: Usuario 1 &lt;ucorreo1@apellido.test&gt;
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>To: Usuario 2 &lt;ucorreo2@apellido.test&gt;
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>Subject: Prueba manual
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>Hola, este mensaje se ha enviado sin cliente de correo.
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>.
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>QUIT
+</span></code></pre></div>
+<ul>
+<li>La línea en blanco separa las <strong>cabeceras</strong> del <strong>cuerpo</strong>.</li>
+<li>La línea con <strong>un solo punto</strong> termina el mensaje.</li>
+</ul>
+<div class="language-text highlight"><span class="filename">Respuestas del servidor (salida real)</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>220 mail.garcia.test ESMTP Postfix (Ubuntu)
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>250-mail.garcia.test
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>250-PIPELINING
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>250-SIZE 10240000
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>250-VRFY
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>250-ETRN
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>250-STARTTLS
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>250-ENHANCEDSTATUSCODES
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>250-8BITMIME
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>250-DSN
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>250-SMTPUTF8
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>250 CHUNKING
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>250 2.1.0 Ok
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>250 2.1.5 Ok
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>250 2.0.0 Ok: queued as 3E22321258
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>221 2.0.0 Bye
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Escribe después del saludo</p>
+<p>Si pegas varias órdenes de golpe antes de que llegue el <code>220</code>, Postfix corta la conexión con <code>554 5.5.0 Error: SMTP protocol synchronization</code>: es una defensa contra los programas de <em>spam</em>, que no esperan a que el servidor hable.</p>
+</div>
+<p>Busca en el registro el recorrido del mensaje. Todas las líneas llevan el <strong>identificador de cola</strong> que te dio el servidor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>grep<span class="w"> </span>3E22321258<span class="w"> </span>/var/log/mail.log<span class="w">      </span><span class="c1"># usa tu identificador</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>postfix/qmgr[4843]: 3E22321258: from=&lt;ucorreo1@garcia.test&gt;, size=449, nrcpt=1 (queue active)
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>postfix/local[4904]: 3E22321258: to=&lt;ucorreo2@garcia.test&gt;, relay=local, delay=4, delays=4/0.01/0/0.01, dsn=2.0.0, status=sent (delivered to mailbox)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>postfix/qmgr[4843]: 3E22321258: removed
+</span></code></pre></div>
+<p>Mira cómo ha quedado el mensaje en el buzón: <code>sudo tail -n 20 /var/mail/ucorreo2</code>. Postfix ha añadido cabeceras que tú no escribiste (<code>Received:</code>, <code>Date:</code>, <code>Message-Id:</code>...).</p>
+<div class="admonition note">
+<p class="admonition-title">Sin /var/log/mail.log</p>
+<p>Si el sistema no tiene <code>rsyslog</code>, el registro está en el diario de <code>systemd</code>: <code>sudo journalctl -t postfix/local -t postfix/smtpd -n 30</code>.</p>
+</div>
+<h3 id="62-suplantacion">⁠6.2. Suplantación<a class="headerlink" href="#62-suplantacion" title="Permanent link">&para;</a></h3>
+<p>Repite el envío, pero ahora con <code>MAIL FROM:&lt;director@google.com&gt;</code> y <code>From: Director &lt;director@google.com&gt;</code>. ¿Lo acepta el servidor? Lo comentarás en el ejercicio 2.</p>
+<h2 id="7-parte-a-guiada-mime-anatomia-de-un-adjunto">⁠7. Parte A (guiada): MIME, anatomía de un adjunto<a class="headerlink" href="#7-parte-a-guiada-mime-anatomia-de-un-adjunto" title="Permanent link">&para;</a></h2>
+<p>En el <strong>cliente (Xubuntu)</strong>:</p>
+<ol>
+<li>
+<p>Instala Thunderbird, Wireshark y <code>swaks</code> si no los tienes (al instalar Wireshark, acepta que los usuarios sin privilegios puedan capturar y añádete al grupo <code>wireshark</code> con <code>sudo usermod -aG wireshark $USER</code>; cierra la sesión para que tenga efecto):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>thunderbird<span class="w"> </span>wireshark<span class="w"> </span>swaks
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Configura Thunderbird</strong> con la cuenta de <code>ucorreo1@apellido.test</code>. Escribe la dirección y la contraseña y pulsa <strong>Configurar manualmente</strong>: aunque el DNS sabe cuál es el MX, Thunderbird no puede adivinar qué puertos y qué seguridad usar.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Servidor entrante</th>
+<th>Servidor saliente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocolo</td>
+<td>IMAP</td>
+<td>SMTP</td>
+</tr>
+<tr>
+<td>Servidor</td>
+<td><code>mail.apellido.test</code></td>
+<td><code>mail.apellido.test</code></td>
+</tr>
+<tr>
+<td>Puerto</td>
+<td>143</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Seguridad de la conexión</td>
+<td>Ninguna</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td>Autenticación</td>
+<td>Contraseña normal</td>
+<td>Sin autenticación</td>
+</tr>
+<tr>
+<td>Usuario</td>
+<td><code>ucorreo1</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Thunderbird avisará de que la conexión no está cifrada: acéptalo (solo para esta práctica).</p>
+<figure>
+<p><img alt="Ejemplo de configuración manual de Thunderbird" src="img/Thunderbird_config.png" width="40%" /></p>
+<figcaption>
+<p>Ejemplo de configuración manual de Thunderbird</p>
+</figcaption>
+</figure>
+</li>
+<li>
+<p>Abre <strong>Wireshark</strong>, captura en la interfaz de la LAN y aplica el filtro de visualización <code>smtp || imap</code>.</p>
+</li>
+<li>Desde Thunderbird, escribe un correo a <code>ucorreo2@apellido.test</code> con asunto "Análisis imagen", el texto "Te adjunto una captura" y <strong>una imagen pequeña adjunta</strong>. Envíalo y detén la captura.</li>
+<li>Haz clic derecho sobre un paquete SMTP → <strong>Seguir → TCP Stream</strong> (<em>flujo TCP</em>). Verás el mensaje completo "en crudo": las órdenes SMTP, las cabeceras y las partes MIME.</li>
+<li>Busca también un paquete IMAP: en el flujo de esa conexión aparece la orden <code>LOGIN</code> con el usuario y la contraseña <strong>en claro</strong>.</li>
+</ol>
+<figure>
+<p><img alt="Mensaje SMTP con una imagen adjunta capturado con Wireshark" src="img/SMTP_multipart_wireshark.png" width="90%" /></p>
+<figcaption>
+<p>Mensaje SMTP con una imagen adjunta capturado con Wireshark</p>
+</figcaption>
+</figure>
+<p>En el flujo SMTP, fíjate en:</p>
+<ul>
+<li>El <code>Content-Type</code> del mensaje completo (<code>multipart/mixed</code>) y la <strong>frontera</strong> (<code>boundary</code>) que separa las partes.</li>
+<li>El <code>Content-Type</code> y el <code>Content-Transfer-Encoding</code> de cada parte (el texto y la imagen).</li>
+<li>Por qué la imagen aparece como un bloque de letras y números.</li>
+</ul>
+<p>Las preguntas del cuestionario te pedirán estos datos de tu captura: guárdala (<em>Archivo → Guardar como</em>).</p>
+<h2 id="8-parte-a-guiada-recogida-del-correo-imap-y-pop3">⁠8. Parte A (guiada): recogida del correo, IMAP y POP3<a class="headerlink" href="#8-parte-a-guiada-recogida-del-correo-imap-y-pop3" title="Permanent link">&para;</a></h2>
+<h3 id="81-imap-a-mano">⁠8.1. IMAP a mano<a class="headerlink" href="#81-imap-a-mano" title="Permanent link">&para;</a></h3>
+<p>IMAP gestiona el correo <strong>en el servidor</strong>. Cada orden lleva una <strong>etiqueta</strong> (<code>a1</code>, <code>a2</code>...) que el servidor repite en su respuesta. En <strong><code>srv</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">143</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>a1 LOGIN ucorreo2 contraseña_de_ucorreo2
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>a2 LIST "" "*"
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>a3 SELECT INBOX
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>a4 FETCH 1 BODY[HEADER.FIELDS (FROM SUBJECT DATE)]
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>a5 FETCH 1 BODY[TEXT]
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>a6 LOGOUT
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>* OK [CAPABILITY IMAP4rev1 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS AUTH=PLAIN] Dovecot ready.
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>a1 OK [CAPABILITY IMAP4rev1 SASL-IR ...] Logged in
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>* LIST (\HasNoChildren) "/" INBOX
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>a2 OK List completed (0.001 + 0.000 secs).
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>* 1 EXISTS
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>...
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>a3 OK [READ-WRITE] Select completed (0.001 + 0.000 secs).
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>* 1 FETCH (BODY[HEADER.FIELDS (FROM SUBJECT DATE)] {111}
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>From: Usuario 1 &lt;ucorreo1@garcia.test&gt;
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>Subject: Prueba manual
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>Date: Sat, 24 Oct 2026 16:42:15 +0000 (UTC)
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>)
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>a4 OK Fetch completed (0.001 + 0.000 secs).
+</span></code></pre></div>
+<ul>
+<li><code>LIST</code> muestra las carpetas.</li>
+<li><code>SELECT</code> abre la bandeja de entrada e indica cuántos mensajes hay (<code>EXISTS</code>).</li>
+<li><code>FETCH</code> descarga partes de un mensaje: aquí, primero algunas cabeceras y después el cuerpo. Así un cliente IMAP puede mostrar la lista de mensajes sin descargar los adjuntos.</li>
+</ul>
+<h3 id="82-pop3-a-mano">⁠8.2. POP3 a mano<a class="headerlink" href="#82-pop3-a-mano" title="Permanent link">&para;</a></h3>
+<p>POP3 está pensado para <strong>descargar</strong> el correo y <strong>borrarlo</strong> del servidor.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">110</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>USER ucorreo2
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>PASS contraseña_de_ucorreo2
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>STAT
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>LIST
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>RETR 1
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>DELE 1
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>QUIT
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STAT</code></td>
+<td>Número de mensajes y tamaño total en bytes.</td>
+</tr>
+<tr>
+<td><code>LIST</code></td>
+<td>Lista los mensajes con su número y tamaño.</td>
+</tr>
+<tr>
+<td><code>RETR 1</code></td>
+<td>Descarga el mensaje 1.</td>
+</tr>
+<tr>
+<td><code>DELE 1</code></td>
+<td>Marca el mensaje 1 para borrarlo.</td>
+</tr>
+<tr>
+<td><code>QUIT</code></td>
+<td>Cierra la sesión y <strong>borra</strong> los mensajes marcados.</td>
+</tr>
+</tbody>
+</table>
+<p>Vuelve a entrar por IMAP y haz <code>a3 SELECT INBOX</code>: el número de mensajes (<code>EXISTS</code>) ha bajado.</p>
+<div class="admonition warning">
+<p class="admonition-title">Diferencia clave</p>
+<p>Tras <code>DELE 1</code> y <code>QUIT</code>, el mensaje <strong>desaparece del servidor</strong>. Si después entras por IMAP o por el webmail, ya no estará. Busca en el registro la línea <code>pop3(ucorreo2)... Disconnected: Logged out ... del=1/...</code>.</p>
+</div>
+<h2 id="9-parte-a-guiada-webmail-con-roundcube">⁠9. Parte A (guiada): webmail con Roundcube<a class="headerlink" href="#9-parte-a-guiada-webmail-con-roundcube" title="Permanent link">&para;</a></h2>
+<p>Un <strong>webmail</strong> permite leer el correo desde cualquier navegador, sin configurar un cliente en cada equipo. Usaremos <strong>Roundcube</strong>, un programa en PHP que habla con Dovecot por IMAP y con Postfix por SMTP, como cualquier otro cliente.</p>
+<div class="admonition warning">
+<p class="admonition-title">No uses el paquete roundcube de Ubuntu 26.04</p>
+<p>Ubuntu 26.04 incluye Roundcube 1.6.11, que <strong>no funciona</strong> con su PHP 8.5: la página da un error 500 y el registro de Apache muestra <code>PHP Fatal error: Cannot redeclare function array_first()</code>, porque PHP 8.5 ya trae una función con ese nombre. Instalaremos la versión oficial de <a href="https://roundcube.net/download/">roundcube.net</a>, como hiciste con WordPress en la T3.3. Es una situación real: a veces el paquete de la distribución se queda atrás y hay que instalar el programa desde su origen (y encargarse de actualizarlo).</p>
+</div>
+<h3 id="91-instalacion">⁠9.1. Instalación<a class="headerlink" href="#91-instalacion" title="Permanent link">&para;</a></h3>
+<p>En <strong><code>srv</code></strong>, instala PHP con las extensiones que necesita Roundcube y la base de datos SQLite (un fichero, sin servidor de base de datos):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>php<span class="w"> </span>libapache2-mod-php<span class="w"> </span>php-intl<span class="w"> </span>php-mbstring<span class="w"> </span>php-xml<span class="w"> </span>php-sqlite3
+</span></code></pre></div>
+<p>Descarga la última versión estable (paquete <em>complete</em>) y colócala en <code>/var/www/roundcube</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">cd</span><span class="w"> </span>/tmp
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>wget<span class="w"> </span>https://github.com/roundcube/roundcubemail/releases/download/1.7.5/roundcubemail-1.7.5-complete.tar.gz
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>tar<span class="w"> </span>xzf<span class="w"> </span>roundcubemail-1.7.5-complete.tar.gz
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>sudo<span class="w"> </span>mv<span class="w"> </span>roundcubemail-1.7.5<span class="w"> </span>/var/www/roundcube
+</span></code></pre></div>
+<p>Los ficheros son de <code>root</code>; Apache (<code>www-data</code>) solo necesita escribir en los registros, en los temporales y en la carpeta de la base de datos, que va <strong>fuera</strong> de la parte publicada:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>root:root<span class="w"> </span>/var/www/roundcube
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>www-data:<span class="w"> </span>/var/www/roundcube/logs<span class="w"> </span>/var/www/roundcube/temp
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-o<span class="w"> </span>www-data<span class="w"> </span>-g<span class="w"> </span>www-data<span class="w"> </span>-m<span class="w"> </span><span class="m">750</span><span class="w"> </span>/var/lib/roundcube
+</span></code></pre></div>
+<h3 id="92-configuracion">⁠9.2. Configuración<a class="headerlink" href="#92-configuracion" title="Permanent link">&para;</a></h3>
+<p>Genera una clave aleatoria, que Roundcube usa para cifrar la contraseña del usuario mientras dura su sesión:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">18</span>
+</span></code></pre></div>
+<p>Crea el fichero de configuración con esa clave:</p>
+<div class="language-php highlight"><span class="filename">/var/www/roundcube/config/config.inc.php</span><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="cp">&lt;?php</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="nv">$config</span> <span class="o">=</span> <span class="p">[];</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1">// Base de datos SQLite (fuera de la carpeta publicada; se crea sola)</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'db_dsnw'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sqlite:////var/lib/roundcube/roundcube.db?mode=0640'</span><span class="p">;</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1">// Servidor IMAP: Dovecot en la propia máquina</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'imap_host'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'localhost:143'</span><span class="p">;</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="c1">// Servidor SMTP: Postfix en la propia máquina, puerto 25, sin autenticación</span>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="c1">// (Postfix confía en localhost: está en mynetworks)</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'smtp_host'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'localhost:25'</span><span class="p">;</span>
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'smtp_user'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'smtp_pass'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a>
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="c1">// Dominio de las direcciones: ucorreo1 -&gt; ucorreo1@apellido.test</span>
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'mail_domain'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'apellido.test'</span><span class="p">;</span>
+</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a>
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="c1">// Clave aleatoria de 24 caracteres (la que has generado)</span>
+</span><span id="__span-25-20"><a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'des_key'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'PEGA_AQUÍ_TU_CLAVE'</span><span class="p">;</span>
+</span><span id="__span-25-21"><a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a>
+</span><span id="__span-25-22"><a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'product_name'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Webmail de apellido.test'</span><span class="p">;</span>
+</span><span id="__span-25-23"><a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'language'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'es_ES'</span><span class="p">;</span>
+</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="nv">$config</span><span class="p">[</span><span class="s1">'plugins'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[];</span>
+</span></code></pre></div>
+<p>El fichero contiene un secreto: solo <code>root</code> y Apache deben leerlo.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:www-data<span class="w"> </span>/var/www/roundcube/config/config.inc.php
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/roundcube/config/config.inc.php
+</span></code></pre></div>
+<h3 id="93-el-virtual-host">⁠9.3. El virtual host<a class="headerlink" href="#93-el-virtual-host" title="Permanent link">&para;</a></h3>
+<p>Como en la UD03, el webmail tendrá su propio sitio, <code>mail.apellido.test</code>. Su <code>DocumentRoot</code> es la carpeta <code>public_html</code> de Roundcube: el resto (configuración, programa, registros) queda fuera del alcance del navegador.</p>
+<div class="language-apache highlight"><span class="filename">/etc/apache2/sites-available/mail.apellido.test.conf</span><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>mail.apellido.test
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/roundcube/public_html</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/mail.apellido.test_error.log
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/mail.apellido.test_access.log<span class="w"> </span>combined
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>mail.apellido.test
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</span></code></pre></div>
+<p>Desde el navegador del <strong>cliente</strong>, entra en <code>http://mail.apellido.test/</code> con el usuario <code>ucorreo2</code> y su contraseña. La primera vez, Roundcube crea su base de datos (<code>/var/lib/roundcube/roundcube.db</code>). Envía un mensaje a <code>ucorreo1@apellido.test</code> y comprueba que le llega en Thunderbird.</p>
+<div class="admonition note">
+<p class="admonition-title">Webmail sin HTTPS</p>
+<p>Igual que Thunderbird en esta práctica, el webmail envía la contraseña sin cifrar (del navegador a Apache). En la práctica de correo seguro lo servirás por HTTPS.</p>
+</div>
+<h2 id="10-parte-a-guiada-alias">⁠10. Parte A (guiada): alias<a class="headerlink" href="#10-parte-a-guiada-alias" title="Permanent link">&para;</a></h2>
+<p>Postfix permite crear <strong>alias</strong>: direcciones sin buzón propio que entregan los mensajes en una o varias cuentas. Sirven para los <strong>roles</strong> (<code>admin@</code>, <code>soporte@</code>) y para repartir el correo de un departamento.</p>
+<ol>
+<li>
+<p>Añade al final de <code>/etc/aliases</code>:</p>
+<div class="language-text highlight"><span class="filename">/etc/aliases (al final)</span><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a># Alias de un rol: lo que llegue a admin@ lo recibe ucorreo1
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a># (entre otras cosas, los informes DMARC de la zona)
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>admin: ucorreo1
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a># Alias de grupo: lo que llegue a ventas@ lo reciben ucorreo1 y ucorreo2
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>ventas: ucorreo1, ucorreo2
+</span></code></pre></div>
+</li>
+<li>
+<p>Genera la base de datos de alias, que es la que lee Postfix (<code>/etc/aliases.db</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo<span class="w"> </span>newaliases
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Prueba</strong>: desde Roundcube, con <code>ucorreo1</code>, escribe a <code>ventas@apellido.test</code>. Comprueba que llega a las dos cuentas. En el registro, cada entrega indica la dirección original:</p>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>postfix/local[17431]: 0369B223D1: to=&lt;ucorreo1@garcia.test&gt;, orig_to=&lt;ventas@garcia.test&gt;, relay=local, ... status=sent (delivered to mailbox)
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>postfix/local[17431]: 0369B223D1: to=&lt;ucorreo2@garcia.test&gt;, orig_to=&lt;ventas@garcia.test&gt;, relay=local, ... status=sent (delivered to mailbox)
+</span></code></pre></div>
+</li>
+</ol>
+<h2 id="11-parte-a-guiada-diagnosticar-problemas">⁠11. Parte A (guiada): diagnosticar problemas<a class="headerlink" href="#11-parte-a-guiada-diagnosticar-problemas" title="Permanent link">&para;</a></h2>
+<p>Un administrador de correo pasa mucho tiempo leyendo el registro y la cola. Provoca estas situaciones y busca su rastro.</p>
+<h3 id="111-un-destinatario-que-no-existe">⁠11.1. Un destinatario que no existe<a class="headerlink" href="#111-un-destinatario-que-no-existe" title="Permanent link">&para;</a></h3>
+<p>Desde el <strong>cliente</strong>, envía un mensaje con <code>swaks</code> (la navaja suiza de SMTP) a una cuenta que no existe:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--from<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>--to<span class="w"> </span>noexiste@apellido.test
+</span></code></pre></div>
+<p>El servidor lo rechaza <strong>antes de aceptar el mensaje</strong>, con un error <strong>permanente</strong> (5xx):</p>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>&lt;** 550 5.1.1 &lt;noexiste@garcia.test&gt;: Recipient address rejected: User unknown in local recipient table
+</span></code></pre></div>
+<h3 id="112-un-destino-ajeno-el-rele">⁠11.2. Un destino ajeno: el relé<a class="headerlink" href="#112-un-destino-ajeno-el-rele" title="Permanent link">&para;</a></h3>
+<p>Ahora, desde el cliente, intenta que tu servidor entregue un mensaje en <strong>otro dominio</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>swaks<span class="w"> </span>--server<span class="w"> </span>mail.apellido.test<span class="w"> </span>--from<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>--to<span class="w"> </span>luis@destino.test
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>&lt;** 454 4.7.1 &lt;luis@destino.test&gt;: Relay access denied
+</span></code></pre></div>
+<p>El cliente no está en <code>mynetworks</code> ni se ha autenticado, así que Postfix no reenvía su correo a otros dominios: si lo hiciera, sería un <strong>relé abierto</strong> y los <em>spammers</em> lo usarían. Fíjate en el código: es un error <strong>temporal</strong> (4xx), porque Ubuntu trae <code>smtpd_relay_restrictions = ... defer_unauth_destination</code>. Un error temporal no se pierde si la configuración está mal (el remitente reintenta), pero en un servidor en producción se usa <code>reject_unauth_destination</code> (5xx). Lo cambiarás en la práctica de correo seguro.</p>
+<h3 id="113-un-mensaje-que-no-sale-la-cola">⁠11.3. Un mensaje que no sale: la cola<a class="headerlink" href="#113-un-mensaje-que-no-sale-la-cola" title="Permanent link">&para;</a></h3>
+<p>Desde <strong><code>srv</code></strong> (que sí puede enviar a otros dominios, porque está en <code>mynetworks</code>), envía un mensaje a un nombre que existe pero <strong>no tiene servidor de correo</strong>: <code>blog.apellido.test</code> (el WordPress de la T3.3, sin MX). <code>sendmail</code> es la orden clásica para enviar correo desde <em>scripts</em>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s2">"Subject: prueba de la cola\n\nHola\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sendmail<span class="w"> </span>-f<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>web@blog.apellido.test
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>sudo<span class="w"> </span>postqueue<span class="w"> </span>-p<span class="w">          </span><span class="c1"># la cola (también: mailq)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>-Queue ID-  --Size-- ----Arrival Time---- -Sender/Recipient-------
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>50924223D2      294 Sat Oct 24 16:48:12  ucorreo1@garcia.test
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>                 (connect to blog.garcia.test[10.0.0.30]:25: No route to host)
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>                                         web@blog.garcia.test
+</span></code></pre></div>
+<p>Como <code>blog.apellido.test</code> no tiene MX, Postfix intenta entregar en su registro A, <code>10.0.0.30</code>, pero allí no hay ningún servidor de correo (<code>Connection refused</code> si <code>wp</code> está encendida; <code>No route to host</code> si está apagada). Es un error <strong>temporal</strong>: el mensaje se queda en la cola (<code>status=deferred</code> en el registro) y Postfix lo reintentará durante días (<code>maximal_queue_lifetime</code>, 5 días) antes de devolverlo.</p>
+<p>Para no esperar, borra el mensaje de la cola con su identificador:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>postsuper<span class="w"> </span>-d<span class="w"> </span>50924223D2<span class="w">       </span><span class="c1"># usa tu identificador</span>
+</span></code></pre></div>
+<h3 id="114-un-dominio-que-no-acepta-correo">⁠11.4. Un dominio que no acepta correo<a class="headerlink" href="#114-un-dominio-que-no-acepta-correo" title="Permanent link">&para;</a></h3>
+<p>Por último, envía desde <code>srv</code> un mensaje a <code>nadie@example.com</code>. Este dominio de ejemplo publica un <strong>MX nulo</strong> (<code>MX 0 .</code>), que significa "aquí no se recibe correo":</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s2">"Subject: prueba MX nulo\n\nHola\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sendmail<span class="w"> </span>-f<span class="w"> </span>ucorreo1@apellido.test<span class="w"> </span>nadie@example.com
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>dig<span class="w"> </span>example.com<span class="w"> </span>MX<span class="w"> </span>+short
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">"nadie@example.com"</span><span class="w"> </span>/var/log/mail.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>0 .
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>postfix/smtp[17443]: 55A95223D1: to=&lt;nadie@example.com&gt;, relay=none, delay=0.11, ... dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+</span></code></pre></div>
+<p>El error es <strong>permanente</strong> (<code>status=bounced</code>): Postfix no reintenta y envía al remitente un <strong>mensaje de error</strong> (rebote). Ábrelo en el buzón de <code>ucorreo1</code> (Roundcube o Thunderbird): lo envía <code>MAILER-DAEMON</code> y explica el motivo.</p>
+<div class="admonition info">
+<p class="admonition-title">El informe lo comprueba</p>
+<p>El <em>script</em> de comprobación busca en el registro las huellas de estas pruebas: <code>User unknown</code>, <code>Relay access denied</code>, <code>status=deferred</code> y <code>status=bounced</code>.</p>
+</div>
+<h2 id="12-parte-b-reto">⁠12. Parte B: reto<a class="headerlink" href="#12-parte-b-reto" title="Permanent link">&para;</a></h2>
+<p>Este objetivo se consigue <strong>sin instrucciones paso a paso</strong>: usa la teoría, la documentación de Postfix y las pistas si te atascas.</p>
+<h3 id="121-r1-un-limite-para-el-tamano-de-los-mensajes">⁠12.1. R1: un límite para el tamaño de los mensajes<a class="headerlink" href="#121-r1-un-limite-para-el-tamano-de-los-mensajes" title="Permanent link">&para;</a></h3>
+<p>Para que nadie llene los buzones (ni el disco del servidor), tu servidor no debe aceptar mensajes de más de <strong>5 MB</strong> (<code>5242880</code> bytes), incluidas las cabeceras y la codificación de los adjuntos.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, desde el cliente:</p>
+<ul>
+<li>la respuesta a <code>EHLO</code> anuncie <code>250-SIZE 5242880</code>;</li>
+<li>un mensaje con un adjunto de <strong>3 MB</strong> se acepte (<code>250 2.0.0 Ok: queued as ...</code>);</li>
+<li>un mensaje con un adjunto de <strong>4 MB</strong> se rechace con <code>552 5.3.4 Error: message file too big</code>.</li>
+</ul>
+<p>Prueba los adjuntos con <code>swaks</code> (crea los ficheros con <code>head -c 3M /dev/urandom &gt; foto3.jpg</code>). <strong>¿Por qué no cabe un adjunto de 4 MB en un límite de 5 MB?</strong></p>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>El valor actual aparece en la respuesta a <code>EHLO</code> (<code>SIZE 10240000</code>). Busca en la <a href="https://www.postfix.org/postconf.5.html">lista de parámetros de Postfix</a> uno que contenga <code>size_limit</code> y se refiera a los mensajes.</li>
+<li>Cámbialo con <code>postconf -e</code> y recarga Postfix.</li>
+<li>En <code>swaks</code>: <code>--attach @foto3.jpg</code> adjunta el fichero (con <code>--attach-type image/jpeg</code>) y <code>--suppress-data</code> evita que el mensaje entero salga en la pantalla.</li>
+<li>Para la pregunta: repasa cómo funciona <a href="../1.Fundamentos-correo.html#162-base64">Base64</a>.</li>
+</ul>
+</details>
+<h2 id="13-ampliacion-optativa">⁠13. Ampliación (optativa)<a class="headerlink" href="#13-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos dos objetivos <strong>suben nota</strong>, pero no son obligatorios. Hazlos cuando tengas terminados la parte guiada y el reto R1. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>.</p>
+<h3 id="131-a1-buzones-en-formato-maildir">⁠13.1. A1: buzones en formato Maildir<a class="headerlink" href="#131-a1-buzones-en-formato-maildir" title="Permanent link">&para;</a></h3>
+<p>El formato mbox guarda todos los mensajes en un único fichero; <strong>Maildir</strong> usa un fichero por mensaje y es el recomendado hoy (repasa la <a href="../1.Fundamentos-correo.html#132-formatos-de-buzon">teoría</a>). Haz que Postfix entregue los mensajes nuevos en <code>~/Maildir/</code> de cada usuario y que Dovecot los lea de ahí.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li>al enviar un mensaje a <code>ucorreo2</code>, aparezca un fichero nuevo en <code>/home/ucorreo2/Maildir/new/</code> (y el registro diga <code>delivered to maildir</code>);</li>
+<li><code>ucorreo2</code> vea el mensaje por IMAP (en Thunderbird o en el webmail);</li>
+<li><code>sudo doveconf -n</code> muestre <code>mail_driver = maildir</code>.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>En Postfix, busca el parámetro <code>home_mailbox</code>. La barra final del valor es importante: indica Maildir en lugar de mbox.</li>
+<li>En Dovecot 2.4, el formato y la ruta del buzón se configuran con <code>mail_driver</code>, <code>mail_path</code> y <code>mail_inbox_path</code> (mira tu <code>doveconf -n</code>). Pon tus cambios en <code>99-sri.conf</code>. Con Maildir, la bandeja de entrada está en la <strong>raíz</strong> del Maildir: <code>mail_inbox_path</code> debe apuntar ahí (una ruta relativa a <code>mail_path</code>). Si lo dejas vacío, Dovecot crea una carpeta <code>.INBOX</code> y la bandeja aparece vacía.</li>
+<li><code>sudo doveadm mailbox status -u ucorreo2 messages INBOX</code> te dice cuántos mensajes ve Dovecot sin necesidad de un cliente.</li>
+<li>Los mensajes antiguos siguen en <code>/var/mail/</code>: no los verás por IMAP después del cambio. En un servidor real habría que migrarlos (por ejemplo, con <code>doveadm sync</code>).</li>
+</ul>
+</details>
+<h3 id="132-a2-reenvio-del-correo-de-un-usuario">⁠13.2. A2: reenvío del correo de un usuario<a class="headerlink" href="#132-a2-reenvio-del-correo-de-un-usuario" title="Permanent link">&para;</a></h3>
+<p><code>ucorreo2</code> se va de vacaciones y quiere que su correo <strong>también</strong> llegue a <code>ucorreo1</code>, sin perder su copia. Configúralo <strong>sin tocar</strong> <code>/etc/aliases</code>: debe poder hacerlo el propio usuario.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, al enviar un mensaje a <code>ucorreo2@apellido.test</code>, lo reciban <code>ucorreo2</code> y <code>ucorreo1</code>, y el registro muestre las dos entregas.</p>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>Busca en <code>man 8 local</code> (el MDA de Postfix) el fichero <code>.forward</code>.</li>
+<li>Para conservar la copia en el propio buzón, el nombre del usuario se escribe con una barra invertida delante (<code>\ucorreo2</code>). ¿Por qué hace falta? ¿Qué pasaría sin ella?</li>
+<li>El fichero debe ser del usuario y no puede tener permisos de escritura para otros.</li>
+</ul>
+</details>
+<h2 id="14-parte-c-comprobacion-e-informe">⁠14. Parte C: comprobación e informe<a class="headerlink" href="#14-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-correo.sh</code> comprueba tu laboratorio y genera un informe de texto con los resultados y las evidencias (configuración de Postfix y Dovecot, alias, registro, respuestas del servidor). En <code>srv</code> solo consulta. En el cliente <strong>envía unos mensajes de prueba</strong> a <code>ucorreo2</code> (uno de ellos de 4 MB, que debe rechazarse). Ejecútalo primero en el <strong>cliente</strong> y después en <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD05/Tareas/scripts/comprobar-correo.sh
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>bash<span class="w"> </span>comprobar-correo.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita curl, dig y swaks)</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-correo.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido (el del dominio), las IP del escenario y las cuentas de correo. En el cliente pide también la <strong>contraseña de <code>ucorreo2</code></strong> para comprobar IMAP y POP3: no se muestra al escribirla ni se guarda en el informe. Cada ejecución genera un fichero <code>informe-T5.1-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>. Al final, el resumen separa las comprobaciones obligatorias (deben salir todas <code>[ OK  ]</code>) de las de la ampliación (<code>[  -  ]</code> = sin hacer).</p>
+<div class="admonition tip">
+<p class="admonition-title">Haz antes la parte guiada completa</p>
+<p>Varias comprobaciones de <code>srv</code> buscan en el registro las huellas de las pruebas: la suplantación del apartado 6.2, el borrado por POP3 del 8.2, los alias del 10 y las averías del 11.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="15-parte-d-cuestionario">⁠15. Parte D: cuestionario<a class="headerlink" href="#15-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar con tu servidor y tu captura de Wireshark del apartado 7: tenlos a mano mientras lo haces.</p>
+<h2 id="16-ejercicios">⁠16. Ejercicios<a class="headerlink" href="#16-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: El recorrido de tu mensaje</p>
+<p>Con las líneas del registro del apartado 6.1, explica qué componente de Postfix interviene en cada paso (<code>smtpd</code>, <code>cleanup</code>, <code>qmgr</code>, <code>local</code>) y qué hace. ¿Qué significa el identificador de cola y para qué le sirve al administrador?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Suplantación</p>
+<p>En el apartado 6.2 has enviado un mensaje como <code>director@google.com</code>. ¿Lo ha aceptado tu servidor? ¿Qué diferencia hay entre el <code>MAIL FROM</code> y la cabecera <code>From:</code>? ¿Qué mecanismos impedirían en Internet que ese mensaje llegara como legítimo a un usuario de Gmail?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: MIME</p>
+<p>En tu captura de Wireshark, la frontera (<code>boundary</code>) es una cadena larga y aleatoria. ¿Por qué no se usa una palabra sencilla como <code>SEPARADOR</code>? ¿Por qué la imagen viaja codificada en Base64 y cuánto crece al hacerlo?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: POP3 o IMAP</p>
+<p>Si un usuario consulta su correo por <strong>POP3</strong> en el móvil y borra los mensajes del servidor, ¿podrá verlos después en el <strong>webmail</strong>? Justifícalo con tu prueba del apartado 8. ¿Qué protocolo recomendarías a una empresa cuyos empleados usan el portátil y el móvil?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Webmail</p>
+<p>¿Qué ventajas tiene ofrecer un webmail en una empresa de 500 empleados frente a configurar Thunderbird en cada ordenador? ¿Y algún inconveniente? ¿Por qué hemos instalado Roundcube desde su web y no con <code>apt</code>, y qué obligación nos crea eso?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: Diagnóstico</p>
+<p>Completa una tabla con las cuatro situaciones del apartado 11: qué código recibió el cliente (o qué estado anotó el registro), si el error es temporal o permanente y qué hace en cada caso el servidor que envía. ¿Por qué Postfix intentó entregar en <code>10.0.0.30</code> si <code>blog.apellido.test</code> no tiene MX?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 7: El límite de tamaño</p>
+<p>En el reto R1, ¿por qué se rechaza un adjunto de 4 MB si el límite es de 5 MB? Calcula el tamaño máximo aproximado del adjunto que admite tu servidor. ¿Qué propondrías a un usuario que necesita enviar un vídeo de 200 MB?</p>
+</div>
+<h2 id="17-entrega">⁠17. Entrega<a class="headerlink" href="#17-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 7. Si has hecho la ampliación, no hace falta explicarla: el informe ya la recoge.</li>
+</ol>
+<p>La <strong>ficha del servicio</strong> para los usuarios se entrega una sola vez para toda la unidad, con la <a href="3.xmpp-listas.html">T5.3</a>.</p>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Postfix, configuración básica: <a href="https://www.postfix.org/BASIC_CONFIGURATION_README.html">https://www.postfix.org/BASIC_CONFIGURATION_README.html</a></li>
+<li>Postfix, lista de parámetros (<code>postconf(5)</code>): <a href="https://www.postfix.org/postconf.5.html">https://www.postfix.org/postconf.5.html</a></li>
+<li>Postfix, cómo depurar problemas: <a href="https://www.postfix.org/DEBUG_README.html">https://www.postfix.org/DEBUG_README.html</a></li>
+<li>Manual de <code>local(8)</code> y <code>.forward</code>: <a href="https://www.postfix.org/local.8.html">https://www.postfix.org/local.8.html</a></li>
+<li>Manual de <code>aliases(5)</code>: <a href="https://www.postfix.org/aliases.5.html">https://www.postfix.org/aliases.5.html</a></li>
+<li>Ubuntu Server, instalación de Postfix: <a href="https://documentation.ubuntu.com/server/how-to/mail-services/install-postfix/">https://documentation.ubuntu.com/server/how-to/mail-services/install-postfix/</a></li>
+<li>Dovecot 2.4, ubicación de los buzones: <a href="https://doc.dovecot.org/2.4.2/core/config/mail_location.html">https://doc.dovecot.org/2.4.2/core/config/mail_location.html</a></li>
+<li>Roundcube, descargas: <a href="https://roundcube.net/download/">https://roundcube.net/download/</a></li>
+<li>Roundcube, instalación: <a href="https://github.com/roundcube/roundcubemail/wiki/Installation">https://github.com/roundcube/roundcubemail/wiki/Installation</a></li>
+<li>swaks: <a href="https://jetmore.org/john/code/swaks/">https://jetmore.org/john/code/swaks/</a></li>
+<li>Wireshark, filtros de SMTP: <a href="https://www.wireshark.org/docs/dfref/s/smtp.html">https://www.wireshark.org/docs/dfref/s/smtp.html</a></li>
+<li>RFC 5321 (SMTP): <a href="https://datatracker.ietf.org/doc/html/rfc5321">https://datatracker.ietf.org/doc/html/rfc5321</a></li>
+<li>RFC 9051 (IMAP4rev2): <a href="https://datatracker.ietf.org/doc/html/rfc9051">https://datatracker.ietf.org/doc/html/rfc9051</a></li>
+<li>RFC 1939 (POP3): <a href="https://datatracker.ietf.org/doc/html/rfc1939">https://datatracker.ietf.org/doc/html/rfc1939</a></li>
+<li>RFC 2045 (MIME): <a href="https://datatracker.ietf.org/doc/html/rfc2045">https://datatracker.ietf.org/doc/html/rfc2045</a></li>
+<li>RFC 7505 (MX nulo): <a href="https://datatracker.ietf.org/doc/html/rfc7505">https://datatracker.ietf.org/doc/html/rfc7505</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>

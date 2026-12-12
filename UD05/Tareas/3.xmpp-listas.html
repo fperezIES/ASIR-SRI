@@ -1,0 +1,2017 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/ASIR-SRI/UD05/Tareas/3.xmpp-listas.html">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Mensajería instantánea con XMPP y listas de distribución - Servicios de Red e Internet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mensajeria-instantanea-con-xmpp-y-listas-de-distribucion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-header__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Servicios de Red e Internet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mensajería instantánea con XMPP y listas de distribución
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Servicios de Red e Internet" class="md-nav__button md-logo" aria-label="Servicios de Red e Internet" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Servicios de Red e Internet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../0-presentacion-modulo-SRI.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo SRI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD00/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD00. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD00. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/1.Historia-internet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Historia de Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/2.Introduccion-servicios-red.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Introducción a los servicios de red e Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD00/3.Virtualizacion-OS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Virtualización de servidores y clientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. DHCP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. DHCP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.DHCP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Protocolo DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.APIPA-SLAAC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Autoconfiguración sin servidor: APIPA y SLAAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.DHCP-seguidad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad en DHCP: amenazas y mitigaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. DNS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. DNS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.Introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción al DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.Registro-dominios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Registro y gestión de un dominio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.Operacion-administracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Operación y administración del servicio DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.Seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Seguridad y protección del sistema de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Servicio web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Servicio web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.http.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. El protocolo HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.servidores-virtual-hosts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Servidores web: configuración, módulos y virtual hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.Seguridad-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Seguridad del servidor web: acceso, autenticación y HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.Arquitecturas-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Arquitecturas web: contenido dinámico, caché y monitorización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD04/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Transferencia de ficheros
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. La evolución de la transferencia de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/2.sftp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. SFTP: transferencia segura sobre SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/3.alternativas-webdav-s3-p2p.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Alternativas modernas: WebDAV, S3, P2P y la nube
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/4.ftp-ftps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. El protocolo clásico: FTP y FTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD04/5.clientes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Clientes para la transferencia y sincronización de ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD05. Correo y mensajería
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD05. Correo y mensajería
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.Slides-Correo.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Diapositivas: Correo electrónico y mensajería
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.Fundamentos-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Fundamentos del correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.Seguridad-correo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Seguridad en el correo electrónico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.Mensajeria-instantanea.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Mensajería instantánea y colaboración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.Listas-noticias.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Listas de distribución y grupos de noticias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mensajeria-instantanea-con-xmpp-y-listas-de-distribucion"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-1.9l10-10V8l-6-6zm7 1.5L18.5 9H13zm7.1 9.5c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-2 1.8L12 20.9V23h2.1l6.1-6.1z"/></svg></span> Mensajería instantánea con XMPP y listas de distribución<a class="headerlink" href="#mensajeria-instantanea-con-xmpp-y-listas-de-distribucion" title="Permanent link">&para;</a></h1>
+<h2 id="1-introduccion">⁠1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h2>
+<p>El correo sirve para comunicarse con personas concretas; para hablar en tiempo real se usa la <strong>mensajería instantánea</strong>, y para comunicarse con <strong>grupos</strong>, las <strong>listas de distribución</strong>. En esta práctica añadirás a tu servidor las dos cosas:</p>
+<ul>
+<li>Un servidor <strong>XMPP</strong> (<strong>Prosody</strong>), el protocolo abierto y federado de mensajería del IETF: las direcciones tienen la forma <code>usuario@dominio</code>, como en el correo. Lo usarás con un cliente gráfico (<strong>Gajim</strong>) y uno de texto (<strong>Profanity</strong>).</li>
+<li>Listas de distribución con <strong>mlmmj</strong>, sobre el servidor de correo de las prácticas anteriores: una lista de discusión y, en el reto, una de anuncios.</li>
+</ul>
+<p>Al final redactarás la <strong>ficha del servicio</strong> de toda la unidad para los usuarios. Repasa antes la teoría de <a href="../3.Mensajeria-instantanea.html#33-xmpp">mensajería instantánea</a> y de <a href="../4.Listas-noticias.html#41-listas-de-distribucion">listas de distribución</a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo se trabaja esta práctica</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué haces</th>
+<th>Tiempo orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Guiada</strong></td>
+<td>Publicas el servidor XMPP en el DNS con registros SRV, instalas Prosody con un certificado de tu CA, creas cuentas, chateas con Gajim y Profanity, miras el tráfico con Wireshark y montas una lista de distribución con mlmmj.</td>
+<td>2 h 30 min</td>
+</tr>
+<tr>
+<td><strong>B. Reto</strong></td>
+<td>Consigues un objetivo <strong>sin instrucciones paso a paso</strong>: una lista de anuncios.</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><strong>Ampliación</strong> (optativa)</td>
+<td>Dos objetivos más, también sin instrucciones: federar tu servidor XMPP con el de otra sede y moderar las altas de una lista. <strong>Sube nota</strong>; si no la haces, el <em>script</em> no lo cuenta como fallo.</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td><strong>C. Comprobación</strong></td>
+<td>Ejecutas un <em>script</em> en el cliente y en <code>srv</code>, que comprueba tu laboratorio y genera los <strong>informes</strong> con las evidencias.</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>D. Cuestionario</strong></td>
+<td>Respondes en Aules un cuestionario sobre lo que has visto en tu laboratorio.</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><strong>E. Ficha del servicio</strong></td>
+<td>Redactas la ficha para los usuarios de toda la unidad: correo, mensajería y listas.</td>
+<td>45 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-objetivos">⁠2. Objetivos<a class="headerlink" href="#2-objetivos" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Instalar y configurar un servicio de <strong>mensajería instantánea</strong> (RA6, CE b).</li>
+<li>Usar clientes <strong>gráficos</strong> y <strong>de texto</strong> de mensajería instantánea (CE c).</li>
+<li>Instalar y configurar un servicio de <strong>listas de distribución</strong> (CE e) y determinar el <strong>tipo de lista</strong> y los <strong>modos de acceso</strong> (CE f).</li>
+<li><strong>Crear cuentas</strong> y verificar el acceso de los usuarios a la mensajería y a las listas (CE g).</li>
+<li>Elaborar la <strong>documentación</strong> del servicio para los usuarios (RA5 CE i y RA6 CE h).</li>
+<li><em>Ampliación</em>: <strong>federar</strong> dos servidores XMPP y <strong>moderar</strong> las altas de una lista.</li>
+</ul>
+<h2 id="3-escenario">⁠3. Escenario<a class="headerlink" href="#3-escenario" title="Permanent link">&para;</a></h2>
+<p>Todo se instala en <code>srv-apellido</code> (<code>10.0.0.25</code>), junto al correo. <strong>Sustituye <code>apellido</code> por el tuyo en toda la práctica.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Máquina</th>
+<th>IP</th>
+<th>Papel en esta práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ns1-apellido</code></td>
+<td><code>10.0.0.10</code></td>
+<td>DNS: registros SRV de XMPP</td>
+</tr>
+<tr>
+<td><code>srv-apellido</code></td>
+<td><code>10.0.0.25</code></td>
+<td><strong>Servidor XMPP</strong> (Prosody) y <strong>listas</strong> (mlmmj, con el Postfix de la T5.1)</td>
+</tr>
+<tr>
+<td>Cliente Xubuntu</td>
+<td>por DHCP</td>
+<td>Gajim, Profanity, Wireshark, Thunderbird</td>
+</tr>
+<tr>
+<td><code>wp-apellido</code></td>
+<td><code>10.0.0.30</code></td>
+<td>Solo en la ampliación A1: el servidor XMPP de otra sede</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dominio XMPP</td>
+<td><code>apellido.test</code> (direcciones <code>ana@apellido.test</code>, <code>luis@apellido.test</code>)</td>
+</tr>
+<tr>
+<td>Salas de chat</td>
+<td><code>conference.apellido.test</code> (por ejemplo, <code>sistemas@conference.apellido.test</code>)</td>
+</tr>
+<tr>
+<td>Puertos</td>
+<td>5222/tcp (clientes, <em>c2s</em>) y 5269/tcp (entre servidores, <em>s2s</em>)</td>
+</tr>
+<tr>
+<td>Listas</td>
+<td><code>alumnos@apellido.test</code> (guiada) y <code>avisos@apellido.test</code> (reto)</td>
+</tr>
+</tbody>
+</table>
+<p>En Prosody, los usuarios <strong>no</strong> son usuarios del sistema: se guardan en su propia base de datos.</p>
+<h2 id="4-parte-a-guiada-el-servidor-xmpp-en-el-dns">⁠4. Parte A (guiada): el servidor XMPP en el DNS<a class="headerlink" href="#4-parte-a-guiada-el-servidor-xmpp-en-el-dns" title="Permanent link">&para;</a></h2>
+<p>Un cliente XMPP que quiere conectarse como <code>ana@apellido.test</code> pregunta al DNS por el registro <strong>SRV</strong> <code>_xmpp-client._tcp.apellido.test</code>, que le dice <strong>en qué máquina y en qué puerto</strong> está el servidor (lo viste en la <a href="../../UD02/1.Introduccion.html">teoría de DNS</a>). Los otros servidores, para la federación, preguntan por <code>_xmpp-server._tcp</code>. Si no hay SRV, se usa el registro A del dominio.</p>
+<p><strong>En ns1</strong>, añade a la zona (y sube el serial):</p>
+<div class="language-text highlight"><span class="filename">/etc/bind/db.apellido.test (fragmento)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>; Mensajería instantánea (XMPP) en srv
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>xmpp               IN A    10.0.0.25
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>_xmpp-client._tcp  IN SRV  0 5 5222 xmpp.apellido.test.
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>_xmpp-server._tcp  IN SRV  0 5 5269 xmpp.apellido.test.
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>conference         IN CNAME xmpp
+</span></code></pre></div>
+<ul>
+<li>En un SRV, los números son la <strong>prioridad</strong> (<code>0</code>), el <strong>peso</strong> (<code>5</code>) y el <strong>puerto</strong>; después va el nombre de la máquina, que debe tener un registro A (no puede ser un CNAME).</li>
+<li><code>conference</code> es el servicio de salas de chat.</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>apellido.test<span class="w"> </span>/etc/bind/db.apellido.test
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>rndc<span class="w"> </span>reload<span class="w"> </span>apellido.test
+</span></code></pre></div>
+<p>En el <strong>router</strong>, vacía la caché de la zona (<code>sudo unbound-control flush_zone apellido.test</code>) y comprueba desde el <strong>cliente</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>dig<span class="w"> </span>_xmpp-client._tcp.apellido.test<span class="w"> </span>SRV<span class="w"> </span>+short
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>dig<span class="w"> </span>_xmpp-server._tcp.apellido.test<span class="w"> </span>SRV<span class="w"> </span>+short
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real (garcia.test)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>0 5 5222 xmpp.garcia.test.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>0 5 5269 xmpp.garcia.test.
+</span></code></pre></div>
+<h2 id="5-parte-a-guiada-prosody-con-un-certificado-de-tu-ca">⁠5. Parte A (guiada): Prosody con un certificado de tu CA<a class="headerlink" href="#5-parte-a-guiada-prosody-con-un-certificado-de-tu-ca" title="Permanent link">&para;</a></h2>
+<h3 id="51-instalacion">⁠5.1. Instalación<a class="headerlink" href="#51-instalacion" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>prosody
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>about<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w">        </span><span class="c1"># Prosody 13.0.4</span>
+</span></code></pre></div>
+<p>La configuración está en <code>/etc/prosody/</code>:</p>
+<ul>
+<li><code>prosody.cfg.lua</code>: configuración general, escrita en el lenguaje Lua.</li>
+<li><code>conf.avail/</code> y <code>conf.d/</code>: un fichero por dominio disponible y enlaces a los activos, como <code>sites-available</code> y <code>sites-enabled</code> en Apache.</li>
+<li><code>certs/</code>: certificados de cada dominio.</li>
+</ul>
+<p>Ubuntu trae un dominio de ejemplo, <code>localhost</code>. Desactívalo para que no moleste en las comprobaciones: borra su enlace (<code>sudo rm /etc/prosody/conf.d/localhost.cfg.lua</code>) y, en <code>prosody.cfg.lua</code>, comenta la línea <code>VirtualHost "localhost"</code> (<code>--VirtualHost "localhost"</code>; en Lua los comentarios empiezan por <code>--</code>).</p>
+<p>Revisa (sin cambiarlas) las opciones de seguridad de <code>prosody.cfg.lua</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'^\s*(admins|allow_registration|c2s_require_encryption|s2s_secure_auth|authentication)'</span><span class="w"> </span>/etc/prosody/prosody.cfg.lua
+</span></code></pre></div>
+<p>Verás <code>s2s_secure_auth = true</code> (los servidores deben demostrar su identidad con un certificado válido) y <code>authentication = "internal_hashed"</code> (las contraseñas se guardan con un <em>hash</em>). <code>allow_registration</code> no aparece: su valor por defecto es <code>false</code>, así que solo el administrador crea cuentas. <code>c2s_require_encryption</code> tampoco: por defecto es <code>true</code>.</p>
+<h3 id="52-el-certificado">⁠5.2. El certificado<a class="headerlink" href="#52-el-certificado" title="Permanent link">&para;</a></h3>
+<p>Prosody exige TLS a los clientes, así que necesita un certificado que valga para el dominio, para las salas y para el nombre del servidor. Como siempre: la clave y la solicitud en <code>srv</code>, la firma con tu CA en el cliente.</p>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-newkey<span class="w"> </span>rsa:3072<span class="w"> </span>-nodes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>-keyout<span class="w"> </span>/etc/prosody/certs/apellido.test.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>-subj<span class="w"> </span><span class="s2">"/CN=apellido.test"</span><span class="w"> </span>-out<span class="w"> </span>~/apellido.test-xmpp.csr
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:prosody<span class="w"> </span>/etc/prosody/certs/apellido.test.key
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/prosody/certs/apellido.test.key
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En el cliente</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>~/ca
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>scp<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:apellido.test-xmpp.csr<span class="w"> </span>.
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>xmpp.ext<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s">basicConstraints = CA:FALSE</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s">keyUsage = digitalSignature, keyEncipherment</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s">extendedKeyUsage = serverAuth, clientAuth</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="s">subjectAltName = DNS:apellido.test, DNS:conference.apellido.test, DNS:xmpp.apellido.test</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="s">EOF</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>apellido.test-xmpp.csr<span class="w"> </span>-CA<span class="w"> </span>ca-apellido.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca-apellido.key<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span>-CAcreateserial<span class="w"> </span>-days<span class="w"> </span><span class="m">825</span><span class="w"> </span>-extfile<span class="w"> </span>xmpp.ext<span class="w"> </span>-out<span class="w"> </span>apellido.test-xmpp.crt
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>scp<span class="w"> </span>apellido.test-xmpp.crt<span class="w"> </span>&lt;tu_usuario&gt;@10.0.0.25:
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">En srv</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>~/apellido.test-xmpp.crt<span class="w"> </span>/etc/prosody/certs/apellido.test.crt
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:prosody<span class="w"> </span>/etc/prosody/certs/apellido.test.crt
+</span></code></pre></div>
+<p><code>clientAuth</code> en el uso extendido permite usar el mismo certificado cuando <strong>tu</strong> servidor se conecta a otro (federación, ampliación A1). Prosody busca solo el certificado de cada dominio en <code>certs/</code> por su nombre.</p>
+<h3 id="53-el-dominio-y-las-salas">⁠5.3. El dominio y las salas<a class="headerlink" href="#53-el-dominio-y-las-salas" title="Permanent link">&para;</a></h3>
+<div class="language-lua highlight"><span class="filename">/etc/prosody/conf.avail/apellido.test.cfg.lua</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">-- Dominio de los usuarios: ana@apellido.test, luis@apellido.test...</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nv">VirtualHost</span><span class="w"> </span><span class="s2">"apellido.test"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1">-- Salas de chat (MUC): sala@conference.apellido.test</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nv">Component</span><span class="w"> </span><span class="s2">"conference.apellido.test"</span><span class="w"> </span><span class="s2">"muc"</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nv">modules_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"muc_mam"</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">-- historial de las salas</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nv">restrict_room_creation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"local"</span><span class="w">  </span><span class="c1">-- solo los usuarios del servidor crean salas</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/etc/prosody/conf.avail/apellido.test.cfg.lua<span class="w"> </span>/etc/prosody/conf.d/
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>check<span class="w"> </span>config
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>check<span class="w"> </span>certs
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>prosody
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">':(5222|5269)\s'</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.0.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">5222</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real de check certs</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Checking certificates...
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Checking certificate for conference.garcia.test
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  Certificate: /etc/prosody/certs/garcia.test.crt
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Checking certificate for garcia.test
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  Certificate: /etc/prosody/certs/garcia.test.crt
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>All checks passed, congratulations!
+</span></code></pre></div>
+<p>Prosody escucha en el 5222 y en el 5269 (en <code>ss</code> el proceso aparece como <code>lua5.4</code>). Desde el <strong>cliente</strong>, comprueba que el 5222 negocia TLS con tu certificado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>xmpp.apellido.test:5222<span class="w"> </span>-starttls<span class="w"> </span>xmpp<span class="w"> </span>-xmpphost<span class="w"> </span>apellido.test<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span>-verify_hostname<span class="w"> </span>apellido.test<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'subject=|issuer=|Verify return'</span>
+</span></code></pre></div>
+<h3 id="54-cuentas-de-usuario">⁠5.4. Cuentas de usuario<a class="headerlink" href="#54-cuentas-de-usuario" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>adduser<span class="w"> </span>ana@apellido.test
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>adduser<span class="w"> </span>luis@apellido.test
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>shell<span class="w"> </span><span class="s1">'user:list("apellido.test")'</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>OK: Created ana@garcia.test with role 'prosody:member'
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>OK: Created luis@garcia.test with role 'prosody:member'
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>...
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>luis@garcia.test
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>ana@garcia.test
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>OK: Showing all 2 users
+</span></code></pre></div>
+<p>Prosody 13 asigna un <strong>rol</strong> a cada cuenta (<code>prosody:member</code>, <code>prosody:admin</code>...). <code>prosodyctl shell</code> abre la consola de administración del servidor en marcha (si <code>adduser</code> responde <code>Connection error</code>, espera unos segundos: Prosody todavía está arrancando).</p>
+<h2 id="6-parte-a-guiada-los-clientes">⁠6. Parte A (guiada): los clientes<a class="headerlink" href="#6-parte-a-guiada-los-clientes" title="Permanent link">&para;</a></h2>
+<h3 id="61-cliente-grafico-gajim">⁠6.1. Cliente gráfico: Gajim<a class="headerlink" href="#61-cliente-grafico-gajim" title="Permanent link">&para;</a></h3>
+<p>En el <strong>cliente Xubuntu</strong>, instala Gajim, Profanity y Wireshark (<code>sudo apt install -y gajim profanity wireshark</code>) y empieza a capturar con Wireshark en la interfaz de la LAN, con el filtro <code>tcp.port == 5222</code>.</p>
+<ol>
+<li>Abre Gajim. En el asistente <strong>Añadir cuenta</strong>, escribe <code>ana@apellido.test</code> y su contraseña y pulsa <strong>Iniciar sesión</strong>. Gajim guarda la contraseña en el llavero del escritorio: la primera vez te pedirá una contraseña para crearlo.</li>
+<li>Gajim no muestra ningún aviso de certificado: usa los certificados de confianza del sistema, que incluyen tu CA desde la T3.3. Pulsa <strong>Conectar</strong>.</li>
+</ol>
+<h3 id="62-cliente-de-texto-profanity">⁠6.2. Cliente de texto: Profanity<a class="headerlink" href="#62-cliente-de-texto-profanity" title="Permanent link">&para;</a></h3>
+<p><strong>Profanity</strong> es un cliente XMPP para la terminal. Abre una terminal (en el cliente o en cualquier máquina de la red) y conéctate como Luis:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>profanity
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>/connect luis@apellido.test
+</span></code></pre></div>
+<p>Escribe la contraseña. Profanity también confía en tu CA y no pregunta por el certificado. Las órdenes empiezan por <code>/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/sub request ana@apellido.test</code></td>
+<td>Pide ver la <strong>presencia</strong> de Ana (suscripción).</td>
+</tr>
+<tr>
+<td><code>/sub allow ana@apellido.test</code></td>
+<td>Acepta que Ana vea tu presencia.</td>
+</tr>
+<tr>
+<td><code>/roster</code></td>
+<td>Muestra los contactos, su estado de suscripción y su presencia.</td>
+</tr>
+<tr>
+<td><code>/msg ana@apellido.test Hola, Ana</code></td>
+<td>Abre una conversación y envía un mensaje.</td>
+</tr>
+<tr>
+<td><code>/status set away "Estoy en una reunión"</code></td>
+<td>Cambia el estado a ausente, con un mensaje.</td>
+</tr>
+<tr>
+<td><code>/status set online</code></td>
+<td>Vuelve a estar disponible.</td>
+</tr>
+<tr>
+<td><code>/join sistemas@conference.apellido.test</code></td>
+<td>Entra en una sala de chat (la crea si no existe).</td>
+</tr>
+<tr>
+<td><code>/win 1</code>, <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-arrow-left">Left</kbd></span> / <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-arrow-right">Right</kbd></span></td>
+<td>Cambia de ventana (consola, conversaciones, salas).</td>
+</tr>
+<tr>
+<td><code>/quit</code></td>
+<td>Sale.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-pruebas">⁠6.3. Pruebas<a class="headerlink" href="#63-pruebas" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Presencia</strong>: desde Profanity, pide la suscripción a Ana (<code>/sub request</code>). En Gajim aparece una <strong>Petición de contacto</strong> en las notificaciones (la campana): <strong>acéptala</strong> y añade a Luis como contacto. En Profanity, acepta también la de Ana (<code>/sub allow</code>). <code>/roster</code> debe mostrar <code>ana@apellido.test (Ana) - both</code>: los dos ven la presencia del otro.</li>
+<li><strong>Mensajes</strong>: conversad entre Ana (Gajim) y Luis (Profanity).</li>
+<li><strong>Estado</strong>: pon a Luis como ausente (<code>/status set away "Estoy en una reunión"</code>) y observa el cambio en Gajim.</li>
+<li><strong>Sala de chat</strong>: crea la sala <code>sistemas@conference.apellido.test</code> desde Profanity (<code>/join ...</code>). Una sala nueva queda <strong>bloqueada</strong> hasta que su creador la configura: Profanity lo avisa (<code>Room locked, requires configuration</code>). Acepta la configuración por defecto con <code>/room accept</code>. Después, en Gajim, pulsa <strong>+ → Iniciar conversación...</strong>, escribe la dirección de la sala y pulsa <strong>Entrar</strong>. Escribid desde los dos clientes. Gajim muestra también los mensajes anteriores a su entrada, gracias al historial de la sala (<code>muc_mam</code>).</li>
+</ol>
+<div class="language-text highlight"><span class="filename">Profanity (salida real, fragmento)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>17:30:26 ! -&gt; You have joined the room as luis, role: moderator, affiliation: owner
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>17:30:26 ! Room locked, requires configuration.
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>17:30:26 ! Use '/room accept' to accept the defaults
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>17:30:44 ! Room unlocked.
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>17:33:18 - ana: Hola, soy Ana, desde Gajim
+</span></code></pre></div>
+<h3 id="64-que-viaja-por-la-red">⁠6.4. Qué viaja por la red<a class="headerlink" href="#64-que-viaja-por-la-red" title="Permanent link">&para;</a></h3>
+<p>Detén la captura de Wireshark y sigue el flujo TCP de una conexión (si no la tienes desde el principio, desconecta y vuelve a conectar Profanity con <code>/disconnect</code> y <code>/connect</code> mientras capturas):</p>
+<div class="language-text highlight"><span class="filename">Inicio de una conexión c2s (salida real)</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>&lt;?xml version="1.0"?&gt;&lt;stream:stream to="garcia.test" xml:lang="en" version="1.0" xmlns="jabber:client" ...&gt;
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>&lt;?xml version='1.0'?&gt;&lt;stream:stream ... from='garcia.test'&gt;&lt;stream:features&gt;&lt;starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'...
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>&lt;starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/&gt;
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>&lt;proceed xmlns='urn:ietf:params:xml:ns:xmpp-tls'/&gt;
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>....(a partir de aquí, TLS: ilegible)....
+</span></code></pre></div>
+<p>XMPP es <strong>XML</strong>: el cliente abre un <em>stream</em>, el servidor anuncia lo que sabe hacer (<code>&lt;stream:features&gt;</code>) y el cliente pide <code>&lt;starttls/&gt;</code>. Tras el <code>&lt;proceed/&gt;</code>, todo va cifrado: la autenticación, la lista de contactos y los mensajes.</p>
+<h3 id="65-administracion">⁠6.5. Administración<a class="headerlink" href="#65-administracion" title="Permanent link">&para;</a></h3>
+<p>En <code>srv</code>, la consola de Prosody muestra quién está conectado y con qué seguridad:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>prosodyctl<span class="w"> </span>shell<span class="w"> </span><span class="s1">'c2s:show()'</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Session ID           | JID                                  | Role         | IPv  | Status  | Security  | SM          | CSI State
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>c2s5ca0e2ea0730      | ana@garcia.test/gajim.SNTZW2WD       | member       | IPv4 | online  | TLSv1.3   | yes         |
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>OK: 1 c2s sessions shown
+</span></code></pre></div>
+<p>El texto después de la <code>/</code> en el JID es el <strong>recurso</strong>: identifica cada dispositivo conectado. El registro está en <code>/var/log/prosody/prosody.log</code>: busca <code>Authenticated as</code> y <code>Stream encrypted</code>.</p>
+<h2 id="7-parte-a-guiada-una-lista-de-distribucion-con-mlmmj">⁠7. Parte A (guiada): una lista de distribución con mlmmj<a class="headerlink" href="#7-parte-a-guiada-una-lista-de-distribucion-con-mlmmj" title="Permanent link">&para;</a></h2>
+<p>Un alias como <code>ventas@</code> (T5.1) reparte el correo, pero los usuarios no pueden darse de alta ni de baja y cualquiera puede escribir. Un <strong>gestor de listas</strong> lo resuelve. Usarás <strong>mlmmj</strong>, un gestor ligero que se configura con ficheros y funciona sobre tu Postfix.</p>
+<h3 id="71-crear-la-lista">⁠7.1. Crear la lista<a class="headerlink" href="#71-crear-la-lista" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>mlmmj
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>mlmmj-make-ml<span class="w"> </span>-L<span class="w"> </span>alumnos<span class="w"> </span>-s<span class="w"> </span>/var/spool/mlmmj<span class="w"> </span>-d<span class="w"> </span>apellido.test<span class="w"> </span>-c<span class="w"> </span>nobody<span class="w"> </span>-t<span class="w"> </span>en<span class="w"> </span>-a
+</span></code></pre></div>
+<ul>
+<li><code>-L alumnos</code>: nombre de la lista (<code>alumnos@apellido.test</code>); <code>-s</code>: directorio de las listas; <code>-d</code>: dominio.</li>
+<li><code>-c nobody</code>: Postfix ejecuta los programas de los alias con el usuario <code>nobody</code>, así que el directorio de la lista debe ser suyo.</li>
+<li><code>-t en</code>: idioma de los mensajes automáticos (mlmmj no trae textos en español).</li>
+<li><code>-a</code>: añade el alias de la lista a <code>/etc/aliases</code>.</li>
+</ul>
+<p>Pregunta la dirección del <strong>propietario</strong>: escribe <code>ucorreo1@apellido.test</code>. A la pregunta de la <code>crontab</code>, contesta <code>n</code>: Ubuntu ya incluye la tarea de mantenimiento en <code>/etc/cron.d/mlmmj</code>. Después, regenera los alias:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>grep<span class="w"> </span>alumnos<span class="w"> </span>/etc/aliases<span class="w">      </span><span class="c1"># alumnos:  "|/usr/bin/mlmmj-receive -L /var/spool/mlmmj/alumnos/"</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>newaliases
+</span></code></pre></div>
+<p>El alias entrega el correo de <code>alumnos@</code> a un <strong>programa</strong>, <code>mlmmj-receive</code>, en lugar de a un buzón.</p>
+<h3 id="72-altas">⁠7.2. Altas<a class="headerlink" href="#72-altas" title="Permanent link">&para;</a></h3>
+<p><strong>Por el administrador</strong> (las órdenes de mlmmj exigen la ruta completa):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo<span class="w"> </span>/usr/bin/mlmmj-sub<span class="w"> </span>-L<span class="w"> </span>/var/spool/mlmmj/alumnos<span class="w"> </span>-a<span class="w"> </span>ucorreo2@apellido.test<span class="w"> </span>-c
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>sudo<span class="w"> </span>/usr/bin/mlmmj-list<span class="w"> </span>-L<span class="w"> </span>/var/spool/mlmmj/alumnos
+</span></code></pre></div>
+<p><code>-c</code> envía al nuevo suscriptor un mensaje de bienvenida. mlmmj se cambia solo al usuario propietario de la lista (<code>Changing to uid 65534, owner of /var/spool/mlmmj/alumnos.</code>).</p>
+<p><strong>Por correo</strong>: desde el webmail o Thunderbird, con <code>ucorreo1</code>, envía un mensaje a <code>alumnos+subscribe@apellido.test</code> (el asunto y el texto dan igual). Recibirás un mensaje <code>Confirm subscription to alumnos@apellido.test</code> cuya dirección de respuesta (<code>Reply-To: alumnos+confsub-...@apellido.test</code>) lleva un código: <strong>respóndelo</strong> para completar el alta. Es la <strong>doble confirmación</strong>: nadie puede suscribir a otra persona sin su permiso. Comprueba con <code>mlmmj-list</code> que ya aparece.</p>
+<h3 id="73-mensajes-a-la-lista">⁠7.3. Mensajes a la lista<a class="headerlink" href="#73-mensajes-a-la-lista" title="Permanent link">&para;</a></h3>
+<p>Con <code>ucorreo1</code>, escribe a <code>alumnos@apellido.test</code>. Los dos suscriptores deben recibirlo. Abre su código fuente: el remitente del sobre (<code>Return-Path</code>) es una dirección especial de la lista, con el suscriptor codificado, para gestionar los <strong>rebotes</strong>:</p>
+<div class="language-text highlight"><span class="filename">Salida real (fragmento)</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Return-Path: &lt;alumnos+bounces-1-ucorreo2=garcia.test@garcia.test&gt;
+</span></code></pre></div>
+<h3 id="74-cabeceras-y-modos-de-acceso">⁠7.4. Cabeceras y modos de acceso<a class="headerlink" href="#74-cabeceras-y-modos-de-acceso" title="Permanent link">&para;</a></h3>
+<p>El comportamiento de la lista se configura con <strong>ficheros</strong> en su directorio <code>control/</code>. Un fichero vacío activa una opción; uno con contenido, le da un valor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">cd</span><span class="w"> </span>/var/spool/mlmmj/alumnos/control
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"[alumnos]"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>nobody<span class="w"> </span>tee<span class="w"> </span>prefix<span class="w">        </span><span class="c1"># prefijo en el asunto</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>nobody<span class="w"> </span>touch<span class="w"> </span>subonlypost<span class="w">                    </span><span class="c1"># solo los suscriptores pueden escribir</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>sudo<span class="w"> </span>-u<span class="w"> </span>nobody<span class="w"> </span>touch<span class="w"> </span>closedlist<span class="w">                     </span><span class="c1"># sin altas ni bajas por correo</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>sudo<span class="w"> </span>-u<span class="w"> </span>nobody<span class="w"> </span>tee<span class="w"> </span>customheaders<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="s">List-Id: Alumnado del curso &lt;alumnos.apellido.test&gt;</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="s">List-Post: &lt;mailto:alumnos@apellido.test&gt;</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="s">List-Unsubscribe: &lt;mailto:alumnos+unsubscribe@apellido.test&gt;</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="s">List-Help: &lt;mailto:alumnos+help@apellido.test&gt;</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="s">EOF</span>
+</span></code></pre></div>
+<p><code>customheaders</code> añade a cada mensaje las cabeceras de lista del RFC 2369 y del RFC 2919: los clientes de correo las usan para mostrar un botón de baja y para filtrar. Las opciones están explicadas en <code>/usr/share/doc/mlmmj/TUNABLES.md.gz</code> (<code>zless</code>).</p>
+<p>Escribe de nuevo a la lista con <code>ucorreo1</code> y comprueba el prefijo <code>[alumnos]</code> en el asunto y las cabeceras <code>List-*</code>. Después, prueba a escribir a la lista desde una dirección que <strong>no</strong> está suscrita: <code>admin@apellido.test</code> (el alias de la T5.1, que recibe <code>ucorreo1</code>). Como el cliente ya no puede enviar por el puerto 25 (T5.2), hazlo desde <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s2">"From: Admin &lt;admin@apellido.test&gt;\nTo: alumnos@apellido.test\nSubject: No estoy suscrito\n\nHola\n"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>sendmail<span class="w"> </span>-f<span class="w"> </span>admin@apellido.test<span class="w"> </span>alumnos@apellido.test
+</span></code></pre></div>
+<p>El mensaje no se reparte y el remitente recibe un aviso <code>Post to alumnos@apellido.test denied: No estoy suscrito</code>, con su mensaje adjunto.</p>
+<h2 id="8-parte-b-reto">⁠8. Parte B: reto<a class="headerlink" href="#8-parte-b-reto" title="Permanent link">&para;</a></h2>
+<h3 id="81-r1-una-lista-de-anuncios">⁠8.1. R1: una lista de anuncios<a class="headerlink" href="#81-r1-una-lista-de-anuncios" title="Permanent link">&para;</a></h3>
+<p>El centro quiere una lista <strong>de anuncios</strong>, <code>avisos@apellido.test</code>, para comunicar avisos a todos: solo <code>ucorreo1</code> (la dirección) puede escribir en ella; los demás suscriptores solo reciben. Las altas las hace únicamente el administrador. Suscribe a <code>ucorreo1</code> y a <code>ucorreo2</code>.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li><code>mlmmj-list</code> de <code>avisos</code> muestre las dos cuentas;</li>
+<li>un mensaje de <code>ucorreo1</code> a <code>avisos@apellido.test</code> llegue a los dos suscriptores;</li>
+<li>un mensaje de <code>ucorreo2</code> a la lista <strong>no</strong> se reparta y <code>ucorreo2</code> reciba un aviso <code>Post to avisos@apellido.test denied</code>;</li>
+<li>un mensaje a <code>avisos+subscribe@apellido.test</code> no dé de alta a nadie.</li>
+</ul>
+<details class="tip">
+<summary>Pistas para R1</summary>
+<ul>
+<li>Crea la lista como <code>alumnos</code>. No te olvides de <code>newaliases</code>.</li>
+<li>Busca en <code>TUNABLES.md.gz</code> las opciones que limitan quién puede <strong>escribir</strong>. <code>subonlypost</code> no sirve: <code>ucorreo2</code> está suscrito. Hay una que se basa en la lista de <strong>moderadores</strong> (<code>control/moderators</code>).</li>
+<li>La opción que cierra las altas por correo ya la has usado con <code>alumnos</code>.</li>
+<li>Envía las pruebas autenticándote por el 587 (webmail, Thunderbird o <code>swaks</code>). Con <code>swaks</code>, pon siempre <code>--body "texto"</code>: con <code>--body ""</code> se queda esperando el texto del teclado.</li>
+</ul>
+</details>
+<h2 id="9-ampliacion-optativa">⁠9. Ampliación (optativa)<a class="headerlink" href="#9-ampliacion-optativa" title="Permanent link">&para;</a></h2>
+<p>Estos dos objetivos <strong>suben nota</strong>, pero no son obligatorios. En el informe del <em>script</em> aparecen en el bloque «Ampliación (optativa)»: lo que no hayas hecho sale marcado con <code>[  -  ]</code> y <strong>no cuenta como fallo</strong>.</p>
+<h3 id="91-a1-federacion-con-otra-sede">⁠9.1. A1: federación con otra sede<a class="headerlink" href="#91-a1-federacion-con-otra-sede" title="Permanent link">&para;</a></h3>
+<p>La gran ventaja de XMPP es la <strong>federación</strong>: los usuarios de <code>apellido.test</code> pueden hablar con los de otro dominio, cada uno en su servidor. Tu empresa abre una segunda sede, <code>sede2.apellido.test</code>, con su propio servidor XMPP en <code>wp-apellido</code> (<code>10.0.0.30</code>) y una cuenta <code>eva@sede2.apellido.test</code>. Monta ese servidor y haz que Luis y Eva puedan hablar.</p>
+<p><strong>Lo habrás conseguido cuando</strong>:</p>
+<ul>
+<li><code>dig _xmpp-server._tcp.sede2.apellido.test SRV +short</code> responda <code>0 5 5269 sede2.apellido.test.</code>;</li>
+<li>Luis (en <code>srv</code>) envíe un mensaje a <code>eva@sede2.apellido.test</code> y Eva lo reciba (conéctala con otra instancia de Profanity o en Gajim);</li>
+<li>en <code>srv</code>, <code>sudo prosodyctl shell 's2s:show()'</code> muestre las conexiones con <code>sede2.apellido.test</code> con <code>TLSv1.3</code> y <code>SASL</code> <code>Succeeded</code> (los servidores se identifican con sus certificados, sin <em>dialback</em>).</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A1</summary>
+<ul>
+<li>En <code>wp</code>: Prosody con un <code>VirtualHost "sede2.apellido.test"</code>, un certificado de tu CA para ese nombre y el puerto 5269 abierto para la LAN (también en <code>srv</code>). Como <code>s2s_secure_auth = true</code>, cada servidor debe <strong>confiar en tu CA</strong> (<code>update-ca-certificates</code>).</li>
+<li>En la zona, <code>sede2</code> necesita un registro A y sus SRV.</li>
+<li>Si el mensaje falla con <code>Server-to-server connection failed: unable to resolve service</code>, el problema es el DNS <strong>de Prosody</strong>: no usa el resolutor del sistema, sino su propia copia de libunbound, que responde «no existe» a cualquier nombre de <code>.test</code>, un dominio reservado (RFC 6761). Es lo mismo que te pasó con el Unbound del router en la UD02 (<code>local-zone: "test." nodefault</code>). En el laboratorio, la solución es que Prosody lea <code>/etc/hosts</code>, con la línea <code>unbound = { hoststxt = true }</code> (no está en la documentación web; la verás en <code>/usr/lib/prosody/net/unbound.lua</code>). Ponla en la parte <strong>global</strong> de <code>prosody.cfg.lua</code>, antes de los <code>VirtualHost</code> (si va al final del fichero, solo se aplica al último dominio), y añade a <code>/etc/hosts</code> de cada servidor el nombre del otro. Los SRV no se pueden poner en <code>/etc/hosts</code>, pero XMPP usa el registro A del dominio cuando no encuentra el SRV. Con un dominio real no haría falta nada de esto.</li>
+<li><code>/var/log/prosody/prosody.log</code> dice si la conexión s2s se completa (<code>Outgoing s2s connection ... complete</code>) o por qué falla.</li>
+</ul>
+</details>
+<h3 id="92-a2-altas-con-aprobacion">⁠9.2. A2: altas con aprobación<a class="headerlink" href="#92-a2-altas-con-aprobacion" title="Permanent link">&para;</a></h3>
+<p>La lista <code>alumnos</code> debe aceptar altas <strong>por correo</strong> otra vez, pero cada alta debe <strong>aprobarla el propietario</strong> (<code>ucorreo1</code>) después de que el interesado la confirme.</p>
+<p><strong>Lo habrás conseguido cuando</strong>, tras dar de baja a <code>ucorreo2</code> y pedir de nuevo el alta desde su cuenta:</p>
+<ul>
+<li><code>ucorreo2</code> reciba la petición de confirmación y, al confirmarla, un aviso <code>Awaiting permission to join alumnos@apellido.test</code>;</li>
+<li><code>ucorreo1</code> reciba <code>Subscription request for alumnos@apellido.test: ucorreo2@apellido.test</code> y, al aprobarla, <code>ucorreo2</code> vuelva a aparecer en <code>mlmmj-list</code>;</li>
+<li>el registro de la lista (<code>/var/spool/mlmmj/alumnos/mlmmj.operation.log</code>) recoja la aprobación (<code>permitted</code>).</li>
+</ul>
+<details class="tip">
+<summary>Pistas para A2</summary>
+<ul>
+<li>La baja: <code>/usr/bin/mlmmj-unsub</code>.</li>
+<li>En <code>TUNABLES.md.gz</code>, busca la opción de <strong>moderar las suscripciones</strong>. Para que las altas por correo vuelvan a funcionar, tendrás que quitar una opción que pusiste en el apartado 7.4.</li>
+<li>El propietario aprueba <strong>respondiendo</strong> al aviso: mira su dirección de respuesta.</li>
+</ul>
+</details>
+<h2 id="10-parte-c-comprobacion-e-informe">⁠10. Parte C: comprobación e informe<a class="headerlink" href="#10-parte-c-comprobacion-e-informe" title="Permanent link">&para;</a></h2>
+<p>El <em>script</em> <code>comprobar-mensajeria.sh</code> comprueba tu laboratorio y genera un informe de texto. En <code>srv</code> solo consulta. En el cliente comprueba el DNS, el TLS del servidor XMPP y las listas (envía un mensaje autenticado a <code>avisos@</code> desde <code>ucorreo2</code>, que debe rechazarse). Ejecútalo primero en el <strong>cliente</strong> y después en <code>srv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>wget<span class="w"> </span>https://fperezies.github.io/ASIR-SRI/UD05/Tareas/scripts/comprobar-mensajeria.sh
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>bash<span class="w"> </span>comprobar-mensajeria.sh<span class="w"> </span>cliente<span class="w">       </span><span class="c1"># en el cliente (necesita openssl, dig y swaks)</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar-mensajeria.sh<span class="w"> </span>srv<span class="w">      </span><span class="c1"># en srv</span>
+</span></code></pre></div>
+<p>El <em>script</em> pregunta tu nombre, tu apellido, las IP y las cuentas. En el cliente pide la <strong>contraseña de <code>ucorreo2</code></strong>: no se muestra ni se guarda en el informe. Cada ejecución genera un fichero <code>informe-T5.3-&lt;modo&gt;-&lt;apellido&gt;-&lt;fecha&gt;.txt</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Haz antes la parte guiada completa</p>
+<p>Varias comprobaciones de <code>srv</code> buscan en los registros de Prosody y de las listas las huellas de las pruebas: conexiones de Gajim y Profanity, la sala <code>sistemas</code> y los mensajes a las listas.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Huella del laboratorio y sello del informe</p>
+<p>Al final del informe, el <em>script</em> añade una <strong>huella</strong> de la máquina: su identificador (<code>/etc/machine-id</code>), las direcciones MAC, la huella de la clave SSH del equipo y la fecha de instalación. Como el laboratorio es el mismo todo el curso, la huella de cada máquina debe coincidir en <strong>todos tus informes</strong>. En cualquier momento del curso se te puede pedir que arranques tu laboratorio y muestres <code>cat /etc/machine-id; ip -br link</code> para comprobarlo.</p>
+<p>La última línea es un <strong>sello</strong> (<code>SELLO: ...</code>) calculado a partir del contenido. <strong>No edites el informe</strong>: si cambia, el sello deja de coincidir y la entrega no es válida. Si algo sale mal, corrígelo y vuelve a ejecutar el <em>script</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">El informe no sustituye a entender lo que has hecho</p>
+<p>Las comprobaciones dicen <strong>si</strong> funciona, no <strong>por qué</strong>. En la defensa presencial tendrás que explicar tu configuración y resolver algún problema en tu propio laboratorio.</p>
+</div>
+<h2 id="11-parte-d-cuestionario">⁠11. Parte D: cuestionario<a class="headerlink" href="#11-parte-d-cuestionario" title="Permanent link">&para;</a></h2>
+<p>En Aules encontrarás el cuestionario de esta práctica. Algunas preguntas solo se pueden contestar con tu laboratorio: tenlo en marcha mientras lo haces.</p>
+<h2 id="12-ejercicios">⁠12. Ejercicios<a class="headerlink" href="#12-ejercicios" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Direcciones y DNS</p>
+<p>¿Qué tienen en común las direcciones XMPP y las de correo? ¿Qué registro DNS usa cada servicio para saber a qué servidor conectarse y qué información extra da un SRV frente a un MX?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Presencia y privacidad</p>
+<p>¿Qué es la <strong>presencia</strong> y por qué hace falta aceptar una suscripción para ver la de otro usuario? ¿Qué estado de suscripción mostraba <code>/roster</code> antes y después de que Ana aceptara? ¿Qué relación tiene con la privacidad?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Registro de cuentas</p>
+<p>¿Por qué dejamos <code>allow_registration</code> desactivado? ¿Qué podría pasar en un servidor público con el registro abierto? ¿Cómo darías de alta a 200 empleados?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Cifrado</p>
+<p>Con lo que viste en Wireshark, ¿qué parte de la conexión XMPP va en claro y cuál cifrada? ¿Puede el administrador del servidor leer las conversaciones? ¿Qué habría que usar para que no pudiera (repasa la teoría)?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Alias y lista</p>
+<p>¿Qué diferencias hay entre el alias <code>ventas</code> de la T5.1 y la lista <code>alumnos</code>? ¿Para qué sirven la doble confirmación, el <code>Return-Path</code> especial y las cabeceras <code>List-*</code>?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6: Tipos de lista</p>
+<p>Compara las listas <code>alumnos</code> y <code>avisos</code>: ¿de qué tipo es cada una? Indica, para cada una, el modo de suscripción, quién puede escribir y qué ficheros de <code>control/</code> lo determinan.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 7: XMPP o Mattermost</p>
+<p>Compara XMPP con una plataforma como Mattermost (teoría y práctica optativa T5.4): arquitectura, federación, clientes y uso típico en una empresa.</p>
+</div>
+<h2 id="13-entrega">⁠13. Entrega<a class="headerlink" href="#13-entrega" title="Permanent link">&para;</a></h2>
+<p>Sube a Aules:</p>
+<ol>
+<li>Los <strong>dos informes</strong> del <em>script</em> (<code>cliente</code> y <code>srv</code>), de la última ejecución y <strong>sin editar</strong> (con su huella y su sello).</li>
+<li>Un documento (PDF o texto) con las respuestas a los ejercicios 1 a 7.</li>
+<li>La <strong>ficha del servicio</strong> de comunicaciones de tu empresa, para <strong>toda la unidad</strong> (dos o tres páginas). Va dirigida a los <strong>usuarios</strong>, no a los administradores. Debe incluir:<ul>
+<li><strong>Correo</strong>: los datos para configurar un cliente (servidores, puertos, seguridad de la conexión y autenticación, con lo que montaste en la T5.2), qué hacer con el certificado de la CA, la dirección del <strong>webmail</strong>, el tamaño máximo de los mensajes (reto de la T5.1) y cómo enviar ficheros más grandes.</li>
+<li><strong>Correo cifrado</strong>: cuándo conviene firmar y cifrar un mensaje con OpenPGP y cómo comprobar la huella de la clave de un compañero.</li>
+<li><strong>Mensajería instantánea</strong>: la dirección de cada usuario, qué cliente usar (Gajim en el ordenador; cita alguno para el móvil), cómo añadir contactos y entrar en las salas, y qué no se debe enviar por el chat.</li>
+<li><strong>Listas</strong>: para qué sirve cada una (<code>alumnos</code> y <code>avisos</code>), cómo darse de alta y de baja, y quién puede escribir en cada una.</li>
+<li><strong>Recomendaciones de uso seguro</strong> (al menos cinco): contraseñas, <em>phishing</em> y remitentes falsos, adjuntos, redes wifi públicas...</li>
+</ul>
+</li>
+</ol>
+<p>Además, responde al <strong>cuestionario</strong> de Aules.</p>
+<h2 id="bibliografia-y-referencias">Bibliografía y referencias <!-- skip --><a class="headerlink" href="#bibliografia-y-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prosody, documentación: <a href="https://prosody.im/doc">https://prosody.im/doc</a></li>
+<li>Prosody, certificados: <a href="https://prosody.im/doc/certificates">https://prosody.im/doc/certificates</a></li>
+<li>Prosody, DNS (registros SRV y resolutor): <a href="https://prosody.im/doc/dns">https://prosody.im/doc/dns</a></li>
+<li>Prosody, salas de chat (MUC): <a href="https://prosody.im/doc/modules/mod_muc">https://prosody.im/doc/modules/mod_muc</a></li>
+<li>Prosody, consola de administración: <a href="https://prosody.im/doc/console">https://prosody.im/doc/console</a></li>
+<li>Gajim: <a href="https://gajim.org/">https://gajim.org/</a></li>
+<li>Profanity, guía de uso: <a href="https://profanity-im.github.io/userguide.html">https://profanity-im.github.io/userguide.html</a></li>
+<li>mlmmj: <a href="https://codeberg.org/mlmmj/mlmmj">https://codeberg.org/mlmmj/mlmmj</a></li>
+<li>RFC 6120, <em>XMPP: Core</em>: <a href="https://datatracker.ietf.org/doc/html/rfc6120">https://datatracker.ietf.org/doc/html/rfc6120</a></li>
+<li>RFC 6121, <em>XMPP: Instant Messaging and Presence</em>: <a href="https://datatracker.ietf.org/doc/html/rfc6121">https://datatracker.ietf.org/doc/html/rfc6121</a></li>
+<li>RFC 2782, registros SRV: <a href="https://datatracker.ietf.org/doc/html/rfc2782">https://datatracker.ietf.org/doc/html/rfc2782</a></li>
+<li>RFC 2369 y RFC 2919, cabeceras de las listas: <a href="https://datatracker.ietf.org/doc/html/rfc2369">https://datatracker.ietf.org/doc/html/rfc2369</a></li>
+<li>RFC 6761, nombres de dominio de uso especial (<code>.test</code>): <a href="https://datatracker.ietf.org/doc/html/rfc6761">https://datatracker.ietf.org/doc/html/rfc6761</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+    
+  </body>
+</html>
