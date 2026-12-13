@@ -70,7 +70,7 @@
 <text x="95" y="362" font-size="12" text-anchor="middle" font-weight="700" fill="#5e35b1" >o 465 (TLS implícito)</text>
 <text x="1165" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" >IMAP 143 / 993</text>
 <text x="1165" y="362" font-size="12" text-anchor="middle" font-weight="700" fill="#01579b" >POP3 110 / 995</text>
-<text x="30" y="420" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >1  El MUA entrega el mensaje a su servidor (envío autenticado).</text>
+<text x="30" y="420" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >1  El MUA entrega el mensaje al MSA de su organización con SMTP (envío autenticado).</text>
 <text x="640" y="420" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >2  El MTA pregunta al DNS por el registro MX de destino.test.</text>
 <text x="30" y="442" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >3  El MTA de origen lo transfiere al MTA de destino (SMTP entre servidores).</text>
 <text x="640" y="442" font-size="12.5" text-anchor="start" font-weight="400" fill="#455a64" >4  El MDA lo guarda en el buzón del usuario.   5  El MUA del destinatario lo recoge (IMAP o POP3).</text>
