@@ -1609,7 +1609,7 @@
 <p>Necesitas <code>sudo</code> en <code>srv</code> y en el cliente.</p>
 <div class="admonition tip">
 <p class="admonition-title">Si te falta memoria RAM</p>
-<p>En esta unidad no necesitas <code>wp</code> salvo en la ampliación de la T5.3, y ns2 se puede dejar apagada: el router resuelve tus nombres con ns1. Cómo bajar la RAM del router y de los servidores de nombres, en el <a href="../../UD03/Tareas/1.Apache-Install.html#2-escenario">escenario de la T3.1</a>.</p>
+<p>En esta unidad puedes dejar apagada la VM de WordPress de la T3.3 (<code>wp-apellido</code>, <code>10.0.0.30</code>): solo se usa en la ampliación de la T5.3. También puedes apagar <code>ns2-apellido</code>: el router resuelve tus nombres con <code>ns1-apellido</code>. Cómo bajar la RAM del router y de los servidores de nombres, en el <a href="../../UD03/Tareas/1.Apache-Install.html#2-escenario">escenario de la T3.1</a>.</p>
 </div>
 <h2 id="4-parte-a-guiada-el-dns-del-correo">⁠4. Parte A (guiada): el DNS del correo<a class="headerlink" href="#4-parte-a-guiada-el-dns-del-correo" title="Permanent link">&para;</a></h2>
 <p>Para enviar un mensaje a <code>ana@apellido.test</code>, un servidor de Internet pregunta al DNS <strong>qué servidor recibe el correo</strong> de <code>apellido.test</code> (registro <strong>MX</strong>). En la <a href="../../UD02/Tareas/T4.autoritativo-BIND.html">práctica de BIND</a> ya preparaste los registros del correo en tu zona, apuntando a <code>srv</code>. Compruébalos desde el <strong>cliente</strong>:</p>
@@ -1720,6 +1720,10 @@
 <p>Vamos a enviar un correo sin cliente de correo, escribiendo las órdenes de SMTP. En <strong><code>srv</code></strong>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">25</span>
 </span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Si no tienes <code>telnet</code>: <code>nc</code></p>
+<p>En muchos servidores no está instalado <code>telnet</code>, pero sí <code>nc</code> (<em>netcat</em>), que también abre una conexión TCP y deja escribir en ella: <code>nc -C localhost 25</code>. La opción <code>-C</code> termina cada línea con <code>CR LF</code>, como exige SMTP. Sin ella, <code>nc</code> envía solo <code>LF</code>: el Postfix de Ubuntu lo acepta, porque corrige esos finales de línea (<code>smtpd_forbid_bare_newline = normalize</code>), pero un servidor más estricto (por ejemplo, Postfix con el valor <code>reject</code>) responde con un error y cierra la conexión. Para salir de <code>nc</code>, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>.</p>
+</div>
 <p><strong>Espera el saludo <code>220</code></strong> y escribe estas líneas <strong>una a una</strong>, observando la respuesta del servidor después de cada una:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>EHLO cliente.apellido.test
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>MAIL FROM:&lt;ucorreo1@apellido.test&gt;
@@ -2055,7 +2059,7 @@
 </span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>                 (connect to blog.garcia.test[10.0.0.30]:25: No route to host)
 </span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>                                         web@blog.garcia.test
 </span></code></pre></div>
-<p>Como <code>blog.apellido.test</code> no tiene MX, Postfix intenta entregar en su registro A, <code>10.0.0.30</code>, pero allí no hay ningún servidor de correo (<code>Connection refused</code> si <code>wp</code> está encendida; <code>No route to host</code> si está apagada). Es un error <strong>temporal</strong>: el mensaje se queda en la cola (<code>status=deferred</code> en el registro) y Postfix lo reintentará durante días (<code>maximal_queue_lifetime</code>, 5 días) antes de devolverlo.</p>
+<p>Como <code>blog.apellido.test</code> no tiene MX, Postfix intenta entregar en su registro A, <code>10.0.0.30</code>, pero allí no hay ningún servidor de correo (<code>Connection refused</code> si <code>wp-apellido</code>, la VM de WordPress, está encendida; <code>No route to host</code> si está apagada). Es un error <strong>temporal</strong>: el mensaje se queda en la cola (<code>status=deferred</code> en el registro) y Postfix lo reintentará durante días (<code>maximal_queue_lifetime</code>, 5 días) antes de devolverlo.</p>
 <p>Para no esperar, borra el mensaje de la cola con su identificador:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>postsuper<span class="w"> </span>-d<span class="w"> </span>50924223D2<span class="w">       </span><span class="c1"># usa tu identificador</span>
 </span></code></pre></div>

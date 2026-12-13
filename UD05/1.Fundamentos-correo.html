@@ -2039,6 +2039,13 @@
 </figcaption>
 </figure>
 <h3 id="162-base64">⁠1.6.2. Base64<a class="headerlink" href="#162-base64" title="Permanent link">&para;</a></h3>
+<p><strong>¿Por qué hace falta codificar?</strong> SMTP es un protocolo de <strong>texto organizado en líneas</strong>, pensado para ASCII de 7 bits, y un fichero binario puede contener cualquier byte. Enviado tal cual, se estropearía por el camino:</p>
+<ul>
+<li>Los bytes con valor mayor que 127 no son ASCII de 7 bits: algunos servidores les quitaban el octavo bit y el fichero llegaba dañado.</li>
+<li>Los bytes 13 y 10 (<code>CR</code> y <code>LF</code>) se tomarían como saltos de línea, y algunos servidores los cambian al pasar el mensaje.</li>
+<li>SMTP limita cada línea a 1000 caracteres, y un binario puede tener «líneas» mucho más largas.</li>
+</ul>
+<p>Hoy casi todos los servidores aceptan texto de 8 bits (extensión <code>8BITMIME</code>), pero siguen exigiendo líneas de texto. Por eso los adjuntos se siguen codificando con un alfabeto de caracteres que cualquier servidor transporta sin cambiarlos.</p>
 <p>Para incluir datos binarios (una imagen, un PDF) en un mensaje de texto, MIME los codifica en <strong>Base64</strong>: toma los datos de <strong>3 en 3 bytes</strong> (24 bits), los divide en <strong>4 grupos de 6 bits</strong> y sustituye cada grupo (un valor de 0 a 63) por un carácter de un alfabeto seguro de 64 símbolos: <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>+</code> y <code>/</code>.</p>
 <figure>
 <p><img alt="Codificación Base64 de la palabra Man" src="img/base64.svg" /></p>
