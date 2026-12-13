@@ -1451,27 +1451,58 @@
 <p>En esta unidad verás cómo viaja un mensaje, qué protocolos intervienen y cómo se protege, y montarás en tu servidor un servicio de correo completo (Postfix, Dovecot y un webmail) con TLS, autenticación y SPF, un servidor de mensajería XMPP y listas de distribución. En clase probarás también un servidor de noticias.</p>
 <p><a class="md-button md-button--primary" href="0.Slides-Correo.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg></span> Diapositivas de la unidad</a></p>
 <h2 id="contenidos">Contenidos <!-- skip --><a class="headerlink" href="#contenidos" title="Permanent link">&para;</a></h2>
-<div class="grid cards">
+<div class="grid cards indice">
 <ul>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 5.5H9c-1.1 0-2 .9-2 2v9a2 2 0 0 0 2 2h13c1.11 0 2-.89 2-2v-9a2 2 0 0 0-2-2m0 3.67-6.5 3.33L9 9.17V7.5l6.5 3.31L22 7.5zM5 16.5c0 .17.03.33.05.5H1c-.552 0-1-.45-1-1s.448-1 1-1h4zM3 7h2.05c-.02.17-.05.33-.05.5V9H3c-.55 0-1-.45-1-1s.45-1 1-1m-2 5c0-.55.45-1 1-1h3v2H2c-.55 0-1-.45-1-1"/></svg></span> <strong>1. <a href="1.Fundamentos-correo.html">Fundamentos del correo electrónico</a></strong></p>
-<hr />
 <p>Direcciones, agentes (MUA, MSA, MTA, MDA, MAA), el recorrido de un mensaje, SMTP, POP3 e IMAP, el sobre y la carta, MIME, reenvío y diagnóstico.</p>
+<hr />
+<ul>
+<li><a href="1.Fundamentos-correo.html#11-introduccion">1.1. Introducción</a></li>
+<li><a href="1.Fundamentos-correo.html#12-direcciones-y-tipos-de-cuentas">1.2. Direcciones y tipos de cuentas</a></li>
+<li><a href="1.Fundamentos-correo.html#13-agentes-del-servicio-de-correo">1.3. Agentes del servicio de correo</a></li>
+<li><a href="1.Fundamentos-correo.html#14-recorrido-de-un-mensaje">1.4. Recorrido de un mensaje</a></li>
+<li><a href="1.Fundamentos-correo.html#15-protocolos">1.5. Protocolos</a></li>
+<li><a href="1.Fundamentos-correo.html#16-formato-del-mensaje-y-mime">1.6. Formato del mensaje y MIME</a></li>
+<li><a href="1.Fundamentos-correo.html#17-reenvio-y-diagnostico">1.7. Reenvío y diagnóstico</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18.2c0-.96.5-1.86 1.2-2.46v-.24c0-2.44 2.2-4.5 4.8-4.5 1.65 0 3.13.83 4 2.06V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h8zM4 6l8 5 8-5v2l-8 5-8-5zm16.8 11v-1.5c0-1.4-1.4-2.5-2.8-2.5s-2.8 1.1-2.8 2.5V17c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3v-1.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg></span> <strong>2. <a href="2.Seguridad-correo.html">Seguridad en el correo electrónico</a></strong></p>
-<hr />
 <p>Las capas de la seguridad: DNS (MX y PTR), TLS, relé abierto y SASL, SPF, DKIM y DMARC, listas negras y filtros, firma y cifrado con S/MIME y OpenPGP, y la lista de comprobación para poner un dominio en producción.</p>
+<hr />
+<ul>
+<li><a href="2.Seguridad-correo.html#21-identidad-del-servidor-en-el-dns">2.1. Identidad del servidor en el DNS</a></li>
+<li><a href="2.Seguridad-correo.html#22-cifrado-del-transporte-tls">2.2. Cifrado del transporte: TLS</a></li>
+<li><a href="2.Seguridad-correo.html#23-control-del-envio">2.3. Control del envío</a></li>
+<li><a href="2.Seguridad-correo.html#24-autenticacion-del-dominio-spf-dkim-y-dmarc">2.4. Autenticación del dominio: SPF, DKIM y DMARC</a></li>
+<li><a href="2.Seguridad-correo.html#25-filtrado-del-correo-entrante">2.5. Filtrado del correo entrante</a></li>
+<li><a href="2.Seguridad-correo.html#26-firma-y-cifrado-de-los-mensajes">2.6. Firma y cifrado de los mensajes</a></li>
+<li><a href="2.Seguridad-correo.html#27-puesta-en-produccion-lista-de-comprobacion">2.7. Puesta en producción: lista de comprobación</a></li>
+<li><a href="2.Seguridad-correo.html#28-resumen-recorrido-de-un-mensaje-seguro">2.8. Resumen: recorrido de un mensaje seguro</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3c5.5 0 10 3.58 10 8s-4.5 8-10 8c-1.24 0-2.43-.18-3.53-.5C5.55 21 2 21 2 21c2.33-2.33 2.7-3.9 2.75-4.5C3.05 15.07 2 13.13 2 11c0-4.42 4.5-8 10-8m5 9v-2h-2v2zm-4 0v-2h-2v2zm-4 0v-2H7v2z"/></svg></span> <strong>3. <a href="3.Mensajeria-instantanea.html">Mensajería instantánea y colaboración</a></strong></p>
-<hr />
 <p>De IRC a WhatsApp, arquitecturas centralizada y federada, XMPP, Matrix, cifrado de extremo a extremo y plataformas autohospedadas.</p>
+<hr />
+<ul>
+<li><a href="3.Mensajeria-instantanea.html#31-evolucion">3.1. Evolución</a></li>
+<li><a href="3.Mensajeria-instantanea.html#32-arquitecturas">3.2. Arquitecturas</a></li>
+<li><a href="3.Mensajeria-instantanea.html#33-xmpp">3.3. XMPP</a></li>
+<li><a href="3.Mensajeria-instantanea.html#34-matrix">3.4. Matrix</a></li>
+<li><a href="3.Mensajeria-instantanea.html#35-cifrado-de-extremo-a-extremo">3.5. Cifrado de extremo a extremo</a></li>
+<li><a href="3.Mensajeria-instantanea.html#36-plataformas-autohospedadas">3.6. Plataformas autohospedadas</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg></span> <strong>4. <a href="4.Listas-noticias.html">Listas de distribución y grupos de noticias</a></strong></p>
-<hr />
 <p>Alias frente a lista, tipos de listas y modos de acceso, gestores, Usenet y NNTP, y lo que los sustituye hoy.</p>
+<hr />
+<ul>
+<li><a href="4.Listas-noticias.html#41-listas-de-distribucion">4.1. Listas de distribución</a></li>
+<li><a href="4.Listas-noticias.html#42-grupos-de-noticias-usenet">4.2. Grupos de noticias (Usenet)</a></li>
+</ul>
 </li>
 </ul>
 </div>

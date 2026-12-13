@@ -1451,32 +1451,76 @@
 <p>En esta unidad verás cómo funcionan y montarás dos servicios en tu servidor: SFTP, con claves y usuarios enjaulados, y FTP, para entender sus problemas y por qué se ha sustituido. De forma optativa, podrás ofrecer ficheros al navegador y a cualquier explorador de archivos con WebDAV y sincronizar carpetas con Syncthing. En clase probarás también un servidor S3.</p>
 <p><a class="md-button md-button--primary" href="0.Slides-Transferencia.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg></span> Diapositivas de la unidad</a></p>
 <h2 id="contenidos">Contenidos <!-- skip --><a class="headerlink" href="#contenidos" title="Permanent link">&para;</a></h2>
-<div class="grid cards">
+<div class="grid cards indice">
 <ul>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 2v6H2V2zM2 22v-6h2v6zm3-10c0 1.11-.89 2-2 2a2 2 0 1 1 2-2m11-8c4.42 0 8 3.58 8 8s-3.58 8-8 8c-3.6 0-6.64-2.38-7.65-5.65L6 12l2.35-2.35C9.36 6.38 12.4 4 16 4m-1 9 4.53 2.79.8-1.29-3.83-2.3V7H15z"/></svg></span> <strong>1. <a href="1.introduccion.html">La evolución de la transferencia de ficheros</a></strong></p>
-<hr />
 <p>De FTP a la web, las redes P2P y la sincronización en la nube: los problemas de FTP y qué se usa hoy para cada necesidad.</p>
+<hr />
+<ul>
+<li><a href="1.introduccion.html#11-la-era-clasica-el-nacimiento-de-ftp">1.1. La era clásica: el nacimiento de FTP</a></li>
+<li><a href="1.introduccion.html#12-la-revolucion-de-la-web-http-tambien-transfiere-ficheros">1.2. La revolución de la web: HTTP también transfiere ficheros</a></li>
+<li><a href="1.introduccion.html#13-la-disrupcion-redes-p2p">1.3. La disrupción: redes P2P</a></li>
+<li><a href="1.introduccion.html#14-la-era-moderna-seguridad-y-sincronizacion">1.4. La era moderna: seguridad y sincronización</a></li>
+<li><a href="1.introduccion.html#15-los-problemas-de-ftp">1.5. Los problemas de FTP</a></li>
+<li><a href="1.introduccion.html#16-que-se-usa-hoy">1.6. ¿Qué se usa hoy?</a></li>
+<li><a href="1.introduccion.html#17-ejercicios">1.7. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg></span> <strong>2. <a href="2.sftp.html">SFTP: transferencia segura sobre SSH</a></strong></p>
-<hr />
 <p>Un solo canal cifrado, claves del usuario y del servidor, herramientas sobre SSH, usuarios solo SFTP y diagnóstico de los fallos de acceso.</p>
+<hr />
+<ul>
+<li><a href="2.sftp.html#21-un-unico-canal-cifrado">2.1. Un único canal cifrado</a></li>
+<li><a href="2.sftp.html#22-autenticacion-robusta">2.2. Autenticación robusta</a></li>
+<li><a href="2.sftp.html#23-la-clave-del-servidor-known_hosts">2.3. La clave del servidor: known_hosts</a></li>
+<li><a href="2.sftp.html#24-herramientas-sobre-ssh">2.4. Herramientas sobre SSH</a></li>
+<li><a href="2.sftp.html#25-usuarios-que-solo-pueden-usar-sftp">2.5. Usuarios que solo pueden usar SFTP</a></li>
+<li><a href="2.sftp.html#26-diagnostico-de-problemas">2.6. Diagnóstico de problemas</a></li>
+<li><a href="2.sftp.html#27-ejercicios">2.7. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 17.5c0 .89.18 1.73.5 2.5h-7c-1.5 0-2.81-.5-3.89-1.57C1.54 17.38 1 16.09 1 14.58q0-1.95 1.17-3.48C3.34 9.57 4 9.43 5.25 9.15c.42-1.53 1.25-2.77 2.5-3.72S10.42 4 12 4c1.95 0 3.6.68 4.96 2.04S19 9.05 19 11h.1c-3.4.23-6.1 3.05-6.1 6.5m6-4V12l-2.25 2.25L19 16.5V15a2.5 2.5 0 0 1 2.5 2.5c0 .4-.09.78-.26 1.12l1.09 1.09c.42-.63.67-1.39.67-2.21 0-2.21-1.79-4-4-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5c0-.4.09-.78.26-1.12l-1.09-1.09c-.42.63-.67 1.39-.67 2.21 0 2.21 1.79 4 4 4V23l2.25-2.25L19 18.5z"/></svg></span> <strong>3. <a href="3.alternativas-webdav-s3-p2p.html">Alternativas modernas: WebDAV, S3, P2P y la nube</a></strong></p>
-<hr />
 <p>WebDAV y sus métodos, almacenamiento S3, Syncthing y los servicios en la nube: cuándo usar cada uno.</p>
+<hr />
+<ul>
+<li><a href="3.alternativas-webdav-s3-p2p.html#31-alternativas-basadas-en-http">3.1. Alternativas basadas en HTTP</a></li>
+<li><a href="3.alternativas-webdav-s3-p2p.html#32-alternativas-p2p-sincronizacion-descentralizada">3.2. Alternativas P2P: sincronización descentralizada</a></li>
+<li><a href="3.alternativas-webdav-s3-p2p.html#33-servicios-en-la-nube-centralizados">3.3. Servicios en la nube centralizados</a></li>
+<li><a href="3.alternativas-webdav-s3-p2p.html#34-tabla-comparativa">3.4. Tabla comparativa</a></li>
+<li><a href="3.alternativas-webdav-s3-p2p.html#35-conclusion">3.5. Conclusión</a></li>
+<li><a href="3.alternativas-webdav-s3-p2p.html#36-ejercicios">3.6. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 8h-3v6H6V8H3l5.5-6zm1.5 14 5.5-6h-3v-6h-5v6h-3z"/></svg></span> <strong>4. <a href="4.ftp-ftps.html">El protocolo clásico: FTP y FTPS</a></strong></p>
-<hr />
 <p>Los dos canales, los modos activo y pasivo, ASCII y binario, usuarios enjaulados, acceso anónimo, límites, diagnóstico y FTP sobre TLS.</p>
+<hr />
+<ul>
+<li><a href="4.ftp-ftps.html#41-arquitectura-de-dos-canales">4.1. Arquitectura de dos canales</a></li>
+<li><a href="4.ftp-ftps.html#42-tipos-de-transferencia-ascii-y-binario">4.2. Tipos de transferencia: ASCII y binario</a></li>
+<li><a href="4.ftp-ftps.html#43-modos-de-conexion-activo-y-pasivo">4.3. Modos de conexión: activo y pasivo</a></li>
+<li><a href="4.ftp-ftps.html#44-usuarios-acceso-anonimo-y-limites">4.4. Usuarios, acceso anónimo y límites</a></li>
+<li><a href="4.ftp-ftps.html#45-diagnostico-de-problemas">4.5. Diagnóstico de problemas</a></li>
+<li><a href="4.ftp-ftps.html#46-problemas-de-seguridad-de-ftp">4.6. Problemas de seguridad de FTP</a></li>
+<li><a href="4.ftp-ftps.html#47-ftps-ftp-sobre-tls">4.7. FTPS (FTP sobre TLS)</a></li>
+<li><a href="4.ftp-ftps.html#48-resumen-comparativo-ftp-ftps-y-sftp">4.8. Resumen comparativo: FTP, FTPS y SFTP</a></li>
+<li><a href="4.ftp-ftps.html#49-ejercicios">4.9. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 18H3V6h18z"/></svg></span> <strong>5. <a href="5.clientes.html">Clientes de transferencia y sincronización</a></strong></p>
-<hr />
 <p>FileZilla, Cyberduck, WinSCP, el explorador de ficheros, el navegador y los clientes de terminal (<code>lftp</code>, <code>sftp</code>, <code>rsync</code>, <code>cadaver</code>, <code>rclone</code>).</p>
+<hr />
+<ul>
+<li><a href="5.clientes.html#51-clientes-graficos">5.1. Clientes gráficos</a></li>
+<li><a href="5.clientes.html#52-clientes-de-terminal">5.2. Clientes de terminal</a></li>
+<li><a href="5.clientes.html#53-clientes-p2p-syncthing-y-resilio-sync">5.3. Clientes P2P (Syncthing y Resilio Sync)</a></li>
+<li><a href="5.clientes.html#54-resumen">5.4. Resumen</a></li>
+<li><a href="5.clientes.html#55-ejercicios">5.5. Ejercicios</a></li>
+</ul>
 </li>
 </ul>
 </div>

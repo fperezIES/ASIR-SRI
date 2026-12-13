@@ -1451,27 +1451,67 @@
 <p>En esta unidad verás cómo funciona HTTP y cómo administrar un servidor web profesional: alojar varios sitios en una sola máquina, proteger el acceso con contraseñas y HTTPS, servir aplicaciones dinámicas como WordPress, acelerarlas con una caché y analizar sus registros para resolver problemas.</p>
 <p><a class="md-button md-button--primary" href="0.Slides-Web.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg></span> Diapositivas de la unidad</a></p>
 <h2 id="contenidos">Contenidos <!-- skip --><a class="headerlink" href="#contenidos" title="Permanent link">&para;</a></h2>
-<div class="grid cards">
+<div class="grid cards indice">
 <ul>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21 9-4-4v3h-7v2h7v3M7 11l-4 4 4 4v-3h7v-2H7z"/></svg></span> <strong>1. <a href="1.http.html">El protocolo HTTP</a></strong></p>
-<hr />
 <p>URL, peticiones y respuestas, métodos, códigos de estado, cabeceras, cookies, caché y la evolución de HTTP/1.0 a HTTP/3.</p>
+<hr />
+<ul>
+<li><a href="1.http.html#11-breve-historia">1.1. Breve historia</a></li>
+<li><a href="1.http.html#12-identificar-recursos-uri-url-y-urn">1.2. Identificar recursos: URI, URL y URN</a></li>
+<li><a href="1.http.html#13-que-ocurre-al-abrir-una-url">1.3. Qué ocurre al abrir una URL</a></li>
+<li><a href="1.http.html#14-funcionamiento-basico">1.4. Funcionamiento básico</a></li>
+<li><a href="1.http.html#15-metodos-http">1.5. Métodos HTTP</a></li>
+<li><a href="1.http.html#16-codigos-de-estado">1.6. Códigos de estado</a></li>
+<li><a href="1.http.html#17-cabeceras">1.7. Cabeceras</a></li>
+<li><a href="1.http.html#18-cookies-y-sesiones">1.8. Cookies y sesiones</a></li>
+<li><a href="1.http.html#19-mecanismos-de-cache">1.9. Mecanismos de caché</a></li>
+<li><a href="1.http.html#110-evolucion-de-las-versiones-de-http">1.10. Evolución de las versiones de HTTP</a></li>
+<li><a href="1.http.html#111-organizaciones-clave-en-la-estandarizacion">1.11. Organizaciones clave en la estandarización</a></li>
+<li><a href="1.http.html#112-ejercicios">1.12. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg></span> <strong>2. <a href="2.servidores-virtual-hosts.html">Servidores web: configuración, módulos y virtual hosts</a></strong></p>
-<hr />
 <p>Qué hace un servidor web, cómo se organiza Apache en Ubuntu, sus módulos, los tipos MIME y cómo alojar varios sitios en una máquina.</p>
+<hr />
+<ul>
+<li><a href="2.servidores-virtual-hosts.html#21-que-es-un-servidor-web">2.1. ¿Qué es un servidor web?</a></li>
+<li><a href="2.servidores-virtual-hosts.html#22-funcionalidades-de-un-servidor-web">2.2. Funcionalidades de un servidor web</a></li>
+<li><a href="2.servidores-virtual-hosts.html#23-servidores-web-mas-usados">2.3. Servidores web más usados</a></li>
+<li><a href="2.servidores-virtual-hosts.html#24-apache-en-debian-y-ubuntu">2.4. Apache en Debian y Ubuntu</a></li>
+<li><a href="2.servidores-virtual-hosts.html#25-virtual-hosts-alojamiento-virtual">2.5. Virtual hosts (alojamiento virtual)</a></li>
+<li><a href="2.servidores-virtual-hosts.html#26-ejercicios">2.6. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg></span> <strong>3. <a href="3.Seguridad-web.html">Seguridad del servidor web</a></strong></p>
-<hr />
 <p>Control de acceso, autenticación, HTTPS y TLS, certificados y autoridades de certificación, Let's Encrypt y cabeceras de seguridad.</p>
+<hr />
+<ul>
+<li><a href="3.Seguridad-web.html#31-control-de-acceso-por-origen">3.1. Control de acceso por origen</a></li>
+<li><a href="3.Seguridad-web.html#32-autenticacion-http">3.2. Autenticación HTTP</a></li>
+<li><a href="3.Seguridad-web.html#33-https-http-sobre-tls">3.3. HTTPS: HTTP sobre TLS</a></li>
+<li><a href="3.Seguridad-web.html#34-certificados-digitales">3.4. Certificados digitales</a></li>
+<li><a href="3.Seguridad-web.html#35-https-en-apache">3.5. HTTPS en Apache</a></li>
+<li><a href="3.Seguridad-web.html#36-otras-medidas-de-seguridad">3.6. Otras medidas de seguridad</a></li>
+<li><a href="3.Seguridad-web.html#37-ejercicios">3.7. Ejercicios</a></li>
+</ul>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0 3 7l1.63 1.27L12 14l7.36-5.73L21 7zm7.37 10.73L12 16.47l-7.38-5.73L3 12l9 7 9-7zm0 5L12 21.47l-7.38-5.73L3 17l9 7 9-7z"/></svg></span> <strong>4. <a href="4.Arquitecturas-web.html">Arquitecturas web</a></strong></p>
-<hr />
 <p>Contenido dinámico con PHP-FPM, caché HTTP, proxy inverso y CDN, registros, estadísticas y monitorización del servicio.</p>
+<hr />
+<ul>
+<li><a href="4.Arquitecturas-web.html#41-contenido-estatico-y-dinamico">4.1. Contenido estático y dinámico</a></li>
+<li><a href="4.Arquitecturas-web.html#42-el-papel-de-http-en-la-gestion-del-contenido">4.2. El papel de HTTP en la gestión del contenido</a></li>
+<li><a href="4.Arquitecturas-web.html#43-fundamentos-de-la-cache-http">4.3. Fundamentos de la caché HTTP</a></li>
+<li><a href="4.Arquitecturas-web.html#44-arquitecturas-de-optimizacion">4.4. Arquitecturas de optimización</a></li>
+<li><a href="4.Arquitecturas-web.html#45-ejemplos-de-arquitecturas-de-alto-rendimiento">4.5. Ejemplos de arquitecturas de alto rendimiento</a></li>
+<li><a href="4.Arquitecturas-web.html#46-registros-y-monitorizacion">4.6. Registros y monitorización</a></li>
+<li><a href="4.Arquitecturas-web.html#47-ejercicios">4.7. Ejercicios</a></li>
+</ul>
 </li>
 </ul>
 </div>
