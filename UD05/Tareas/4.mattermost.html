@@ -1573,7 +1573,7 @@
 <figure>
 <p><img alt="Pantalla de bienvenida de Mattermost" src="img/mattermost_wellcome_page.png" width="70%" /></p>
 <figcaption>
-<p>Pantalla de bienvenida de Mattermost</p>
+<p>Pantalla de bienvenida de Mattermost en <code>http://chat.garcia.test:8065</code>: elige <strong>View in Browser</strong></p>
 </figcaption>
 </figure>
 <div class="admonition question">
@@ -1589,7 +1589,7 @@
 <figure>
 <p><img alt="Ubicación de la consola del sistema" src="img/mattermost_system_console.png" width="70%" /></p>
 <figcaption>
-<p>Ubicación de la consola del sistema con el usuario administrador</p>
+<p>Ubicación de la consola del sistema: menú de la cuadrícula (1) → <em>System Console</em> (2), con el usuario administrador</p>
 </figcaption>
 </figure>
 </li>
@@ -1630,6 +1630,12 @@
 </tbody>
 </table>
 <p>Pulsa <strong>Save</strong> y, después, <strong>Test Connection</strong> (si no guardas antes, dice <em>Please save unsaved changes first</em>). Si dejas <em>Skip Server Certificate Verification</em> en <code>false</code>, la prueba falla con <code>x509: certificate signed by unknown authority</code>: el contenedor no confía en tu CA.</p>
+<figure>
+<p><img alt="Configuración SMTP de Mattermost con el servidor de correo del laboratorio" src="img/mattermost_smtp.png" width="80%" /></p>
+<figcaption>
+<p><em>Environment → SMTP</em> con el servidor de correo del laboratorio (<code>mail.garcia.test</code>, 587, STARTTLS, usuario <code>mattermost</code>) y la prueba correcta</p>
+</figcaption>
+</figure>
 </li>
 <li>
 <p><em>Site Configuration → Notifications</em> (o escribe <code>Notification</code> en el buscador de la consola):</p>
@@ -1647,12 +1653,6 @@
 <div class="admonition tip">
 <p class="admonition-title">Con salida a Internet</p>
 <p>Si el servidor tuviera acceso a un servidor de correo real, podrías usar, por ejemplo, el SMTP de Gmail (<code>smtp.gmail.com</code>, puerto 587, STARTTLS) con una <a href="https://support.google.com/accounts/answer/185833?hl=es">contraseña de aplicación</a>.</p>
-<figure>
-<p><img alt="Ejemplo de configuración con el servidor SMTP de Gmail" src="img/mattermost_SMTP_gmail.png" width="70%" /></p>
-<figcaption>
-<p>Ejemplo de configuración con el servidor SMTP de Gmail</p>
-</figcaption>
-</figure>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Checkpoint 3: SMTP</p>
